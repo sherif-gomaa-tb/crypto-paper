@@ -1,0 +1,16 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تداول ورقي</title><style>body{font-family:system-ui;background:#0f1419;color:#e6e6e6;margin:0;padding:16px;max-width:640px;margin:auto}
+.b{background:#1a222c;border-radius:12px;padding:14px;margin:10px 0}.big{font-size:32px;font-weight:700}.g{color:#4cd18a}.r{color:#ff6b6b}small{color:#9aa}
+table{width:100%;border-collapse:collapse;font-size:13px}td{padding:4px;border-bottom:1px solid #2a3340}</style></head><body>
+<h2>تداول ورقي (تجريبي، مفيش فلوس حقيقية)</h2><div id="o">...</div>
+<script>
+fetch('data/summary.json?'+Date.now()).then(r=>r.json()).then(s=>{
+const c=s.pnl_pct>=0?'g':'r',last=s.curve[s.curve.length-1];
+let h=`<div class=b><small>الرصيد الورقي (بدأ بـ ${s.start_cash}$)</small><div class="big ${c}">$${s.equity} (${s.pnl_pct}%)</div>
+<small>بدأ: ${s.started} UTC · آخر تحديث: ${s.updated} UTC${s.halted?' · <b class=r>متوقف تلقائيا (حد الخسارة)</b>':''}</small></div>`;
+if(last)h+=`<div class=b><small>للمقارنة: لو اشتريت العملات الثلاثة وسبتها</small><div>$${last.hold}</div></div>`;
+const op=Object.entries(s.open_positions);h+=`<div class=b><b>صفقات مفتوحة: ${op.length}</b>`+op.map(([k,p])=>`<div>${k} دخول ${p.entry.toPrecision(4)}</div>`).join('')+`</div>`;
+h+=`<div class=b><b>آخر الصفقات</b><table>`+s.trades.slice(-15).reverse().map(t=>`<tr><td>${t.time}</td><td>${t.coin}</td><td>${t.side}</td><td>${t.why}</td><td class="${(t.pnl||0)>=0?'g':'r'}">${t.pnl!==undefined?t.pnl.toFixed(3):''}</td></tr>`).join('')+`</table></div>`;
+h+=`<small>الأرقام بتحاكي رسوم 0.1% وانزلاق 0.1%. ده اختبار مش وعد بربح.</small>`;
+document.getElementById('o').innerHTML=h}).catch(e=>document.getElementById('o').textContent='لسه مفيش بيانات')
+</script></body></html>
