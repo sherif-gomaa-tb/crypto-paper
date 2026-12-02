@@ -1,0 +1,17 @@
+{
+ "cash": 15.0,
+ "pos": {},
+ "pending": {},
+ "last": {},
+ "log": [],
+ "halted": false,
+ "peak_equity": 15.0,
+ "started": "2026-12-02 22:00",
+ "done_t": 1796248800000,
+ "bench_start": {
+  "DOGE-USDT": 0.05825,
+  "PEPE-USDT": 3.3895e-06,
+  "BONK-USDT": 2.134e-06
+ },
+ "curve": []
+}
