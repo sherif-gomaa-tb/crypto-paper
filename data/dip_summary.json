@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-03 20:25",
+ "updated": "2026-12-03 21:31",
  "mode": "PAPER ONLY",
  "strategy": "dip",
  "started": "2026-12-03 13:00",
- "equity": 10086.1801,
+ "equity": 10134.3709,
  "start_cash": 10000.0,
- "pnl_pct": 0.86,
+ "pnl_pct": 1.34,
  "halted": false,
  "open_positions": {
   "DOGE-USDT": {
@@ -246,6 +246,11 @@
    "time": "2026-12-03 19:00",
    "equity": 10086.1801,
    "hold": 10039.2328
+  },
+  {
+   "time": "2026-12-03 20:00",
+   "equity": 10134.3709,
+   "hold": 10243.4612
   }
  ],
  "bars_processed": 1

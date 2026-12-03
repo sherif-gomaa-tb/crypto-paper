@@ -1,52 +1,52 @@
 {
- "generated": "2026-12-03 15:57",
- "journal_bars": 5,
- "candle_hours": 100,
+ "generated": "2026-12-03 21:31",
+ "journal_bars": 11,
+ "candle_hours": 106,
  "strategies": [
   {
    "name": "\u0627\u062e\u062a\u0631\u0627\u0642 (breakout)",
-   "equity": 10000.0,
-   "hold": 10277.1933,
-   "closed": 0,
+   "equity": 9880.047,
+   "hold": 10243.4612,
+   "closed": 7,
    "open": 0,
-   "wins": 0,
-   "total_pnl": 0,
-   "max_drawdown_pct": 0.0,
-   "bars_checked": 56,
+   "wins": 2,
+   "total_pnl": -119.953,
+   "max_drawdown_pct": 2.3,
+   "bars_checked": 320,
    "blocked_by_pct": {
-    "price_above_24h_high": 93,
-    "volume_1.5x": 20
+    "price_above_24h_high": 98,
+    "volume_1.5x": 56
    },
-   "one_condition_away": 41,
-   "all_conditions_met": 4
+   "one_condition_away": 136,
+   "all_conditions_met": 7
   },
   {
    "name": "\u0634\u0631\u0627\u0621 \u0627\u0644\u0646\u0632\u0648\u0644 (dip)",
-   "equity": 10000.0,
-   "hold": 10277.1933,
-   "closed": 0,
-   "open": 0,
-   "wins": 0,
-   "total_pnl": 0,
-   "max_drawdown_pct": 0.0,
-   "bars_checked": 56,
+   "equity": 10134.371,
+   "hold": 10243.4612,
+   "closed": 8,
+   "open": 3,
+   "wins": 7,
+   "total_pnl": 151.763,
+   "max_drawdown_pct": 1.3,
+   "bars_checked": 320,
    "blocked_by_pct": {
-    "down_6pct_from_24h_high": 20,
-    "turning_green": 16,
-    "rsi_oversold": 14,
-    "not_crash_candle": 2
+    "rsi_oversold": 62,
+    "turning_green": 55,
+    "down_6pct_from_24h_high": 18,
+    "not_crash_candle": 1
    },
-   "one_condition_away": 12,
-   "all_conditions_met": 36
+   "one_condition_away": 86,
+   "all_conditions_met": 67
   }
  ],
  "lessons": [
-  "\u0627\u062e\u062a\u0631\u0627\u0642 (breakout): \u0639\u062f\u062f \u0627\u0644\u0635\u0641\u0642\u0627\u062a \u0627\u0644\u0645\u063a\u0644\u0642\u0629: 0. \u062f\u0647 \u0642\u0644\u064a\u0644 \u062c\u062f\u0627\u060c \u0641\u0645\u064a\u0646\u0641\u0639\u0634 \u0646\u0633\u062a\u0646\u062a\u062c \u0645\u0646\u0647 \u062d\u0627\u062c\u0629 \u0648\u0644\u0627 \u0646\u0639\u062f\u0644 \u0627\u0644\u0642\u0648\u0627\u0639\u062f \u0639\u0644\u064a\u0647.",
-  "\u0627\u062e\u062a\u0631\u0627\u0642 (breakout): \u0623\u0643\u062a\u0631 \u0634\u0631\u0637 \u0628\u064a\u0645\u0646\u0639 \u0627\u0644\u062f\u062e\u0648\u0644 \u0647\u0648 price_above_24h_high (93% \u0645\u0646 \u0627\u0644\u0633\u0627\u0639\u0627\u062a). \u0633\u0627\u0639\u0627\u062a \u0643\u0627\u0646 \u0646\u0627\u0642\u0635\u0647\u0627 \u0634\u0631\u0637 \u0648\u0627\u062d\u062f \u0628\u0633: 41\u060c \u0648\u0625\u0634\u0627\u0631\u0627\u062a \u0643\u0627\u0645\u0644\u0629: 4.",
-  "\u0634\u0631\u0627\u0621 \u0627\u0644\u0646\u0632\u0648\u0644 (dip): \u0639\u062f\u062f \u0627\u0644\u0635\u0641\u0642\u0627\u062a \u0627\u0644\u0645\u063a\u0644\u0642\u0629: 0. \u062f\u0647 \u0642\u0644\u064a\u0644 \u062c\u062f\u0627\u060c \u0641\u0645\u064a\u0646\u0641\u0639\u0634 \u0646\u0633\u062a\u0646\u062a\u062c \u0645\u0646\u0647 \u062d\u0627\u062c\u0629 \u0648\u0644\u0627 \u0646\u0639\u062f\u0644 \u0627\u0644\u0642\u0648\u0627\u0639\u062f \u0639\u0644\u064a\u0647.",
-  "\u0634\u0631\u0627\u0621 \u0627\u0644\u0646\u0632\u0648\u0644 (dip): \u0623\u0643\u062a\u0631 \u0634\u0631\u0637 \u0628\u064a\u0645\u0646\u0639 \u0627\u0644\u062f\u062e\u0648\u0644 \u0647\u0648 down_6pct_from_24h_high (20% \u0645\u0646 \u0627\u0644\u0633\u0627\u0639\u0627\u062a). \u0633\u0627\u0639\u0627\u062a \u0643\u0627\u0646 \u0646\u0627\u0642\u0635\u0647\u0627 \u0634\u0631\u0637 \u0648\u0627\u062d\u062f \u0628\u0633: 12\u060c \u0648\u0625\u0634\u0627\u0631\u0627\u062a \u0643\u0627\u0645\u0644\u0629: 36.",
-  "\u0627\u0644\u0645\u0642\u0627\u0631\u0646\u0629: \u0627\u062e\u062a\u0631\u0627\u0642 (breakout) \u0631\u0635\u064a\u062f 10000.00$ \u0648 \u0634\u0631\u0627\u0621 \u0627\u0644\u0646\u0632\u0648\u0644 (dip) \u0631\u0635\u064a\u062f 10000.00$\u060c \u0648\u0644\u0648 \u0627\u0634\u062a\u0631\u064a\u062a \u0627\u0644\u0639\u0645\u0644\u0627\u062a \u0648\u0627\u062d\u062a\u0641\u0638\u062a \u0628\u064a\u0647\u0627: 10277.19$. \u0627\u0644\u0641\u062a\u0631\u0629 \u0642\u0635\u064a\u0631\u0629\u060c \u0641\u0627\u0644\u0641\u0631\u0642 \u0645\u0645\u0643\u0646 \u064a\u0643\u0648\u0646 \u0635\u062f\u0641\u0629.",
-  "\u062d\u0627\u0644\u0629 \u0627\u0644\u0633\u0648\u0642 \u0641\u064a \u0627\u0644\u0641\u062a\u0631\u0629 \u0627\u0644\u0645\u0633\u062c\u0644\u0629: 69% \u0645\u0646 \u0627\u0644\u0633\u0627\u0639\u0627\u062a \u0643\u0627\u0646\u062a \u0627\u0644\u0639\u0645\u0644\u0629 \u0646\u0627\u0632\u0644\u0629 5% \u0623\u0648 \u0623\u0643\u062a\u0631 \u062e\u0644\u0627\u0644 24 \u0633\u0627\u0639\u0629.",
+  "\u0627\u062e\u062a\u0631\u0627\u0642 (breakout): \u0639\u062f\u062f \u0627\u0644\u0635\u0641\u0642\u0627\u062a \u0627\u0644\u0645\u063a\u0644\u0642\u0629: 7. \u062f\u0647 \u0642\u0644\u064a\u0644 \u062c\u062f\u0627\u060c \u0641\u0645\u064a\u0646\u0641\u0639\u0634 \u0646\u0633\u062a\u0646\u062a\u062c \u0645\u0646\u0647 \u062d\u0627\u062c\u0629 \u0648\u0644\u0627 \u0646\u0639\u062f\u0644 \u0627\u0644\u0642\u0648\u0627\u0639\u062f \u0639\u0644\u064a\u0647.",
+  "\u0627\u062e\u062a\u0631\u0627\u0642 (breakout): \u0623\u0643\u062a\u0631 \u0634\u0631\u0637 \u0628\u064a\u0645\u0646\u0639 \u0627\u0644\u062f\u062e\u0648\u0644 \u0647\u0648 price_above_24h_high (98% \u0645\u0646 \u0627\u0644\u0633\u0627\u0639\u0627\u062a). \u0633\u0627\u0639\u0627\u062a \u0643\u0627\u0646 \u0646\u0627\u0642\u0635\u0647\u0627 \u0634\u0631\u0637 \u0648\u0627\u062d\u062f \u0628\u0633: 136\u060c \u0648\u0625\u0634\u0627\u0631\u0627\u062a \u0643\u0627\u0645\u0644\u0629: 7.",
+  "\u0634\u0631\u0627\u0621 \u0627\u0644\u0646\u0632\u0648\u0644 (dip): \u0639\u062f\u062f \u0627\u0644\u0635\u0641\u0642\u0627\u062a \u0627\u0644\u0645\u063a\u0644\u0642\u0629: 8. \u062f\u0647 \u0642\u0644\u064a\u0644 \u062c\u062f\u0627\u060c \u0641\u0645\u064a\u0646\u0641\u0639\u0634 \u0646\u0633\u062a\u0646\u062a\u062c \u0645\u0646\u0647 \u062d\u0627\u062c\u0629 \u0648\u0644\u0627 \u0646\u0639\u062f\u0644 \u0627\u0644\u0642\u0648\u0627\u0639\u062f \u0639\u0644\u064a\u0647.",
+  "\u0634\u0631\u0627\u0621 \u0627\u0644\u0646\u0632\u0648\u0644 (dip): \u0623\u0643\u062a\u0631 \u0634\u0631\u0637 \u0628\u064a\u0645\u0646\u0639 \u0627\u0644\u062f\u062e\u0648\u0644 \u0647\u0648 rsi_oversold (62% \u0645\u0646 \u0627\u0644\u0633\u0627\u0639\u0627\u062a). \u0633\u0627\u0639\u0627\u062a \u0643\u0627\u0646 \u0646\u0627\u0642\u0635\u0647\u0627 \u0634\u0631\u0637 \u0648\u0627\u062d\u062f \u0628\u0633: 86\u060c \u0648\u0625\u0634\u0627\u0631\u0627\u062a \u0643\u0627\u0645\u0644\u0629: 67.",
+  "\u0627\u0644\u0645\u0642\u0627\u0631\u0646\u0629: \u0627\u062e\u062a\u0631\u0627\u0642 (breakout) \u0631\u0635\u064a\u062f 9880.05$ \u0648 \u0634\u0631\u0627\u0621 \u0627\u0644\u0646\u0632\u0648\u0644 (dip) \u0631\u0635\u064a\u062f 10134.37$\u060c \u0648\u0644\u0648 \u0627\u0634\u062a\u0631\u064a\u062a \u0627\u0644\u0639\u0645\u0644\u0627\u062a \u0648\u0627\u062d\u062a\u0641\u0638\u062a \u0628\u064a\u0647\u0627: 10243.46$. \u0627\u0644\u0641\u062a\u0631\u0629 \u0642\u0635\u064a\u0631\u0629\u060c \u0641\u0627\u0644\u0641\u0631\u0642 \u0645\u0645\u0643\u0646 \u064a\u0643\u0648\u0646 \u0635\u062f\u0641\u0629.",
+  "\u062d\u0627\u0644\u0629 \u0627\u0644\u0633\u0648\u0642 \u0641\u064a \u0627\u0644\u0641\u062a\u0631\u0629 \u0627\u0644\u0645\u0633\u062c\u0644\u0629: 56% \u0645\u0646 \u0627\u0644\u0633\u0627\u0639\u0627\u062a \u0643\u0627\u0646\u062a \u0627\u0644\u0639\u0645\u0644\u0629 \u0646\u0627\u0632\u0644\u0629 5% \u0623\u0648 \u0623\u0643\u062a\u0631 \u062e\u0644\u0627\u0644 24 \u0633\u0627\u0639\u0629.",
   "\u0627\u0644\u0645\u0633\u062a\u0634\u0627\u0631\u064a\u0646 (\u0642\u0648\u0627\u0639\u062f \u062b\u0627\u0628\u062a\u0629): \u0641\u064a \u062a\u062c\u0631\u0628\u0629 \u0639\u0644\u0649 \u0622\u062e\u0631 238 \u064a\u0648\u0645 \u0645\u0646 \u0628\u064a\u0627\u0646\u0627\u062a \u0642\u062f\u064a\u0645\u0629\u060c \u0646\u0633\u0628\u0629 \u062a\u0648\u0642\u0639\u0647\u0645 \u0627\u0644\u0635\u062d \u0644\u0627\u062a\u062c\u0627\u0647 \u0627\u0644\u064a\u0648\u0645 \u0627\u0644\u062a\u0627\u0644\u064a \u0643\u0627\u0646\u062a macro 52%\u060c technical 52%\u060c crypto_majors 55%\u060c altcoins 51%\u060c \u0648\u0627\u0644\u0633\u0648\u0642 \u0646\u0641\u0633\u0647 \u0643\u0627\u0646 \u0637\u0627\u0644\u0639 48% \u0645\u0646 \u0627\u0644\u0623\u064a\u0627\u0645. \u0627\u0644\u0641\u0631\u0642 \u0635\u063a\u064a\u0631 \u0648\u0645\u0634 \u062f\u0644\u064a\u0644 \u0639\u0644\u0649 \u0645\u0647\u0627\u0631\u0629.",
   "\u0633\u062c\u0644 \u0627\u0644\u0645\u0633\u062a\u0634\u0627\u0631\u064a\u0646: 1 \u064a\u0648\u0645 \u0645\u0633\u062c\u0644. \u0644\u0633\u0647 \u0628\u062f\u0631\u064a \u0639\u0644\u0649 \u0627\u0644\u0645\u0642\u0627\u0631\u0646\u0629. \u0643\u0644 \u0635\u0641\u0642\u0629 \u0628\u062a\u062a\u0633\u062c\u0644 \u0645\u0639 \u0631\u0623\u064a \u0627\u0644\u0645\u0633\u062a\u0634\u0627\u0631\u064a\u0646 \u0648\u0642\u062a \u0627\u0644\u062f\u062e\u0648\u0644\u060c \u0648\u0641\u064a\u0647 \u062d\u0633\u0627\u0628\u064a\u0646 \u0628\u064a\u062f\u062e\u0644\u0648\u0627 \u0628\u0633 \u0644\u0645\u0627 \u0627\u0644\u0645\u0633\u062a\u0634\u0627\u0631\u064a\u0646 \u0645\u0634 \u0628\u064a\u0642\u0648\u0644\u0648\u0627 \u0628\u064a\u0639."
  ],
@@ -56,10 +56,10 @@
    "param": "LOOKBACK",
    "current": 12,
    "proposed": 48,
-   "test_equity": 10260.72,
-   "base_equity": 10028.853,
-   "test_trades": 10,
-   "both_halves_better": false,
+   "test_equity": 10125.034,
+   "base_equity": 9883.824,
+   "test_trades": 13,
+   "both_halves_better": true,
    "reliable": false,
    "status": "PROPOSED_NEEDS_OWNER_APPROVAL",
    "notes": [
@@ -73,9 +73,9 @@
    "param": "VOL_MULT",
    "current": 1.2,
    "proposed": 2.0,
-   "test_equity": 10200.934,
-   "base_equity": 10028.853,
-   "test_trades": 25,
+   "test_equity": 10084.423,
+   "base_equity": 9883.824,
+   "test_trades": 32,
    "both_halves_better": true,
    "reliable": true,
    "status": "PROPOSED_NEEDS_OWNER_APPROVAL",
@@ -90,9 +90,9 @@
    "param": "DROP",
    "current": 0.04,
    "proposed": 0.08,
-   "test_equity": 9572.255,
-   "base_equity": 9200.015,
-   "test_trades": 26,
+   "test_equity": 9589.765,
+   "base_equity": 9215.346,
+   "test_trades": 28,
    "both_halves_better": true,
    "reliable": true,
    "status": "PROPOSED_NEEDS_OWNER_APPROVAL",
@@ -108,7 +108,7 @@
    "current": 35,
    "proposed": 30,
    "test_equity": 9499.371,
-   "base_equity": 9200.015,
+   "base_equity": 9215.346,
    "test_trades": 24,
    "both_halves_better": true,
    "reliable": true,
@@ -168,7 +168,134 @@
   },
   "live": {},
   "days_logged": 1,
-  "engine_trades": []
+  "engine_trades": [
+   {
+    "strategy": "breakout",
+    "coin": "ZEC-USDT",
+    "time": "2026-12-03 15:00",
+    "panel_said": "no data",
+    "panel_net": null
+   },
+   {
+    "strategy": "breakout",
+    "coin": "NEAR-USDT",
+    "time": "2026-12-03 15:00",
+    "panel_said": "no data",
+    "panel_net": null
+   },
+   {
+    "strategy": "breakout",
+    "coin": "TRUMP-USDT",
+    "time": "2026-12-03 15:00",
+    "panel_said": "no data",
+    "panel_net": null
+   },
+   {
+    "strategy": "breakout",
+    "coin": "INJ-USDT",
+    "time": "2026-12-03 15:00",
+    "panel_said": "no data",
+    "panel_net": null
+   },
+   {
+    "strategy": "breakout",
+    "coin": "NIGHT-USDT",
+    "time": "2026-12-03 15:00",
+    "panel_said": "no data",
+    "panel_net": null
+   },
+   {
+    "strategy": "breakout",
+    "coin": "HYPE-USDT",
+    "time": "2026-12-03 16:00",
+    "panel_said": "no data",
+    "panel_net": null
+   },
+   {
+    "strategy": "breakout",
+    "coin": "STRK-USDT",
+    "time": "2026-12-03 18:00",
+    "panel_said": "no data",
+    "panel_net": null
+   },
+   {
+    "strategy": "dip",
+    "coin": "BTC-USDT",
+    "time": "2026-12-03 15:00",
+    "panel_said": "SELL",
+    "panel_net": -0.729
+   },
+   {
+    "strategy": "dip",
+    "coin": "ETH-USDT",
+    "time": "2026-12-03 15:00",
+    "panel_said": "SELL",
+    "panel_net": -0.729
+   },
+   {
+    "strategy": "dip",
+    "coin": "SOL-USDT",
+    "time": "2026-12-03 15:00",
+    "panel_said": "SELL",
+    "panel_net": -0.342
+   },
+   {
+    "strategy": "dip",
+    "coin": "XRP-USDT",
+    "time": "2026-12-03 15:00",
+    "panel_said": "SELL",
+    "panel_net": -0.342
+   },
+   {
+    "strategy": "dip",
+    "coin": "HYPE-USDT",
+    "time": "2026-12-03 15:00",
+    "panel_said": "no data",
+    "panel_net": null
+   },
+   {
+    "strategy": "dip",
+    "coin": "DOGE-USDT",
+    "time": "2026-12-03 15:00",
+    "panel_said": "SELL",
+    "panel_net": -0.342
+   },
+   {
+    "strategy": "dip",
+    "coin": "OKB-USDT",
+    "time": "2026-12-03 15:00",
+    "panel_said": "no data",
+    "panel_net": null
+   },
+   {
+    "strategy": "dip",
+    "coin": "UNI-USDT",
+    "time": "2026-12-03 15:00",
+    "panel_said": "no data",
+    "panel_net": null
+   },
+   {
+    "strategy": "dip",
+    "coin": "SUI-USDT",
+    "time": "2026-12-03 15:00",
+    "panel_said": "no data",
+    "panel_net": null
+   },
+   {
+    "strategy": "dip",
+    "coin": "LIT-USDT",
+    "time": "2026-12-03 15:00",
+    "panel_said": "no data",
+    "panel_net": null
+   },
+   {
+    "strategy": "dip",
+    "coin": "ASTER-USDT",
+    "time": "2026-12-03 19:00",
+    "panel_said": "no data",
+    "panel_net": null
+   }
+  ]
  },
  "notes_cited": [
   "backtest-pitfalls",
