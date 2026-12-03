@@ -1,16 +1,18 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>تداول ورقي</title><style>body{font-family:system-ui;background:#0f1419;color:#e6e6e6;margin:0;padding:16px;max-width:640px;margin:auto}
-.b{background:#1a222c;border-radius:12px;padding:14px;margin:10px 0}.big{font-size:32px;font-weight:700}.g{color:#4cd18a}.r{color:#ff6b6b}small{color:#9aa}
-table{width:100%;border-collapse:collapse;font-size:13px}td{padding:4px;border-bottom:1px solid #2a3340}</style></head><body>
-<h2>تداول ورقي (تجريبي، مفيش فلوس حقيقية)</h2><div id="o">...</div>
+.b{background:#1a222c;border-radius:12px;padding:14px;margin:10px 0}.big{font-size:28px;font-weight:700}.g{color:#4cd18a}.r{color:#ff6b6b}small{color:#9aa}
+table{width:100%;border-collapse:collapse;font-size:13px}td{padding:4px;border-bottom:1px solid #2a3340}details{margin:6px 0}summary{cursor:pointer}p{white-space:pre-wrap;line-height:1.6}</style></head><body>
+<h2>تداول ورقي (تجريبي، مفيش فلوس حقيقية)</h2><div id="o">...</div><div id="d"></div><div id="rv"></div><div id="nt"></div>
 <script>
-fetch('data/summary.json?'+Date.now()).then(r=>r.json()).then(s=>{
-const c=s.pnl_pct>=0?'g':'r',last=s.curve[s.curve.length-1];
-let h=`<div class=b><small>الرصيد الورقي (بدأ بـ ${s.start_cash}$)</small><div class="big ${c}">$${s.equity} (${s.pnl_pct}%)</div>
-<small>بدأ: ${s.started} UTC · آخر تحديث: ${s.updated} UTC${s.halted?' · <b class=r>متوقف تلقائيا (حد الخسارة)</b>':''}</small></div>`;
-if(last)h+=`<div class=b><small>للمقارنة: لو اشتريت العملات الثلاثة وسبتها</small><div>$${last.hold}</div></div>`;
-const op=Object.entries(s.open_positions);h+=`<div class=b><b>صفقات مفتوحة: ${op.length}</b>`+op.map(([k,p])=>`<div>${k} دخول ${p.entry.toPrecision(4)}</div>`).join('')+`</div>`;
-h+=`<div class=b><b>آخر الصفقات</b><table>`+s.trades.slice(-15).reverse().map(t=>`<tr><td>${t.time}</td><td>${t.coin}</td><td>${t.side}</td><td>${t.why}</td><td class="${(t.pnl||0)>=0?'g':'r'}">${t.pnl!==undefined?t.pnl.toFixed(3):''}</td></tr>`).join('')+`</table></div>`;
-h+=`<small>الأرقام بتحاكي رسوم 0.1% وانزلاق 0.1%. ده اختبار مش وعد بربح.</small>`;
-document.getElementById('o').innerHTML=h}).catch(e=>document.getElementById('o').textContent='لسه مفيش بيانات')
-</script></body></html>
+const J=u=>fetch(u+'?'+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()});
+function card(t,s){const c=s.pnl_pct>=0?'g':'r',last=(s.curve||[]).slice(-1)[0];
+const op=Object.entries(s.open_positions||{});
+let h=`<div class=b><b>${t}</b><div class="big ${c}">$${s.equity} (${s.pnl_pct}%)</div><small>بدأ: ${s.started} UTC · آخر تحديث: ${s.updated} UTC${s.halted?' · <b class=r>متوقف تلقائيا (حد الخسارة)</b>':''}</small>`;
+if(last)h+=`<div><small>للمقارنة: الاحتفاظ بالعملات الثلاثة: $${last.hold}</small></div>`;
+h+=`<div>صفقات مفتوحة: ${op.length}</div>`+op.map(([k,p])=>`<div>${k} دخول ${p.entry.toPrecision(4)}</div>`).join('');
+h+=`<table>`+(s.trades||[]).slice(-10).reverse().map(x=>`<tr><td>${x.time}</td><td>${x.coin}</td><td>${x.side}</td><td>${x.why}</td><td class="${(x.pnl||0)>=0?'g':'r'}">${x.pnl!==undefined?x.pnl.toFixed(3):''}</td></tr>`).join('')+`</table></div>`;return h}
+J('data/summary.json').then(s=>{document.getElementById('o').innerHTML=card('استراتيجية الاختراق',s)}).catch(e=>document.getElementById('o').textContent='لسه مفيش بيانات');
+J('data/dip_summary.json').then(s=>{document.getElementById('d').innerHTML=card('استراتيجية شراء النزول (حساب ورقي منفصل)',s)}).catch(e=>{});
+J('data/review.json').then(r=>{document.getElementById('rv').innerHTML=`<div class=b><b>المراجعة والدروس</b> <small>(اقتراحات بس، مفيش حاجة بتتغير من نفسها)</small><small> · ${r.generated} UTC</small>`+r.lessons.map(l=>`<p>${l}</p>`).join('')+(r.proposals.length?`<small>اقتراحات (من تجربة على الماضي، مش موثوقة لو الصفقات قليلة):</small>`+r.proposals.map(p=>`<div>${p.strategy}: ${p.param} من ${p.current} إلى ${p.proposed} (${p.test_trades} صفقة، ${p.reliable?'موثوق':'غير موثوق'})</div>`).join(''):'')+`</div>`}).catch(e=>{});
+J('data/notes.json').then(n=>{document.getElementById('nt').innerHTML=`<div class=b><b>ليه كده؟ (شرح مبسط)</b><small> ${n.about}</small>`+n.notes.map(x=>`<details><summary>${x.title}</summary><p>${x.body}</p></details>`).join('')+`</div>`}).catch(e=>{});
+</script><small>الأرقام بتحاكي رسوم 0.1% وانزلاق 0.1%. ده اختبار مش وعد بربح.</small></body></html>
