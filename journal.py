@@ -24,9 +24,10 @@ def metrics(bars, i):
 def main():
     store = E.load("candles.json", {})
     series = {}
-    for c in E.COINS:
-        for b in E.candles(c):
+    for c, fetched in E.fetch_all(E.COINS).items():
+        for b in fetched:
             store.setdefault(c, {})[str(b["t"])] = [b["o"], b["h"], b["l"], b["c"], b["v"]]
+        keep = sorted(store[c], key=int)[-720:]; store[c] = {k: store[c][k] for k in keep}   # at most 30 days per coin
         series[c] = [dict(t=int(t), o=v[0], h=v[1], l=v[2], c=v[3], v=v[4]) for t, v in sorted(store[c].items(), key=lambda kv: int(kv[0]))]
     E.save("candles.json", store)
     js = E.load("journal_state.json", None)
