@@ -11,6 +11,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: python3 universe.py
+        continue-on-error: true
       - run: python3 engine.py
       - run: python3 dip.py
         continue-on-error: true
