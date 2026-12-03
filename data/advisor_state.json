@@ -1,0 +1,162 @@
+{
+ "last_date": "2026-12-02",
+ "pending": [
+  {
+   "coin": "BTC",
+   "close": 58934.2,
+   "advisor": "crypto_majors",
+   "stance": -1.0
+  },
+  {
+   "coin": "BTC",
+   "close": 58934.2,
+   "advisor": "macro",
+   "stance": -0.35
+  },
+  {
+   "coin": "ETH",
+   "close": 1647.02,
+   "advisor": "crypto_majors",
+   "stance": -1.0
+  },
+  {
+   "coin": "ETH",
+   "close": 1647.02,
+   "advisor": "macro",
+   "stance": -0.35
+  },
+  {
+   "coin": "SOL",
+   "close": 70.55,
+   "advisor": "technical",
+   "stance": -0.4
+  },
+  {
+   "coin": "SOL",
+   "close": 70.55,
+   "advisor": "macro",
+   "stance": -0.35
+  },
+  {
+   "coin": "XRP",
+   "close": 0.9273,
+   "advisor": "technical",
+   "stance": -0.4
+  },
+  {
+   "coin": "XRP",
+   "close": 0.9273,
+   "advisor": "macro",
+   "stance": -0.35
+  },
+  {
+   "coin": "ADA",
+   "close": 0.1438,
+   "advisor": "technical",
+   "stance": -0.4
+  },
+  {
+   "coin": "ADA",
+   "close": 0.1438,
+   "advisor": "macro",
+   "stance": -0.35
+  },
+  {
+   "coin": "LINK",
+   "close": 8.852,
+   "advisor": "technical",
+   "stance": -0.4
+  },
+  {
+   "coin": "LINK",
+   "close": 8.852,
+   "advisor": "macro",
+   "stance": -0.35
+  },
+  {
+   "coin": "AVAX",
+   "close": 6.377,
+   "advisor": "macro",
+   "stance": -0.35
+  },
+  {
+   "coin": "DOGE",
+   "close": 0.05778,
+   "advisor": "technical",
+   "stance": -0.4
+  },
+  {
+   "coin": "DOGE",
+   "close": 0.05778,
+   "advisor": "macro",
+   "stance": -0.35
+  },
+  {
+   "coin": "PEPE",
+   "close": 3.3466e-06,
+   "advisor": "macro",
+   "stance": -0.35
+  },
+  {
+   "coin": "BONK",
+   "close": 2.095e-06,
+   "advisor": "technical",
+   "stance": -0.4
+  },
+  {
+   "coin": "BONK",
+   "close": 2.095e-06,
+   "advisor": "macro",
+   "stance": -0.35
+  },
+  {
+   "coin": "BTC",
+   "close": 58934.2,
+   "advisor": "PANEL_SELL",
+   "stance": -1
+  },
+  {
+   "coin": "ETH",
+   "close": 1647.02,
+   "advisor": "PANEL_SELL",
+   "stance": -1
+  },
+  {
+   "coin": "SOL",
+   "close": 70.55,
+   "advisor": "PANEL_SELL",
+   "stance": -1
+  },
+  {
+   "coin": "XRP",
+   "close": 0.9273,
+   "advisor": "PANEL_SELL",
+   "stance": -1
+  },
+  {
+   "coin": "ADA",
+   "close": 0.1438,
+   "advisor": "PANEL_SELL",
+   "stance": -1
+  },
+  {
+   "coin": "LINK",
+   "close": 8.852,
+   "advisor": "PANEL_SELL",
+   "stance": -1
+  },
+  {
+   "coin": "DOGE",
+   "close": 0.05778,
+   "advisor": "PANEL_SELL",
+   "stance": -1
+  },
+  {
+   "coin": "BONK",
+   "close": 2.095e-06,
+   "advisor": "PANEL_SELL",
+   "stance": -1
+  }
+ ],
+ "live": {}
+}
