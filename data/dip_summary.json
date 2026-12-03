@@ -1,0 +1,14 @@
+{
+ "updated": "2026-12-03 10:28",
+ "mode": "PAPER ONLY",
+ "strategy": "dip",
+ "started": "2026-12-03 09:00",
+ "equity": 15.0,
+ "start_cash": 15.0,
+ "pnl_pct": 0.0,
+ "halted": false,
+ "open_positions": {},
+ "trades": [],
+ "curve": [],
+ "bars_processed": 0
+}

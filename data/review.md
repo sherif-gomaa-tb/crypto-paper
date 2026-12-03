@@ -1,0 +1,8 @@
+Review 2026-12-03 10:28 UTC
+اختراق (breakout): 0 صفقة مقفولة بس. ده قليل جدا، مفيش حاجة نتعلمها منها بثقة ولا ينفع نعدل الإعدادات عليها. [راجع: فخ العينات الصغيرة، التباين والسلاسل: لماذا يخدع الحظ القصير]
+شراء النزول (dip): 0 صفقة مقفولة بس. ده قليل جدا، مفيش حاجة نتعلمها منها بثقة ولا ينفع نعدل الإعدادات عليها. [راجع: فخ العينات الصغيرة، التباين والسلاسل: لماذا يخدع الحظ القصير]
+المقارنة: اختراق (breakout) رصيد 15.00$ و شراء النزول (dip) رصيد 15.00$، والاحتفاظ بالعملات 14.05$. الفرق ده على فترة قصيرة وممكن يكون صدفة. [راجع: القيمة المتوقعة: حجر الأساس، حجم الصفقة (Position Sizing)، إدارة المخاطر ووقف الخسارة]
+الاقتراحات اللي تحت جاية من إعادة تجربة على الشموع المسجلة (باك تست)، مش من تداول حقيقي، وعدد الصفقات قليل، فمش موثوقة. لو عدلنا عليها هنبقى بنظبط على صدفة. مش هنغير حاجة من غير موافقتك. [راجع: فخاخ اختبار الاستراتيجيات على الماضي، فخ العينات الصغيرة]
+{"strategy": "breakout", "param": "TRAIL", "current": 0.04, "proposed": 0.03, "test_equity": 15.142, "base_equity": 15.038, "test_trades": 2, "both_halves_better": false, "reliable": false, "status": "PROPOSED_NEEDS_OWNER_APPROVAL", "notes": ["backtest-pitfalls", "small-samples", "volume"]}
+{"strategy": "dip", "param": "RSI_MAX", "current": 30, "proposed": 25, "test_equity": 14.871, "base_equity": 14.777, "test_trades": 1, "both_halves_better": false, "reliable": false, "status": "PROPOSED_NEEDS_OWNER_APPROVAL", "notes": ["backtest-pitfalls", "small-samples", "rsi"]}
+{"strategy": "dip", "param": "RSI_MAX", "current": 30, "proposed": 35, "test_equity": 14.823, "base_equity": 14.777, "test_trades": 2, "both_halves_better": false, "reliable": false, "status": "PROPOSED_NEEDS_OWNER_APPROVAL", "notes": ["backtest-pitfalls", "small-samples", "rsi"]}
