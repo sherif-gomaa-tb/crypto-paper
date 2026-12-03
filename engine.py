@@ -9,7 +9,9 @@ MAX_PART = 0.005           # realism guard: one order is at most 0.5% of the coi
 IMPACT = 0.5               # extra slippage = IMPACT x (order size / 24h turnover)
 FEE = 0.001                # 0.1% per side (spot taker)
 SLIP = 0.001               # 0.1% worse fill on every market fill
-ALLOC = 0.33               # share of equity per position
+ALLOC = 0.10               # share of equity per position (was 0.33 with 3 coins; 10% so up to 10 positions fit)
+MAX_POS = 10               # max positions open or pending at once (was 3 by cash size)
+DAILY_CAP = 20             # max new entries per UTC day (a ceiling, signals still decide)
 LOOKBACK = 24              # breakout window, hours
 VOL_MULT = 1.5
 HARD_STOP = 0.03
@@ -95,6 +97,10 @@ def maybe_restart(state_names, summary_names, start):
     open(os.path.join(arch, "README.txt"), "w").write("Old paper books that started with 15 USD (Dec 2-3, 2026). Archived when the paper money was raised to 10,000 USD. Not comparable with the new books.\n")
     print("archived old books:", state_names); return True
 
+def entries_today(st, t):
+    d = iso(t)[:10]
+    return sum(1 for x in st["log"] if x["side"] == "BUY" and x["time"][:10] == d) + len(st["pending"])
+
 def equity(st, px):
     return st["cash"] + sum(p["qty"] * px[c] for c, p in st["pos"].items())
 
@@ -109,6 +115,7 @@ def step(st, series, t):
         # 1) fill pending entry at this bar's open
         if c in st["pending"]:
             eq = equity(st, st["last"])
+            if len(st["pos"]) >= MAX_POS: del st["pending"][c]; continue
             spend = min(st["cash"], ALLOC * eq) / (1 + FEE)
             spend = min(spend, MAX_PART * liq(bars, b["t"]))      # realism guard for thin coins
             fill = b["o"] * (1 + slip_for(spend, bars, b["t"]))
@@ -136,7 +143,7 @@ def step(st, series, t):
                                       pnl=gross * (1 - FEE) - p["qty"] * p["entry"] * (1 + FEE)))
                 del st["pos"][c]
         # 3) look for a new signal on this closed bar
-        if c not in st["pos"] and c not in st["pending"] and not st["halted"]:
+        if c not in st["pos"] and c not in st["pending"] and not st["halted"] and len(st["pos"]) + len(st["pending"]) < MAX_POS and entries_today(st, t) < DAILY_CAP:
             hist = [x for x in bars if x["t"] < t][-LOOKBACK:]
             if len(hist) == LOOKBACK:
                 hi = max(x["h"] for x in hist); av = sum(x["v"] for x in hist) / LOOKBACK
