@@ -58,7 +58,7 @@ def step(st, series, t):
                     qty = spend / fill
                     st["cash"] -= spend * (1 + FEE)
                     st["pos"][c] = dict(qty=qty, entry=fill, t=b["t"])
-                    st["log"].append(dict(time=E.iso(b["t"]), coin=c, side="BUY", price=fill, qty=qty, fee=spend * FEE, why="dip"))
+                    st["log"].append(dict(time=E.iso(b["t"]), coin=c, side="BUY", price=fill, qty=qty, fee=spend * FEE, why="dip", panel=E.panel_for(c)))
             del st["pending"][c]
         p = st["pos"].get(c)
         if p and b["t"] > p["t"]:
@@ -80,7 +80,7 @@ def step(st, series, t):
                 last24 = hist[-25:-1]; hi = max(x["h"] for x in last24); prev = hist[-2]
                 closes = [x["c"] for x in hist]
                 r3 = [rsi(closes[:len(closes) - k]) for k in range(3)]
-                if (b["c"] <= hi * (1 - DROP) and any(r is not None and r <= RSI_MAX for r in r3)
+                if (not (E.GATED and E.panel_for(c) == "SELL") and b["c"] <= hi * (1 - DROP) and any(r is not None and r <= RSI_MAX for r in r3)
                         and b["c"] > b["o"] and b["c"] > prev["c"] and b["c"] >= prev["c"] * (1 - 0) and (b["o"] / b["c"] - 1) > -CRASH_BAR):
                     st["pending"][c] = b["t"]
     st["last"].update(px)
@@ -88,9 +88,9 @@ def step(st, series, t):
     if eq < st["peak_equity"] * (1 - MAX_DD): st["halted"] = True
     return eq
 
-def run(series=None, name="dip_state.json", write=True):
+def run(series=None, name="dip_state.json", write=True, summary_name="dip_summary.json"):
     series = series or E.fetch_all(COINS)
-    if write: E.maybe_restart([name], ["dip_summary.json"], START_CASH)
+    if write: E.maybe_restart([name], [summary_name], START_CASH)
     st = E.load(name, None); first = st is None
     ts = sorted({b["t"] for bars in series.values() for b in bars})
     if first:
@@ -109,7 +109,7 @@ def run(series=None, name="dip_state.json", write=True):
         st["curve"] = st["curve"][-2000:]
         E.save(name, st)
         eq = equity(st, st["last"]) if st["last"] else START_CASH
-        E.save("dip_summary.json", dict(updated=E.iso(int(time.time() * 1000)), mode="PAPER ONLY", strategy="dip", started=st["started"],
+        E.save(summary_name, dict(updated=E.iso(int(time.time() * 1000)), mode="PAPER ONLY", strategy="dip", started=st["started"],
                equity=round(eq, 4), start_cash=START_CASH, pnl_pct=round((eq / START_CASH - 1) * 100, 2), halted=st["halted"],
                open_positions=st["pos"], trades=st["log"][-100:], curve=st["curve"], bars_processed=len(new)))
     return st
