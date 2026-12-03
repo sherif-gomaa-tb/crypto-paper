@@ -1,14 +1,45 @@
 {
- "updated": "2026-12-03 15:57",
+ "updated": "2026-12-03 17:23",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 14:00",
- "equity": 10000.0,
+ "equity": 9992.9897,
  "start_cash": 10000.0,
- "pnl_pct": 0.0,
+ "pnl_pct": -0.07,
  "halted": false,
- "open_positions": {},
- "trades": [],
- "curve": [],
+ "open_positions": {
+  "NIGHT-USDT": {
+   "qty": 19355.770549517445,
+   "entry": 0.0516125667250124,
+   "t": 1796313600000,
+   "peak": 0.052031
+  }
+ },
+ "trades": [
+  {
+   "time": "2026-12-03 16:00",
+   "coin": "NIGHT-USDT",
+   "side": "BUY",
+   "price": 0.0516125667250124,
+   "qty": 19355.770549517445,
+   "fee": 0.999000999000999,
+   "why": "breakout",
+   "panel": "HOLD"
+  }
+ ],
+ "curve": [
+  {
+   "time": "2026-12-03 15:00",
+   "equity": 10000.0,
+   "hold": 10200.3056,
+   "hold_all": 10000.0
+  },
+  {
+   "time": "2026-12-03 16:00",
+   "equity": 9992.9897,
+   "hold": 10032.946,
+   "hold_all": 9835.6648
+  }
+ ],
  "coins": 44,
- "bars_processed": 0
+ "bars_processed": 2
 }
