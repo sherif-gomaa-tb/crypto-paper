@@ -3,7 +3,7 @@ Reads closed 1h candles from OKX (public), simulates long-only spot trades,
 keeps state in data/*.json. Safe to run any number of times (idempotent)."""
 import json, os, sys, time, urllib.request, urllib.parse, datetime as dt
 
-COINS = ["DOGE-USDT", "PEPE-USDT", "BONK-USDT"]
+ORIG_COINS = ["DOGE-USDT", "PEPE-USDT", "BONK-USDT"]   # the original 3: kept always, used for the "hold the original 3" benchmark
 START_CASH = 15.0          # same as CAPITAL in his .env.example
 FEE = 0.001                # 0.1% per side (spot taker)
 SLIP = 0.001               # 0.1% worse fill on every market fill
@@ -16,6 +16,12 @@ MAX_HOURS = 48
 MAX_DRAWDOWN = 0.20        # engine halts itself at -20% from peak
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
 
+def _universe():
+    """Coin list written by universe.py (top liquid OKX spot USDT pairs). Falls back to the original 3."""
+    try: return json.load(open(os.path.join(D, "universe.json")))["coins"]
+    except Exception: return list(ORIG_COINS)
+COINS = _universe()
+
 def get(url):
     for i in range(3):
         try:
@@ -25,8 +31,33 @@ def get(url):
             err = e; time.sleep(2)
     raise err
 
+CACHE = "/tmp/okx_cache"
+def cached_get(url, ttl=240, pause=0.12):
+    """Public OKX GET with a short disk cache (shared by the steps of one workflow run) and a pause between
+    live requests (OKX allows 20 requests / 2 s per IP; we stay near 8 / s)."""
+    import hashlib
+    os.makedirs(CACHE, exist_ok=True)
+    p = os.path.join(CACHE, hashlib.md5(url.encode()).hexdigest())
+    if os.path.exists(p) and time.time() - os.path.getmtime(p) < ttl:
+        return json.load(open(p))
+    time.sleep(pause)
+    j = get(url)
+    json.dump(j, open(p, "w"))
+    return j
+
+def fetch_all(coins):
+    """Hourly candles for each coin, in the given order. A coin that fails is skipped this run, never fatal."""
+    out = {}
+    for c in coins:
+        try:
+            bars = candles(c)
+            if bars: out[c] = bars
+        except Exception as ex:
+            print("skip", c, ex)
+    return out
+
 def candles(inst, limit=100):
-    j = get("https://www.okx.com/api/v5/market/candles?" + urllib.parse.urlencode({"instId": inst, "bar": "1H", "limit": limit}))
+    j = cached_get("https://www.okx.com/api/v5/market/candles?" + urllib.parse.urlencode({"instId": inst, "bar": "1H", "limit": limit}))
     rows = [r for r in j["data"] if r[8] == "1"]  # confirmed (closed) only
     rows.sort(key=lambda r: int(r[0]))
     return [dict(t=int(r[0]), o=float(r[1]), h=float(r[2]), l=float(r[3]), c=float(r[4]), v=float(r[5])) for r in rows]
@@ -95,7 +126,7 @@ def step(st, series, t):
     return eq
 
 def run(series=None, state_name="state.json", write=True):
-    series = series or {c: candles(c) for c in COINS}
+    series = series or fetch_all(COINS)
     st = load(state_name, None)
     first = st is None
     ts = sorted({b["t"] for bars in series.values() for b in bars})
@@ -109,8 +140,10 @@ def run(series=None, state_name="state.json", write=True):
         new = [t for t in ts if t > st["done_t"]]
     for t in new:
         eq = step(st, series, t)
-        bench = START_CASH * sum(st["last"][c] / st["bench_start"][c] for c in COINS if c in st["last"]) / len(COINS)
-        st["curve"].append(dict(time=iso(t), equity=round(eq, 4), hold=round(bench, 4)))
+        bench = START_CASH * sum(st["last"][c] / st["bench_start"][c] for c in st["bench_start"] if c in st["last"]) / len(st["bench_start"])
+        if "bench_all" not in st: st["bench_all"] = dict(st["last"])   # all coins at the moment the universe was widened
+        ba = START_CASH * sum(st["last"][c] / st["bench_all"][c] for c in st["bench_all"] if c in st["last"]) / len(st["bench_all"])
+        st["curve"].append(dict(time=iso(t), equity=round(eq, 4), hold=round(bench, 4), hold_all=round(ba, 4)))
         st["done_t"] = t
     if first or not st["curve"]:
         pass
@@ -120,7 +153,7 @@ def run(series=None, state_name="state.json", write=True):
         eq = equity(st, st["last"]) if st["last"] else START_CASH
         save("summary.json", dict(updated=iso(int(time.time() * 1000)), mode="PAPER ONLY", started=st["started"],
              equity=round(eq, 4), start_cash=START_CASH, pnl_pct=round((eq / START_CASH - 1) * 100, 2),
-             halted=st["halted"], open_positions=st["pos"], trades=st["log"][-100:], curve=st["curve"],
+             halted=st["halted"], open_positions=st["pos"], trades=st["log"][-100:], curve=st["curve"], coins=len(COINS),
              bars_processed=len(new)))
     return st
 
