@@ -2,8 +2,8 @@
 Reads closed 1h candles from OKX (public). State in data/dip_state.json, data/dip_summary.json.
 
 Rules (all must be true on a CLOSED 1h candle to buy; fill at NEXT candle open):
-  1. Price fell: close is at least 6% below the highest price of the last 24h.
-  2. Oversold: RSI(14) on 1h closes is 30 or lower at some point in the last 3 candles.
+  1. Price fell: close is at least 4% below the highest price of the last 24h (was 6%).
+  2. Oversold: RSI(14) on 1h closes is 35 or lower (was 30) at some point in the last 3 candles.
   3. Falling has paused: this candle is green (close > open) and closed above the previous close.
   4. Not a crash: the candle itself did not fall more than 10% in one hour.
   5. Cool-down: no new buy in the same coin within 12h of selling it.
@@ -21,8 +21,8 @@ FEE, SLIP = E.FEE, E.SLIP
 ALLOC = 0.10            # was 0.20 with max 3; now 10% so up to 10 positions fit
 MAX_POS = 10            # was 3
 DAILY_CAP = E.DAILY_CAP
-DROP = 0.06
-RSI_MAX = 30
+DROP = 0.04               # was 0.06; loosened Dec 3 at the owner's request
+RSI_MAX = 35              # was 30; loosened Dec 3 at the owner's request
 STOP, TP = 0.04, 0.03
 MAX_HOURS = 24
 COOLDOWN_H = 12
