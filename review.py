@@ -1,0 +1,108 @@
+"""Periodic review (at most once per 24h). Writes plain lessons and PROPOSED parameter changes.
+It NEVER changes any setting by itself. A proposal only counts after the owner approves it.
+Honest limits: with few trades there is little to learn, and tuning on small data overfits, so
+a change is marked 'reliable' only with >= 20 trades in the test and an improvement in BOTH halves."""
+import os, sys, json, time, copy
+import engine as E, dip as D
+
+MIN_TRADES = 20
+def series_from_store():
+    store = E.load("candles.json", {})
+    return {c: [dict(t=int(t), o=v[0], h=v[1], l=v[2], c=v[3], v=v[4]) for t, v in sorted(store.get(c, {}).items(), key=lambda kv: int(kv[0]))] for c in E.COINS}
+
+def replay(mod, params, series, t_from=None, t_to=None):
+    old = {k: getattr(mod, k) for k in params}
+    for k, v in params.items(): setattr(mod, k, v)
+    try:
+        st = dict(cash=15.0, pos={}, pending={}, last={}, log=[], halted=False, peak_equity=15.0)
+        if mod is D: st["cool"] = {}
+        ts = sorted({b["t"] for bars in series.values() for b in bars})[40:]
+        if t_from: ts = [t for t in ts if t >= t_from]
+        if t_to: ts = [t for t in ts if t < t_to]
+        for t in ts: mod.step(st, series, t)
+        eq = mod.equity(st, st["last"]) if st["last"] else 15.0
+        sells = [x for x in st["log"] if x["side"] == "SELL"]
+        return dict(equity=round(eq, 3), trades=len(sells), wins=sum(1 for x in sells if x["pnl"] > 0))
+    finally:
+        for k, v in old.items(): setattr(mod, k, v)
+
+GRID = {
+  "breakout": (E, [("LOOKBACK", [12, 24, 48]), ("VOL_MULT", [1.0, 1.5, 2.0]), ("HARD_STOP", [0.02, 0.03, 0.05]), ("TRAIL", [0.03, 0.04, 0.06])]),
+  "dip": (D, [("DROP", [0.04, 0.06, 0.08]), ("RSI_MAX", [25, 30, 35]), ("TP", [0.02, 0.03, 0.04]), ("STOP", [0.03, 0.04, 0.06])]),
+}
+
+def stats(name, st, sname):
+    sells = [x for x in st["log"] if x["side"] == "SELL"]
+    eq = st["cash"] + sum(p["qty"] * st["last"].get(c, p["entry"]) for c, p in st["pos"].items())
+    curve = st.get("curve", []); hold = curve[-1]["hold"] if curve else 15.0
+    peak = 15.0; dd = 0.0
+    for r in curve: peak = max(peak, r["equity"]); dd = max(dd, 1 - r["equity"] / peak)
+    return dict(name=name, equity=round(eq, 3), hold=hold, closed=len(sells), open=len(st["pos"]), wins=sum(1 for x in sells if x["pnl"] > 0),
+                total_pnl=round(sum(x["pnl"] for x in sells), 3), max_drawdown_pct=round(dd * 100, 1))
+
+def main(force=False):
+    path = os.path.join(E.D, "review.json")
+    if not force and os.path.exists(path) and time.time() - os.path.getmtime(path) < 23 * 3600:
+        print("review fresh, skipping"); return
+    series = series_from_store(); bars_n = min((len(v) for v in series.values()), default=0)
+    bs, ds = E.load("state.json", None), E.load("dip_state.json", None)
+    rows = []
+    jp = os.path.join(E.D, "journal.jsonl")
+    if os.path.exists(jp): rows = [json.loads(l) for l in open(jp) if l.strip()]
+    out = dict(generated=E.iso(int(time.time() * 1000)), journal_bars=len({r["t"] for r in rows}), candle_hours=bars_n,
+               strategies=[], lessons=[], proposals=[], note="اقتراحات فقط. مفيش حاجة بتتغير من نفسها، أي تغيير لازم موافقتك.")
+    for name, st, k in (("اختراق (breakout)", bs, "bk_block"), ("شراء النزول (dip)", ds, "dip_block")):
+        if not st: continue
+        s = stats(name, st, k)
+        n = len(rows)
+        if n:
+            s["bars_checked"] = n
+            cnt = {}
+            for r in rows:
+                for b in r[k]: cnt[b] = cnt.get(b, 0) + 1
+            s["blocked_by_pct"] = {b: round(v / n * 100) for b, v in sorted(cnt.items(), key=lambda kv: -kv[1])}
+            s["one_condition_away"] = sum(1 for r in rows if len(r[k]) == 1)
+            s["all_conditions_met"] = sum(1 for r in rows if len(r[k]) == 0)
+        out["strategies"].append(s)
+    L = out["lessons"]
+    for s in out["strategies"]:
+        if s["closed"] < MIN_TRADES:
+            L.append("%s: %d صفقة مقفولة بس. ده قليل جدا، مفيش حاجة نتعلمها منها بثقة ولا ينفع نعدل الإعدادات عليها." % (s["name"], s["closed"]))
+        if s.get("blocked_by_pct"):
+            top = list(s["blocked_by_pct"].items())[0]
+            L.append("%s: أكتر شرط بيمنع الشراء هو %s (%d%% من الساعات). قريب من إشارة بشرط واحد ناقص: %d ساعة، إشارة كاملة: %d." % (s["name"], top[0], top[1], s["one_condition_away"], s["all_conditions_met"]))
+    if len(out["strategies"]) == 2:
+        a, b = out["strategies"]
+        L.append("المقارنة: %s رصيد %.2f$ و %s رصيد %.2f$، والاحتفاظ بالعملات %.2f$. الفرق ده على فترة قصيرة وممكن يكون صدفة." % (a["name"], a["equity"], b["name"], b["equity"], a["hold"]))
+    if rows:
+        ch = [r["chg24"] for r in rows]; down = sum(1 for c in ch if c <= -5) / len(ch) * 100
+        L.append("حالة السوق في الفترة المسجلة: %d%% من الساعات كانت العملة نازلة 5%% أو أكتر خلال 24 ساعة." % down)
+    # what-if replays on the stored candles (a backtest, NOT live results)
+    if bars_n >= 80:
+        ts = sorted({b["t"] for bars in series.values() for b in bars})[40:]
+        mid = ts[len(ts) // 2]
+        for sname, (mod, grid) in GRID.items():
+            base_p = {k: getattr(mod, k) for k, _ in grid}
+            base = replay(mod, {}, series); b1 = replay(mod, {}, series, t_to=mid); b2 = replay(mod, {}, series, t_from=mid)
+            cands = []
+            for k, vals in grid:
+                for v in vals:
+                    if v == base_p[k]: continue
+                    r = replay(mod, {k: v}, series); r1 = replay(mod, {k: v}, series, t_to=mid); r2 = replay(mod, {k: v}, series, t_from=mid)
+                    cands.append(dict(strategy=sname, param=k, current=base_p[k], proposed=v, test_equity=r["equity"], base_equity=base["equity"],
+                                      test_trades=r["trades"], both_halves_better=(r1["equity"] > b1["equity"] and r2["equity"] > b2["equity"]),
+                                      reliable=(r["trades"] >= MIN_TRADES and r["equity"] > base["equity"] and r1["equity"] > b1["equity"] and r2["equity"] > b2["equity"]),
+                                      status="PROPOSED_NEEDS_OWNER_APPROVAL"))
+            cands = [c for c in cands if c["test_equity"] > c["base_equity"] and c["test_trades"] >= 1]
+            cands.sort(key=lambda c: -(c["test_equity"] - c["base_equity"]))
+            out["proposals"] += cands[:2]
+        if not any(p["reliable"] for p in out["proposals"]):
+            L.append("الاقتراحات اللي تحت جاية من إعادة تجربة على الشموع المسجلة (باك تست)، مش من تداول حقيقي، وعدد الصفقات قليل، فمش موثوقة. لو عدلنا عليها هنبقى بنظبط على صدفة. مش هنغير حاجة من غير موافقتك.")
+    else:
+        L.append("لسه مفيش تاريخ كفاية (محتاجين على الأقل ٨٠ ساعة مسجلة) عشان نجرب بدائل. مفيش اقتراحات دلوقتي.")
+    E.save("review.json", out)
+    open(os.path.join(E.D, "review.md"), "w").write("\n".join(["Review " + out["generated"] + " UTC"] + L + [json.dumps(p, ensure_ascii=False) for p in out["proposals"]]))
+    print("review written:", len(L), "lessons,", len(out["proposals"]), "proposals")
+
+if __name__ == "__main__":
+    main(force=bool(os.environ.get("FORCE_REVIEW")))
