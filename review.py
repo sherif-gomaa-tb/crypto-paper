@@ -8,7 +8,7 @@ import engine as E, dip as D
 MIN_TRADES = 20
 def series_from_store():
     store = E.load("candles.json", {})
-    return {c: [dict(t=int(t), o=v[0], h=v[1], l=v[2], c=v[3], v=v[4]) for t, v in sorted(store.get(c, {}).items(), key=lambda kv: int(kv[0]))] for c in E.COINS}
+    return {c: [dict(t=int(t), o=v[0], h=v[1], l=v[2], c=v[3], v=v[4]) for t, v in sorted(store.get(c, {}).items(), key=lambda kv: int(kv[0]))[-400:]] for c in store}
 
 def replay(mod, params, series, t_from=None, t_to=None):
     old = {k: getattr(mod, k) for k in params}
@@ -92,7 +92,10 @@ def main(force=False):
     if bars_n >= 80:
         ts = sorted({b["t"] for bars in series.values() for b in bars})[40:]
         mid = ts[len(ts) // 2]
+        t_start = time.time()
         for sname, (mod, grid) in GRID.items():
+            if time.time() - t_start > 150:
+                L.append("وقت التجربة على الماضي خلص قبل ما نكمل كل البدائل، فاقتراحات %s ناقصة النهارده." % sname); continue
             base_p = {k: getattr(mod, k) for k, _ in grid}
             base = replay(mod, {}, series); b1 = replay(mod, {}, series, t_to=mid); b2 = replay(mod, {}, series, t_from=mid)
             cands = []
