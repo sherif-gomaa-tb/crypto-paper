@@ -66,6 +66,14 @@ def candles(inst, limit=100):
     rows.sort(key=lambda r: int(r[0]))
     return [dict(t=int(r[0]), o=float(r[1]), h=float(r[2]), l=float(r[3]), c=float(r[4]), v=float(r[5])) for r in rows]
 
+GATED = False              # True only for the gated books (gated.py): skip an entry when the advisor panel says SELL
+_PANEL = None
+def panel_for(c):
+    """Advisor panel action (BUY/SELL/HOLD) for a coin from the last finished UTC day (data/panel_now.json), or NA."""
+    global _PANEL
+    if _PANEL is None: _PANEL = load("panel_now.json", {}).get("panel", {})
+    return _PANEL.get(c[:-5], {}).get("action", "NA")
+
 def load(name, default):
     p = os.path.join(D, name)
     return json.load(open(p)) if os.path.exists(p) else default
@@ -123,7 +131,7 @@ def step(st, series, t):
                 qty = spend / fill
                 st["cash"] -= spend * (1 + FEE)
                 st["pos"][c] = dict(qty=qty, entry=fill, t=b["t"], peak=fill)
-                st["log"].append(dict(time=iso(b["t"]), coin=c, side="BUY", price=fill, qty=qty, fee=spend * FEE, why="breakout"))
+                st["log"].append(dict(time=iso(b["t"]), coin=c, side="BUY", price=fill, qty=qty, fee=spend * FEE, why="breakout", panel=panel_for(c)))
             del st["pending"][c]
         # 2) manage open position on this bar
         p = st["pos"].get(c)
@@ -147,7 +155,7 @@ def step(st, series, t):
             hist = [x for x in bars if x["t"] < t][-LOOKBACK:]
             if len(hist) == LOOKBACK:
                 hi = max(x["h"] for x in hist); av = sum(x["v"] for x in hist) / LOOKBACK
-                if b["c"] > hi and b["v"] > VOL_MULT * av:
+                if b["c"] > hi and b["v"] > VOL_MULT * av and not (GATED and panel_for(c) == "SELL"):
                     st["pending"][c] = b["t"]
     st["last"].update(px)
     eq = equity(st, st["last"])
@@ -156,9 +164,9 @@ def step(st, series, t):
         st["halted"] = True
     return eq
 
-def run(series=None, state_name="state.json", write=True):
+def run(series=None, state_name="state.json", write=True, summary_name="summary.json"):
     series = series or fetch_all(COINS)
-    if write: maybe_restart([state_name], ["summary.json"], START_CASH)
+    if write: maybe_restart([state_name], [summary_name], START_CASH)
     st = load(state_name, None)
     first = st is None
     ts = sorted({b["t"] for bars in series.values() for b in bars})
@@ -183,7 +191,7 @@ def run(series=None, state_name="state.json", write=True):
         st["curve"] = st["curve"][-2000:]
         save(state_name, st)
         eq = equity(st, st["last"]) if st["last"] else START_CASH
-        save("summary.json", dict(updated=iso(int(time.time() * 1000)), mode="PAPER ONLY", started=st["started"],
+        save(summary_name, dict(updated=iso(int(time.time() * 1000)), mode="PAPER ONLY", started=st["started"],
              equity=round(eq, 4), start_cash=START_CASH, pnl_pct=round((eq / START_CASH - 1) * 100, 2),
              halted=st["halted"], open_positions=st["pos"], trades=st["log"][-100:], curve=st["curve"], coins=len(COINS),
              bars_processed=len(new)))
