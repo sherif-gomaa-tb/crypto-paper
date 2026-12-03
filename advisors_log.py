@@ -8,14 +8,14 @@ import os, sys, json, time, urllib.parse
 import engine as E
 from tb import advisors as A, config as C
 
-SYMS = ["BTC", "ETH", "SOL", "XRP", "ADA", "LINK", "AVAX", "DOGE", "PEPE", "BONK"]   # 3 engine coins + panel crypto list
-ENGINE = {"DOGE", "PEPE", "BONK"}
+SYMS = sorted({c[:-5] for c in E.COINS} | {"BTC", "ETH", "SOL"})   # the paper universe (data/universe.json) + the coins the panel names
+ENGINE = {c[:-5] for c in E.COINS}
 C.MARKETS = {"crypto": {"name_ar": "crypto", "currency": "USD", "capital": 15.0, "symbols": [s + "USDT" for s in SYMS]}}
 VOTERS = [("crypto_majors", A.advisor_crypto_majors), ("altcoins", A.advisor_altcoins), ("technical", A.advisor_technical), ("macro", A.advisor_macro)]
 DEC = C.DECISION
 
 def fetch_daily(sym, limit=300):
-    j = E.get("https://www.okx.com/api/v5/market/candles?" + urllib.parse.urlencode({"instId": sym + "-USDT", "bar": "1Dutc", "limit": limit}))
+    j = E.cached_get("https://www.okx.com/api/v5/market/candles?" + urllib.parse.urlencode({"instId": sym + "-USDT", "bar": "1Dutc", "limit": limit}), ttl=3600)
     rows = sorted([r for r in j["data"] if r[8] == "1"], key=lambda r: int(r[0]))
     return [dict(date=E.iso(int(r[0]))[:10], close=float(r[4])) for r in rows]
 
@@ -42,26 +42,36 @@ def decide(snap, ops, sym):
         if not rv.approved: act = "HOLD"
     return dict(net=round(adj, 3), agree=round(agree, 2), votes=len(votes), action=act, stop_pct=stop)
 
-def snap_upto(hist, i): return {"symbols": {s + "USDT": {"history": h[:i + 1]} for s, h in hist.items()}}
+def snap_upto(hist, d):
+    """Snapshot as of date d (YYYY-MM-DD): each coin's history up to and including d. Coins with short history abstain."""
+    out = {}
+    for s, h in hist.items():
+        k = sum(1 for x in h if x["date"] <= d)
+        if k: out[s + "USDT"] = {"history": h[:k]}
+    return {"symbols": out}
 
-def day_rows(hist, i):
-    snap = snap_upto(hist, i); ops = opinions(snap); rows = []
+def day_rows(hist, d):
+    snap = snap_upto(hist, d); ops = opinions(snap); rows = []
     for s in SYMS:
-        if len(hist[s]) <= i: continue
+        h = [x for x in hist[s] if x["date"] <= d]
+        if not h or h[-1]["date"] != d: continue
         adv = {}
         for name, items in ops.items():
             for o in items:
                 if o.symbol == s + "USDT": adv[name] = dict(stance=round(o.stance, 3), conf=round(o.confidence, 2))
-        rows.append(dict(date=hist[s][i]["date"], coin=s, engine_coin=s in ENGINE, close=hist[s][i]["close"], advisors=adv, panel=decide(snap, ops, s)))
+        rows.append(dict(date=d, coin=s, engine_coin=s in ENGINE, close=h[-1]["close"], advisors=adv, panel=decide(snap, ops, s)))
     return rows
 
 def backtest(hist):
     """Rules fixed in advance (not tuned). Stance vs next-day move over the stored history. A BACKTEST, not live."""
-    n = min(len(h) for h in hist.values()); stats = {}; up = tot = 0; pan = {"BUY": [0, 0, 0.0], "SELL": [0, 0, 0.0]}
+    dates = [x["date"] for x in hist["BTC"]]; n = len(dates); stats = {}; up = tot = 0; pan = {"BUY": [0, 0, 0.0], "SELL": [0, 0, 0.0]}
+    px = {s: {x["date"]: x["close"] for x in h} for s, h in hist.items()}
     for i in range(60, n - 1):
-        snap = snap_upto(hist, i); ops = opinions(snap)
+        dd, d1 = dates[i], dates[i + 1]
+        snap = snap_upto(hist, dd); ops = opinions(snap)
         for s in SYMS:
-            mv = hist[s][i + 1]["close"] / hist[s][i]["close"] - 1
+            if dd not in px[s] or d1 not in px[s]: continue
+            mv = px[s][d1] / px[s][dd] - 1
             if abs(mv) < 0.0005: continue
             up += mv > 0; tot += 1
             for name, items in ops.items():
@@ -71,20 +81,27 @@ def backtest(hist):
             d = decide(snap, ops, s)
             if d["action"] in pan:
                 p = pan[d["action"]]; p[0] += 1; p[1] += (mv > 0) == (d["action"] == "BUY"); p[2] += mv if d["action"] == "BUY" else -mv
-    return dict(days=n - 61, samples=tot, base_up_rate=round(up / tot, 3) if tot else None,
+    return dict(days=n - 61, samples=tot, coins=len(hist), base_up_rate=round(up / tot, 3) if tot else None,
                 advisors={k: dict(n=v[0], hits=v[1], rate=round(v[1] / v[0], 3)) for k, v in stats.items() if v[0]},
                 panel={k: dict(n=v[0], hits=v[1], rate=round(v[1] / v[0], 3) if v[0] else None, avg_next_day_pct=round(v[2] / v[0] * 100, 2) if v[0] else None) for k, v in pan.items()},
                 note="BACKTEST on stored daily history with fixed rules. Not live. Different market periods can behave differently.")
 
 def main():
-    hist = {s: fetch_daily(s) for s in SYMS}
+    hist = {}
+    for s in SYMS:
+        try: hist[s] = fetch_daily(s)
+        except Exception as ex: print("advisor skip", s, ex)
+    if "BTC" not in hist: print("no BTC data"); return
     st = E.load("advisor_state.json", None)
     last = hist["BTC"][-1]["date"]
-    if st is None:
+    bt = E.load("advisor_backtest.json", None)
+    if st is None or not bt or bt.get("coins") != len(hist):   # (re)run the backtest when the universe size changed
         E.save("advisor_backtest.json", dict(generated=E.iso(int(time.time() * 1000)), **backtest(hist)))
-        st = dict(last_date=hist["BTC"][-2]["date"] if len(hist["BTC"]) > 1 else last, pending=[], live={}); print("advisor backtest written")
+        print("advisor backtest written")
+    if st is None:
+        st = dict(last_date=hist["BTC"][-2]["date"] if len(hist["BTC"]) > 1 else last, pending=[], live={})
     if last > st["last_date"]:
-        i = len(hist["BTC"]) - 1; rows = day_rows(hist, i)
+        rows = day_rows(hist, last)
         # score yesterday's pending opinions against today's close
         px = {r["coin"]: r["close"] for r in rows}
         for p in st["pending"]:
