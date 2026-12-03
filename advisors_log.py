@@ -10,7 +10,7 @@ from tb import advisors as A, config as C
 
 SYMS = sorted({c[:-5] for c in E.COINS} | {"BTC", "ETH", "SOL"})   # the paper universe (data/universe.json) + the coins the panel names
 ENGINE = {c[:-5] for c in E.COINS}
-C.MARKETS = {"crypto": {"name_ar": "crypto", "currency": "USD", "capital": 15.0, "symbols": [s + "USDT" for s in SYMS]}}
+C.MARKETS = {"crypto": {"name_ar": "crypto", "currency": "USD", "capital": E.START_CASH, "symbols": [s + "USDT" for s in SYMS]}}
 VOTERS = [("crypto_majors", A.advisor_crypto_majors), ("altcoins", A.advisor_altcoins), ("technical", A.advisor_technical), ("macro", A.advisor_macro)]
 DEC = C.DECISION
 
@@ -38,7 +38,7 @@ def decide(snap, ops, sym):
         act = "BUY" if adj > 0 else "SELL"
     stop = None
     if act != "HOLD":
-        rv = A.risk_verdict(snap, {}, "crypto", s, 15.0, 15.0); stop = round(rv.stop_pct * 100, 1)
+        rv = A.risk_verdict(snap, {}, "crypto", s, E.START_CASH, E.START_CASH); stop = round(rv.stop_pct * 100, 1)
         if not rv.approved: act = "HOLD"
     return dict(net=round(adj, 3), agree=round(agree, 2), votes=len(votes), action=act, stop_pct=stop)
 
