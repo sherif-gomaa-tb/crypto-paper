@@ -93,7 +93,53 @@ def main():
                            by_book={b: stats([t for t in trades if t["book"] == b]) for b in sorted({t["book"] for t in trades})}))
     for name, default in (("avoid.json", []), ("changelog.json", []), ("web_evidence.json", [])):
         if not os.path.exists(os.path.join(L, name)): sj(name, default)
+    try:
+        daily_review(trades, per)
+    except Exception as ex:
+        print("daily_review skipped:", ex)
     print("learn: closed", len(trades), "new mistakes", new, "proposals", len(props))
+
+def daily_review(trades, per):
+    """Once per Cairo day (and refreshed each run): re-states the 30-day window and re-reads everything written for the engine.
+    Pure Python, no model call. Writes data/learn/daily.json. It only reads: it never changes a rule or limit."""
+    import hashlib, time as _t
+    try:
+        import dip as DP
+    except Exception:
+        DP = None
+    rules = dict(breakout=dict(lookback=E.LOOKBACK, vol_mult=E.VOL_MULT, stop=E.HARD_STOP, trail=E.TRAIL, max_hours=E.MAX_HOURS),
+                 shared=dict(alloc=E.ALLOC, max_pos=E.MAX_POS, daily_cap=E.DAILY_CAP, halt=E.MAX_DRAWDOWN, fee=E.FEE, slip=E.SLIP))
+    if DP:
+        rules["dip"] = dict(drop=DP.DROP, rsi_max=DP.RSI_MAX, max_hours=DP.MAX_HOURS, cooldown=DP.COOLDOWN_H)
+    fp = hashlib.sha256(json.dumps(rules, sort_keys=True).encode()).hexdigest()[:12]
+    old = lj("daily.json", {})
+    try:
+        t0 = ms(json.load(open(os.path.join(E.D, "summary.json")))["started"])
+    except Exception:
+        t0 = old.get("start_ms")
+    if not t0:
+        return
+    now = int(_t.time() * 1000)
+    cairo = dt.datetime.fromtimestamp(now / 1000, dt.timezone(dt.timedelta(hours=2)))
+    today = cairo.strftime("%Y-%m-%d")
+    day = min(30, int((now - t0) // 86400000) + 1)
+    left = max(0, -(-(t0 + 30 * 86400000 - now) // 86400000))
+    def cnt(p, key=None):
+        try:
+            x = json.load(open(os.path.join(E.D, p)))
+            return len(x[key] if key else x)
+        except Exception:
+            return 0
+    mp = os.path.join(L, "mistakes.jsonl")
+    reviewed = dict(rules=sum(len(v) for v in rules.values()), lessons=cnt("review.json", "lessons"), reference_notes=cnt("notes.json", "notes"),
+                    mistakes=sum(1 for _ in open(mp)) if os.path.exists(mp) else 0, closed_trades=len(trades), proposals=len(lj("proposals.json", [])))
+    base = old.get("rules_fingerprint_at_start", fp)
+    entry = dict(date=today, day=day, days_left=left, closed_by_rule=per, rules_fingerprint=fp, rules_changed_since_start=(fp != base), reviewed=reviewed)
+    hist = [h for h in old.get("history", []) if h.get("date") != today] + [entry]
+    sj("daily.json", dict(updated=E.iso(now), start_ms=t0, end_ms=t0 + 30 * 86400000, day=day, days_left=left,
+                          goal="enough closed trades to judge each rule honestly (30 per rule), no rule or risk change because of the deadline, no profit promise",
+                          rules=rules, rules_fingerprint=fp, rules_fingerprint_at_start=base, rules_changed_since_start=(fp != base),
+                          reviewed=reviewed, history=hist[-40:]))
 
 if __name__ == "__main__":
     main()
