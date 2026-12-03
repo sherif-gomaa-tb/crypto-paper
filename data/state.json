@@ -3,15 +3,15 @@
  "pos": {},
  "pending": {},
  "last": {
-  "DOGE-USDT": 0.05797,
-  "PEPE-USDT": 3.4002e-06,
-  "BONK-USDT": 2.139e-06
+  "DOGE-USDT": 0.05614,
+  "PEPE-USDT": 3.2975e-06,
+  "BONK-USDT": 2.076e-06
  },
  "log": [],
  "halted": false,
  "peak_equity": 15.0,
  "started": "2026-12-02 22:00",
- "done_t": 1796266800000,
+ "done_t": 1796277600000,
  "bench_start": {
   "DOGE-USDT": 0.05825,
   "PEPE-USDT": 3.3895e-06,
@@ -42,6 +42,21 @@
    "time": "2026-12-03 03:00",
    "equity": 15.0,
    "hold": 15.0035
+  },
+  {
+   "time": "2026-12-03 04:00",
+   "equity": 15.0,
+   "hold": 14.9268
+  },
+  {
+   "time": "2026-12-03 05:00",
+   "equity": 15.0,
+   "hold": 14.5215
+  },
+  {
+   "time": "2026-12-03 06:00",
+   "equity": 15.0,
+   "hold": 14.5473
   }
  ]
 }
