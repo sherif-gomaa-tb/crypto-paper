@@ -14,13 +14,13 @@ def replay(mod, params, series, t_from=None, t_to=None):
     old = {k: getattr(mod, k) for k in params}
     for k, v in params.items(): setattr(mod, k, v)
     try:
-        st = dict(cash=15.0, pos={}, pending={}, last={}, log=[], halted=False, peak_equity=15.0)
+        st = dict(cash=E.START_CASH, pos={}, pending={}, last={}, log=[], halted=False, peak_equity=E.START_CASH)
         if mod is D: st["cool"] = {}
         ts = sorted({b["t"] for bars in series.values() for b in bars})[40:]
         if t_from: ts = [t for t in ts if t >= t_from]
         if t_to: ts = [t for t in ts if t < t_to]
         for t in ts: mod.step(st, series, t)
-        eq = mod.equity(st, st["last"]) if st["last"] else 15.0
+        eq = mod.equity(st, st["last"]) if st["last"] else E.START_CASH
         sells = [x for x in st["log"] if x["side"] == "SELL"]
         return dict(equity=round(eq, 3), trades=len(sells), wins=sum(1 for x in sells if x["pnl"] > 0))
     finally:
@@ -34,8 +34,8 @@ GRID = {
 def stats(name, st, sname):
     sells = [x for x in st["log"] if x["side"] == "SELL"]
     eq = st["cash"] + sum(p["qty"] * st["last"].get(c, p["entry"]) for c, p in st["pos"].items())
-    curve = st.get("curve", []); hold = curve[-1]["hold"] if curve else 15.0
-    peak = 15.0; dd = 0.0
+    curve = st.get("curve", []); hold = curve[-1]["hold"] if curve else E.START_CASH
+    peak = E.START_CASH; dd = 0.0
     for r in curve: peak = max(peak, r["equity"]); dd = max(dd, 1 - r["equity"] / peak)
     return dict(name=name, equity=round(eq, 3), hold=hold, closed=len(sells), open=len(st["pos"]), wins=sum(1 for x in sells if x["pnl"] > 0),
                 total_pnl=round(sum(x["pnl"] for x in sells), 3), max_drawdown_pct=round(dd * 100, 1))
