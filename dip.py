@@ -1,0 +1,118 @@
+"""Strategy 2: DIP BUYING, PAPER ONLY. No keys, no orders. Separate account from engine.py.
+Reads closed 1h candles from OKX (public). State in data/dip_state.json, data/dip_summary.json.
+
+Rules (all must be true on a CLOSED 1h candle to buy; fill at NEXT candle open):
+  1. Price fell: close is at least 6% below the highest price of the last 24h.
+  2. Oversold: RSI(14) on 1h closes is 30 or lower at some point in the last 3 candles.
+  3. Falling has paused: this candle is green (close > open) and closed above the previous close.
+  4. Not a crash: the candle itself did not fall more than 10% in one hour.
+  5. Cool-down: no new buy in the same coin within 12h of selling it.
+Position: 20% of paper equity per coin, one position per coin, at most 3 at once.
+Exit (checked every candle, stop wins if both hit in one candle):
+  stop loss -4% from entry | take profit +3% | time limit 24h (sell at close).
+Costs: 0.1% fee + 0.1% slippage per fill. Self-halts at -20% from peak equity.
+"""
+import os, sys, time
+import engine as E
+
+COINS = E.COINS
+START_CASH = 15.0
+FEE, SLIP = E.FEE, E.SLIP
+ALLOC = 0.20
+MAX_POS = 3
+DROP = 0.06
+RSI_MAX = 30
+STOP, TP = 0.04, 0.03
+MAX_HOURS = 24
+COOLDOWN_H = 12
+CRASH_BAR = 0.10
+MAX_DD = 0.20
+H = 3600000
+
+def rsi(closes, n=14):
+    if len(closes) < n + 1: return None
+    g = l = 0.0
+    for i in range(1, n + 1):
+        d = closes[i] - closes[i - 1]; g += max(d, 0); l += max(-d, 0)
+    g /= n; l /= n
+    for i in range(n + 1, len(closes)):
+        d = closes[i] - closes[i - 1]
+        g = (g * (n - 1) + max(d, 0)) / n; l = (l * (n - 1) + max(-d, 0)) / n
+    return 100.0 if l == 0 else 100 - 100 / (1 + g / l)
+
+def equity(st, px): return st["cash"] + sum(p["qty"] * px[c] for c, p in st["pos"].items())
+
+def step(st, series, t):
+    px = {}
+    for c, bars in series.items():
+        b = next((x for x in bars if x["t"] == t), None)
+        if not b: continue
+        px[c] = b["c"]
+        if c in st["pending"]:
+            if len(st["pos"]) < MAX_POS:
+                fill = b["o"] * (1 + SLIP)
+                spend = min(st["cash"], ALLOC * equity(st, st["last"])) / (1 + FEE)
+                if spend > 0.5:
+                    qty = spend / fill
+                    st["cash"] -= spend * (1 + FEE)
+                    st["pos"][c] = dict(qty=qty, entry=fill, t=b["t"])
+                    st["log"].append(dict(time=E.iso(b["t"]), coin=c, side="BUY", price=fill, qty=qty, fee=spend * FEE, why="dip"))
+            del st["pending"][c]
+        p = st["pos"].get(c)
+        if p and b["t"] > p["t"]:
+            stop, tp = p["entry"] * (1 - STOP), p["entry"] * (1 + TP)
+            xp = why = None
+            if b["l"] <= stop: xp, why = min(stop, b["o"]), "stop"
+            elif b["h"] >= tp: xp, why = max(tp, b["o"]), "target"
+            elif b["t"] - p["t"] >= MAX_HOURS * H: xp, why = b["c"], "time"
+            if xp:
+                sell = xp * (1 - SLIP); gross = p["qty"] * sell
+                st["cash"] += gross * (1 - FEE)
+                st["log"].append(dict(time=E.iso(b["t"]), coin=c, side="SELL", price=sell, qty=p["qty"], fee=gross * FEE, why=why,
+                                      pnl=gross * (1 - FEE) - p["qty"] * p["entry"] * (1 + FEE)))
+                st["cool"][c] = b["t"]
+                del st["pos"][c]
+        if c not in st["pos"] and c not in st["pending"] and not st["halted"] and len(st["pos"]) + len(st["pending"]) < MAX_POS:
+            hist = [x for x in bars if x["t"] <= t]
+            if len(hist) >= 40 and t - st["cool"].get(c, 0) >= COOLDOWN_H * H:
+                last24 = hist[-25:-1]; hi = max(x["h"] for x in last24); prev = hist[-2]
+                closes = [x["c"] for x in hist]
+                r3 = [rsi(closes[:len(closes) - k]) for k in range(3)]
+                if (b["c"] <= hi * (1 - DROP) and any(r is not None and r <= RSI_MAX for r in r3)
+                        and b["c"] > b["o"] and b["c"] > prev["c"] and b["c"] >= prev["c"] * (1 - 0) and (b["o"] / b["c"] - 1) > -CRASH_BAR):
+                    st["pending"][c] = b["t"]
+    st["last"].update(px)
+    eq = equity(st, st["last"]); st["peak_equity"] = max(st["peak_equity"], eq)
+    if eq < st["peak_equity"] * (1 - MAX_DD): st["halted"] = True
+    return eq
+
+def run(series=None, name="dip_state.json", write=True):
+    series = series or {c: E.candles(c) for c in COINS}
+    st = E.load(name, None); first = st is None
+    ts = sorted({b["t"] for bars in series.values() for b in bars})
+    if first:
+        base = E.load("state.json", {}).get("bench_start") or {c: [b for b in bars if b["t"] == ts[-1]][0]["c"] for c, bars in series.items()}
+        st = dict(cash=START_CASH, pos={}, pending={}, last={}, cool={}, log=[], halted=False, peak_equity=START_CASH,
+                  started=E.iso(ts[-1]), done_t=ts[-1], bench_start=base, curve=[])
+        new = []
+    else:
+        new = [t for t in ts if t > st["done_t"]]
+    for t in new:
+        eq = step(st, series, t)
+        hold = START_CASH * sum(st["last"][c] / st["bench_start"][c] for c in COINS if c in st["last"]) / len(COINS)
+        st["curve"].append(dict(time=E.iso(t), equity=round(eq, 4), hold=round(hold, 4)))
+        st["done_t"] = t
+    if write:
+        st["curve"] = st["curve"][-2000:]
+        E.save(name, st)
+        eq = equity(st, st["last"]) if st["last"] else START_CASH
+        E.save("dip_summary.json", dict(updated=E.iso(int(time.time() * 1000)), mode="PAPER ONLY", strategy="dip", started=st["started"],
+               equity=round(eq, 4), start_cash=START_CASH, pnl_pct=round((eq / START_CASH - 1) * 100, 2), halted=st["halted"],
+               open_positions=st["pos"], trades=st["log"][-100:], curve=st["curve"], bars_processed=len(new)))
+    return st
+
+if __name__ == "__main__":
+    if os.path.exists(os.path.join(E.D, "HALT")):
+        print("HALT file present: not trading"); sys.exit(0)
+    s = run()
+    print("dip equity", round(equity(s, s["last"]), 4), "open", list(s["pos"]), "trades", len(s["log"]), "halted", s["halted"])
