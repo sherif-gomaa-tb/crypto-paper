@@ -1,14 +1,41 @@
 {
- "updated": "2026-12-03 10:28",
+ "updated": "2026-12-03 12:38",
  "mode": "PAPER ONLY",
  "strategy": "dip",
  "started": "2026-12-03 09:00",
- "equity": 15.0,
+ "equity": 15.027,
  "start_cash": 15.0,
- "pnl_pct": 0.0,
+ "pnl_pct": 0.18,
  "halted": false,
- "open_positions": {},
- "trades": [],
- "curve": [],
- "bars_processed": 0
+ "open_positions": {
+  "BONK-USDT": {
+   "qty": 1499253.374068594,
+   "entry": 1.998997e-06,
+   "t": 1796295600000
+  }
+ },
+ "trades": [
+  {
+   "time": "2026-12-03 11:00",
+   "coin": "BONK-USDT",
+   "side": "BUY",
+   "price": 1.998997e-06,
+   "qty": 1499253.374068594,
+   "fee": 0.0029970029970029974,
+   "why": "dip"
+  }
+ ],
+ "curve": [
+  {
+   "time": "2026-12-03 10:00",
+   "equity": 15.0,
+   "hold": 14.0193
+  },
+  {
+   "time": "2026-12-03 11:00",
+   "equity": 15.027,
+   "hold": 14.0721
+  }
+ ],
+ "bars_processed": 2
 }
