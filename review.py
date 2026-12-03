@@ -53,15 +53,21 @@ def cite(*ids):
 
 def main(force=False):
     path = os.path.join(E.D, "review.json")
-    if not force and os.path.exists(path) and time.time() - os.path.getmtime(path) < 23 * 3600:
-        print("review fresh, skipping"); return
+    if not force and os.path.exists(path):
+        try:
+            import datetime as _dt
+            age = time.time() - _dt.datetime.strptime(json.load(open(path))["generated"], "%Y-%m-%d %H:%M").replace(tzinfo=_dt.timezone.utc).timestamp()
+        except Exception:
+            age = 1e9
+        if age < 5 * 3600:
+            print("review fresh, skipping"); return
     series = series_from_store(); bars_n = min((len(v) for v in series.values()), default=0)
     bs, ds = E.load("state.json", None), E.load("dip_state.json", None)
     rows = []
     jp = os.path.join(E.D, "journal.jsonl")
     if os.path.exists(jp): rows = [json.loads(l) for l in open(jp) if l.strip()]
     out = dict(generated=E.iso(int(time.time() * 1000)), journal_bars=len({r["t"] for r in rows}), candle_hours=bars_n,
-               strategies=[], lessons=[], proposals=[], note="اقتراحات فقط. مفيش حاجة بتتغير من نفسها، أي تغيير لازم موافقتك.")
+               strategies=[], lessons=[], proposals=[], note="أي تغيير في القواعد بياخد موافقتك الأول.")
     for name, st, k in (("اختراق (breakout)", bs, "bk_block"), ("شراء النزول (dip)", ds, "dip_block")):
         if not st: continue
         s = stats(name, st, k)
@@ -78,13 +84,13 @@ def main(force=False):
     L = out["lessons"]
     for s in out["strategies"]:
         if s["closed"] < MIN_TRADES:
-            L.append("%s: %d صفقة مقفولة بس. ده قليل جدا، مفيش حاجة نتعلمها منها بثقة ولا ينفع نعدل الإعدادات عليها." % (s["name"], s["closed"]) + cite("small-samples", "variance-streaks"))
+            L.append("%s: عدد الصفقات المغلقة: %d. ده قليل جدا، فمينفعش نستنتج منه حاجة ولا نعدل القواعد عليه." % (s["name"], s["closed"]) + cite("small-samples", "variance-streaks"))
         if s.get("blocked_by_pct"):
             top = list(s["blocked_by_pct"].items())[0]
-            L.append("%s: أكتر شرط بيمنع الشراء هو %s (%d%% من الساعات). قريب من إشارة بشرط واحد ناقص: %d ساعة، إشارة كاملة: %d." % (s["name"], top[0], top[1], s["one_condition_away"], s["all_conditions_met"]) + cite("volume" if "breakout" in s["name"] else "rsi", "volatility-atr"))
+            L.append("%s: أكتر شرط بيمنع الدخول هو %s (%d%% من الساعات). ساعات كان ناقصها شرط واحد بس: %d، وإشارات كاملة: %d." % (s["name"], top[0], top[1], s["one_condition_away"], s["all_conditions_met"]) + cite("volume" if "breakout" in s["name"] else "rsi", "volatility-atr"))
     if len(out["strategies"]) == 2:
         a, b = out["strategies"]
-        L.append("المقارنة: %s رصيد %.2f$ و %s رصيد %.2f$، والاحتفاظ بالعملات %.2f$. الفرق ده على فترة قصيرة وممكن يكون صدفة." % (a["name"], a["equity"], b["name"], b["equity"], a["hold"]) + cite("expected-value", "position-sizing", "risk-management"))
+        L.append("المقارنة: %s رصيد %.2f$ و %s رصيد %.2f$، ولو اشتريت العملات واحتفظت بيها: %.2f$. الفترة قصيرة، فالفرق ممكن يكون صدفة." % (a["name"], a["equity"], b["name"], b["equity"], a["hold"]) + cite("expected-value", "position-sizing", "risk-management"))
     if rows:
         ch = [r["chg24"] for r in rows]; down = sum(1 for c in ch if c <= -5) / len(ch) * 100
         L.append("حالة السوق في الفترة المسجلة: %d%% من الساعات كانت العملة نازلة 5%% أو أكتر خلال 24 ساعة." % down)
@@ -111,7 +117,7 @@ def main(force=False):
             cands.sort(key=lambda c: -(c["test_equity"] - c["base_equity"]))
             out["proposals"] += cands[:2]
         if not any(p["reliable"] for p in out["proposals"]):
-            L.append("الاقتراحات اللي تحت جاية من إعادة تجربة على الشموع المسجلة (باك تست)، مش من تداول حقيقي، وعدد الصفقات قليل، فمش موثوقة. لو عدلنا عليها هنبقى بنظبط على صدفة. مش هنغير حاجة من غير موافقتك." + cite("backtest-pitfalls", "small-samples"))
+            L.append("الاقتراحات دي من إعادة تجربة على بيانات قديمة، وعدد الصفقات قليل، فمش مضمونة. مش هنغير حاجة من غير موافقتك." + cite("backtest-pitfalls", "small-samples"))
     else:
         L.append("لسه مفيش تاريخ كفاية (محتاجين على الأقل ٨٠ ساعة مسجلة) عشان نجرب بدائل. مفيش اقتراحات دلوقتي.")
     # advisor panel (rule-based, ported) vs the engines. Logging only, nothing here trades or changes rules.
@@ -130,8 +136,8 @@ def main(force=False):
                     adv["engine_trades"].append(dict(strategy=nm, coin=x["coin"], time=x["time"], panel_said=p["action"] if p else "no data", panel_net=p["net"] if p else None))
             out["advisors"] = adv
             if bt:
-                L.append("المستشارين (قواعد بس، من غير ذكاء اصطناعي): في تجربة على آخر %d يوم (باك تست مش حقيقي) نسبة إصابة اتجاه اليوم التالي كانت %s، والسوق نفسه كان طالع %.0f%% من الأيام. الفرق صغير ومش دليل على مهارة." % (bt["days"], "، ".join("%s %.0f%%" % (k, v["rate"] * 100) for k, v in bt["advisors"].items()), bt["base_up_rate"] * 100) + cite("backtest-pitfalls", "small-samples", "rsi", "moving-averages"))
-            L.append("سجل المستشارين الحي: %d يوم مسجل. لسه بدري نقارن بالمحرك، وأي مقارنة بعدد صفقات قليل ممكن تكون صدفة. المستشارين بيسجلوا رأيهم بس ومبيشتروش." % adv["days_logged"] + cite("small-samples", "variance-streaks"))
+                L.append("المستشارين (قواعد ثابتة): في تجربة على آخر %d يوم من بيانات قديمة، نسبة توقعهم الصح لاتجاه اليوم التالي كانت %s، والسوق نفسه كان طالع %.0f%% من الأيام. الفرق صغير ومش دليل على مهارة." % (bt["days"], "، ".join("%s %.0f%%" % (k, v["rate"] * 100) for k, v in bt["advisors"].items()), bt["base_up_rate"] * 100) + cite("backtest-pitfalls", "small-samples", "rsi", "moving-averages"))
+            L.append("سجل المستشارين: %d يوم مسجل. لسه بدري على المقارنة. كل صفقة بتتسجل مع رأي المستشارين وقت الدخول، وفيه حسابين بيدخلوا بس لما المستشارين مش بيقولوا بيع." % adv["days_logged"] + cite("small-samples", "variance-streaks"))
     except Exception as e:
         print("advisor section skipped:", e)
     out["notes_cited"] = sorted(CITED)
