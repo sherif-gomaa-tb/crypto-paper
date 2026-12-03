@@ -4,7 +4,9 @@ keeps state in data/*.json. Safe to run any number of times (idempotent)."""
 import json, os, sys, time, urllib.request, urllib.parse, datetime as dt
 
 ORIG_COINS = ["DOGE-USDT", "PEPE-USDT", "BONK-USDT"]   # the original 3: kept always, used for the "hold the original 3" benchmark
-START_CASH = 15.0          # same as CAPITAL in his .env.example
+START_CASH = 10000.0       # paper money (restarted at 10,000 on Dec 3; the old 15 USD books are archived in data/archive_15usd)
+MAX_PART = 0.005           # realism guard: one order is at most 0.5% of the coin's 24h turnover
+IMPACT = 0.5               # extra slippage = IMPACT x (order size / 24h turnover)
 FEE = 0.001                # 0.1% per side (spot taker)
 SLIP = 0.001               # 0.1% worse fill on every market fill
 ALLOC = 0.33               # share of equity per position
@@ -72,6 +74,27 @@ def save(name, obj):
 
 def iso(ms): return dt.datetime.fromtimestamp(ms / 1000, dt.timezone.utc).strftime("%Y-%m-%d %H:%M")
 
+def liq(bars, t):
+    """24h turnover in USDT from the last 24 hourly bars up to and including t (price x base volume)."""
+    h = [x for x in bars if x["t"] <= t][-24:]
+    return max(sum(x["v"] * x["c"] for x in h), 1.0)
+
+def slip_for(notional, bars, t):
+    return SLIP + IMPACT * notional / liq(bars, t)
+
+def maybe_restart(state_names, summary_names, start):
+    """One-time archive: if the saved book was started with a different paper amount, move it to data/archive_15usd
+    so old and new results are never mixed. Safe to run any number of times."""
+    import shutil
+    st = load(state_names[0], None)
+    if st is None or st.get("start_cash") == start: return False
+    arch = os.path.join(D, "archive_15usd"); os.makedirs(arch, exist_ok=True)
+    for n in list(state_names) + list(summary_names):
+        p = os.path.join(D, n)
+        if os.path.exists(p): shutil.move(p, os.path.join(arch, n))
+    open(os.path.join(arch, "README.txt"), "w").write("Old paper books that started with 15 USD (Dec 2-3, 2026). Archived when the paper money was raised to 10,000 USD. Not comparable with the new books.\n")
+    print("archived old books:", state_names); return True
+
 def equity(st, px):
     return st["cash"] + sum(p["qty"] * px[c] for c, p in st["pos"].items())
 
@@ -85,10 +108,11 @@ def step(st, series, t):
         px[c] = b["c"]
         # 1) fill pending entry at this bar's open
         if c in st["pending"]:
-            fill = b["o"] * (1 + SLIP)
             eq = equity(st, st["last"])
             spend = min(st["cash"], ALLOC * eq) / (1 + FEE)
-            if spend > 0.5:
+            spend = min(spend, MAX_PART * liq(bars, b["t"]))      # realism guard for thin coins
+            fill = b["o"] * (1 + slip_for(spend, bars, b["t"]))
+            if spend > START_CASH * 0.001:
                 qty = spend / fill
                 st["cash"] -= spend * (1 + FEE)
                 st["pos"][c] = dict(qty=qty, entry=fill, t=b["t"], peak=fill)
@@ -105,7 +129,7 @@ def step(st, series, t):
                 exit_px, why = b["c"], "time"
             p["peak"] = max(p["peak"], b["h"])
             if exit_px:
-                sell = exit_px * (1 - SLIP)
+                sell = exit_px * (1 - slip_for(p["qty"] * exit_px, bars, b["t"]))
                 gross = p["qty"] * sell
                 st["cash"] += gross * (1 - FEE)
                 st["log"].append(dict(time=iso(b["t"]), coin=c, side="SELL", price=sell, qty=p["qty"], fee=gross * FEE, why=why,
@@ -127,12 +151,13 @@ def step(st, series, t):
 
 def run(series=None, state_name="state.json", write=True):
     series = series or fetch_all(COINS)
+    if write: maybe_restart([state_name], ["summary.json"], START_CASH)
     st = load(state_name, None)
     first = st is None
     ts = sorted({b["t"] for bars in series.values() for b in bars})
     if first:
         st = dict(cash=START_CASH, pos={}, pending={}, last={}, log=[], halted=False, peak_equity=START_CASH,
-                  started=iso(ts[-1]), done_t=ts[-1], bench_start=None, curve=[])
+                  started=iso(ts[-1]), done_t=ts[-1], bench_start=None, curve=[], start_cash=START_CASH)
         # start from the latest closed bar: no hindsight
         st["bench_start"] = {c: [b for b in bars if b["t"] == ts[-1]][0]["c"] for c, bars in series.items()}
         new = []
