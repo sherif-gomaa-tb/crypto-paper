@@ -87,7 +87,7 @@ def step(st, series, t):
     return eq
 
 def run(series=None, name="dip_state.json", write=True):
-    series = series or {c: E.candles(c) for c in COINS}
+    series = series or E.fetch_all(COINS)
     st = E.load(name, None); first = st is None
     ts = sorted({b["t"] for bars in series.values() for b in bars})
     if first:
@@ -99,7 +99,7 @@ def run(series=None, name="dip_state.json", write=True):
         new = [t for t in ts if t > st["done_t"]]
     for t in new:
         eq = step(st, series, t)
-        hold = START_CASH * sum(st["last"][c] / st["bench_start"][c] for c in COINS if c in st["last"]) / len(COINS)
+        hold = START_CASH * sum(st["last"][c] / st["bench_start"][c] for c in st["bench_start"] if c in st["last"]) / len(st["bench_start"])
         st["curve"].append(dict(time=E.iso(t), equity=round(eq, 4), hold=round(hold, 4)))
         st["done_t"] = t
     if write:
