@@ -80,7 +80,7 @@ def step(st, series, t):
                 last24 = hist[-25:-1]; hi = max(x["h"] for x in last24); prev = hist[-2]
                 closes = [x["c"] for x in hist]
                 r3 = [rsi(closes[:len(closes) - k]) for k in range(3)]
-                if (not (E.GATED and E.panel_for(c) == "SELL") and b["c"] <= hi * (1 - DROP) and any(r is not None and r <= RSI_MAX for r in r3)
+                if (not (E.GATED and E.panel_for(c) == "SELL") and not E.avoid("dip", c) and b["c"] <= hi * (1 - DROP) and any(r is not None and r <= RSI_MAX for r in r3)
                         and b["c"] > b["o"] and b["c"] > prev["c"] and b["c"] >= prev["c"] * (1 - 0) and (b["o"] / b["c"] - 1) > -CRASH_BAR):
                     st["pending"][c] = b["t"]
     st["last"].update(px)
