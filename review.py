@@ -2,7 +2,7 @@
 It NEVER changes any setting by itself. A proposal only counts after the owner approves it.
 Honest limits: with few trades there is little to learn, and tuning on small data overfits, so
 a change is marked 'reliable' only with >= 20 trades in the test and an improvement in BOTH halves."""
-import os, sys, json, time, copy
+import datetime as dt, os, sys, json, time, copy
 import engine as E, dip as D
 
 MIN_TRADES = 20
@@ -111,6 +111,26 @@ def main(force=False):
             L.append("الاقتراحات اللي تحت جاية من إعادة تجربة على الشموع المسجلة (باك تست)، مش من تداول حقيقي، وعدد الصفقات قليل، فمش موثوقة. لو عدلنا عليها هنبقى بنظبط على صدفة. مش هنغير حاجة من غير موافقتك." + cite("backtest-pitfalls", "small-samples"))
     else:
         L.append("لسه مفيش تاريخ كفاية (محتاجين على الأقل ٨٠ ساعة مسجلة) عشان نجرب بدائل. مفيش اقتراحات دلوقتي.")
+    # advisor panel (rule-based, ported) vs the engines. Logging only, nothing here trades or changes rules.
+    try:
+        bt = E.load("advisor_backtest.json", None); st_a = E.load("advisor_state.json", None)
+        alog = [json.loads(l) for l in open(os.path.join(E.D, "advisor_log.jsonl")) if l.strip()] if os.path.exists(os.path.join(E.D, "advisor_log.jsonl")) else []
+        if bt or alog:
+            adv = dict(backtest=bt, live={k: dict(n=v[0], hits=v[1], rate=round(v[1] / v[0], 3) if v[0] else None) for k, v in (st_a or {}).get("live", {}).items()},
+                       days_logged=len({r["date"] for r in alog}), engine_trades=[])
+            panel = {(r["date"], r["coin"]): r["panel"] for r in alog}
+            for nm, st in (("breakout", bs), ("dip", ds)):
+                for x in (st or {}).get("log", []):
+                    if x["side"] != "BUY": continue
+                    d = x["time"][:10]; prev = (dt.datetime.strptime(d, "%Y-%m-%d") - dt.timedelta(days=1)).strftime("%Y-%m-%d")
+                    p = panel.get((prev, x["coin"].split("-")[0]))
+                    adv["engine_trades"].append(dict(strategy=nm, coin=x["coin"], time=x["time"], panel_said=p["action"] if p else "no data", panel_net=p["net"] if p else None))
+            out["advisors"] = adv
+            if bt:
+                L.append("المستشارين (قواعد بس، من غير ذكاء اصطناعي): في تجربة على آخر %d يوم (باك تست مش حقيقي) نسبة إصابة اتجاه اليوم التالي كانت %s، والسوق نفسه كان طالع %.0f%% من الأيام. الفرق صغير ومش دليل على مهارة." % (bt["days"], "، ".join("%s %.0f%%" % (k, v["rate"] * 100) for k, v in bt["advisors"].items()), bt["base_up_rate"] * 100) + cite("backtest-pitfalls", "small-samples", "rsi", "moving-averages"))
+            L.append("سجل المستشارين الحي: %d يوم مسجل. لسه بدري نقارن بالمحرك، وأي مقارنة بعدد صفقات قليل ممكن تكون صدفة. المستشارين بيسجلوا رأيهم بس ومبيشتروش." % adv["days_logged"] + cite("small-samples", "variance-streaks"))
+    except Exception as e:
+        print("advisor section skipped:", e)
     out["notes_cited"] = sorted(CITED)
     E.save("review.json", out)
     open(os.path.join(E.D, "review.md"), "w").write("\n".join(["Review " + out["generated"] + " UTC"] + L + [json.dumps(p, ensure_ascii=False) for p in out["proposals"]]))
