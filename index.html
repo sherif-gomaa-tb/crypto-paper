@@ -9,7 +9,7 @@ const J=u=>fetch(u+'?'+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()});
 function card(t,s){const c=s.pnl_pct>=0?'g':'r',last=(s.curve||[]).slice(-1)[0];
 const op=Object.entries(s.open_positions||{});
 let h=`<div class=b><b>${t}</b><div class="big ${c}">$${Number(s.equity).toFixed(2)} (${s.pnl_pct}%)</div><small>بدأ: ${T(s.started)} · آخر تحديث: ${T(s.updated)}${s.halted?' · <b class=r>متوقف تلقائيا (حد الخسارة)</b>':''}</small>`;
-if(last)h+=`<div><small>للمقارنة: لو اشتريت كل العملات بالتساوي واحتفظت بيها: $$${Number(last.hold).toFixed(2)}</small></div>`;
+if(last)h+=`<div><small>للمقارنة: لو اشتريت كل العملات بالتساوي واحتفظت بيها: $${Number(last.hold).toFixed(2)}</small></div>`;
 h+=`<div>الصفقات المفتوحة: ${op.length}</div>`+op.map(([k,p])=>`<div>${k} دخول ${p.entry.toPrecision(4)}</div>`).join('');
 h+=`<table>`+(s.trades||[]).slice(-10).reverse().map(x=>`<tr><td>${T(x.time)}</td><td>${x.coin}</td><td>${x.side}</td><td>${x.why}</td><td class="${(x.pnl||0)>=0?'g':'r'}">${x.pnl!==undefined?x.pnl.toFixed(3):''}</td></tr>`).join('')+`</table></div>`;return h}
 J('data/summary.json').then(s=>{document.getElementById('o').innerHTML=card('استراتيجية الاختراق',s)}).catch(e=>document.getElementById('o').textContent='لسه مفيش بيانات');
