@@ -74,6 +74,23 @@ def panel_for(c):
     if _PANEL is None: _PANEL = load("panel_now.json", {}).get("panel", {})
     return _PANEL.get(c[:-5], {}).get("action", "NA")
 
+_AVOID = None
+def avoid(rule, c):
+    """Do-not-repeat check. Uses ONLY patterns the user approved (data/learn/avoid.json, empty by default). Any error means no skip."""
+    global _AVOID
+    try:
+        if _AVOID is None: _AVOID = load("learn/avoid.json", [])
+        p = panel_for(c)
+        for a in _AVOID:
+            if a.get("panel") is None and a.get("coin") is None: continue
+            if a.get("rule") in (None, rule) and a.get("panel") in (None, p) and a.get("coin") in (None, c):
+                os.makedirs(os.path.join(D, "learn"), exist_ok=True)
+                open(os.path.join(D, "learn", "skipped.jsonl"), "a").write(json.dumps(dict(logged=iso(int(time.time() * 1000)), rule=rule, coin=c, pattern=a)) + "\n")
+                return True
+    except Exception:
+        return False
+    return False
+
 def load(name, default):
     p = os.path.join(D, name)
     return json.load(open(p)) if os.path.exists(p) else default
@@ -155,7 +172,7 @@ def step(st, series, t):
             hist = [x for x in bars if x["t"] < t][-LOOKBACK:]
             if len(hist) == LOOKBACK:
                 hi = max(x["h"] for x in hist); av = sum(x["v"] for x in hist) / LOOKBACK
-                if b["c"] > hi and b["v"] > VOL_MULT * av and not (GATED and panel_for(c) == "SELL"):
+                if b["c"] > hi and b["v"] > VOL_MULT * av and not (GATED and panel_for(c) == "SELL") and not avoid("breakout", c):
                     st["pending"][c] = b["t"]
     st["last"].update(px)
     eq = equity(st, st["last"])
