@@ -7,7 +7,7 @@ Rules (all must be true on a CLOSED 1h candle to buy; fill at NEXT candle open):
   3. Falling has paused: this candle is green (close > open) and closed above the previous close.
   4. Not a crash: the candle itself did not fall more than 10% in one hour.
   5. Cool-down: no new buy in the same coin within 12h of selling it.
-Position: 20% of paper equity per coin, one position per coin, at most 3 at once.
+Position: 10% of paper equity per coin, one position per coin, at most 10 at once, at most 20 new entries per UTC day.
 Exit (checked every candle, stop wins if both hit in one candle):
   stop loss -4% from entry | take profit +3% | time limit 24h (sell at close).
 Costs: 0.1% fee + 0.1% slippage per fill. Self-halts at -20% from peak equity.
@@ -18,8 +18,9 @@ import engine as E
 COINS = E.COINS
 START_CASH = E.START_CASH
 FEE, SLIP = E.FEE, E.SLIP
-ALLOC = 0.20
-MAX_POS = 3
+ALLOC = 0.10            # was 0.20 with max 3; now 10% so up to 10 positions fit
+MAX_POS = 10            # was 3
+DAILY_CAP = E.DAILY_CAP
 DROP = 0.06
 RSI_MAX = 30
 STOP, TP = 0.04, 0.03
@@ -73,7 +74,7 @@ def step(st, series, t):
                                       pnl=gross * (1 - FEE) - p["qty"] * p["entry"] * (1 + FEE)))
                 st["cool"][c] = b["t"]
                 del st["pos"][c]
-        if c not in st["pos"] and c not in st["pending"] and not st["halted"] and len(st["pos"]) + len(st["pending"]) < MAX_POS:
+        if c not in st["pos"] and c not in st["pending"] and not st["halted"] and len(st["pos"]) + len(st["pending"]) < MAX_POS and E.entries_today(st, t) < DAILY_CAP:
             hist = [x for x in bars if x["t"] <= t]
             if len(hist) >= 40 and t - st["cool"].get(c, 0) >= COOLDOWN_H * H:
                 last24 = hist[-25:-1]; hi = max(x["h"] for x in last24); prev = hist[-2]
