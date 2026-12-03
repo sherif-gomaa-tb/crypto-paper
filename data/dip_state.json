@@ -1,5 +1,5 @@
 {
- "cash": 1056.6549808485665,
+ "cash": 4184.706768529516,
  "pos": {
   "OKB-USDT": {
    "qty": 12.187340251796257,
@@ -26,73 +26,58 @@
    "entry": 40.21201562215775,
    "t": 1796331600000
   },
-  "PUMP-USDT": {
-   "qty": 392142.36252309754,
-   "entry": 0.0025877541566749983,
-   "t": 1796331600000
-  },
-  "PONS-USDT": {
-   "qty": 9487.847166919533,
-   "entry": 0.10692419375793821,
-   "t": 1796331600000
-  },
   "WLFI-USDT": {
    "qty": 86891.46188827601,
    "entry": 0.01167284797643456,
-   "t": 1796331600000
-  },
-  "ZRO-USDT": {
-   "qty": 1087.6275131482332,
-   "entry": 0.9323577793291765,
    "t": 1796331600000
   }
  },
  "pending": {},
  "last": {
-  "BTC-USDT": 53747.7,
-  "ETH-USDT": 1637.38,
-  "SOL-USDT": 69.41,
-  "ZEC-USDT": 934.9,
-  "XRP-USDT": 0.8669,
-  "HYPE-USDT": 65.413,
-  "NEAR-USDT": 3.488,
-  "DOGE-USDT": 0.05678,
-  "PEPE-USDT": 3.33e-06,
-  "STRK-USDT": 0.03662,
-  "OKB-USDT": 83.32,
-  "UNI-USDT": 4.537,
-  "SUI-USDT": 0.6562,
-  "LIT-USDT": 2.461,
-  "TRUMP-USDT": 0.8184,
-  "BNB-USDT": 523.47,
-  "ALGO-USDT": 0.09658,
-  "ADA-USDT": 0.1417,
-  "APE-USDT": 0.053,
-  "FIL-USDT": 0.4987,
-  "TRX-USDT": 0.28432,
-  "GRAM-USDT": 0.8774,
-  "LTC-USDT": 40.65,
-  "XLM-USDT": 0.11828,
-  "TAO-USDT": 177.2,
-  "LINK-USDT": 8.67,
-  "PUMP-USDT": 0.002605,
-  "BCH-USDT": 209.86,
-  "PONS-USDT": 0.10899,
-  "ENA-USDT": 0.10297,
-  "WLD-USDT": 0.2366,
-  "MON-USDT": 0.008653,
-  "ARB-USDT": 0.12087,
-  "WLFI-USDT": 0.01175,
-  "ASTER-USDT": 0.4004,
-  "AVAX-USDT": 6.286,
-  "ONDO-USDT": 0.2695,
-  "AAVE-USDT": 93.29,
-  "INJ-USDT": 6.301,
-  "ZRO-USDT": 0.9321,
-  "CT-USDT": 0.14324,
-  "DOT-USDT": 0.657,
-  "NIGHT-USDT": 0.051406,
-  "BONK-USDT": 2.07e-06
+  "BTC-USDT": 53722.5,
+  "ETH-USDT": 1633.44,
+  "SOL-USDT": 69.87,
+  "ZEC-USDT": 960.3,
+  "XRP-USDT": 0.8654,
+  "HYPE-USDT": 65.961,
+  "NEAR-USDT": 3.522,
+  "DOGE-USDT": 0.05714,
+  "PEPE-USDT": 3.3531e-06,
+  "STRK-USDT": 0.03607,
+  "OKB-USDT": 83.09,
+  "UNI-USDT": 4.574,
+  "SUI-USDT": 0.6582,
+  "LIT-USDT": 2.45,
+  "TRUMP-USDT": 0.8303,
+  "BNB-USDT": 524.62,
+  "ALGO-USDT": 0.0937,
+  "ADA-USDT": 0.1424,
+  "APE-USDT": 0.05219,
+  "FIL-USDT": 0.5056,
+  "TRX-USDT": 0.28381,
+  "GRAM-USDT": 0.8697,
+  "LTC-USDT": 40.55,
+  "XLM-USDT": 0.11835,
+  "TAO-USDT": 178.19,
+  "LINK-USDT": 8.72,
+  "PUMP-USDT": 0.002634,
+  "BCH-USDT": 210.5,
+  "PONS-USDT": 0.11006,
+  "ENA-USDT": 0.10402,
+  "WLD-USDT": 0.2386,
+  "MON-USDT": 0.008683,
+  "ARB-USDT": 0.12142,
+  "WLFI-USDT": 0.01186,
+  "ASTER-USDT": 0.4023,
+  "AVAX-USDT": 6.318,
+  "ONDO-USDT": 0.2706,
+  "AAVE-USDT": 93.87,
+  "INJ-USDT": 6.373,
+  "ZRO-USDT": 0.944,
+  "CT-USDT": 0.14285,
+  "DOT-USDT": 0.6554,
+  "NIGHT-USDT": 0.051781,
+  "BONK-USDT": 2.081e-06
  },
  "cool": {
   "BTC-USDT": 1796313600000,
@@ -103,7 +88,10 @@
   "SUI-USDT": 1796313600000,
   "LIT-USDT": 1796313600000,
   "XRP-USDT": 1796320800000,
-  "DOGE-USDT": 1796331600000
+  "DOGE-USDT": 1796331600000,
+  "PUMP-USDT": 1796335200000,
+  "PONS-USDT": 1796335200000,
+  "ZRO-USDT": 1796335200000
  },
  "log": [
   {
@@ -375,12 +363,42 @@
    "fee": 1.0140579728962014,
    "why": "dip",
    "panel": "HOLD"
+  },
+  {
+   "time": "2026-12-03 22:00",
+   "coin": "PUMP-USDT",
+   "side": "SELL",
+   "price": 0.0026625415516386033,
+   "qty": 392142.36252309754,
+   "fee": 1.044095334375476,
+   "why": "target",
+   "pnl": 27.26844238497324
+  },
+  {
+   "time": "2026-12-03 22:00",
+   "coin": "PONS-USDT",
+   "side": "SELL",
+   "price": 0.11001400625844901,
+   "qty": 9487.847166919533,
+   "fee": 1.0437960776006934,
+   "why": "target",
+   "pnl": 27.257392292861823
+  },
+  {
+   "time": "2026-12-03 22:00",
+   "coin": "ZRO-USDT",
+   "side": "SELL",
+   "price": 0.9592360859422661,
+   "qty": 1087.6275131482332,
+   "fee": 1.0432915586754319,
+   "why": "target",
+   "pnl": 27.17623624765872
   }
  ],
  "halted": false,
- "peak_equity": 10241.07302138471,
+ "peak_equity": 10302.061838733815,
  "started": "2026-12-03 13:00",
- "done_t": 1796331600000,
+ "done_t": 1796335200000,
  "bench_start": {
   "BTC-USDT": 52481.9,
   "ETH-USDT": 1548.94,
@@ -467,6 +485,11 @@
    "time": "2026-12-03 21:00",
    "equity": 10241.073,
    "hold": 10370.8776
+  },
+  {
+   "time": "2026-12-03 22:00",
+   "equity": 10302.0618,
+   "hold": 10408.1412
   }
  ],
  "start_cash": 10000.0
