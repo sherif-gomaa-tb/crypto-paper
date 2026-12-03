@@ -1,5 +1,57 @@
 [
  {
+  "book": "state",
+  "rule": "breakout",
+  "gated": false,
+  "coin": "ZEC-USDT",
+  "entry": "2026-12-03 15:00",
+  "exit": "2026-12-03 17:00",
+  "panel": "SELL",
+  "why_exit": "stop",
+  "pnl": 25.3953,
+  "pnl_pct": 2.542,
+  "btc24": -11.38
+ },
+ {
+  "book": "state",
+  "rule": "breakout",
+  "gated": false,
+  "coin": "NEAR-USDT",
+  "entry": "2026-12-03 15:00",
+  "exit": "2026-12-03 17:00",
+  "panel": "SELL",
+  "why_exit": "stop",
+  "pnl": -14.0262,
+  "pnl_pct": -1.404,
+  "btc24": -11.38
+ },
+ {
+  "book": "state",
+  "rule": "breakout",
+  "gated": false,
+  "coin": "TRUMP-USDT",
+  "entry": "2026-12-03 15:00",
+  "exit": "2026-12-03 17:00",
+  "panel": "SELL",
+  "why_exit": "stop",
+  "pnl": -11.9343,
+  "pnl_pct": -1.195,
+  "btc24": -11.38
+ },
+ {
+  "book": "state",
+  "rule": "breakout",
+  "gated": false,
+  "coin": "INJ-USDT",
+  "entry": "2026-12-03 15:00",
+  "exit": "2026-12-03 17:00",
+  "panel": "HOLD",
+  "why_exit": "stop",
+  "pnl": -24.5726,
+  "pnl_pct": -2.461,
+  "btc24": -11.38
+ },
+ {
   "book": "dip_state",
   "rule": "dip",
   "gated": false,

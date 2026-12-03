@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-03 17:47",
+ "updated": "2026-12-03 18:54",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 14:00",
- "equity": 9992.9897,
+ "equity": 9972.5113,
  "start_cash": 10000.0,
- "pnl_pct": -0.07,
+ "pnl_pct": -0.27,
  "halted": false,
  "open_positions": {
   "NIGHT-USDT": {
@@ -38,8 +38,14 @@
    "equity": 9992.9897,
    "hold": 10032.946,
    "hold_all": 9835.6648
+  },
+  {
+   "time": "2026-12-03 17:00",
+   "equity": 9972.5113,
+   "hold": 9976.5241,
+   "hold_all": 9780.8759
   }
  ],
  "coins": 44,
- "bars_processed": 0
+ "bars_processed": 1
 }

@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-03 17:47",
+ "updated": "2026-12-03 18:54",
  "mode": "PAPER ONLY",
  "strategy": "dip",
  "started": "2026-12-03 13:00",
- "equity": 10197.6829,
+ "equity": 10169.6178,
  "start_cash": 10000.0,
- "pnl_pct": 1.98,
+ "pnl_pct": 1.7,
  "halted": false,
  "open_positions": {
   "XRP-USDT": {
@@ -211,7 +211,12 @@
    "time": "2026-12-03 16:00",
    "equity": 10197.6829,
    "hold": 10310.7528
+  },
+  {
+   "time": "2026-12-03 17:00",
+   "equity": 10169.6178,
+   "hold": 10254.2125
   }
  ],
- "bars_processed": 0
+ "bars_processed": 1
 }
