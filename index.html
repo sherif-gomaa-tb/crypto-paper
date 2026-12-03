@@ -1,8 +1,8 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>تداول ورقي</title><style>body{font-family:system-ui;background:#0f1419;color:#e6e6e6;margin:0;padding:16px;max-width:640px;margin:auto}
+<title>Crypto Agent</title><style>body{font-family:system-ui;background:#0f1419;color:#e6e6e6;margin:0;padding:16px;max-width:640px;margin:auto}
 .b{background:#1a222c;border-radius:12px;padding:14px;margin:10px 0}.big{font-size:28px;font-weight:700}.g{color:#4cd18a}.r{color:#ff6b6b}small{color:#9aa}
 table{width:100%;border-collapse:collapse;font-size:13px}td{padding:4px;border-bottom:1px solid #2a3340}details{margin:6px 0}summary{cursor:pointer}p{white-space:pre-wrap;line-height:1.6}</style></head><body>
-<h2>تداول ورقي (تجريبي، مفيش فلوس حقيقية)</h2><div id="u"></div><div id="o">...</div><div id="d"></div><div id="rv"></div><div id="av"></div><div id="nt"></div>
+<h2>Crypto Agent</h2><div id="u"></div><div id="o">...</div><div id="d"></div><div id="og"></div><div id="dg"></div><div id="rv"></div><div id="av"></div><div id="nt"></div>
 <script>
 const J=u=>fetch(u+'?'+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()});
 function card(t,s){const c=s.pnl_pct>=0?'g':'r',last=(s.curve||[]).slice(-1)[0];
@@ -12,14 +12,16 @@ if(last)h+=`<div><small>للمقارنة: لو اشتريت كل العملات 
 h+=`<div>صفقات مفتوحة: ${op.length}</div>`+op.map(([k,p])=>`<div>${k} دخول ${p.entry.toPrecision(4)}</div>`).join('');
 h+=`<table>`+(s.trades||[]).slice(-10).reverse().map(x=>`<tr><td>${x.time}</td><td>${x.coin}</td><td>${x.side}</td><td>${x.why}</td><td class="${(x.pnl||0)>=0?'g':'r'}">${x.pnl!==undefined?x.pnl.toFixed(3):''}</td></tr>`).join('')+`</table></div>`;return h}
 J('data/summary.json').then(s=>{document.getElementById('o').innerHTML=card('استراتيجية الاختراق',s)}).catch(e=>document.getElementById('o').textContent='لسه مفيش بيانات');
-J('data/dip_summary.json').then(s=>{document.getElementById('d').innerHTML=card('استراتيجية شراء النزول (حساب ورقي منفصل)',s)}).catch(e=>{});
-J('data/review.json').then(r=>{document.getElementById('rv').innerHTML=`<div class=b><b>المراجعة والدروس</b> <small>(اقتراحات بس، مفيش حاجة بتتغير من نفسها)</small><small> · ${r.generated} UTC</small>`+r.lessons.map(l=>`<p>${l}</p>`).join('')+(r.proposals.length?`<small>اقتراحات (من تجربة على الماضي، مش موثوقة لو الصفقات قليلة):</small>`+r.proposals.map(p=>`<div>${p.strategy}: ${p.param} من ${p.current} إلى ${p.proposed} (${p.test_trades} صفقة، ${p.reliable?'موثوق':'غير موثوق'})</div>`).join(''):'')+`</div>`}).catch(e=>{});
+J('data/dip_summary.json').then(s=>{document.getElementById('d').innerHTML=card('استراتيجية شراء النزول',s)}).catch(e=>{});
+J('data/summary_g.json').then(s=>{document.getElementById('og').innerHTML=card('اختراق بموافقة المستشارين',s)}).catch(e=>{});
+J('data/dip_g_summary.json').then(s=>{document.getElementById('dg').innerHTML=card('نزول بموافقة المستشارين',s)}).catch(e=>{});
+J('data/review.json').then(r=>{document.getElementById('rv').innerHTML=`<div class=b><b>المراجعة</b><small> · ${r.generated} UTC</small>`+r.lessons.slice(0,3).map(l=>`<p>${l.replace(/\s*\[راجع:[^\]]*\]/g,'')}</p>`).join('')+(r.proposals.length?`<small>اقتراحات:</small>`+r.proposals.map(p=>`<div>${p.strategy}: ${p.param} من ${p.current} إلى ${p.proposed} (${p.test_trades} صفقة، ${p.reliable?'موثوق':'غير موثوق'})</div>`).join(''):'')+`</div>`}).catch(e=>{});
 J('data/review.json').then(r=>{const a=r.advisors;if(!a)return;const nm={crypto_majors:'البيتكوين والكبار',altcoins:'البدائل',technical:'فني',macro:'اقتصاد كلي'};
-let h=`<div class=b><b>مستشارين اللوحة (قواعد بس، تسجيل بدون شراء)</b><div><small>${a.days_logged} يوم مسجل حي</small></div>`;
+let h=`<div class=b><b>مستشارين اللوحة</b><div><small>${a.days_logged} يوم مسجل حي</small></div>`;
 if(a.backtest){h+=`<div><small>تجربة على الماضي (${a.backtest.days} يوم، مش حقيقي): السوق طلع ${Math.round(a.backtest.base_up_rate*100)}% من الأيام</small></div><table>`+Object.entries(a.backtest.advisors).map(([k,v])=>`<tr><td>${nm[k]||k}</td><td>${v.n} رأي</td><td>${Math.round(v.rate*100)}% إصابة</td></tr>`).join('')+`</table>`}
 const lv=Object.entries(a.live||{});if(lv.length)h+=`<div><small>حي:</small></div><table>`+lv.map(([k,v])=>`<tr><td>${nm[k]||k}</td><td>${v.n}</td><td>${v.rate===null?'':Math.round(v.rate*100)+'%'}</td></tr>`).join('')+`</table>`;
 if(a.engine_trades.length)h+=`<div><small>رأي المستشارين يوم دخول المحركين:</small></div><table>`+a.engine_trades.map(t=>`<tr><td>${t.strategy}</td><td>${t.coin}</td><td>${t.time}</td><td>${t.panel_said}</td></tr>`).join('')+`</table>`;
 document.getElementById('av').innerHTML=h+`</div>`}).catch(e=>{});
 J('data/universe.json').then(u=>{document.getElementById('u').innerHTML=`<div class=b><small>العملات اللي بتتراقب: ${u.coins.length} عملة من أعلى العملات سيولة على OKX (حد أدنى ${Math.round(u.floor_usdt/1e6)} مليون دولار تداول يومي). آخر تحديث للقائمة: ${u.updated} UTC</small><details><summary>القائمة</summary><p>${u.coins.map(c=>c.replace('-USDT','')).join('، ')}</p></details></div>`}).catch(e=>{});
-J('data/notes.json').then(n=>{document.getElementById('nt').innerHTML=`<div class=b><b>ليه كده؟ (شرح مبسط)</b><small> ${n.about}</small>`+n.notes.map(x=>`<details><summary>${x.title}</summary><p>${x.body}</p></details>`).join('')+`</div>`}).catch(e=>{});
-</script><small>الأرقام بتحاكي رسوم 0.1% وانزلاق 0.1%. ده اختبار مش وعد بربح.</small></body></html>
+J('data/notes.json').then(n=>{document.getElementById('nt').innerHTML=`<div class=b><b>ليه كده؟ (شرح مبسط)</b>`+n.notes.map(x=>`<details><summary>${x.title}</summary><p>${x.body}</p></details>`).join('')+`</div>`}).catch(e=>{});
+</script><small>الأرصدة محاكاة بأسعار السوق الحقيقية، مع رسوم 0.1% وانزلاق.</small></body></html>
