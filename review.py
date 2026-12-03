@@ -49,7 +49,7 @@ CITED = set()
 def cite(*ids):
     ids = [i for i in ids if i in NT]
     CITED.update(ids)
-    return (" [راجع: " + "، ".join(NT[i] for i in ids) + "]") if ids else ""
+    return ""
 
 def main(force=False):
     path = os.path.join(E.D, "review.json")
