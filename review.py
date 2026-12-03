@@ -40,6 +40,17 @@ def stats(name, st, sname):
     return dict(name=name, equity=round(eq, 3), hold=hold, closed=len(sells), open=len(st["pos"]), wins=sum(1 for x in sells if x["pnl"] > 0),
                 total_pnl=round(sum(x["pnl"] for x in sells), 3), max_drawdown_pct=round(dd * 100, 1))
 
+NT = {}
+try:
+    NT = {n["id"]: n["title"] for n in json.load(open(os.path.join(E.D, "notes.json")))["notes"]}
+except Exception:
+    pass
+CITED = set()
+def cite(*ids):
+    ids = [i for i in ids if i in NT]
+    CITED.update(ids)
+    return (" [راجع: " + "، ".join(NT[i] for i in ids) + "]") if ids else ""
+
 def main(force=False):
     path = os.path.join(E.D, "review.json")
     if not force and os.path.exists(path) and time.time() - os.path.getmtime(path) < 23 * 3600:
@@ -67,13 +78,13 @@ def main(force=False):
     L = out["lessons"]
     for s in out["strategies"]:
         if s["closed"] < MIN_TRADES:
-            L.append("%s: %d صفقة مقفولة بس. ده قليل جدا، مفيش حاجة نتعلمها منها بثقة ولا ينفع نعدل الإعدادات عليها." % (s["name"], s["closed"]))
+            L.append("%s: %d صفقة مقفولة بس. ده قليل جدا، مفيش حاجة نتعلمها منها بثقة ولا ينفع نعدل الإعدادات عليها." % (s["name"], s["closed"]) + cite("small-samples", "variance-streaks"))
         if s.get("blocked_by_pct"):
             top = list(s["blocked_by_pct"].items())[0]
-            L.append("%s: أكتر شرط بيمنع الشراء هو %s (%d%% من الساعات). قريب من إشارة بشرط واحد ناقص: %d ساعة، إشارة كاملة: %d." % (s["name"], top[0], top[1], s["one_condition_away"], s["all_conditions_met"]))
+            L.append("%s: أكتر شرط بيمنع الشراء هو %s (%d%% من الساعات). قريب من إشارة بشرط واحد ناقص: %d ساعة، إشارة كاملة: %d." % (s["name"], top[0], top[1], s["one_condition_away"], s["all_conditions_met"]) + cite("volume" if "breakout" in s["name"] else "rsi", "volatility-atr"))
     if len(out["strategies"]) == 2:
         a, b = out["strategies"]
-        L.append("المقارنة: %s رصيد %.2f$ و %s رصيد %.2f$، والاحتفاظ بالعملات %.2f$. الفرق ده على فترة قصيرة وممكن يكون صدفة." % (a["name"], a["equity"], b["name"], b["equity"], a["hold"]))
+        L.append("المقارنة: %s رصيد %.2f$ و %s رصيد %.2f$، والاحتفاظ بالعملات %.2f$. الفرق ده على فترة قصيرة وممكن يكون صدفة." % (a["name"], a["equity"], b["name"], b["equity"], a["hold"]) + cite("expected-value", "position-sizing", "risk-management"))
     if rows:
         ch = [r["chg24"] for r in rows]; down = sum(1 for c in ch if c <= -5) / len(ch) * 100
         L.append("حالة السوق في الفترة المسجلة: %d%% من الساعات كانت العملة نازلة 5%% أو أكتر خلال 24 ساعة." % down)
@@ -92,14 +103,15 @@ def main(force=False):
                     cands.append(dict(strategy=sname, param=k, current=base_p[k], proposed=v, test_equity=r["equity"], base_equity=base["equity"],
                                       test_trades=r["trades"], both_halves_better=(r1["equity"] > b1["equity"] and r2["equity"] > b2["equity"]),
                                       reliable=(r["trades"] >= MIN_TRADES and r["equity"] > base["equity"] and r1["equity"] > b1["equity"] and r2["equity"] > b2["equity"]),
-                                      status="PROPOSED_NEEDS_OWNER_APPROVAL"))
+                                      status="PROPOSED_NEEDS_OWNER_APPROVAL", notes=[i for i in ("backtest-pitfalls", "small-samples", "rsi" if sname != "breakout" else "volume") if i in NT]))
             cands = [c for c in cands if c["test_equity"] > c["base_equity"] and c["test_trades"] >= 1]
             cands.sort(key=lambda c: -(c["test_equity"] - c["base_equity"]))
             out["proposals"] += cands[:2]
         if not any(p["reliable"] for p in out["proposals"]):
-            L.append("الاقتراحات اللي تحت جاية من إعادة تجربة على الشموع المسجلة (باك تست)، مش من تداول حقيقي، وعدد الصفقات قليل، فمش موثوقة. لو عدلنا عليها هنبقى بنظبط على صدفة. مش هنغير حاجة من غير موافقتك.")
+            L.append("الاقتراحات اللي تحت جاية من إعادة تجربة على الشموع المسجلة (باك تست)، مش من تداول حقيقي، وعدد الصفقات قليل، فمش موثوقة. لو عدلنا عليها هنبقى بنظبط على صدفة. مش هنغير حاجة من غير موافقتك." + cite("backtest-pitfalls", "small-samples"))
     else:
         L.append("لسه مفيش تاريخ كفاية (محتاجين على الأقل ٨٠ ساعة مسجلة) عشان نجرب بدائل. مفيش اقتراحات دلوقتي.")
+    out["notes_cited"] = sorted(CITED)
     E.save("review.json", out)
     open(os.path.join(E.D, "review.md"), "w").write("\n".join(["Review " + out["generated"] + " UTC"] + L + [json.dumps(p, ensure_ascii=False) for p in out["proposals"]]))
     print("review written:", len(L), "lessons,", len(out["proposals"]), "proposals")
