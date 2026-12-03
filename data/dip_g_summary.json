@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-03 21:40",
+ "updated": "2026-12-03 22:42",
  "mode": "PAPER ONLY",
  "strategy": "dip",
  "started": "2026-12-03 14:00",
- "equity": 9820.6252,
+ "equity": 9831.9712,
  "start_cash": 10000.0,
- "pnl_pct": -1.79,
+ "pnl_pct": -1.68,
  "halted": false,
  "open_positions": {
   "APE-USDT": {
@@ -151,7 +151,12 @@
    "time": "2026-12-03 20:00",
    "equity": 9820.6252,
    "hold": 10243.4612
+  },
+  {
+   "time": "2026-12-03 21:00",
+   "equity": 9831.9712,
+   "hold": 10370.8776
   }
  ],
- "bars_processed": 0
+ "bars_processed": 1
 }
