@@ -16,6 +16,8 @@ jobs:
         continue-on-error: true
       - run: python3 journal.py
         continue-on-error: true
+      - run: python3 advisors_log.py
+        continue-on-error: true
       - run: python3 review.py
         continue-on-error: true
       - run: |
