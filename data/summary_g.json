@@ -1,0 +1,14 @@
+{
+ "updated": "2026-12-03 15:57",
+ "mode": "PAPER ONLY",
+ "started": "2026-12-03 14:00",
+ "equity": 10000.0,
+ "start_cash": 10000.0,
+ "pnl_pct": 0.0,
+ "halted": false,
+ "open_positions": {},
+ "trades": [],
+ "curve": [],
+ "coins": 44,
+ "bars_processed": 0
+}
