@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03 14:57",
+ "updated": "2026-12-03 15:08",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 13:00",
  "equity": 10000.0,
@@ -8,7 +8,14 @@
  "halted": false,
  "open_positions": {},
  "trades": [],
- "curve": [],
+ "curve": [
+  {
+   "time": "2026-12-03 14:00",
+   "equity": 10000.0,
+   "hold": 10277.1933,
+   "hold_all": 10000.0
+  }
+ ],
  "coins": 44,
- "bars_processed": 0
+ "bars_processed": 1
 }
