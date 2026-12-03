@@ -16,7 +16,7 @@ import os, sys, time
 import engine as E
 
 COINS = E.COINS
-START_CASH = 15.0
+START_CASH = E.START_CASH
 FEE, SLIP = E.FEE, E.SLIP
 ALLOC = 0.20
 MAX_POS = 3
@@ -50,9 +50,10 @@ def step(st, series, t):
         px[c] = b["c"]
         if c in st["pending"]:
             if len(st["pos"]) < MAX_POS:
-                fill = b["o"] * (1 + SLIP)
                 spend = min(st["cash"], ALLOC * equity(st, st["last"])) / (1 + FEE)
-                if spend > 0.5:
+                spend = min(spend, E.MAX_PART * E.liq(bars, b["t"]))      # realism guard for thin coins
+                fill = b["o"] * (1 + E.slip_for(spend, bars, b["t"]))
+                if spend > START_CASH * 0.001:
                     qty = spend / fill
                     st["cash"] -= spend * (1 + FEE)
                     st["pos"][c] = dict(qty=qty, entry=fill, t=b["t"])
@@ -66,7 +67,7 @@ def step(st, series, t):
             elif b["h"] >= tp: xp, why = max(tp, b["o"]), "target"
             elif b["t"] - p["t"] >= MAX_HOURS * H: xp, why = b["c"], "time"
             if xp:
-                sell = xp * (1 - SLIP); gross = p["qty"] * sell
+                sell = xp * (1 - E.slip_for(p["qty"] * xp, bars, b["t"])); gross = p["qty"] * sell
                 st["cash"] += gross * (1 - FEE)
                 st["log"].append(dict(time=E.iso(b["t"]), coin=c, side="SELL", price=sell, qty=p["qty"], fee=gross * FEE, why=why,
                                       pnl=gross * (1 - FEE) - p["qty"] * p["entry"] * (1 + FEE)))
@@ -88,12 +89,13 @@ def step(st, series, t):
 
 def run(series=None, name="dip_state.json", write=True):
     series = series or E.fetch_all(COINS)
+    if write: E.maybe_restart([name], ["dip_summary.json"], START_CASH)
     st = E.load(name, None); first = st is None
     ts = sorted({b["t"] for bars in series.values() for b in bars})
     if first:
         base = E.load("state.json", {}).get("bench_start") or {c: [b for b in bars if b["t"] == ts[-1]][0]["c"] for c, bars in series.items()}
         st = dict(cash=START_CASH, pos={}, pending={}, last={}, cool={}, log=[], halted=False, peak_equity=START_CASH,
-                  started=E.iso(ts[-1]), done_t=ts[-1], bench_start=base, curve=[])
+                  started=E.iso(ts[-1]), done_t=ts[-1], bench_start=base, curve=[], start_cash=START_CASH)
         new = []
     else:
         new = [t for t in ts if t > st["done_t"]]
