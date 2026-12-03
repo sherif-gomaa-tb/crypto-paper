@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02 23:12",
+ "updated": "2026-12-03 04:40",
  "mode": "PAPER ONLY",
  "started": "2026-12-02 22:00",
  "equity": 15.0,
@@ -8,6 +8,32 @@
  "halted": false,
  "open_positions": {},
  "trades": [],
- "curve": [],
- "bars_processed": 0
+ "curve": [
+  {
+   "time": "2026-12-02 23:00",
+   "equity": 15.0,
+   "hold": 14.805
+  },
+  {
+   "time": "2026-12-03 00:00",
+   "equity": 15.0,
+   "hold": 14.9082
+  },
+  {
+   "time": "2026-12-03 01:00",
+   "equity": 15.0,
+   "hold": 14.9883
+  },
+  {
+   "time": "2026-12-03 02:00",
+   "equity": 15.0,
+   "hold": 14.9421
+  },
+  {
+   "time": "2026-12-03 03:00",
+   "equity": 15.0,
+   "hold": 15.0035
+  }
+ ],
+ "bars_processed": 5
 }
