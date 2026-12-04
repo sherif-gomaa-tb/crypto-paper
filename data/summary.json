@@ -1,12 +1,19 @@
 {
- "updated": "2026-12-04 21:12",
+ "updated": "2026-12-04 22:13",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 13:00",
- "equity": 9842.3295,
+ "equity": 9822.9172,
  "start_cash": 10000.0,
- "pnl_pct": -1.58,
+ "pnl_pct": -1.77,
  "halted": false,
- "open_positions": {},
+ "open_positions": {
+  "ZEC-USDT": {
+   "qty": 1.0105585905534846,
+   "entry": 972.9764386920465,
+   "t": 1796418000000,
+   "peak": 984.26
+  }
+ },
  "trades": [
   {
    "time": "2026-12-03 15:00",
@@ -207,6 +214,16 @@
    "fee": 0.9559091028435828,
    "why": "stop",
    "pnl": -32.533060537967344
+  },
+  {
+   "time": "2026-12-04 21:00",
+   "coin": "ZEC-USDT",
+   "side": "BUY",
+   "price": 972.9764386920465,
+   "qty": 1.0105585905534846,
+   "fee": 0.9832496985263834,
+   "why": "breakout",
+   "panel": "SELL"
   }
  ],
  "curve": [
@@ -395,8 +412,14 @@
    "equity": 9842.3295,
    "hold": 9667.7799,
    "hold_all": 9403.0498
+  },
+  {
+   "time": "2026-12-04 21:00",
+   "equity": 9822.9172,
+   "hold": 9494.5621,
+   "hold_all": 9235.3059
   }
  ],
  "coins": 45,
- "bars_processed": 2
+ "bars_processed": 1
 }
