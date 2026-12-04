@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-04 02:31",
+ "updated": "2026-12-04 03:28",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 13:00",
- "equity": 9871.6533,
+ "equity": 9855.0855,
  "start_cash": 10000.0,
- "pnl_pct": -1.28,
+ "pnl_pct": -1.45,
  "halted": false,
  "open_positions": {
   "AAVE-USDT": {
@@ -238,6 +238,12 @@
    "equity": 9871.6533,
    "hold": 10272.9181,
    "hold_all": 9994.0503
+  },
+  {
+   "time": "2026-12-04 02:00",
+   "equity": 9855.0855,
+   "hold": 10145.934,
+   "hold_all": 9870.8316
   }
  ],
  "coins": 44,
