@@ -1,19 +1,12 @@
 {
- "updated": "2026-12-04 12:54",
+ "updated": "2026-12-04 14:10",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 13:00",
- "equity": 9856.812,
+ "equity": 9874.8625,
  "start_cash": 10000.0,
- "pnl_pct": -1.43,
+ "pnl_pct": -1.25,
  "halted": false,
- "open_positions": {
-  "ALGO-USDT": {
-   "qty": 9636.642085841104,
-   "entry": 0.10209536735025979,
-   "t": 1796378400000,
-   "peak": 0.10528
-  }
- },
+ "open_positions": {},
  "trades": [
   {
    "time": "2026-12-03 15:00",
@@ -184,6 +177,16 @@
    "fee": 0.9838565137769212,
    "why": "breakout",
    "panel": "SELL"
+  },
+  {
+   "time": "2026-12-04 13:00",
+   "coin": "ALGO-USDT",
+   "side": "SELL",
+   "price": 0.1050481602071579,
+   "qty": 9636.642085841104,
+   "fee": 1.0123115216924767,
+   "why": "stop",
+   "pnl": 26.45883988008609
   }
  ],
  "curve": [
@@ -318,8 +321,20 @@
    "equity": 9856.812,
    "hold": 9908.7851,
    "hold_all": 9640.4942
+  },
+  {
+   "time": "2026-12-04 12:00",
+   "equity": 9879.7472,
+   "hold": 10030.0751,
+   "hold_all": 9758.1073
+  },
+  {
+   "time": "2026-12-04 13:00",
+   "equity": 9874.8625,
+   "hold": 9982.0019,
+   "hold_all": 9711.3412
   }
  ],
  "coins": 44,
- "bars_processed": 1
+ "bars_processed": 2
 }
