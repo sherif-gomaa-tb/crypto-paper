@@ -1,52 +1,51 @@
 {
- "generated": "2026-12-04 12:54",
- "journal_bars": 26,
- "candle_hours": 121,
+ "generated": "2026-12-04 18:45",
+ "journal_bars": 32,
+ "candle_hours": 103,
  "strategies": [
   {
    "name": "\u0627\u062e\u062a\u0631\u0627\u0642 (breakout)",
-   "equity": 9856.812,
-   "hold": 9908.7851,
-   "closed": 8,
+   "equity": 9846.727,
+   "hold": 9712.7261,
+   "closed": 9,
    "open": 1,
-   "wins": 2,
-   "total_pnl": -151.596,
+   "wins": 3,
+   "total_pnl": -125.137,
    "max_drawdown_pct": 2.7,
-   "bars_checked": 980,
+   "bars_checked": 1248,
    "blocked_by_pct": {
     "price_above_24h_high": 99,
-    "volume_1.5x": 79
+    "volume_1.5x": 78
    },
-   "one_condition_away": 199,
+   "one_condition_away": 269,
    "all_conditions_met": 7
   },
   {
    "name": "\u0634\u0631\u0627\u0621 \u0627\u0644\u0646\u0632\u0648\u0644 (dip)",
-   "equity": 9938.704,
-   "hold": 9908.7851,
-   "closed": 17,
+   "equity": 9707.653,
+   "hold": 9712.7261,
+   "closed": 21,
    "open": 8,
    "wins": 11,
-   "total_pnl": 42.274,
-   "max_drawdown_pct": 3.5,
-   "bars_checked": 980,
+   "total_pnl": -114.191,
+   "max_drawdown_pct": 5.8,
+   "bars_checked": 1248,
    "blocked_by_pct": {
     "rsi_oversold": 75,
-    "turning_green": 60,
-    "down_6pct_from_24h_high": 20,
+    "turning_green": 62,
+    "down_6pct_from_24h_high": 18,
     "not_crash_candle": 0
    },
-   "one_condition_away": 284,
-   "all_conditions_met": 109
+   "one_condition_away": 380,
+   "all_conditions_met": 129
   }
  ],
  "lessons": [
-  "\u0627\u062e\u062a\u0631\u0627\u0642 (breakout): \u0639\u062f\u062f \u0627\u0644\u0635\u0641\u0642\u0627\u062a \u0627\u0644\u0645\u063a\u0644\u0642\u0629: 8. \u062f\u0647 \u0642\u0644\u064a\u0644 \u062c\u062f\u0627\u060c \u0641\u0645\u064a\u0646\u0641\u0639\u0634 \u0646\u0633\u062a\u0646\u062a\u062c \u0645\u0646\u0647 \u062d\u0627\u062c\u0629 \u0648\u0644\u0627 \u0646\u0639\u062f\u0644 \u0627\u0644\u0642\u0648\u0627\u0639\u062f \u0639\u0644\u064a\u0647.",
-  "\u0627\u062e\u062a\u0631\u0627\u0642 (breakout): \u0623\u0643\u062a\u0631 \u0634\u0631\u0637 \u0628\u064a\u0645\u0646\u0639 \u0627\u0644\u062f\u062e\u0648\u0644 \u0647\u0648 price_above_24h_high (99% \u0645\u0646 \u0627\u0644\u0633\u0627\u0639\u0627\u062a). \u0633\u0627\u0639\u0627\u062a \u0643\u0627\u0646 \u0646\u0627\u0642\u0635\u0647\u0627 \u0634\u0631\u0637 \u0648\u0627\u062d\u062f \u0628\u0633: 199\u060c \u0648\u0625\u0634\u0627\u0631\u0627\u062a \u0643\u0627\u0645\u0644\u0629: 7.",
-  "\u0634\u0631\u0627\u0621 \u0627\u0644\u0646\u0632\u0648\u0644 (dip): \u0639\u062f\u062f \u0627\u0644\u0635\u0641\u0642\u0627\u062a \u0627\u0644\u0645\u063a\u0644\u0642\u0629: 17. \u062f\u0647 \u0642\u0644\u064a\u0644 \u062c\u062f\u0627\u060c \u0641\u0645\u064a\u0646\u0641\u0639\u0634 \u0646\u0633\u062a\u0646\u062a\u062c \u0645\u0646\u0647 \u062d\u0627\u062c\u0629 \u0648\u0644\u0627 \u0646\u0639\u062f\u0644 \u0627\u0644\u0642\u0648\u0627\u0639\u062f \u0639\u0644\u064a\u0647.",
-  "\u0634\u0631\u0627\u0621 \u0627\u0644\u0646\u0632\u0648\u0644 (dip): \u0623\u0643\u062a\u0631 \u0634\u0631\u0637 \u0628\u064a\u0645\u0646\u0639 \u0627\u0644\u062f\u062e\u0648\u0644 \u0647\u0648 rsi_oversold (75% \u0645\u0646 \u0627\u0644\u0633\u0627\u0639\u0627\u062a). \u0633\u0627\u0639\u0627\u062a \u0643\u0627\u0646 \u0646\u0627\u0642\u0635\u0647\u0627 \u0634\u0631\u0637 \u0648\u0627\u062d\u062f \u0628\u0633: 284\u060c \u0648\u0625\u0634\u0627\u0631\u0627\u062a \u0643\u0627\u0645\u0644\u0629: 109.",
-  "\u0627\u0644\u0645\u0642\u0627\u0631\u0646\u0629: \u0627\u062e\u062a\u0631\u0627\u0642 (breakout) \u0631\u0635\u064a\u062f 9856.81$ \u0648 \u0634\u0631\u0627\u0621 \u0627\u0644\u0646\u0632\u0648\u0644 (dip) \u0631\u0635\u064a\u062f 9938.70$\u060c \u0648\u0644\u0648 \u0627\u0634\u062a\u0631\u064a\u062a \u0627\u0644\u0639\u0645\u0644\u0627\u062a \u0648\u0627\u062d\u062a\u0641\u0638\u062a \u0628\u064a\u0647\u0627: 9908.79$. \u0627\u0644\u0641\u062a\u0631\u0629 \u0642\u0635\u064a\u0631\u0629\u060c \u0641\u0627\u0644\u0641\u0631\u0642 \u0645\u0645\u0643\u0646 \u064a\u0643\u0648\u0646 \u0635\u062f\u0641\u0629.",
-  "\u062d\u0627\u0644\u0629 \u0627\u0644\u0633\u0648\u0642 \u0641\u064a \u0627\u0644\u0641\u062a\u0631\u0629 \u0627\u0644\u0645\u0633\u062c\u0644\u0629: 35% \u0645\u0646 \u0627\u0644\u0633\u0627\u0639\u0627\u062a \u0643\u0627\u0646\u062a \u0627\u0644\u0639\u0645\u0644\u0629 \u0646\u0627\u0632\u0644\u0629 5% \u0623\u0648 \u0623\u0643\u062a\u0631 \u062e\u0644\u0627\u0644 24 \u0633\u0627\u0639\u0629.",
+  "\u0627\u062e\u062a\u0631\u0627\u0642 (breakout): \u0639\u062f\u062f \u0627\u0644\u0635\u0641\u0642\u0627\u062a \u0627\u0644\u0645\u063a\u0644\u0642\u0629: 9. \u062f\u0647 \u0642\u0644\u064a\u0644 \u062c\u062f\u0627\u060c \u0641\u0645\u064a\u0646\u0641\u0639\u0634 \u0646\u0633\u062a\u0646\u062a\u062c \u0645\u0646\u0647 \u062d\u0627\u062c\u0629 \u0648\u0644\u0627 \u0646\u0639\u062f\u0644 \u0627\u0644\u0642\u0648\u0627\u0639\u062f \u0639\u0644\u064a\u0647.",
+  "\u0627\u062e\u062a\u0631\u0627\u0642 (breakout): \u0623\u0643\u062a\u0631 \u0634\u0631\u0637 \u0628\u064a\u0645\u0646\u0639 \u0627\u0644\u062f\u062e\u0648\u0644 \u0647\u0648 price_above_24h_high (99% \u0645\u0646 \u0627\u0644\u0633\u0627\u0639\u0627\u062a). \u0633\u0627\u0639\u0627\u062a \u0643\u0627\u0646 \u0646\u0627\u0642\u0635\u0647\u0627 \u0634\u0631\u0637 \u0648\u0627\u062d\u062f \u0628\u0633: 269\u060c \u0648\u0625\u0634\u0627\u0631\u0627\u062a \u0643\u0627\u0645\u0644\u0629: 7.",
+  "\u0634\u0631\u0627\u0621 \u0627\u0644\u0646\u0632\u0648\u0644 (dip): \u0623\u0643\u062a\u0631 \u0634\u0631\u0637 \u0628\u064a\u0645\u0646\u0639 \u0627\u0644\u062f\u062e\u0648\u0644 \u0647\u0648 rsi_oversold (75% \u0645\u0646 \u0627\u0644\u0633\u0627\u0639\u0627\u062a). \u0633\u0627\u0639\u0627\u062a \u0643\u0627\u0646 \u0646\u0627\u0642\u0635\u0647\u0627 \u0634\u0631\u0637 \u0648\u0627\u062d\u062f \u0628\u0633: 380\u060c \u0648\u0625\u0634\u0627\u0631\u0627\u062a \u0643\u0627\u0645\u0644\u0629: 129.",
+  "\u0627\u0644\u0645\u0642\u0627\u0631\u0646\u0629: \u0627\u062e\u062a\u0631\u0627\u0642 (breakout) \u0631\u0635\u064a\u062f 9846.73$ \u0648 \u0634\u0631\u0627\u0621 \u0627\u0644\u0646\u0632\u0648\u0644 (dip) \u0631\u0635\u064a\u062f 9707.65$\u060c \u0648\u0644\u0648 \u0627\u0634\u062a\u0631\u064a\u062a \u0627\u0644\u0639\u0645\u0644\u0627\u062a \u0648\u0627\u062d\u062a\u0641\u0638\u062a \u0628\u064a\u0647\u0627: 9712.73$. \u0627\u0644\u0641\u062a\u0631\u0629 \u0642\u0635\u064a\u0631\u0629\u060c \u0641\u0627\u0644\u0641\u0631\u0642 \u0645\u0645\u0643\u0646 \u064a\u0643\u0648\u0646 \u0635\u062f\u0641\u0629.",
+  "\u062d\u0627\u0644\u0629 \u0627\u0644\u0633\u0648\u0642 \u0641\u064a \u0627\u0644\u0641\u062a\u0631\u0629 \u0627\u0644\u0645\u0633\u062c\u0644\u0629: 34% \u0645\u0646 \u0627\u0644\u0633\u0627\u0639\u0627\u062a \u0643\u0627\u0646\u062a \u0627\u0644\u0639\u0645\u0644\u0629 \u0646\u0627\u0632\u0644\u0629 5% \u0623\u0648 \u0623\u0643\u062a\u0631 \u062e\u0644\u0627\u0644 24 \u0633\u0627\u0639\u0629.",
   "\u0627\u0644\u0645\u0633\u062a\u0634\u0627\u0631\u064a\u0646 (\u0642\u0648\u0627\u0639\u062f \u062b\u0627\u0628\u062a\u0629): \u0641\u064a \u062a\u062c\u0631\u0628\u0629 \u0639\u0644\u0649 \u0622\u062e\u0631 238 \u064a\u0648\u0645 \u0645\u0646 \u0628\u064a\u0627\u0646\u0627\u062a \u0642\u062f\u064a\u0645\u0629\u060c \u0646\u0633\u0628\u0629 \u062a\u0648\u0642\u0639\u0647\u0645 \u0627\u0644\u0635\u062d \u0644\u0627\u062a\u062c\u0627\u0647 \u0627\u0644\u064a\u0648\u0645 \u0627\u0644\u062a\u0627\u0644\u064a \u0643\u0627\u0646\u062a macro 52%\u060c technical 52%\u060c crypto_majors 55%\u060c altcoins 51%\u060c \u0648\u0627\u0644\u0633\u0648\u0642 \u0646\u0641\u0633\u0647 \u0643\u0627\u0646 \u0637\u0627\u0644\u0639 48% \u0645\u0646 \u0627\u0644\u0623\u064a\u0627\u0645. \u0627\u0644\u0641\u0631\u0642 \u0635\u063a\u064a\u0631 \u0648\u0645\u0634 \u062f\u0644\u064a\u0644 \u0639\u0644\u0649 \u0645\u0647\u0627\u0631\u0629.",
   "\u0633\u062c\u0644 \u0627\u0644\u0645\u0633\u062a\u0634\u0627\u0631\u064a\u0646: 2 \u064a\u0648\u0645 \u0645\u0633\u062c\u0644. \u0644\u0633\u0647 \u0628\u062f\u0631\u064a \u0639\u0644\u0649 \u0627\u0644\u0645\u0642\u0627\u0631\u0646\u0629. \u0643\u0644 \u0635\u0641\u0642\u0629 \u0628\u062a\u062a\u0633\u062c\u0644 \u0645\u0639 \u0631\u0623\u064a \u0627\u0644\u0645\u0633\u062a\u0634\u0627\u0631\u064a\u0646 \u0648\u0642\u062a \u0627\u0644\u062f\u062e\u0648\u0644\u060c \u0648\u0641\u064a\u0647 \u062d\u0633\u0627\u0628\u064a\u0646 \u0628\u064a\u062f\u062e\u0644\u0648\u0627 \u0628\u0633 \u0644\u0645\u0627 \u0627\u0644\u0645\u0633\u062a\u0634\u0627\u0631\u064a\u0646 \u0645\u0634 \u0628\u064a\u0642\u0648\u0644\u0648\u0627 \u0628\u064a\u0639."
  ],
@@ -56,9 +55,9 @@
    "param": "LOOKBACK",
    "current": 12,
    "proposed": 48,
-   "test_equity": 10125.034,
-   "base_equity": 9860.581,
-   "test_trades": 13,
+   "test_equity": 10082.231,
+   "base_equity": 9808.545,
+   "test_trades": 15,
    "both_halves_better": true,
    "reliable": false,
    "status": "PROPOSED_NEEDS_OWNER_APPROVAL",
@@ -73,9 +72,9 @@
    "param": "VOL_MULT",
    "current": 1.2,
    "proposed": 2.0,
-   "test_equity": 10084.423,
-   "base_equity": 9860.581,
-   "test_trades": 32,
+   "test_equity": 10059.388,
+   "base_equity": 9808.545,
+   "test_trades": 34,
    "both_halves_better": true,
    "reliable": true,
    "status": "PROPOSED_NEEDS_OWNER_APPROVAL",
@@ -87,12 +86,12 @@
   },
   {
    "strategy": "dip",
-   "param": "DROP",
-   "current": 0.04,
-   "proposed": 0.08,
-   "test_equity": 9449.213,
-   "base_equity": 8994.752,
-   "test_trades": 31,
+   "param": "RSI_MAX",
+   "current": 35,
+   "proposed": 25,
+   "test_equity": 9324.18,
+   "base_equity": 8779.999,
+   "test_trades": 25,
    "both_halves_better": true,
    "reliable": true,
    "status": "PROPOSED_NEEDS_OWNER_APPROVAL",
@@ -107,9 +106,9 @@
    "param": "RSI_MAX",
    "current": 35,
    "proposed": 30,
-   "test_equity": 9394.245,
-   "base_equity": 8994.752,
-   "test_trades": 26,
+   "test_equity": 9275.951,
+   "base_equity": 8779.999,
+   "test_trades": 29,
    "both_halves_better": true,
    "reliable": true,
    "status": "PROPOSED_NEEDS_OWNER_APPROVAL",
@@ -123,45 +122,45 @@
  "note": "\u0623\u064a \u062a\u063a\u064a\u064a\u0631 \u0641\u064a \u0627\u0644\u0642\u0648\u0627\u0639\u062f \u0628\u064a\u0627\u062e\u062f \u0645\u0648\u0627\u0641\u0642\u062a\u0643 \u0627\u0644\u0623\u0648\u0644.",
  "advisors": {
   "backtest": {
-   "generated": "2026-12-03 14:32",
+   "generated": "2026-12-04 14:38",
    "days": 238,
-   "samples": 9841,
-   "coins": 44,
-   "base_up_rate": 0.478,
+   "samples": 9981,
+   "coins": 45,
+   "base_up_rate": 0.477,
    "advisors": {
     "macro": {
-     "n": 8123,
-     "hits": 4221,
-     "rate": 0.52
+     "n": 8199,
+     "hits": 4226,
+     "rate": 0.515
     },
     "technical": {
-     "n": 7695,
-     "hits": 3986,
-     "rate": 0.518
+     "n": 7751,
+     "hits": 4038,
+     "rate": 0.521
     },
     "crypto_majors": {
-     "n": 453,
-     "hits": 249,
-     "rate": 0.55
+     "n": 454,
+     "hits": 250,
+     "rate": 0.551
     },
     "altcoins": {
-     "n": 154,
+     "n": 153,
      "hits": 78,
-     "rate": 0.506
+     "rate": 0.51
     }
    },
    "panel": {
     "BUY": {
-     "n": 2227,
-     "hits": 1163,
-     "rate": 0.522,
-     "avg_next_day_pct": 0.49
+     "n": 2281,
+     "hits": 1199,
+     "rate": 0.526,
+     "avg_next_day_pct": 0.47
     },
     "SELL": {
-     "n": 2106,
-     "hits": 1187,
-     "rate": 0.564,
-     "avg_next_day_pct": 0.32
+     "n": 2121,
+     "hits": 1205,
+     "rate": 0.568,
+     "avg_next_day_pct": 0.35
     }
    },
    "note": "BACKTEST on stored daily history with fixed rules. Not live. Different market periods can behave differently."
@@ -252,6 +251,13 @@
     "time": "2026-12-04 10:00",
     "panel_said": "SELL",
     "panel_net": -0.517
+   },
+   {
+    "strategy": "breakout",
+    "coin": "TRX-USDT",
+    "time": "2026-12-04 14:00",
+    "panel_said": "HOLD",
+    "panel_net": -0.315
    },
    {
     "strategy": "dip",
@@ -425,6 +431,34 @@
     "strategy": "dip",
     "coin": "DOT-USDT",
     "time": "2026-12-04 11:00",
+    "panel_said": "HOLD",
+    "panel_net": -0.315
+   },
+   {
+    "strategy": "dip",
+    "coin": "WLFI-USDT",
+    "time": "2026-12-04 13:00",
+    "panel_said": "HOLD",
+    "panel_net": -0.315
+   },
+   {
+    "strategy": "dip",
+    "coin": "PONS-USDT",
+    "time": "2026-12-04 17:00",
+    "panel_said": "SELL",
+    "panel_net": -0.342
+   },
+   {
+    "strategy": "dip",
+    "coin": "AAVE-USDT",
+    "time": "2026-12-04 17:00",
+    "panel_said": "HOLD",
+    "panel_net": -0.315
+   },
+   {
+    "strategy": "dip",
+    "coin": "ZRO-USDT",
+    "time": "2026-12-04 17:00",
     "panel_said": "HOLD",
     "panel_net": -0.315
    }

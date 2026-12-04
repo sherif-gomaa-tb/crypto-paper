@@ -544,5 +544,18 @@
   "pnl": -41.7647,
   "pnl_pct": -4.307,
   "btc24": -9.68
+ },
+ {
+  "book": "dip_g_state",
+  "rule": "dip",
+  "gated": true,
+  "coin": "GRAM-USDT",
+  "entry": "2026-12-04 06:00",
+  "exit": "2026-12-04 17:00",
+  "panel": "HOLD",
+  "why_exit": "stop",
+  "pnl": -41.7066,
+  "pnl_pct": -4.301,
+  "btc24": -9.33
  }
 ]
