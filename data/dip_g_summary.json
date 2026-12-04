@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-04 16:43",
+ "updated": "2026-12-04 17:45",
  "mode": "PAPER ONLY",
  "strategy": "dip",
  "started": "2026-12-03 14:00",
- "equity": 9516.3655,
+ "equity": 9520.9749,
  "start_cash": 10000.0,
- "pnl_pct": -4.84,
+ "pnl_pct": -4.79,
  "halted": false,
  "open_positions": {
   "GRAM-USDT": {
@@ -406,6 +406,11 @@
    "time": "2026-12-04 15:00",
    "equity": 9516.3655,
    "hold": 9776.7405
+  },
+  {
+   "time": "2026-12-04 16:00",
+   "equity": 9520.9749,
+   "hold": 9783.3253
   }
  ],
  "bars_processed": 1

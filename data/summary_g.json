@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-04 16:43",
+ "updated": "2026-12-04 17:45",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 14:00",
- "equity": 9844.7812,
+ "equity": 9843.3298,
  "start_cash": 10000.0,
- "pnl_pct": -1.55,
+ "pnl_pct": -1.57,
  "halted": false,
  "open_positions": {
   "TRX-USDT": {
@@ -236,6 +236,12 @@
    "equity": 9844.7812,
    "hold": 9512.3921,
    "hold_all": 9325.0784
+  },
+  {
+   "time": "2026-12-04 16:00",
+   "equity": 9843.3298,
+   "hold": 9518.787,
+   "hold_all": 9331.4173
   }
  ],
  "coins": 45,
