@@ -1,1 +1,40 @@
-[]
+[
+ {
+  "id": "dip|panel|HOLD",
+  "rule": "dip",
+  "dimension": "panel",
+  "value": "HOLD",
+  "group": {
+   "n": 5,
+   "avg": -1.507,
+   "win": 0.4
+  },
+  "rest": {
+   "n": 12,
+   "avg": 0.999,
+   "win": 0.75
+  },
+  "status": "pending",
+  "first_seen": "2026-12-04 11:46",
+  "proposed_action": "skip entries matching this pattern (needs the user's yes, then add to data/learn/avoid.json)",
+  "evidence_notes": [
+   {
+    "id": "small-samples",
+    "title": "فخ العينات الصغيرة"
+   },
+   {
+    "id": "variance-streaks",
+    "title": "التباين والسلاسل: لماذا يخدع الحظ القصير"
+   },
+   {
+    "id": "backtest-pitfalls",
+    "title": "فخاخ اختبار الاستراتيجيات على الماضي"
+   },
+   {
+    "id": "risk-management",
+    "title": "إدارة المخاطر ووقف الخسارة"
+   }
+  ],
+  "caution": "small samples can be luck; the pattern is only a suggestion until approved"
+ }
+]
