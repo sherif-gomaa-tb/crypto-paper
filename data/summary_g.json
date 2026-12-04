@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04 09:36",
+ "updated": "2026-12-04 10:43",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 14:00",
  "equity": 9863.2416,
@@ -177,8 +177,14 @@
    "equity": 9863.2416,
    "hold": 9634.1896,
    "hold_all": 9444.7548
+  },
+  {
+   "time": "2026-12-04 09:00",
+   "equity": 9863.2416,
+   "hold": 9600.5684,
+   "hold_all": 9411.5812
   }
  ],
  "coins": 44,
- "bars_processed": 0
+ "bars_processed": 1
 }
