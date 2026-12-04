@@ -1,6 +1,6 @@
 {
  "date": "2026-12-03",
- "updated": "2026-12-04 14:10",
+ "updated": "2026-12-04 14:37",
  "panel": {
   "AAVE": {
    "action": "HOLD",
@@ -19,12 +19,6 @@
    "net": -0.517,
    "agree": 1.0,
    "votes": 2
-  },
-  "APE": {
-   "action": "HOLD",
-   "net": -0.315,
-   "agree": 1.0,
-   "votes": 1
   },
   "ARB": {
    "action": "SELL",
@@ -188,6 +182,12 @@
    "agree": 1.0,
    "votes": 2
   },
+  "SHIB": {
+   "action": "SELL",
+   "net": -0.342,
+   "agree": 1.0,
+   "votes": 2
+  },
   "SOL": {
    "action": "SELL",
    "net": -0.471,
@@ -247,6 +247,12 @@
    "net": -0.315,
    "agree": 1.0,
    "votes": 1
+  },
+  "XMU": {
+   "action": "SELL",
+   "net": -0.342,
+   "agree": 1.0,
+   "votes": 2
   },
   "XRP": {
    "action": "HOLD",
