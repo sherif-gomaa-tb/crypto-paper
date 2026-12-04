@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-03 23:29",
+ "updated": "2026-12-04 00:15",
  "mode": "PAPER ONLY",
  "strategy": "dip",
  "started": "2026-12-03 13:00",
- "equity": 10302.0618,
+ "equity": 10253.1309,
  "start_cash": 10000.0,
- "pnl_pct": 3.02,
+ "pnl_pct": 2.53,
  "halted": false,
  "open_positions": {
   "OKB-USDT": {
@@ -386,6 +386,11 @@
    "time": "2026-12-03 22:00",
    "equity": 10302.0618,
    "hold": 10408.1412
+  },
+  {
+   "time": "2026-12-03 23:00",
+   "equity": 10253.1309,
+   "hold": 10276.0971
   }
  ],
  "bars_processed": 1
