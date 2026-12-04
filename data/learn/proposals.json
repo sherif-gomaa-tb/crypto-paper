@@ -5,17 +5,55 @@
   "dimension": "panel",
   "value": "HOLD",
   "group": {
-   "n": 6,
-   "avg": -1.972,
-   "win": 0.333
+   "n": 8,
+   "avg": -2.555,
+   "win": 0.25
   },
   "rest": {
-   "n": 15,
-   "avg": 0.046,
-   "win": 0.6
+   "n": 17,
+   "avg": -0.465,
+   "win": 0.529
   },
   "status": "pending",
   "first_seen": "2026-12-04 11:46",
+  "proposed_action": "skip entries matching this pattern (needs the user's yes, then add to data/learn/avoid.json)",
+  "evidence_notes": [
+   {
+    "id": "small-samples",
+    "title": "فخ العينات الصغيرة"
+   },
+   {
+    "id": "variance-streaks",
+    "title": "التباين والسلاسل: لماذا يخدع الحظ القصير"
+   },
+   {
+    "id": "backtest-pitfalls",
+    "title": "فخاخ اختبار الاستراتيجيات على الماضي"
+   },
+   {
+    "id": "risk-management",
+    "title": "إدارة المخاطر ووقف الخسارة"
+   }
+  ],
+  "caution": "small samples can be luck; the pattern is only a suggestion until approved"
+ },
+ {
+  "id": "breakout|panel|HOLD",
+  "rule": "breakout",
+  "dimension": "panel",
+  "value": "HOLD",
+  "group": {
+   "n": 5,
+   "avg": -3.084,
+   "win": 0.2
+  },
+  "rest": {
+   "n": 5,
+   "avg": -0.076,
+   "win": 0.4
+  },
+  "status": "pending",
+  "first_seen": "2026-12-04 19:54",
   "proposed_action": "skip entries matching this pattern (needs the user's yes, then add to data/learn/avoid.json)",
   "evidence_notes": [
    {
