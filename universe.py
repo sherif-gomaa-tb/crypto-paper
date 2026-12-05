@@ -34,7 +34,7 @@ def main(force=False):
         for c in prev["coins"]:
             if c not in coins and vol.get(c, 0) >= FLOOR_USDT / 2: keep.append(c)
     must = set(E.ORIG_COINS)
-    for nm in ("state.json", "dip_state.json"):
+    for nm in ("state.json", "dip_state.json", "state_g.json", "dip_g_state.json"):
         st = E.load(nm, None) or {}
         must |= set(st.get("pos", {})) | set(st.get("pending", {}))
     coins = coins + [c for c in keep if c not in coins]
