@@ -1,26 +1,26 @@
 {
- "updated": "2026-12-05 05:44",
+ "updated": "2026-12-05 06:44",
  "closed_by_rule": {
   "breakout": 11,
-  "dip": 43
+  "dip": 47
  },
  "min_trades_for_threshold_change": 30,
- "threshold_proposals": "not yet: need 30 closed trades per rule (have breakout 11, dip 43)",
+ "threshold_proposals": "not yet: need 30 closed trades per rule (have breakout 11, dip 47)",
  "pattern_min_repeats": 5,
- "closed_trades_total": 82,
- "mistakes_logged": 57,
+ "closed_trades_total": 91,
+ "mistakes_logged": 58,
  "pending_proposals": 3,
  "avoid_rules_active": 0,
  "by_book": {
   "dip_g_state": {
-   "n": 24,
-   "avg": -3.426,
-   "win": 0.125
+   "n": 29,
+   "avg": -2.612,
+   "win": 0.241
   },
   "dip_state": {
-   "n": 43,
-   "avg": -1.46,
-   "win": 0.395
+   "n": 47,
+   "avg": -1.107,
+   "win": 0.447
   },
   "state": {
    "n": 11,
