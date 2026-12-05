@@ -29,6 +29,8 @@ COOLDOWN_H = 12
 CRASH_BAR = 0.10
 MAX_DD = 0.20
 H = 3600000
+DIP_ENTRIES_ENABLED = False   # owner decision 2026-12-06: no new dip entries; open positions keep their normal exits
+DISABLE_NOTE = "dip entries disabled by owner 2026-12-06"
 
 def rsi(closes, n=14):
     if len(closes) < n + 1: return None
@@ -45,12 +47,14 @@ def equity(st, px): return st["cash"] + sum(p["qty"] * px[c] for c, p in st["pos
 
 def step(st, series, t):
     px = {}
+    if not DIP_ENTRIES_ENABLED and not any(e.get("why") == DISABLE_NOTE for e in st.setdefault("events", [])):
+        st["events"].append(dict(time=E.iso(t), why=DISABLE_NOTE))
     for c, bars in series.items():
         b = next((x for x in bars if x["t"] == t), None)
         if not b: continue
         px[c] = b["c"]
         if c in st["pending"]:
-            if len(st["pos"]) < MAX_POS:
+            if DIP_ENTRIES_ENABLED and len(st["pos"]) < MAX_POS:
                 spend = min(st["cash"], ALLOC * equity(st, st["last"])) / (1 + FEE)
                 spend = min(spend, E.MAX_PART * E.liq(bars, b["t"]))      # realism guard for thin coins
                 fill = b["o"] * (1 + E.slip_for(spend, bars, b["t"]))
@@ -74,7 +78,7 @@ def step(st, series, t):
                                       pnl=gross * (1 - FEE) - p["qty"] * p["entry"] * (1 + FEE)))
                 st["cool"][c] = b["t"]
                 del st["pos"][c]
-        if c not in st["pos"] and c not in st["pending"] and not st["halted"] and len(st["pos"]) + len(st["pending"]) < MAX_POS and E.entries_today(st, t) < DAILY_CAP:
+        if DIP_ENTRIES_ENABLED and c not in st["pos"] and c not in st["pending"] and not st["halted"] and len(st["pos"]) + len(st["pending"]) < MAX_POS and E.entries_today(st, t) < DAILY_CAP:
             hist = [x for x in bars if x["t"] <= t]
             if len(hist) >= 40 and t - st["cool"].get(c, 0) >= COOLDOWN_H * H:
                 last24 = hist[-25:-1]; hi = max(x["h"] for x in last24); prev = hist[-2]
