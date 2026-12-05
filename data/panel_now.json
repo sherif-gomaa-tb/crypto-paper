@@ -1,6 +1,6 @@
 {
- "date": "2026-12-03",
- "updated": "2026-12-04 23:15",
+ "date": "2026-12-04",
+ "updated": "2026-12-05 00:13",
  "panel": {
   "AAVE": {
    "action": "HOLD",
@@ -9,10 +9,10 @@
    "votes": 1
   },
   "ADA": {
-   "action": "SELL",
-   "net": -0.342,
+   "action": "HOLD",
+   "net": -0.315,
    "agree": 1.0,
-   "votes": 2
+   "votes": 1
   },
   "ALGO": {
    "action": "SELL",
@@ -51,10 +51,10 @@
    "votes": 1
   },
   "BONK": {
-   "action": "SELL",
-   "net": -0.342,
+   "action": "HOLD",
+   "net": -0.315,
    "agree": 1.0,
-   "votes": 2
+   "votes": 1
   },
   "BTC": {
    "action": "SELL",
@@ -69,10 +69,10 @@
    "votes": 2
   },
   "DOGE": {
-   "action": "SELL",
-   "net": -0.342,
+   "action": "HOLD",
+   "net": -0.315,
    "agree": 1.0,
-   "votes": 2
+   "votes": 1
   },
   "DOT": {
    "action": "HOLD",
@@ -81,10 +81,10 @@
    "votes": 1
   },
   "ENA": {
-   "action": "SELL",
-   "net": -0.342,
+   "action": "HOLD",
+   "net": -0.315,
    "agree": 1.0,
-   "votes": 2
+   "votes": 1
   },
   "ETH": {
    "action": "SELL",
@@ -111,10 +111,10 @@
    "votes": 2
   },
   "INJ": {
-   "action": "SELL",
-   "net": -0.342,
+   "action": "HOLD",
+   "net": -0.315,
    "agree": 1.0,
-   "votes": 2
+   "votes": 1
   },
   "LINK": {
    "action": "SELL",
@@ -129,10 +129,10 @@
    "votes": 2
   },
   "LTC": {
-   "action": "SELL",
-   "net": -0.342,
+   "action": "HOLD",
+   "net": -0.315,
    "agree": 1.0,
-   "votes": 2
+   "votes": 1
   },
   "MON": {
    "action": "HOLD",
@@ -183,16 +183,16 @@
    "votes": 2
   },
   "SHIB": {
-   "action": "SELL",
-   "net": -0.342,
+   "action": "HOLD",
+   "net": -0.315,
    "agree": 1.0,
-   "votes": 2
+   "votes": 1
   },
   "SOL": {
    "action": "SELL",
-   "net": -0.471,
+   "net": -0.581,
    "agree": 1.0,
-   "votes": 3
+   "votes": 2
   },
   "STRK": {
    "action": "SELL",
@@ -207,10 +207,10 @@
    "votes": 1
   },
   "TAO": {
-   "action": "SELL",
-   "net": -0.342,
+   "action": "HOLD",
+   "net": -0.315,
    "agree": 1.0,
-   "votes": 2
+   "votes": 1
   },
   "TRUMP": {
    "action": "SELL",
@@ -225,16 +225,16 @@
    "votes": 1
   },
   "UNI": {
-   "action": "SELL",
-   "net": -0.342,
+   "action": "HOLD",
+   "net": -0.315,
    "agree": 1.0,
-   "votes": 2
+   "votes": 1
   },
   "WLD": {
-   "action": "SELL",
-   "net": -0.342,
+   "action": "HOLD",
+   "net": -0.315,
    "agree": 1.0,
-   "votes": 2
+   "votes": 1
   },
   "WLFI": {
    "action": "HOLD",
