@@ -1,17 +1,17 @@
 {
- "updated": "2026-12-05 19:42",
+ "updated": "2026-12-05 20:36",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 14:00",
- "equity": 9815.9068,
+ "equity": 9803.2489,
  "start_cash": 10000.0,
- "pnl_pct": -1.84,
+ "pnl_pct": -1.97,
  "halted": false,
  "open_positions": {
   "GRAM-USDT": {
    "qty": 1304.9673168120728,
    "entry": 0.7525802268485241,
    "t": 1796490000000,
-   "peak": 0.778
+   "peak": 0.78
   },
   "PEPE-USDT": {
    "qty": 327944650.00816214,
@@ -466,8 +466,14 @@
    "equity": 9815.9068,
    "hold": 8567.9236,
    "hold_all": 8399.0034
+  },
+  {
+   "time": "2026-12-05 19:00",
+   "equity": 9803.2489,
+   "hold": 8521.5583,
+   "hold_all": 8353.4798
   }
  ],
- "coins": 52,
+ "coins": 97,
  "bars_processed": 1
 }
