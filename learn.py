@@ -111,6 +111,8 @@ def daily_review(trades, per):
                  shared=dict(alloc=E.ALLOC, max_pos=E.MAX_POS, daily_cap=E.DAILY_CAP, halt=E.MAX_DRAWDOWN, fee=E.FEE, slip=E.SLIP))
     if DP:
         rules["dip"] = dict(drop=DP.DROP, rsi_max=DP.RSI_MAX, max_hours=DP.MAX_HOURS, cooldown=DP.COOLDOWN_H)
+    rules["avoid"] = [dict(rule=a.get("rule"), panel=a.get("panel"), coin=a.get("coin"))
+                      for a in sorted(lj("avoid.json", []), key=lambda x: (str(x.get("rule")), str(x.get("panel")), str(x.get("coin"))))]
     fp = hashlib.sha256(json.dumps(rules, sort_keys=True).encode()).hexdigest()[:12]
     old = lj("daily.json", {})
     try:
