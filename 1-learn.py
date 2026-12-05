@@ -1,0 +1,147 @@
+"""Learning layer (LOG AND PROPOSE ONLY). Reads the trade logs of all books, builds the list of closed trades, keeps a mistake log,
+finds losing patterns and writes PROPOSALS. It never changes a rule, threshold, size, cap, stop or the loss halt, and it never
+edits engine.py or dip.py. A pattern only blocks entries after the user approves it (data/learn/avoid.json, empty by default).
+Minimums: 50 closed trades per rule before any threshold proposal; 5 repeats (and 5 other trades) before a pattern proposal."""
+import os, json, datetime as dt
+import engine as E
+
+L = os.path.join(E.D, "learn")
+BOOKS = [("state.json", "breakout", False), ("dip_state.json", "dip", False), ("state_g.json", "breakout", True), ("dip_g_state.json", "dip", True)]
+MIN_RULE_TRADES = 50
+MIN_PATTERN = 5
+LOSS_LOG_PCT = -2.0
+NOTE_PICKS = ["small-samples", "variance-streaks", "backtest-pitfalls", "risk-management"]
+
+def lj(name, default):
+    p = os.path.join(L, name)
+    return json.load(open(p)) if os.path.exists(p) else default
+
+def sj(name, obj):
+    os.makedirs(L, exist_ok=True)
+    json.dump(obj, open(os.path.join(L, name), "w"), indent=1, ensure_ascii=False)
+
+def ms(s):
+    return int(dt.datetime.strptime(s, "%Y-%m-%d %H:%M").replace(tzinfo=dt.timezone.utc).timestamp() * 1000)
+
+def btc24(candles, t):
+    b = candles.get("BTC-USDT", {})
+    a, z = b.get(str(t)), b.get(str(t - 24 * 3600000))
+    return round((a[0] / z[0] - 1) * 100, 2) if a and z and z[0] else None
+
+def closed_trades(candles):
+    out = []
+    for fn, rule, gated in BOOKS:
+        st = E.load(fn, None)
+        if not st: continue
+        opens = {}
+        for x in st["log"]:
+            if x["side"] == "BUY": opens[x["coin"]] = x
+            elif x["coin"] in opens:
+                b = opens.pop(x["coin"]); cost = b["qty"] * b["price"]
+                out.append(dict(book=fn.replace(".json", ""), rule=rule, gated=gated, coin=x["coin"], entry=b["time"], exit=x["time"],
+                                panel=b.get("panel", "NA"), why_exit=x.get("why"), pnl=round(x.get("pnl", 0), 4),
+                                pnl_pct=round(x.get("pnl", 0) / cost * 100, 3) if cost else 0, btc24=btc24(candles, ms(b["time"]))))
+    return out
+
+def stats(rows):
+    n = len(rows)
+    return dict(n=n, avg=round(sum(r["pnl_pct"] for r in rows) / n, 3) if n else None, win=round(sum(r["pnl_pct"] > 0 for r in rows) / n, 3) if n else None)
+
+def main():
+    candles = E.load("candles.json", {})
+    notes = {}
+    try: notes = {n["id"]: n["title"] for n in json.load(open(os.path.join(E.D, "notes.json")))["notes"]}
+    except Exception: pass
+    trades = closed_trades(candles)
+    sj("closed_trades.json", trades)
+    # mistake log: every closed loss of 2% or worse, once
+    seen = set()
+    mp = os.path.join(L, "mistakes.jsonl")
+    if os.path.exists(mp): seen = {(json.loads(l)["book"], json.loads(l)["coin"], json.loads(l)["entry"]) for l in open(mp) if l.strip()}
+    os.makedirs(L, exist_ok=True)
+    new = 0
+    with open(mp, "a") as f:
+        for t in trades:
+            if t["pnl_pct"] <= LOSS_LOG_PCT and (t["book"], t["coin"], t["entry"]) not in seen:
+                f.write(json.dumps(dict(t, logged=E.iso(int(__import__("time").time() * 1000))), ensure_ascii=False) + "\n"); new += 1
+    # patterns: original books only (the gated books are subsets of the same signals)
+    props = {p["id"]: p for p in lj("proposals.json", [])}
+    cands = []
+    for rule in ("breakout", "dip"):
+        rr = [t for t in trades if t["rule"] == rule and not t["gated"]]
+        dims = [("panel", lambda t: t["panel"]), ("coin", lambda t: t["coin"]), ("btc_down_5pct", lambda t: None if t["btc24"] is None else t["btc24"] <= -5)]
+        for dn, fn in dims:
+            for v in sorted({fn(t) for t in rr if fn(t) is not None}, key=str):
+                g = [t for t in rr if fn(t) == v]; rest = [t for t in rr if fn(t) != v]
+                if len(g) >= MIN_PATTERN and len(rest) >= MIN_PATTERN:
+                    sg, sr = stats(g), stats(rest)
+                    if sg["avg"] - sr["avg"] <= -0.5 and sg["win"] < sr["win"]:
+                        pid = "%s|%s|%s" % (rule, dn, v)
+                        cands.append(pid)
+                        old = props.get(pid, {})
+                        props[pid] = dict(id=pid, rule=rule, dimension=dn, value=v, group=sg, rest=sr, status=old.get("status", "pending"),
+                                          first_seen=old.get("first_seen", E.iso(int(__import__("time").time() * 1000))),
+                                          proposed_action="skip entries matching this pattern (needs the user's yes, then add to data/learn/avoid.json)",
+                                          evidence_notes=[dict(id=i, title=notes[i]) for i in NOTE_PICKS if i in notes],
+                                          caution="small samples can be luck; the pattern is only a suggestion until approved")
+    sj("proposals.json", list(props.values()))
+    per = {r: len([t for t in trades if t["rule"] == r and not t["gated"]]) for r in ("breakout", "dip")}
+    sj("status.json", dict(updated=E.iso(int(__import__("time").time() * 1000)), closed_by_rule=per, min_trades_for_threshold_change=MIN_RULE_TRADES,
+                           threshold_proposals="not yet: need %d closed trades per rule (have breakout %d, dip %d)" % (MIN_RULE_TRADES, per["breakout"], per["dip"]) if min(per.values()) < MIN_RULE_TRADES else "enough trades to start proposing (needs review and the user's approval)",
+                           pattern_min_repeats=MIN_PATTERN, closed_trades_total=len(trades), mistakes_logged=sum(1 for _ in open(mp)) if os.path.exists(mp) else 0,
+                           pending_proposals=sum(1 for p in props.values() if p["status"] == "pending"), avoid_rules_active=len(lj("avoid.json", [])),
+                           by_book={b: stats([t for t in trades if t["book"] == b]) for b in sorted({t["book"] for t in trades})}))
+    for name, default in (("avoid.json", []), ("changelog.json", []), ("web_evidence.json", [])):
+        if not os.path.exists(os.path.join(L, name)): sj(name, default)
+    try:
+        daily_review(trades, per)
+    except Exception as ex:
+        print("daily_review skipped:", ex)
+    print("learn: closed", len(trades), "new mistakes", new, "proposals", len(props))
+
+def daily_review(trades, per):
+    """Once per Cairo day (and refreshed each run): re-states the 30-day window and re-reads everything written for the engine.
+    Pure Python, no model call. Writes data/learn/daily.json. It only reads: it never changes a rule or limit."""
+    import hashlib, time as _t
+    try:
+        import dip as DP
+    except Exception:
+        DP = None
+    rules = dict(breakout=dict(lookback=E.LOOKBACK, vol_mult=E.VOL_MULT, stop=E.HARD_STOP, trail=E.TRAIL, max_hours=E.MAX_HOURS),
+                 shared=dict(alloc=E.ALLOC, max_pos=E.MAX_POS, daily_cap=E.DAILY_CAP, halt=E.MAX_DRAWDOWN, fee=E.FEE, slip=E.SLIP))
+    if DP:
+        rules["dip"] = dict(drop=DP.DROP, rsi_max=DP.RSI_MAX, max_hours=DP.MAX_HOURS, cooldown=DP.COOLDOWN_H)
+    rules["avoid"] = [dict(rule=a.get("rule"), panel=a.get("panel"), coin=a.get("coin"))
+                      for a in sorted(lj("avoid.json", []), key=lambda x: (str(x.get("rule")), str(x.get("panel")), str(x.get("coin"))))]
+    fp = hashlib.sha256(json.dumps(rules, sort_keys=True).encode()).hexdigest()[:12]
+    old = lj("daily.json", {})
+    try:
+        t0 = ms(json.load(open(os.path.join(E.D, "summary.json")))["started"])
+    except Exception:
+        t0 = old.get("start_ms")
+    if not t0:
+        return
+    now = int(_t.time() * 1000)
+    cairo = dt.datetime.fromtimestamp(now / 1000, dt.timezone(dt.timedelta(hours=2)))
+    today = cairo.strftime("%Y-%m-%d")
+    day = min(30, int((now - t0) // 86400000) + 1)
+    left = max(0, -(-(t0 + 30 * 86400000 - now) // 86400000))
+    def cnt(p, key=None):
+        try:
+            x = json.load(open(os.path.join(E.D, p)))
+            return len(x[key] if key else x)
+        except Exception:
+            return 0
+    mp = os.path.join(L, "mistakes.jsonl")
+    reviewed = dict(rules=sum(len(v) for v in rules.values()), lessons=cnt("review.json", "lessons"), reference_notes=cnt("notes.json", "notes"),
+                    mistakes=sum(1 for _ in open(mp)) if os.path.exists(mp) else 0, closed_trades=len(trades), proposals=len(lj("proposals.json", [])))
+    base = old.get("rules_fingerprint_at_start", fp)
+    entry = dict(date=today, day=day, days_left=left, closed_by_rule=per, rules_fingerprint=fp, rules_changed_since_start=(fp != base), reviewed=reviewed)
+    hist = [h for h in old.get("history", []) if h.get("date") != today] + [entry]
+    sj("daily.json", dict(updated=E.iso(now), start_ms=t0, end_ms=t0 + 30 * 86400000, day=day, days_left=left,
+                          goal="enough closed trades to judge each rule honestly (50 per rule), no rule or risk change because of the deadline, no profit promise",
+                          rules=rules, rules_fingerprint=fp, rules_fingerprint_at_start=base, rules_changed_since_start=(fp != base),
+                          reviewed=reviewed, history=hist[-40:]))
+
+if __name__ == "__main__":
+    main()
