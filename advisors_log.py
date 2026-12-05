@@ -25,16 +25,21 @@ def opinions(snap):
         out[name] = fn(snap, {})
     return out
 
-def decide(snap, ops, sym):
+def learned():
+    try: return E.load("advisor_weights.json", None) or {}
+    except Exception: return {}
+
+def decide(snap, ops, sym, weighted=False):
     s = sym + "USDT"; net = mass = 0.0; votes = []
+    LW = learned() if weighted else {}; W = LW.get("weights", {}); TH = DEC["min_net_score"] + (LW.get("threshold_offset", 0.0) if weighted else 0.0)
     for adv, items in ops.items():
         for o in items:
             if o.symbol == s and o.active:
-                net += o.stance * o.confidence; mass += abs(o.confidence); votes.append(o)
+                wt = W.get(adv, 1.0); net += wt * o.stance * o.confidence; mass += wt * abs(o.confidence); votes.append(o)
     raw = net / mass if mass else 0.0
     adj, agree, _ = A.reviewer_adjust(raw, votes)
     act = "HOLD"
-    if len(votes) >= DEC["min_votes"] and agree >= DEC["min_agreement"] and abs(adj) >= DEC["min_net_score"]:
+    if len(votes) >= DEC["min_votes"] and agree >= DEC["min_agreement"] and abs(adj) >= TH:
         act = "BUY" if adj > 0 else "SELL"
     stop = None
     if act != "HOLD":
@@ -59,7 +64,7 @@ def day_rows(hist, d):
         for name, items in ops.items():
             for o in items:
                 if o.symbol == s + "USDT": adv[name] = dict(stance=round(o.stance, 3), conf=round(o.confidence, 2))
-        rows.append(dict(date=d, coin=s, engine_coin=s in ENGINE, close=h[-1]["close"], advisors=adv, panel=decide(snap, ops, s)))
+        rows.append(dict(date=d, coin=s, engine_coin=s in ENGINE, close=h[-1]["close"], advisors=adv, panel=decide(snap, ops, s, weighted=True)))
     return rows
 
 def backtest(hist):
@@ -103,19 +108,27 @@ def main():
     if last > st["last_date"]:
         rows = day_rows(hist, last)
         # score yesterday's pending opinions against today's close
-        px = {r["coin"]: r["close"] for r in rows}
+        px = {r["coin"]: r["close"] for r in rows}; outs = []
         for p in st["pending"]:
             if p["coin"] in px and p["close"]:
                 mv = px[p["coin"]] / p["close"] - 1
                 if abs(mv) >= 0.0005:
-                    r = st["live"].setdefault(p["advisor"], [0, 0]); r[0] += 1; r[1] += (mv > 0) == (p["stance"] > 0)
+                    r = st["live"].setdefault(p["advisor"], [0, 0]); hit = (mv > 0) == (p["stance"] > 0); r[0] += 1; r[1] += hit
+                    o = dict(date=last, coin=p["coin"], advisor=p["advisor"], stance=p["stance"], move_pct=round(mv * 100, 3), hit=bool(hit))
+                    if not hit and p.get("votes"): o["wrong_voters"] = [a for a, sv in p["votes"].items() if (sv > 0) != (mv > 0)]
+                    outs.append(o)
         st["pending"] = [dict(coin=r["coin"], close=r["close"], advisor=a, stance=v["stance"]) for r in rows for a, v in r["advisors"].items() if abs(v["stance"]) > 0.05] + \
-                        [dict(coin=r["coin"], close=r["close"], advisor="PANEL_" + r["panel"]["action"], stance=1 if r["panel"]["action"] == "BUY" else -1) for r in rows if r["panel"]["action"] != "HOLD"]
+                        [dict(coin=r["coin"], close=r["close"], advisor="PANEL_" + r["panel"]["action"], stance=1 if r["panel"]["action"] == "BUY" else -1, votes={a: v["stance"] for a, v in r["advisors"].items() if abs(v["stance"]) > 0.05}) for r in rows if r["panel"]["action"] != "HOLD"]
+        with open(os.path.join(E.D, "advisor_outcomes.jsonl"), "a") as f:
+            for o in outs: f.write(json.dumps(o, ensure_ascii=False) + "\n")
         with open(os.path.join(E.D, "advisor_log.jsonl"), "a") as f:
             for r in rows: f.write(json.dumps(r, ensure_ascii=False) + "\n")
         st["last_date"] = last; print("advisor rows:", len(rows), "for", last)
     else: print("advisor log up to date", st["last_date"])
     E.save("advisor_state.json", st)
+    try:
+        import advisor_learn; advisor_learn.learn()
+    except Exception as ex: print("advisor learn skipped:", ex)
 
 if __name__ == "__main__":
     main()
