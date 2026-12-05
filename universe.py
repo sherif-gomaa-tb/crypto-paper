@@ -6,8 +6,8 @@ Recomputed at most once per 24h. Writes data/universe.json."""
 import os, sys, json, time
 import engine as E
 
-TOP_N = 50
-FLOOR_USDT = 3_000_000
+TOP_N = 100
+FLOOR_USDT = 1_100_000
 STABLE = {"USDC", "USDT", "DAI", "TUSD", "FDUSD", "USDE", "PYUSD", "USDD", "USDP", "EURT", "EUR", "GUSD", "USDG", "XUSD", "UST", "USTC", "BUSD", "RLUSD", "XAUT", "PAXG", "USD1", "USDS", "BFUSD"}
 WRAPPED = {"WBTC", "WETH", "STETH", "WSTETH", "WBETH", "BETH", "CBBTC", "CBETH", "RETH", "METH", "SUSDE", "WEETH", "EZETH", "RSETH"}
 
@@ -16,7 +16,7 @@ def bad(base):
 
 def main(force=False):
     p = os.path.join(E.D, "universe.json"); prev = E.load("universe.json", None)
-    if prev and not force and time.time() - prev.get("ts", 0) < 24 * 3600:
+    if prev and not force and time.time() - prev.get("ts", 0) < 24 * 3600 and prev.get("top_n") == TOP_N and prev.get("floor_usdt") == FLOOR_USDT:
         print("universe fresh:", len(prev["coins"]), "coins"); return
     j = E.get("https://www.okx.com/api/v5/market/tickers?instType=SPOT")
     vol = {}
