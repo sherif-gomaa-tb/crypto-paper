@@ -5,14 +5,14 @@
   "dimension": "panel",
   "value": "HOLD",
   "group": {
-   "n": 22,
-   "avg": -1.401,
-   "win": 0.409
+   "n": 26,
+   "avg": -1.846,
+   "win": 0.346
   },
   "rest": {
-   "n": 27,
-   "avg": -0.586,
-   "win": 0.519
+   "n": 29,
+   "avg": -0.842,
+   "win": 0.483
   },
   "status": "pending",
   "first_seen": "2026-12-04 11:46",
@@ -86,9 +86,9 @@
    "win": 0.2
   },
   "rest": {
-   "n": 44,
-   "avg": -0.73,
-   "win": 0.5
+   "n": 50,
+   "avg": -1.158,
+   "win": 0.44
   },
   "status": "pending",
   "first_seen": "2026-12-04 21:12",
