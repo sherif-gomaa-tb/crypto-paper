@@ -18,5 +18,33 @@
   ],
   "rules_fingerprint_before": "2278ef7bca8c",
   "rules_fingerprint_after": "f0e22180b3c6"
+ },
+ {
+  "date": "2026-12-05",
+  "time": "2026-12-05 19:58",
+  "change": "verdict threshold raised: 50 closed trades per rule per book before a rule is called good or bad (was 30)",
+  "kind": "learning layer minimum (approved by the user)",
+  "before": "30 closed trades per rule",
+  "after": "50 closed trades per rule",
+  "what_changed": [
+   "learn.py MIN_RULE_TRADES 30 -> 50",
+   "the daily goal text and the docstring say 50"
+  ],
+  "what_did_not_change": [
+   "no trading rule",
+   "no entry condition",
+   "no hold time",
+   "no position size",
+   "no daily cap",
+   "no loss halt",
+   "no advisor weight",
+   "rules fingerprint stays f0e22180b3c6"
+  ],
+  "approved_by": "user by voice 2026-12-05 19:57 Cairo, relayed by main",
+  "files": [
+   "learn.py"
+  ],
+  "rules_fingerprint_before": "f0e22180b3c6",
+  "rules_fingerprint_after": "f0e22180b3c6"
  }
 ]
