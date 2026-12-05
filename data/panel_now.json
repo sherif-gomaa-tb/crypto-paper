@@ -1,6 +1,6 @@
 {
  "date": "2026-12-04",
- "updated": "2026-12-05 14:32",
+ "updated": "2026-12-05 15:29",
  "panel": {
   "AAVE": {
    "action": "HOLD",
@@ -62,6 +62,12 @@
    "agree": 1.0,
    "votes": 2
   },
+  "COMP": {
+   "action": "HOLD",
+   "net": -0.315,
+   "agree": 1.0,
+   "votes": 1
+  },
   "CT": {
    "action": "SELL",
    "net": -0.342,
@@ -86,6 +92,12 @@
    "agree": 1.0,
    "votes": 1
   },
+  "ETC": {
+   "action": "HOLD",
+   "net": -0.315,
+   "agree": 1.0,
+   "votes": 1
+  },
   "ETH": {
    "action": "SELL",
    "net": -0.729,
@@ -104,11 +116,23 @@
    "agree": 1.0,
    "votes": 1
   },
+  "HBAR": {
+   "action": "HOLD",
+   "net": -0.315,
+   "agree": 1.0,
+   "votes": 1
+  },
   "HYPE": {
    "action": "SELL",
    "net": -0.342,
    "agree": 1.0,
    "votes": 2
+  },
+  "ICP": {
+   "action": "HOLD",
+   "net": -0.315,
+   "agree": 1.0,
+   "votes": 1
   },
   "INJ": {
    "action": "HOLD",
@@ -159,6 +183,12 @@
    "votes": 2
   },
   "ONDO": {
+   "action": "HOLD",
+   "net": -0.315,
+   "agree": 1.0,
+   "votes": 1
+  },
+  "OP": {
    "action": "HOLD",
    "net": -0.315,
    "agree": 1.0,
@@ -230,6 +260,12 @@
    "agree": 1.0,
    "votes": 1
   },
+  "VVV": {
+   "action": "HOLD",
+   "net": 0.085,
+   "agree": 0.5,
+   "votes": 2
+  },
   "WLD": {
    "action": "HOLD",
    "net": -0.315,
@@ -253,6 +289,12 @@
    "net": -0.342,
    "agree": 1.0,
    "votes": 2
+  },
+  "XPL": {
+   "action": "HOLD",
+   "net": -0.315,
+   "agree": 1.0,
+   "votes": 1
   },
   "XRP": {
    "action": "HOLD",
