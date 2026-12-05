@@ -83,6 +83,7 @@ def step(st, series, t):
                 if (not (E.GATED and E.panel_for(c) == "SELL") and not E.avoid("dip", c) and b["c"] <= hi * (1 - DROP) and any(r is not None and r <= RSI_MAX for r in r3)
                         and b["c"] > b["o"] and b["c"] > prev["c"] and b["c"] >= prev["c"] * (1 - 0) and (b["o"] / b["c"] - 1) > -CRASH_BAR):
                     st["pending"][c] = b["t"]
+    E.guard_missing(st, px, t, st["cool"])
     st["last"].update(px)
     eq = equity(st, st["last"]); st["peak_equity"] = max(st["peak_equity"], eq)
     if eq < st["peak_equity"] * (1 - MAX_DD): st["halted"] = True
