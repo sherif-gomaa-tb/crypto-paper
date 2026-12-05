@@ -143,6 +143,19 @@
   "btc24": -7.16
  },
  {
+  "book": "state",
+  "rule": "breakout",
+  "gated": false,
+  "coin": "STRK-USDT",
+  "entry": "2026-12-05 05:00",
+  "exit": "2026-12-05 06:00",
+  "panel": "SELL",
+  "why_exit": "stop",
+  "pnl": -16.2321,
+  "pnl_pct": -1.656,
+  "btc24": -13.75
+ },
+ {
   "book": "dip_state",
   "rule": "dip",
   "gated": false,
@@ -752,6 +765,32 @@
   "pnl": 24.8419,
   "pnl_pct": 2.691,
   "btc24": -15.36
+ },
+ {
+  "book": "dip_state",
+  "rule": "dip",
+  "gated": false,
+  "coin": "WLFI-USDT",
+  "entry": "2026-12-05 05:00",
+  "exit": "2026-12-05 06:00",
+  "panel": "HOLD",
+  "why_exit": "target",
+  "pnl": 25.4578,
+  "pnl_pct": 2.689,
+  "btc24": -13.75
+ },
+ {
+  "book": "dip_state",
+  "rule": "dip",
+  "gated": false,
+  "coin": "ENA-USDT",
+  "entry": "2026-12-05 05:00",
+  "exit": "2026-12-05 06:00",
+  "panel": "HOLD",
+  "why_exit": "target",
+  "pnl": 25.4499,
+  "pnl_pct": 2.688,
+  "btc24": -13.75
  },
  {
   "book": "state_g",
