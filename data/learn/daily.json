@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05 16:32",
+ "updated": "2026-12-05 17:33",
  "start_ms": 1796302800000,
  "end_ms": 1798894800000,
  "day": 3,
@@ -26,17 +26,24 @@
    "rsi_max": 35,
    "max_hours": 24,
    "cooldown": 12
-  }
+  },
+  "avoid": [
+   {
+    "rule": "dip",
+    "panel": "HOLD",
+    "coin": null
+   }
+  ]
  },
- "rules_fingerprint": "2278ef7bca8c",
+ "rules_fingerprint": "f0e22180b3c6",
  "rules_fingerprint_at_start": "2278ef7bca8c",
- "rules_changed_since_start": false,
+ "rules_changed_since_start": true,
  "reviewed": {
-  "rules": 15,
+  "rules": 16,
   "lessons": 7,
   "reference_notes": 24,
   "mistakes": 78,
-  "closed_trades": 115,
+  "closed_trades": 116,
   "proposals": 3
  },
  "history": [
@@ -83,17 +90,17 @@
    "day": 3,
    "days_left": 28,
    "closed_by_rule": {
-    "breakout": 13,
+    "breakout": 14,
     "dip": 58
    },
-   "rules_fingerprint": "2278ef7bca8c",
-   "rules_changed_since_start": false,
+   "rules_fingerprint": "f0e22180b3c6",
+   "rules_changed_since_start": true,
    "reviewed": {
-    "rules": 15,
+    "rules": 16,
     "lessons": 7,
     "reference_notes": 24,
     "mistakes": 78,
-    "closed_trades": 115,
+    "closed_trades": 116,
     "proposals": 3
    }
   }
