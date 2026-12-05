@@ -131,6 +131,23 @@ def entries_today(st, t):
 def equity(st, px):
     return st["cash"] + sum(p["qty"] * px[c] for c, p in st["pos"].items())
 
+def guard_missing(st, px, t, cool=None):
+    """Safety net (a bug fix, not a trading rule): an open position whose coin has had no price for 3 hours is closed at the
+    last known price (normal fee, base slippage) with why="no_price_3h", so a position can never sit unmanaged."""
+    seen = st.setdefault("seen", {})
+    for c in px: seen[c] = t
+    for c in list(st["pos"]):
+        if c not in seen: seen[c] = t          # first time this code sees the position: the 3 hours start now
+    for c, p in list(st["pos"].items()):
+        if c in px or t - seen.get(c, t) < 3 * 3600000: continue
+        lp = st["last"].get(c, p["entry"])
+        sell = lp * (1 - SLIP); gross = p["qty"] * sell
+        st["cash"] += gross * (1 - FEE)
+        st["log"].append(dict(time=iso(t), coin=c, side="SELL", price=sell, qty=p["qty"], fee=gross * FEE, why="no_price_3h",
+                              pnl=gross * (1 - FEE) - p["qty"] * p["entry"] * (1 + FEE)))
+        if cool is not None: cool[c] = t
+        del st["pos"][c]
+
 def step(st, series, t):
     """Process the bar that closed at index time t for every coin. Decisions use bars <= t,
     entries fill at the NEXT bar open (handled when that bar is processed via pending)."""
@@ -176,6 +193,7 @@ def step(st, series, t):
                 hi = max(x["h"] for x in hist); av = sum(x["v"] for x in hist) / LOOKBACK
                 if b["c"] > hi and b["v"] > VOL_MULT * av and not (GATED and panel_for(c) == "SELL") and not avoid("breakout", c):
                     st["pending"][c] = b["t"]
+    guard_missing(st, px, t)
     st["last"].update(px)
     eq = equity(st, st["last"])
     st["peak_equity"] = max(st["peak_equity"], eq)
