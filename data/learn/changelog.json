@@ -1,1 +1,22 @@
-[]
+[
+ {
+  "date": "2026-12-05",
+  "time": "2026-12-05 18:55",
+  "change": "dip: skip an entry when the advisor panel said HOLD for that coin",
+  "kind": "avoid rule (approved by the user, not automatic)",
+  "before": "dip entries were taken whatever the panel said (HOLD included)",
+  "after": "dip entries are skipped when the panel action is HOLD; HOLD is now treated as no approval",
+  "evidence": "28 trades avg -2.02% win 32% vs the other 30 avg -0.96% win 47% (first seen 2026-12-04 11:46)",
+  "approved_by": "user message 64078475 (moafq) replying to proposals message 64075908",
+  "not_applied": [
+   "breakout: skip on HOLD (n=5, too small)",
+   "dip: skip when BTC not down 5% (n=5, too small)"
+  ],
+  "files": [
+   "data/learn/avoid.json",
+   "learn.py (rules fingerprint now includes the avoid rules)"
+  ],
+  "rules_fingerprint_before": "2278ef7bca8c",
+  "rules_fingerprint_after": "f0e22180b3c6"
+ }
+]
