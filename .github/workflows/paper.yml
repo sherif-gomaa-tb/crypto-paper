@@ -28,9 +28,23 @@ jobs:
         continue-on-error: true
       - run: python3 learn.py
         continue-on-error: true
-      - run: |
+      - name: save data (commit, push with retries, one snapshot tag per day)
+        if: ${{ !cancelled() }}
+        run: |
           git config user.name "paper-engine"
           git config user.email "paper-engine@users.noreply.github.com"
           git add data
           git diff --cached --quiet || git commit -m "paper update $(date -u +%F\ %H:%M)"
-          git push
+          ok=0
+          for i in 1 2 3 4 5; do
+            git push && ok=1 && break
+            echo "push failed (try $i), rebasing on the latest main and retrying"
+            sleep $((i * 5))
+            git pull --rebase origin main || git rebase --abort
+          done
+          git status -sb | head -1
+          if [ "$ok" != 1 ]; then echo "PUSH FAILED after 5 tries"; exit 1; fi
+          t="snapshot-$(date -u +%F)"
+          if ! git ls-remote --exit-code --tags origin "refs/tags/$t" >/dev/null 2>&1; then
+            git tag "$t" && git push origin "$t" || echo "snapshot tag not pushed"
+          fi
