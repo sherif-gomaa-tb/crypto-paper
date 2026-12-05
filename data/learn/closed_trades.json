@@ -960,5 +960,18 @@
   "pnl": -40.5695,
   "pnl_pct": -4.295,
   "btc24": -7.16
+ },
+ {
+  "book": "dip_g_state",
+  "rule": "dip",
+  "gated": true,
+  "coin": "AVAX-USDT",
+  "entry": "2026-12-05 00:00",
+  "exit": "2026-12-05 01:00",
+  "panel": "HOLD",
+  "why_exit": "stop",
+  "pnl": -39.4972,
+  "pnl_pct": -4.297,
+  "btc24": -13.92
  }
 ]
