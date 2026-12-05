@@ -66,6 +66,7 @@ def candles(inst, limit=100):
     rows.sort(key=lambda r: int(r[0]))
     return [dict(t=int(r[0]), o=float(r[1]), h=float(r[2]), l=float(r[3]), c=float(r[4]), v=float(r[5])) for r in rows]
 
+LOG_SKIPS = True          # review.py turns this off for its what-if replays (they were writing 78k log lines per run)
 GATED = False              # True only for the gated books (gated.py): skip an entry when the advisor panel says SELL
 _PANEL = None
 def panel_for(c):
@@ -84,8 +85,9 @@ def avoid(rule, c):
         for a in _AVOID:
             if a.get("panel") is None and a.get("coin") is None: continue
             if a.get("rule") in (None, rule) and a.get("panel") in (None, p) and a.get("coin") in (None, c):
-                os.makedirs(os.path.join(D, "learn"), exist_ok=True)
-                open(os.path.join(D, "learn", "skipped.jsonl"), "a").write(json.dumps(dict(logged=iso(int(time.time() * 1000)), rule=rule, coin=c, pattern=a)) + "\n")
+                if LOG_SKIPS:
+                    os.makedirs(os.path.join(D, "learn"), exist_ok=True)
+                    open(os.path.join(D, "learn", "skipped.jsonl"), "a").write(json.dumps(dict(logged=iso(int(time.time() * 1000)), rule=rule, coin=c, pattern=a)) + "\n")
                 return True
     except Exception:
         return False
