@@ -35,8 +35,7 @@
     "title": "إدارة المخاطر ووقف الخسارة"
    }
   ],
-  "caution": "small samples can be luck; the pattern is only a suggestion until approved",
-  "applied": "2026-12-05: approved by the user (Telegram message 64078475) and applied as an avoid rule in data/learn/avoid.json"
+  "caution": "small samples can be luck; the pattern is only a suggestion until approved"
  },
  {
   "id": "breakout|panel|HOLD",
