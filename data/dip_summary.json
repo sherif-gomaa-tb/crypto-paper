@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-05 09:15",
+ "updated": "2026-12-05 10:17",
  "mode": "PAPER ONLY",
  "strategy": "dip",
  "started": "2026-12-03 13:00",
- "equity": 9575.9798,
+ "equity": 9448.7176,
  "start_cash": 10000.0,
- "pnl_pct": -4.24,
+ "pnl_pct": -5.51,
  "halted": false,
  "open_positions": {
   "ETH-USDT": {
@@ -1271,6 +1271,11 @@
    "time": "2026-12-05 08:00",
    "equity": 9575.9798,
    "hold": 8910.4064
+  },
+  {
+   "time": "2026-12-05 09:00",
+   "equity": 9448.7176,
+   "hold": 8803.5387
   }
  ],
  "bars_processed": 1

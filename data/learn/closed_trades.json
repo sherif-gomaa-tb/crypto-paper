@@ -1233,5 +1233,18 @@
   "pnl": 24.4713,
   "pnl_pct": 2.681,
   "btc24": -17.45
+ },
+ {
+  "book": "dip_g_state",
+  "rule": "dip",
+  "gated": true,
+  "coin": "INJ-USDT",
+  "entry": "2026-12-05 06:00",
+  "exit": "2026-12-05 09:00",
+  "panel": "HOLD",
+  "why_exit": "stop",
+  "pnl": -39.7849,
+  "pnl_pct": -4.3,
+  "btc24": -14.01
  }
 ]

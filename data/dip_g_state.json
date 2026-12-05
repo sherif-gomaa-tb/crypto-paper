@@ -1,5 +1,5 @@
 {
- "cash": 938.1559714666015,
+ "cash": 895.8763186091699,
  "pos": {
   "APE-USDT": {
    "qty": 21653.88102301304,
@@ -26,11 +26,6 @@
    "entry": 0.7310618691553362,
    "t": 1796450400000
   },
-  "INJ-USDT": {
-   "qty": 185.15945220736512,
-   "entry": 4.997402222216337,
-   "t": 1796450400000
-  },
   "BONK-USDT": {
    "qty": 526568100.960744,
    "entry": 1.7572093082685107e-06,
@@ -45,58 +40,61 @@
    "qty": 1787.4998756005693,
    "entry": 0.5079390376974218,
    "t": 1796454000000
+  },
+  "ZRO-USDT": {
+   "qty": 1267.1549536219761,
+   "entry": 0.732198172271393,
+   "t": 1796461200000
   }
  },
- "pending": {
-  "ZRO-USDT": 1796457600000
- },
+ "pending": {},
  "last": {
-  "BTC-USDT": 45195.3,
-  "ETH-USDT": 1409.55,
-  "SOL-USDT": 57.62,
-  "ZEC-USDT": 828.21,
-  "XRP-USDT": 0.7531,
-  "HYPE-USDT": 59.476,
-  "NEAR-USDT": 2.837,
-  "DOGE-USDT": 0.04619,
-  "PEPE-USDT": 2.8273e-06,
-  "STRK-USDT": 0.03989,
-  "OKB-USDT": 73.37,
-  "UNI-USDT": 3.836,
-  "SUI-USDT": 0.5701,
-  "LIT-USDT": 2.1318,
-  "TRUMP-USDT": 0.7487,
-  "BNB-USDT": 445.77,
-  "ALGO-USDT": 0.10463,
-  "ADA-USDT": 0.1227,
+  "BTC-USDT": 44351.7,
+  "ETH-USDT": 1391.01,
+  "SOL-USDT": 56.83,
+  "ZEC-USDT": 807.27,
+  "XRP-USDT": 0.7511,
+  "HYPE-USDT": 58.191,
+  "NEAR-USDT": 2.8,
+  "DOGE-USDT": 0.0455,
+  "PEPE-USDT": 2.7873e-06,
+  "STRK-USDT": 0.03984,
+  "OKB-USDT": 71.71,
+  "UNI-USDT": 3.8,
+  "SUI-USDT": 0.5644,
+  "LIT-USDT": 2.1128,
+  "TRUMP-USDT": 0.7374,
+  "BNB-USDT": 439.69,
+  "ALGO-USDT": 0.09993,
+  "ADA-USDT": 0.1218,
   "APE-USDT": 0.04507,
-  "FIL-USDT": 0.41,
-  "TRX-USDT": 0.25865,
-  "GRAM-USDT": 0.7339,
-  "LTC-USDT": 34.36,
-  "XLM-USDT": 0.10731,
-  "TAO-USDT": 148.2,
-  "LINK-USDT": 7.6,
-  "PUMP-USDT": 0.002296,
-  "BCH-USDT": 168.36,
-  "PONS-USDT": 0.08291,
-  "ENA-USDT": 0.08856,
-  "WLD-USDT": 0.1942,
-  "MON-USDT": 0.007959,
-  "ARB-USDT": 0.10028,
-  "WLFI-USDT": 0.00774,
-  "ASTER-USDT": 0.3605,
-  "AVAX-USDT": 5.52,
-  "ONDO-USDT": 0.2268,
-  "AAVE-USDT": 77.47,
-  "INJ-USDT": 4.94,
-  "ZRO-USDT": 0.7313,
-  "CT-USDT": 0.13217,
-  "DOT-USDT": 0.5053,
-  "NIGHT-USDT": 0.046269,
-  "BONK-USDT": 1.766e-06,
-  "SHIB-USDT": 3.019e-06,
-  "XMU-USDT": 729.89
+  "FIL-USDT": 0.4069,
+  "TRX-USDT": 0.25838,
+  "GRAM-USDT": 0.7187,
+  "LTC-USDT": 33.98,
+  "XLM-USDT": 0.10687,
+  "TAO-USDT": 145.91,
+  "LINK-USDT": 7.492,
+  "PUMP-USDT": 0.002264,
+  "BCH-USDT": 165.74,
+  "PONS-USDT": 0.08156,
+  "ENA-USDT": 0.08786,
+  "WLD-USDT": 0.1924,
+  "MON-USDT": 0.007832,
+  "ARB-USDT": 0.10089,
+  "WLFI-USDT": 0.00765,
+  "ASTER-USDT": 0.3626,
+  "AVAX-USDT": 5.453,
+  "ONDO-USDT": 0.2226,
+  "AAVE-USDT": 76.42,
+  "INJ-USDT": 4.871,
+  "ZRO-USDT": 0.7261,
+  "CT-USDT": 0.13179,
+  "DOT-USDT": 0.5037,
+  "NIGHT-USDT": 0.045556,
+  "BONK-USDT": 1.746e-06,
+  "SHIB-USDT": 2.983e-06,
+  "XMU-USDT": 726.5
  },
  "cool": {
   "ASTER-USDT": 1796457600000,
@@ -121,7 +119,8 @@
   "DOGE-USDT": 1796446800000,
   "UNI-USDT": 1796446800000,
   "ADA-USDT": 1796446800000,
-  "WLD-USDT": 1796446800000
+  "WLD-USDT": 1796446800000,
+  "INJ-USDT": 1796461200000
  },
  "log": [
   {
@@ -813,12 +812,32 @@
    "fee": 0.9390950665331347,
    "why": "target",
    "pnl": 24.47132714607835
+  },
+  {
+   "time": "2026-12-05 09:00",
+   "coin": "INJ-USDT",
+   "side": "SELL",
+   "price": 4.792323752163827,
+   "qty": 185.15945220736512,
+   "fee": 0.8873440407509988,
+   "why": "stop",
+   "pnl": -39.78487747312363
+  },
+  {
+   "time": "2026-12-05 09:00",
+   "coin": "ZRO-USDT",
+   "side": "BUY",
+   "price": 0.732198172271393,
+   "qty": 1267.1549536219761,
+   "fee": 0.9278085410266528,
+   "why": "dip",
+   "panel": "HOLD"
   }
  ],
  "halted": false,
  "peak_equity": 10000.0,
  "started": "2026-12-03 14:00",
- "done_t": 1796457600000,
+ "done_t": 1796461200000,
  "bench_start": {
   "BTC-USDT": 52481.9,
   "ETH-USDT": 1548.94,
@@ -1075,6 +1094,11 @@
    "time": "2026-12-05 08:00",
    "equity": 9315.5945,
    "hold": 8910.4064
+  },
+  {
+   "time": "2026-12-05 09:00",
+   "equity": 9197.6239,
+   "hold": 8803.5387
   }
  ],
  "start_cash": 10000.0
