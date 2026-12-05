@@ -1,1 +1,26 @@
-[]
+[
+ {
+  "id": "dip|panel|HOLD",
+  "rule": "dip",
+  "panel": "HOLD",
+  "coin": null,
+  "action": "skip entry",
+  "approved_by": "user (Sherif), Telegram message 64078475 replying to the proposals message 64075908",
+  "approved_at": "2026-12-05 18:53 Cairo",
+  "evidence": {
+   "group": {
+    "n": 28,
+    "avg_pct": -2.02,
+    "win": 0.32
+   },
+   "rest": {
+    "n": 30,
+    "avg_pct": -0.96,
+    "win": 0.47
+   },
+   "first_seen": "2026-12-04 11:46"
+  },
+  "scope": "dip strategy, both dip books (dip_state.json and dip_g_state.json); panel NA is not affected",
+  "logged": "2026-12-05 16:55"
+ }
+]
