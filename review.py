@@ -4,6 +4,7 @@ Honest limits: with few trades there is little to learn, and tuning on small dat
 a change is marked 'reliable' only with >= 20 trades in the test and an improvement in BOTH halves."""
 import datetime as dt, os, sys, json, time, copy
 import engine as E, dip as D
+E.LOG_SKIPS = False   # what-if replays must not write to the live skipped log
 
 MIN_TRADES = 20
 def series_from_store():
