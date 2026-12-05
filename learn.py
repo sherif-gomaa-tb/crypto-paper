@@ -1,13 +1,13 @@
 """Learning layer (LOG AND PROPOSE ONLY). Reads the trade logs of all books, builds the list of closed trades, keeps a mistake log,
 finds losing patterns and writes PROPOSALS. It never changes a rule, threshold, size, cap, stop or the loss halt, and it never
 edits engine.py or dip.py. A pattern only blocks entries after the user approves it (data/learn/avoid.json, empty by default).
-Minimums: 30 closed trades per rule before any threshold proposal; 5 repeats (and 5 other trades) before a pattern proposal."""
+Minimums: 50 closed trades per rule before any threshold proposal; 5 repeats (and 5 other trades) before a pattern proposal."""
 import os, json, datetime as dt
 import engine as E
 
 L = os.path.join(E.D, "learn")
 BOOKS = [("state.json", "breakout", False), ("dip_state.json", "dip", False), ("state_g.json", "breakout", True), ("dip_g_state.json", "dip", True)]
-MIN_RULE_TRADES = 30
+MIN_RULE_TRADES = 50
 MIN_PATTERN = 5
 LOSS_LOG_PCT = -2.0
 NOTE_PICKS = ["small-samples", "variance-streaks", "backtest-pitfalls", "risk-management"]
@@ -139,7 +139,7 @@ def daily_review(trades, per):
     entry = dict(date=today, day=day, days_left=left, closed_by_rule=per, rules_fingerprint=fp, rules_changed_since_start=(fp != base), reviewed=reviewed)
     hist = [h for h in old.get("history", []) if h.get("date") != today] + [entry]
     sj("daily.json", dict(updated=E.iso(now), start_ms=t0, end_ms=t0 + 30 * 86400000, day=day, days_left=left,
-                          goal="enough closed trades to judge each rule honestly (30 per rule), no rule or risk change because of the deadline, no profit promise",
+                          goal="enough closed trades to judge each rule honestly (50 per rule), no rule or risk change because of the deadline, no profit promise",
                           rules=rules, rules_fingerprint=fp, rules_fingerprint_at_start=base, rules_changed_since_start=(fp != base),
                           reviewed=reviewed, history=hist[-40:]))
 
