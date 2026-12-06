@@ -58,13 +58,15 @@ def portfolio_guard():
         print("portfolio_guard skipped:", ex)
         return None
 # ---- sizing tiers and the 11 Dec edge gate -------------------------------------------------------------------
-# Executive manager's ruling, relayed by main 06 Dec 02:48 Cairo. Both live books (breakout, gated breakout), each on
-# its own book equity: 14% per position, max 6 concurrent, 84% deployment cap. A book with fewer than 25 closed trades
-# is not stopped, it is capped at 10% per position and max 3 concurrent (30% deployed). On 11 Dec 23:59 Cairo: n >= 25
-# and expectancy <= 0 stops that book (latched, no new entries, open positions run to their own exits); n >= 25 and
-# expectancy > 0 goes to 14% / max 6.
+# Executive manager's rulings, relayed by main 06 Dec 02:48 and 03:00 Cairo. Both live books (breakout, gated breakout),
+# each on its own book equity: 14% per position, max 6 concurrent, 84% deployment cap. A book with fewer than 25 closed
+# trades is not stopped, it is capped at 10% per position, max 8 names, at or below 80% deployed (per-name risk 0.3% of
+# book at a 3% stop, eight together 2.4%). On 11 Dec 23:59 Cairo: n >= 25 and expectancy <= 0 stops that book (latched,
+# no new entries, open positions run to their own exits); n >= 25 and expectancy > 0 goes to 14% / max 6.
+# The gate uses the RECORDED pnl as-is. That pnl already has the fee and the slippage taken out, so no second 0.2% is
+# subtracted; the manager's words: subtracting it again would stop a break-even book, which is the opposite of a gate.
 SIZE_MAIN = dict(alloc=0.14, max_pos=6, deploy=0.84)
-SIZE_SMALL = dict(alloc=0.10, max_pos=3, deploy=0.30)
+SIZE_SMALL = dict(alloc=0.10, max_pos=8, deploy=0.80)   # reshaped 06 Dec 03:00 Cairo: max 8 names, 80% deployed, still the cautious tier
 GATE_MIN_TRADES = 25
 GATE_COST = 0.002
 GATE_AT_MS = int(dt.datetime(2026, 12, 11, 21, 59, tzinfo=dt.timezone.utc).timestamp() * 1000)   # 23:59 Cairo (UTC+2)
@@ -74,9 +76,10 @@ def closed_trades(st):
     return [x for x in st["log"] if x["side"] == "SELL"]
 
 def edge_stats(st):
-    """Expectancy per closed trade = mean(realized pnl / entry notional). The recorded pnl already has the 0.1% fee each
-    side and the 0.1% slippage each side taken out, so this number is already net of the round trip; expectancy_after_0p2
-    is shown only so the manager can see the literal formula with the 0.2% subtracted a second time."""
+    """Expectancy per closed trade = mean(realized pnl / entry notional).
+    The recorded pnl already has the 0.1% fee each side and the 0.1% slippage each side taken out, so the round trip is
+    inside this number and the gate uses it unchanged. extra_0p2_not_used exists only so nobody re-adds the 0.2% later:
+    it is the number you would get by subtracting it a second time, and it is NOT the gate."""
     vals = []
     for x in closed_trades(st):
         gross = x.get("qty", 0) * x.get("price", 0)          # exit notional actually booked
@@ -86,7 +89,8 @@ def edge_stats(st):
     n = len(closed_trades(st))
     m = (sum(vals) / len(vals)) if vals else None
     return dict(n=n, expectancy=(round(m, 6) if m is not None else None),
-                expectancy_after_0p2=(round(m - GATE_COST, 6) if m is not None else None))
+                formula="mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted",
+                extra_0p2_not_used=(round(m - GATE_COST, 6) if m is not None else None))
 
 def book_rule(st, now_ms=None):
     """Sizing in force for this book right now, from the book's own equity and its own closed trades. Pure: no writes."""
@@ -113,12 +117,12 @@ def apply_edge_gate(st, now_ms=None):
     eq = equity(st, st["last"]) if st["last"] else START_CASH
     if (e["expectancy"] or 0) <= 0:
         st["edge_halt"] = dict(latched=True, evaluated=iso(now_ms), equity=round(eq, 2), n_closed=e["n"],
-                               expectancy=e["expectancy"], expectancy_after_0p2=e["expectancy_after_0p2"],
+                               expectancy=e["expectancy"], formula=e["formula"], extra_0p2_not_used=e["extra_0p2_not_used"],
                                note="Edge gate 11 Dec: expectancy at or below zero in this book. No new entries. Open positions run to their own exits. Resume only on explicit instruction.")
         print("EDGE GATE STOP:", st["edge_halt"])
     else:
         st["edge_halt"] = dict(latched=False, evaluated=iso(now_ms), equity=round(eq, 2), n_closed=e["n"],
-                               expectancy=e["expectancy"], expectancy_after_0p2=e["expectancy_after_0p2"],
+                               expectancy=e["expectancy"], formula=e["formula"], extra_0p2_not_used=e["extra_0p2_not_used"],
                                note="Edge gate 11 Dec passed: 14% per position, max 6 concurrent.")
     return st["edge_halt"]
 
@@ -382,7 +386,7 @@ def run(series=None, state_name="state.json", write=True, summary_name="summary.
              pnl_pct=round((eq / base - 1) * 100, 2), pnl_pct_since_start=round((eq / START_CASH - 1) * 100, 2),
              deployed_pct=round(held / eq * 100, 1) if eq else 0.0,
              sizing=dict(tier=rule["tier"], alloc=rule["alloc"], max_pos=rule["max_pos"], deploy_cap=rule["deploy"],
-                         n_closed=rule["n"], expectancy=rule["expectancy"], expectancy_after_0p2=rule["expectancy_after_0p2"]),
+                         n_closed=rule["n"], expectancy=rule["expectancy"], formula=rule["formula"]),
              edge_halt=st.get("edge_halt"), capital_events=st.get("capital_events", []),
              halted=st["halted"], entry_halt=(load(HALT_FILE, None)), open_positions=st["pos"], trades=st["log"][-100:], curve=st["curve"], coins=len(COINS),
              bars_processed=len(new)))
