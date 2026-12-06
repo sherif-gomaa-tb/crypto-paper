@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06 00:32",
+ "updated": "2026-12-06 01:48",
  "start_ms": 1796302800000,
  "end_ms": 1798894800000,
  "day": 3,
@@ -10,12 +10,17 @@
    "lookback": 12,
    "vol_mult": 1.2,
    "stop": 0.03,
-   "trail": 0.04,
+   "trail": 0.03,
    "max_hours": 48
   },
   "shared": {
-   "alloc": 0.1,
-   "max_pos": 10,
+   "alloc_main": 0.14,
+   "max_pos_main": 6,
+   "deploy_main": 0.84,
+   "alloc_under_25": 0.1,
+   "max_pos_under_25": 8,
+   "deploy_under_25": 0.8,
+   "gate_min_trades": 25,
    "daily_cap": 20,
    "halt": 0.2,
    "fee": 0.001,
@@ -35,15 +40,15 @@
    }
   ]
  },
- "rules_fingerprint": "f0e22180b3c6",
+ "rules_fingerprint": "6275835764d9",
  "rules_fingerprint_at_start": "2278ef7bca8c",
  "rules_changed_since_start": true,
  "reviewed": {
-  "rules": 16,
+  "rules": 21,
   "lessons": 7,
   "reference_notes": 24,
   "mistakes": 80,
-  "closed_trades": 122,
+  "closed_trades": 123,
   "proposals": 3
  },
  "history": [
@@ -109,17 +114,17 @@
    "day": 3,
    "days_left": 28,
    "closed_by_rule": {
-    "breakout": 17,
+    "breakout": 18,
     "dip": 58
    },
-   "rules_fingerprint": "f0e22180b3c6",
+   "rules_fingerprint": "6275835764d9",
    "rules_changed_since_start": true,
    "reviewed": {
-    "rules": 16,
+    "rules": 21,
     "lessons": 7,
     "reference_notes": 24,
     "mistakes": 80,
-    "closed_trades": 122,
+    "closed_trades": 123,
     "proposals": 3
    }
   }

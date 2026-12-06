@@ -1,35 +1,64 @@
 {
- "updated": "2026-12-06 00:32",
+ "updated": "2026-12-06 01:48",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 13:00",
- "equity": 10172.0498,
+ "equity": 19086.067,
  "start_cash": 10000.0,
- "pnl_pct": 1.72,
+ "pace_start_cash": 19133.5941,
+ "pnl_pct": -0.25,
+ "pnl_pct_since_start": 90.86,
+ "deployed_pct": 26.6,
+ "sizing": {
+  "tier": "under_25_capped",
+  "alloc": 0.1,
+  "max_pos": 8,
+  "deploy_cap": 0.8,
+  "n_closed": 18,
+  "expectancy": -0.003465,
+  "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
+ },
+ "edge_halt": null,
+ "capital_events": [
+  {
+   "date": "2026-12-06 01:48",
+   "action": "transfer_in",
+   "amount": 8961.5443,
+   "from_books": [
+    "dip_state.json",
+    "dip_g_state.json"
+   ],
+   "cash_before": 5887.6281,
+   "equity_before": 10172.0498,
+   "pace_start_cash": 19133.5941,
+   "note": "Pacing baseline reset to post-transfer equity. The system baseline stays on the total."
+  }
+ ],
  "halted": false,
+ "entry_halt": null,
  "open_positions": {
   "PEPE-USDT": {
    "qty": 330219328.9050283,
    "entry": 3.001952149950414e-06,
    "t": 1796493600000,
-   "peak": 3.0388e-06
+   "peak": 3.0523e-06
   },
   "XLM-USDT": {
    "qty": 9001.99830901112,
    "entry": 0.11009443492016394,
    "t": 1796493600000,
-   "peak": 0.11903
+   "peak": 0.11962
   },
   "HBAR-USDT": {
    "qty": 21270.662235249114,
    "entry": 0.046559682051951434,
    "t": 1796493600000,
-   "peak": 0.05371
+   "peak": 0.05533
   },
-  "STRK-USDT": {
-   "qty": 17260.424213703758,
-   "entry": 0.05793863750833191,
-   "t": 1796511600000,
-   "peak": 0.06422
+  "WIF-USDT": {
+   "qty": 15663.727640508767,
+   "entry": 0.12188138147683956,
+   "t": 1796515200000,
+   "peak": 0.1236
   }
  },
  "trades": [
@@ -412,6 +441,26 @@
    "fee": 0.9940380450372602,
    "why": "stop",
    "pnl": 7.601786634047471
+  },
+  {
+   "time": "2026-12-06 00:00",
+   "coin": "STRK-USDT",
+   "side": "SELL",
+   "price": 0.06223027596296813,
+   "qty": 17260.424213703758,
+   "fee": 1.0741209620566823,
+   "why": "stop",
+   "pnl": 72.00133387505082
+  },
+  {
+   "time": "2026-12-06 00:00",
+   "coin": "WIF-USDT",
+   "side": "BUY",
+   "price": 0.12188138147683956,
+   "qty": 15663.727640508767,
+   "fee": 1.9091167639021651,
+   "why": "breakout",
+   "panel": "SELL"
   }
  ],
  "curve": [
@@ -762,6 +811,12 @@
    "equity": 10172.0498,
    "hold": 8955.5443,
    "hold_all": 8708.8737
+  },
+  {
+   "time": "2026-12-06 00:00",
+   "equity": 19086.067,
+   "hold": 8956.0197,
+   "hold_all": 8709.4739
   }
  ],
  "coins": 97,

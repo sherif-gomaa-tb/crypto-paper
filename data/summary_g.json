@@ -1,29 +1,58 @@
 {
- "updated": "2026-12-06 00:32",
+ "updated": "2026-12-06 01:48",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 14:00",
- "equity": 10049.2804,
+ "equity": 18892.6881,
  "start_cash": 10000.0,
- "pnl_pct": 0.49,
+ "pace_start_cash": 18902.6651,
+ "pnl_pct": -0.05,
+ "pnl_pct_since_start": 88.93,
+ "deployed_pct": 16.7,
+ "sizing": {
+  "tier": "under_25_capped",
+  "alloc": 0.1,
+  "max_pos": 8,
+  "deploy_cap": 0.8,
+  "n_closed": 5,
+  "expectancy": -0.032537,
+  "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
+ },
+ "edge_halt": null,
+ "capital_events": [
+  {
+   "date": "2026-12-06 01:48",
+   "action": "transfer_in",
+   "amount": 8853.3848,
+   "from_books": [
+    "dip_state.json",
+    "dip_g_state.json"
+   ],
+   "cash_before": 6882.6274,
+   "equity_before": 10049.2804,
+   "pace_start_cash": 18902.6651,
+   "note": "Pacing baseline reset to post-transfer equity. The system baseline stays on the total."
+  }
+ ],
  "halted": false,
+ "entry_halt": null,
  "open_positions": {
   "PEPE-USDT": {
    "qty": 327944650.00816214,
    "entry": 3.0019517831376275e-06,
    "t": 1796493600000,
-   "peak": 3.0388e-06
+   "peak": 3.0523e-06
   },
   "XLM-USDT": {
    "qty": 8939.990559498918,
    "entry": 0.11009440423245821,
    "t": 1796493600000,
-   "peak": 0.11903
+   "peak": 0.11962
   },
   "HBAR-USDT": {
    "qty": 21134.893687871707,
    "entry": 0.046559661803684774,
    "t": 1796493600000,
-   "peak": 0.05371
+   "peak": 0.05533
   }
  },
  "trades": [
@@ -500,6 +529,12 @@
    "equity": 10049.2804,
    "hold": 8708.8737,
    "hold_all": 8538.13
+  },
+  {
+   "time": "2026-12-06 00:00",
+   "equity": 18892.6881,
+   "hold": 8709.4739,
+   "hold_all": 8538.7946
   }
  ],
  "coins": 97,

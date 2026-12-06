@@ -1,6 +1,6 @@
 {
  "date": "2026-12-05",
- "updated": "2026-12-06 00:31",
+ "updated": "2026-12-06 01:48",
  "panel": {
   "AAVE": {
    "action": "HOLD",
@@ -88,7 +88,7 @@
   },
   "BTC": {
    "action": "SELL",
-   "net": -0.718,
+   "net": -0.707,
    "agree": 1.0,
    "votes": 2
   },
@@ -178,7 +178,7 @@
   },
   "ETH": {
    "action": "SELL",
-   "net": -0.718,
+   "net": -0.707,
    "agree": 1.0,
    "votes": 2
   },
@@ -454,7 +454,7 @@
   },
   "SOL": {
    "action": "SELL",
-   "net": -0.656,
+   "net": -0.645,
    "agree": 1.0,
    "votes": 2
   },

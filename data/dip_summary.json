@@ -1,12 +1,26 @@
 {
- "updated": "2026-12-06 00:32",
+ "updated": "2026-12-06 01:48",
  "mode": "PAPER ONLY",
  "strategy": "dip",
  "started": "2026-12-03 13:00",
- "equity": 9158.302,
+ "equity": 0.0,
  "start_cash": 10000.0,
- "pnl_pct": -8.42,
- "halted": false,
+ "pnl_pct": -100.0,
+ "deployed_pct": 0.0,
+ "capital_events": [
+  {
+   "date": "2026-12-06 01:48",
+   "action": "transfer_out",
+   "amount": 9158.302,
+   "to_books": [
+    "state.json",
+    "state_g.json"
+   ],
+   "equity_after": 0.0,
+   "note": "Idle cash moved to the live books. Entries in this book stay stopped and its loss history is intact."
+  }
+ ],
+ "halted": true,
  "open_positions": {},
  "trades": [
   {
@@ -1300,6 +1314,11 @@
    "time": "2026-12-05 23:00",
    "equity": 9158.302,
    "hold": 8955.5443
+  },
+  {
+   "time": "2026-12-06 00:00",
+   "equity": 0.0,
+   "hold": 8956.0197
   }
  ],
  "bars_processed": 1

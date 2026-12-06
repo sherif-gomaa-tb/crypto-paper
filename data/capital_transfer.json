@@ -1,0 +1,25 @@
+{
+ "date": "2026-12-06 01:48",
+ "pot": 17814.9291,
+ "split": {
+  "state.json": 8961.5443,
+  "state_g.json": 8853.3848
+ },
+ "equity_before": {
+  "state.json": 10172.0498,
+  "state_g.json": 10049.2804,
+  "dip_state.json": 9158.302,
+  "dip_g_state.json": 8656.6271
+ },
+ "equity_after": {
+  "state.json": 19133.5941,
+  "state_g.json": 18902.6651,
+  "dip_state.json": 0.0,
+  "dip_g_state.json": 0.0
+ },
+ "total_before": 38036.2593,
+ "total_after": 38036.2592,
+ "baseline": 38036.26,
+ "target": 45643.51,
+ "reverse": "Move the two amounts back to the dip books and delete this file to undo. Each state file keeps its capital_events row."
+}
