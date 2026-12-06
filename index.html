@@ -47,8 +47,9 @@ const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 const J=u=>fetch(u+'?'+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>null);
 const TX=u=>fetch(u+'?'+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.text()}).catch(()=>'');
 function ms(s){if(typeof s==='number')return s;if(!s)return NaN;const t=String(s).replace(' ','T')+(String(s).length<=16?':00':'')+'Z';return new Date(t).getTime()}
-function T(s){const d=new Date(ms(s));if(isNaN(d))return s||'—';const p={};new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Cairo',day:'2-digit',month:'2-digit',hour:'numeric',minute:'2-digit',hour12:true}).formatToParts(d).forEach(x=>p[x.type]=x.value);return p.day+'/'+p.month+' '+p.hour+':'+p.minute+' '+(String(p.dayPeriod).toLowerCase()==='am'?'ص':'م')}
-function C(s){const d=new Date(ms(s)),p={};new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Cairo',day:'2-digit',month:'2-digit',year:'numeric',hour:'numeric',minute:'2-digit',hour12:true}).formatToParts(d).forEach(x=>p[x.type]=x.value);return p.day+'/'+p.month+'/'+p.year+' '+p.hour+':'+p.minute+' '+(String(p.dayPeriod).toLowerCase()==='am'?'ص':'م')}
+function DF(s){const d=new Date(ms(s));if(isNaN(d))return s||'—';return new Intl.DateTimeFormat('ar-EG-u-nu-latn',{timeZone:'Africa/Cairo',day:'numeric',month:'long',hour:'numeric',minute:'2-digit',hour12:true}).format(d).replace('،','')}
+const T=DF,C=DF;
+function DD(s){const d=new Date(ms(s));return new Intl.DateTimeFormat('ar-EG-u-nu-latn',{timeZone:'Africa/Cairo',day:'numeric',month:'long'}).format(d)}
 function cairoDay(s){return new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo'}).format(new Date(ms(s)))}
 function money(v,d=2){const n=Number(v||0);return (n<0?'-$':'$')+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})}
 function sm(v){const n=Number(v||0);return (n>0?'+':'')+money(n)}
@@ -76,11 +77,11 @@ const halted=B.filter(b=>b.s.halted),age=(Date.now()-ms(upd))/60000;
 const warns=[];if(halted.length)warns.push('كتاب واقف تلقائيا: '+halted.map(b=>b.n).join('، '));if(age>150)warns.push('آخر تحديث من '+Math.round(age/60)+' ساعة، الأرقام ممكن تكون قديمة');
 if(warns.length){$('equityWarn').hidden=false;$('equityWarn').textContent=warns.join(' · ')}
 const A=(s1.curve||[]),Bc=Object.fromEntries((s2.curve||[]).map(x=>[x.time,x.equity]));
-curve(A.filter(x=>Bc[x.time]!=null).map(x=>x.equity+Bc[x.time]));
+(function(){const all=A.filter(x=>Bc[x.time]!=null).map(x=>x.equity+Bc[x.time]);let k=0;for(let i=1;i<all.length;i++)if(Math.abs(all[i]/all[i-1]-1)>0.2)k=i;const seg=all.slice(k);if(seg.length>=8){curve(seg);$('equityMeta').textContent+=' · المنحنى من بعد نقل رأس المال بين الكتب'}else curve([])})();
 const run=B.length-halted.length;
 $('connection').textContent=run===B.length?'شغال':'شغال جزئيا';$('dot').style.background=run===B.length?'#4cd18a':'#f4bd62';
 $('modeTag').textContent=run===B.length?'كتابين شغالين':'شغال جزئيا';
-$('books').innerHTML=B.map(b=>{const pp=Number(b.s.pnl_pct_since_start);const dep=b.eq?b.val/b.eq*100:0;return '<div class="row2"><div><b>'+esc(b.n)+'</b><small>صفقات مقفولة '+b.sells.length+' ('+b.wins+' ربحانة) · مفتوحة '+b.pos.length+' · مستثمر '+dep.toFixed(1)+'%<br>بدأ '+T(b.s.started)+(b.s.halted?' · <span class="warnline">واقف تلقائيا (حد الخسارة)</span>':'')+'</small></div><div class="eq" dir="ltr">'+money(b.eq)+'<small class="'+cls(b.eq-b.ref)+'" style="display:block">'+sm(b.eq-b.ref)+' عن المرجع</small></div></div>'}).join('');
+$('books').innerHTML=B.map(b=>{const pp=Number(b.s.pnl_pct_since_start);const dep=b.eq?b.val/b.eq*100:0;return '<div class="row2"><div><b>'+esc(b.n)+'</b><small>صفقات مقفولة '+b.sells.length+' منها '+b.wins+' ربحانة · مفتوحة '+b.pos.length+' · مستثمر '+dep.toFixed(1)+'%<br>بدأ '+T(b.s.started)+(b.s.halted?' · <span class="warnline">واقف تلقائيا (حد الخسارة)</span>':'')+'</small></div><div class="eq" dir="ltr">'+money(b.eq)+'<small class="'+cls(b.eq-b.ref)+'" style="display:block">'+sm(b.eq-b.ref)+' عن المرجع</small></div></div>'}).join('');
 // prices
 const held=[...new Set(B.flatMap(b=>b.pos.map(x=>x.c)))];const base=['BTC-USDT','ETH-USDT','SOL-USDT'];const list=(held.length?held:base).slice(0,10);const total=Object.keys(last).length||((uni&&uni.coins)||[]).length;
 $('prices').innerHTML=list.map(c=>'<div class="row"><span>'+esc(c.replace('-USDT',''))+'</span><span dir="ltr">'+fmtPrice(last[c])+'</span></div>').join('')||'بانتظار أول تحديث.';
@@ -89,19 +90,20 @@ $('pricesMeta').textContent=(held.length?'العملات اللي فيها صف�
 const cb=(ct||[]).filter(x=>x.rule==='breakout'&&!x.gated),cbw=cb.filter(x=>x.pnl>0).length,cbg=(ct||[]).filter(x=>x.rule==='breakout'&&x.gated);
 const pend=(pr||[]).filter(p=>p.rule!=='dip'&&p.status==='pending'),avoid=(av||[]).filter(a=>a.rule!=='dip');
 let h='';
-if(aw){h+=Object.keys(aw.weights).map(k=>{const r=(aw.resolved&&aw.resolved[k])||{n:0,hits:0};return '<div class="specialist"><b>'+esc(NM[k]||k)+' — وزن <span dir="ltr">'+aw.weights[k]+'</span></b><span>'+r.n+' رأي اتحسم ('+r.hits+' صح) · '+(r.past_gate?'عدّى الحد':'تحت الحد '+aw.gate)+'</span></div>'}).join('');h+='<div style="margin-top:10px">الوزن مبيتحركش قبل <b>'+aw.gate+'</b> رأي اتحسم لكل مستشار. القاعدة موثقة (بصمة <span dir="ltr">'+esc(aw.fingerprint)+'</span>) · حالة: '+esc(aw.status)+'</div>'}
-h+='<div style="margin-top:10px">صفقات مقفولة: اختراق <b>'+cb.length+'</b> ('+cbw+' ربحانة)، اختراق بموافقة المستشارين <b>'+cbg.length+'</b> · الحد الأدنى قبل أي اقتراح تعديل: <b>'+(lst?lst.min_trades_for_threshold_change:50)+'</b> لكل قاعدة</div>';
+if(aw){h+=Object.keys(aw.weights).map(k=>{const r=(aw.resolved&&aw.resolved[k])||{n:0,hits:0};return '<div class="specialist"><b>'+esc(NM[k]||k)+'</b><span>وزنه <span dir="ltr">'+aw.weights[k]+'</span> · '+r.n+' من '+aw.gate+' رأي لازم يتحسموا، '+r.hits+' منهم صح'+(r.n>=aw.gate?' · العدد اكتمل':'')+'</span></div>'}).join('');h+='<div style="margin-top:10px">وزن أي مستشار مبيتحركش قبل ما يتحسم له <b>'+aw.gate+'</b> رأي. القاعدة موثقة ومتغيرتش.'+(aw.status==='no new scored day'?' مستنيين يوم جديد يتحسم.':'')+'</div>'}
+h+='<div style="margin-top:10px">صفقات مقفولة: اختراق <b>'+cb.length+'</b> منها '+cbw+' ربحانة، واختراق بموافقة المستشارين <b>'+cbg.length+'</b> منها '+cbg.filter(x=>x.pnl>0).length+' ربحانة. لازم <b>'+(lst?lst.min_trades_for_threshold_change:50)+'</b> صفقة لكل قاعدة قبل أي اقتراح تعديل.</div>';
 h+='<div>اقتراحات مستنية موافقتك: <b>'+pend.length+'</b> · قواعد تجنب مفعّلة: <b>'+avoid.length+'</b></div>';
-h+=pend.map(p=>'<div class="specialist"><b>'+esc(p.dimension)+' = '+esc(p.value)+'</b><span>'+p.group.n+' صفقة، متوسط '+p.group.avg+'% مقابل '+p.rest.avg+'%</span></div>').join('');
+const PV={SELL:'المستشارين قالوا بيع',HOLD:'المستشارين قالوا استنى',BUY:'المستشارين قالوا اشتري'};const plab=p=>{const v=String(p.value);if(p.dimension==='panel')return PV[v]?'صفقات دخلناها و'+PV[v]:null;if(p.dimension==='btc_down_5pct')return v==='true'?'صفقات دخلناها والبيتكوين نازل أكتر من 5%':v==='false'?'صفقات دخلناها والبيتكوين مش نازل 5%':null;return null};
+h+=pend.map(p=>{const l=plab(p);return l?'<div class="specialist"><b>اقتراح: تجنّب '+esc(l)+'</b><span>'+p.group.n+' صفقة، متوسطها '+p.group.avg+'% مقابل '+p.rest.avg+'% لباقي الصفقات</span></div>':''}).join('');
 $('learning').innerHTML=h||'بيانات التعلم مش متاحة دلوقتي.';
 // stat cards
 setText('engine',run===B.length?'شغال':'شغال جزئيا');
-const tick=()=>setText('engineClock',new Intl.DateTimeFormat('ar-EG',{timeZone:'Africa/Cairo',hour:'numeric',minute:'2-digit',second:'2-digit',hour12:true}).format(new Date())+' بتوقيت القاهرة · آخر تحديث '+C(upd));tick();clearInterval(window._tk);window._tk=setInterval(tick,1000);
+const tick=()=>setText('engineClock',new Intl.DateTimeFormat('ar-EG-u-nu-latn',{timeZone:'Africa/Cairo',hour:'numeric',minute:'2-digit',second:'2-digit',hour12:true}).format(new Date())+' بتوقيت القاهرة · آخر تحديث '+C(upd));tick();clearInterval(window._tk);window._tk=setInterval(tick,1000);
 const npos=B.reduce((q,b)=>q+b.pos.length,0);setText('openCount',npos);setText('openSub','قيمتها '+money(val)+' من '+money(eq));
 // today
 const day=cairoDay(Date.now());const ts=B.flatMap(b=>b.sells).filter(x=>cairoDay(x.time)===day);const net=ts.reduce((q,x)=>q+(x.pnl||0),0);
 setText('dayTrades',ts.length);$('dayNet').innerHTML='<span dir="ltr" class="'+cls(net)+'">'+sm(net,2)+'</span>';setText('dayWins',ts.filter(x=>x.pnl>0).length);setText('dayLosses',ts.filter(x=>x.pnl<=0).length);
-setText('dayMeta','تاريخ '+day+' بتوقيت القاهرة · الأرقام للكتابين مع بعض بعد الرسوم والانزلاق.');
+setText('dayMeta','النهارده '+DD(Date.now())+' بتوقيت القاهرة · الأرقام للكتابين مع بعض بعد الرسوم والانزلاق.');
 // council
 const adv=rev&&rev.advisors;let ch='';
 if(adv&&adv.backtest)ch+='<div class="specialist"><b>تجربة على بيانات قديمة ('+adv.backtest.days+' يوم)</b><span>السوق طلع '+Math.round(adv.backtest.base_up_rate*100)+'% من الأيام</span></div>'+Object.entries(adv.backtest.advisors).map(([k,v])=>'<div class="specialist"><b>'+esc(NM[k]||k)+'</b><span>'+v.n+' رأي · '+Math.round(v.rate*100)+'% صح</span></div>').join('');
@@ -118,7 +120,7 @@ $('journal').innerHTML=jr.map(x=>'<div class="specialist"><b>'+(x.side==='BUY'?'
 if(dy&&dy.start_ms){const t0=dy.start_ms,t1=dy.end_ms;setText('winTag','يوم '+dy.day+' من 30');
 const w=cb.length,wn=cb.filter(x=>x.pnl>0).length,avg=w?cb.reduce((q,x)=>q+x.pnl_pct,0)/w:0,lo=wil(wn,w);const days={};cb.forEach(x=>{const k=cairoDay(x.exit);days[k]=(days[k]||0)+x.pnl});const dk=Object.keys(days),pd=dk.filter(k=>days[k]>0).length;
 const ok=x=>x?'✅':'⬜';
-$('window').innerHTML='<div class="hint">بدأ المحرك: '+C(t0)+' · ينتهي: '+C(t1)+' · فاضل '+dy.days_left+' يوم (بتوقيت القاهرة)</div><div style="margin:8px 0">الهدف: نجمع صفقات كفاية نحكم بيها بأمانة على كل قاعدة، من غير ما نغيّر القواعد أو حدود المخاطرة بسبب الموعد. مفيش وعد بربح.</div><div class="hint">مقياس الإتقان (لازم كله يتحقق):</div><div style="margin:6px 0"><b>اختراق (من غير مستشارين)</b><br><small>'+ok(w>=30)+' صفقات مقفولة: '+w+' من 30<br>'+ok(w>=30&&avg>0)+' متوسط الصفقة بعد الرسوم: '+avg.toFixed(2)+'% (لازم موجب)<br>'+ok(w>=30&&lo>0.5)+' نسبة الربح: '+(w?Math.round(wn/w*100):0)+'%، أقل حد بثقة 95%: '+Math.round(lo*100)+'% (لازم فوق 50%)<br>'+ok(dk.length>=10&&pd/Math.max(1,dk.length)>=0.5)+' ثبات: '+pd+' يوم رابح من '+dk.length+' يوم فيه صفقات (لازم 10 أيام ونص الأيام رابحة)</small></div><div class="hint">لو عدد الصفقات قليل في آخر المدة، النتيجة تبقى "لسه بدري نحكم" مش "نجح" ولا "فشل".</div>'}else $('window').textContent='لسه مفيش بيانات.';
+$('window').innerHTML='<div class="hint">بدأ المحرك: '+C(t0)+' · ينتهي: '+C(t1)+' · فاضل '+dy.days_left+' يوم (بتوقيت القاهرة)</div><div style="margin:8px 0">الهدف: نجمع صفقات كفاية نحكم بيها بأمانة على كل قاعدة، من غير ما نغيّر القواعد أو حدود المخاطرة بسبب الموعد. مفيش وعد بربح.</div><div class="hint">مقياس الإتقان (لازم كله يتحقق):</div><div style="margin:6px 0"><b>اختراق (من غير مستشارين)</b><br><small>'+ok(w>=30)+' صفقات مقفولة: '+w+' من 30<br>'+ok(w>=30&&avg>0)+' متوسط الصفقة بعد الرسوم: '+avg.toFixed(2)+'% (لازم موجب)<br>'+ok(w>=30&&lo>0.5)+' نسبة الربح: '+(w?Math.round(wn/w*100):0)+'%، أقل قيمة مضمونة بثقة 95%: '+Math.round(lo*100)+'% (لازم فوق 50%)<br>'+ok(dk.length>=10&&pd/Math.max(1,dk.length)>=0.5)+' ثبات: '+pd+' يوم رابح من '+dk.length+' يوم فيه صفقات (لازم 10 أيام ونص الأيام رابحة)</small></div><div class="hint">لو عدد الصفقات قليل في آخر المدة، النتيجة تبقى "لسه بدري نحكم" مش "نجح" ولا "فشل".</div>'}else $('window').textContent='لسه مفيش بيانات.';
 // memory
 const ml=mt.split('\n').filter(x=>x.trim()).map(x=>{try{return JSON.parse(x)}catch(e){return null}}).filter(x=>x&&x.rule!=='dip');const lg=ml.map(x=>x.logged).filter(Boolean).sort();
 let m='<div>• '+(cb.length+cbg.length)+' صفقة اختراق مقفولة بتفاصيلها (وقت الدخول والخروج، سبب الخروج، رأي المستشارين، حركة البيتكوين وقت الدخول)<br>• '+ml.length+' ملاحظة خطأ (صفقات خاسرة)'+(lg.length?'، أول تسجيل '+C(lg[0])+' وآخر تسجيل '+C(lg[lg.length-1]):'')+'<br>• آخر كتابة في الذاكرة: '+(lst?C(lst.updated):'—')+'<br>• تعديلات اتعملت فعلا: '+((cl||[]).filter(x=>x.rule!=='dip').length)+'</div>';
