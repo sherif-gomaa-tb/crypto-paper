@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-06 17:31",
+ "updated": "2026-12-06 18:06",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 14:00",
- "equity": 19643.6459,
+ "equity": 19521.0526,
  "start_cash": 10000.0,
  "pace_start_cash": 18902.6651,
- "pnl_pct": 3.92,
- "pnl_pct_since_start": 4.19,
- "deployed_pct": 79.2,
+ "pnl_pct": 3.27,
+ "pnl_pct_since_start": 3.54,
+ "deployed_pct": 69.5,
  "sizing": {
   "tier": "under_25_capped",
   "alloc": 0.1,
   "max_pos": 8,
   "deploy_cap": 0.8,
-  "n_closed": 13,
-  "expectancy": 0.014039,
+  "n_closed": 14,
+  "expectancy": 0.012583,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": null,
@@ -66,12 +66,6 @@
    "t": 1796551200000,
    "peak": 159.63
   },
-  "INJ-USDT": {
-   "qty": 342.5833025683717,
-   "entry": 5.446800555439338,
-   "t": 1796562000000,
-   "peak": 5.598
-  },
   "STX-USDT": {
    "qty": 9302.03403280937,
    "entry": 0.20810940418319776,
@@ -82,7 +76,7 @@
    "qty": 3338.4442495035896,
    "entry": 0.5803029299149544,
    "t": 1796569200000,
-   "peak": 0.584
+   "peak": 0.5859
   }
  },
  "trades": [
@@ -425,6 +419,16 @@
    "fee": 1.9373089793446638,
    "why": "breakout",
    "panel": "HOLD"
+  },
+  {
+   "time": "2026-12-06 17:00",
+   "coin": "INJ-USDT",
+   "side": "SELL",
+   "price": 5.423144614249019,
+   "qty": 342.5833025683717,
+   "fee": 1.8578787922553075,
+   "why": "stop",
+   "pnl": -11.827992173311259
   }
  ],
  "curve": [
@@ -871,8 +875,14 @@
    "equity": 19643.6459,
    "hold": 9238.3291,
    "hold_all": 9057.8687
+  },
+  {
+   "time": "2026-12-06 17:00",
+   "equity": 19521.0526,
+   "hold": 9179.1263,
+   "hold_all": 9000.0221
   }
  ],
  "coins": 97,
- "bars_processed": 0
+ "bars_processed": 1
 }

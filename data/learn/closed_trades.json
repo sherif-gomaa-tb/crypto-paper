@@ -429,6 +429,19 @@
   "btc24": -2.72
  },
  {
+  "book": "state",
+  "rule": "breakout",
+  "gated": false,
+  "coin": "INJ-USDT",
+  "entry": "2026-12-06 13:00",
+  "exit": "2026-12-06 17:00",
+  "panel": "HOLD",
+  "why_exit": "stop",
+  "pnl": -12.267,
+  "pnl_pct": -0.636,
+  "btc24": 12.47
+ },
+ {
   "book": "dip_state",
   "rule": "dip",
   "gated": false,
@@ -1350,6 +1363,19 @@
   "pnl": 291.2876,
   "pnl_pct": 15.544,
   "btc24": -0.76
+ },
+ {
+  "book": "state_g",
+  "rule": "breakout",
+  "gated": true,
+  "coin": "INJ-USDT",
+  "entry": "2026-12-06 13:00",
+  "exit": "2026-12-06 17:00",
+  "panel": "HOLD",
+  "why_exit": "stop",
+  "pnl": -11.828,
+  "pnl_pct": -0.634,
+  "btc24": 12.47
  },
  {
   "book": "dip_g_state",
