@@ -35,8 +35,9 @@ GRID = {
 def stats(name, st, sname):
     sells = [x for x in st["log"] if x["side"] == "SELL"]
     eq = st["cash"] + sum(p["qty"] * st["last"].get(c, p["entry"]) for c, p in st["pos"].items())
-    curve = st.get("curve", []); hold = curve[-1]["hold"] if curve else E.START_CASH
-    peak = E.START_CASH; dd = 0.0
+    cap = (st.get("pace_start_cash") or E.START_CASH) / E.START_CASH   # capital added by a transfer scales the benchmark
+    curve = st.get("curve", []); hold = (curve[-1]["hold"] * cap) if curve else E.START_CASH * cap
+    peak = curve[0]["equity"] if curve else E.START_CASH * cap; dd = 0.0   # an upward capital jump is not a drawdown
     for r in curve: peak = max(peak, r["equity"]); dd = max(dd, 1 - r["equity"] / peak)
     return dict(name=name, equity=round(eq, 3), hold=hold, closed=len(sells), open=len(st["pos"]), wins=sum(1 for x in sells if x["pnl"] > 0),
                 total_pnl=round(sum(x["pnl"] for x in sells), 3), max_drawdown_pct=round(dd * 100, 1))
@@ -91,7 +92,11 @@ def main(force=False):
             L.append("%s: أكتر شرط بيمنع الدخول هو %s (%d%% من الساعات). ساعات كان ناقصها شرط واحد بس: %d، وإشارات كاملة: %d." % (s["name"], top[0], top[1], s["one_condition_away"], s["all_conditions_met"]) + cite("volume" if "breakout" in s["name"] else "rsi", "volatility-atr"))
     if len(out["strategies"]) == 2:
         a, b = out["strategies"]
-        L.append("المقارنة: %s رصيد %.2f$ و %s رصيد %.2f$، ولو اشتريت العملات واحتفظت بيها: %.2f$. الفترة قصيرة، فالفرق ممكن يكون صدفة." % (a["name"], a["equity"], b["name"], b["equity"], a["hold"]) + cite("expected-value", "position-sizing", "risk-management"))
+        tr = E.load("capital_transfer.json", None)
+        if b["equity"] > 0:
+            L.append("المقارنة: %s رصيد %.2f$ و %s رصيد %.2f$، ولو اشتريت العملات واحتفظت بيها: %.2f$. الفترة قصيرة، فالفرق ممكن يكون صدفة." % (a["name"], a["equity"], b["name"], b["equity"], a["hold"]) + cite("expected-value", "position-sizing", "risk-management"))
+        else:
+            L.append("المقارنة: %s رصيد %.2f$، ولو اشتريت العملات واحتفظت بيها: %.2f$. %s رصيده صفر لأن رأس ماله الخامل اتحول للحسابين الشغالين%s، فمش داخل المقارنة." % (a["name"], a["equity"], a["hold"], b["name"], (" بتاريخ " + tr["date"] + " UTC") if tr else "") + cite("expected-value", "position-sizing", "risk-management"))
     if rows:
         ch = [r["chg24"] for r in rows]; down = sum(1 for c in ch if c <= -5) / len(ch) * 100
         L.append("حالة السوق في الفترة المسجلة: %d%% من الساعات كانت العملة نازلة 5%% أو أكتر خلال 24 ساعة." % down)
