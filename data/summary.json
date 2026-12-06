@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-06 08:01",
+ "updated": "2026-12-06 09:14",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 13:00",
- "equity": 18748.5185,
+ "equity": 18684.5327,
  "start_cash": 10000.0,
  "pace_start_cash": 19133.5941,
- "pnl_pct": -2.01,
- "pnl_pct_since_start": 87.49,
- "deployed_pct": 25.8,
+ "pnl_pct": -2.35,
+ "pnl_pct_since_start": 86.85,
+ "deployed_pct": 30.4,
  "sizing": {
   "tier": "under_25_capped",
   "alloc": 0.1,
   "max_pos": 8,
   "deploy_cap": 0.8,
-  "n_closed": 27,
-  "expectancy": -0.004081,
+  "n_closed": 29,
+  "expectancy": -0.003746,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": null,
@@ -36,12 +36,6 @@
  "halted": false,
  "entry_halt": null,
  "open_positions": {
-  "PEPE-USDT": {
-   "qty": 330219328.9050283,
-   "entry": 3.001952149950414e-06,
-   "t": 1796493600000,
-   "peak": 3.2159e-06
-  },
   "SOL-USDT": {
    "qty": 32.01955582530126,
    "entry": 59.15952923169511,
@@ -52,7 +46,13 @@
    "qty": 1709.2778182046748,
    "entry": 1.09666428028633,
    "t": 1796536800000,
-   "peak": 1.1082
+   "peak": 1.117
+  },
+  "INJ-USDT": {
+   "qty": 376.3234490781443,
+   "entry": 4.975108810538464,
+   "t": 1796544000000,
+   "peak": 5.138
   }
  },
  "trades": [
@@ -625,6 +625,46 @@
    "fee": 1.8164143452722257,
    "why": "stop",
    "pnl": -62.4740902137944
+  },
+  {
+   "time": "2026-12-06 08:00",
+   "coin": "PEPE-USDT",
+   "side": "SELL",
+   "price": 3.1162251627426856e-06,
+   "qty": 330219328.9050283,
+   "fee": 1.029037781957852,
+   "why": "stop",
+   "pnl": 35.714817189900145
+  },
+  {
+   "time": "2026-12-06 08:00",
+   "coin": "INJ-USDT",
+   "side": "BUY",
+   "price": 4.975108810538464,
+   "qty": 376.3234490781443,
+   "fee": 1.8722501071208988,
+   "why": "breakout",
+   "panel": "HOLD"
+  },
+  {
+   "time": "2026-12-06 08:00",
+   "coin": "ACT-USDT",
+   "side": "BUY",
+   "price": 0.010644995750601245,
+   "qty": 175827.50381425556,
+   "fee": 1.8716830309415746,
+   "why": "breakout",
+   "panel": "SELL"
+  },
+  {
+   "time": "2026-12-06 08:00",
+   "coin": "ACT-USDT",
+   "side": "SELL",
+   "price": 0.010298925448388922,
+   "qty": 175827.50381425556,
+   "fee": 1.8108343535593368,
+   "why": "stop",
+   "pnl": -64.53119476673851
   }
  ],
  "curve": [
@@ -1023,6 +1063,12 @@
    "equity": 18748.5185,
    "hold": 9067.8319,
    "hold_all": 8818.5145
+  },
+  {
+   "time": "2026-12-06 08:00",
+   "equity": 18684.5327,
+   "hold": 9053.8721,
+   "hold_all": 8805.3239
   }
  ],
  "coins": 97,

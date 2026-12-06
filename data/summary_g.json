@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-06 08:01",
+ "updated": "2026-12-06 09:14",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 14:00",
- "equity": 18794.7714,
+ "equity": 18806.3383,
  "start_cash": 10000.0,
  "pace_start_cash": 18902.6651,
- "pnl_pct": -0.57,
- "pnl_pct_since_start": 87.95,
- "deployed_pct": 15.5,
+ "pnl_pct": -0.51,
+ "pnl_pct_since_start": 88.06,
+ "deployed_pct": 20.2,
  "sizing": {
   "tier": "under_25_capped",
   "alloc": 0.1,
   "max_pos": 8,
   "deploy_cap": 0.8,
-  "n_closed": 9,
-  "expectancy": -0.008374,
+  "n_closed": 10,
+  "expectancy": -0.003934,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": null,
@@ -36,17 +36,17 @@
  "halted": false,
  "entry_halt": null,
  "open_positions": {
-  "PEPE-USDT": {
-   "qty": 327944650.00816214,
-   "entry": 3.0019517831376275e-06,
-   "t": 1796493600000,
-   "peak": 3.2159e-06
-  },
   "RAY-USDT": {
    "qty": 1708.8268961250658,
    "entry": 1.0966640242500632,
    "t": 1796536800000,
-   "peak": 1.1082
+   "peak": 1.117
+  },
+  "INJ-USDT": {
+   "qty": 377.25300654990065,
+   "entry": 4.975111626634031,
+   "t": 1796544000000,
+   "peak": 5.138
   }
  },
  "trades": [
@@ -247,6 +247,26 @@
    "price": 1.0966640242500632,
    "qty": 1708.8268961250658,
    "fee": 1.8740089806512592,
+   "why": "breakout",
+   "panel": "HOLD"
+  },
+  {
+   "time": "2026-12-06 08:00",
+   "coin": "PEPE-USDT",
+   "side": "SELL",
+   "price": 3.1162257028905228e-06,
+   "qty": 327944650.00816214,
+   "fee": 1.0219495474808715,
+   "why": "stop",
+   "pnl": 35.46909704408074
+  },
+  {
+   "time": "2026-12-06 08:00",
+   "coin": "INJ-USDT",
+   "side": "BUY",
+   "price": 4.975111626634031,
+   "qty": 377.25300654990065,
+   "fee": 1.876875819069055,
    "why": "breakout",
    "panel": "HOLD"
   }
@@ -641,6 +661,12 @@
    "equity": 18794.7714,
    "hold": 8818.5145,
    "hold_all": 8646.1153
+  },
+  {
+   "time": "2026-12-06 08:00",
+   "equity": 18806.3383,
+   "hold": 8805.3239,
+   "hold_all": 8633.1127
   }
  ],
  "coins": 97,
