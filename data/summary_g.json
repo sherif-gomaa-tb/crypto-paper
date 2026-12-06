@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-06 22:31",
+ "updated": "2026-12-06 23:06",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 14:00",
- "equity": 19501.7021,
+ "equity": 19414.7387,
  "start_cash": 10000.0,
  "pace_start_cash": 18902.6651,
- "pnl_pct": 3.17,
- "pnl_pct_since_start": 3.44,
- "deployed_pct": 60.4,
+ "pnl_pct": 2.71,
+ "pnl_pct_since_start": 2.98,
+ "deployed_pct": 40.2,
  "sizing": {
   "tier": "under_25_capped",
   "alloc": 0.1,
   "max_pos": 8,
   "deploy_cap": 0.8,
-  "n_closed": 16,
-  "expectancy": 0.011647,
+  "n_closed": 18,
+  "expectancy": 0.012774,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": null,
@@ -36,12 +36,6 @@
  "halted": false,
  "entry_halt": null,
  "open_positions": {
-  "BCH-USDT": {
-   "qty": 11.16041158027189,
-   "entry": 168.34102093220824,
-   "t": 1796547600000,
-   "peak": 184.03
-  },
   "SHIB-USDT": {
    "qty": 611509997.9183551,
    "entry": 3.071720612188729e-06,
@@ -54,17 +48,11 @@
    "t": 1796547600000,
    "peak": 4.678
   },
-  "STX-USDT": {
-   "qty": 9302.03403280937,
-   "entry": 0.20810940418319776,
-   "t": 1796565600000,
-   "peak": 0.2125
-  },
   "PROS-USDT": {
    "qty": 3338.4442495035896,
    "entry": 0.5803029299149544,
    "t": 1796569200000,
-   "peak": 0.5876
+   "peak": 0.5886
   },
   "LTC-USDT": {
    "qty": 56.37239170430631,
@@ -453,6 +441,26 @@
    "fee": 1.95724951370658,
    "why": "breakout",
    "panel": "HOLD"
+  },
+  {
+   "time": "2026-12-06 22:00",
+   "coin": "BCH-USDT",
+   "side": "SELL",
+   "price": 178.30697300744737,
+   "qty": 11.16041158027189,
+   "fee": 1.989979206395543,
+   "why": "stop",
+   "pnl": 107.3553926630916
+  },
+  {
+   "time": "2026-12-06 22:00",
+   "coin": "STX-USDT",
+   "side": "SELL",
+   "price": 0.2057004442571449,
+   "qty": 9302.03403280937,
+   "fee": 1.9134325330439685,
+   "why": "stop",
+   "pnl": -26.257500509121428
   }
  ],
  "curve": [
@@ -929,8 +937,14 @@
    "equity": 19501.7021,
    "hold": 9125.0344,
    "hold_all": 8946.4553
+  },
+  {
+   "time": "2026-12-06 22:00",
+   "equity": 19414.7387,
+   "hold": 9043.756,
+   "hold_all": 8866.9477
   }
  ],
  "coins": 87,
- "bars_processed": 0
+ "bars_processed": 1
 }

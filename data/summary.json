@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-06 22:31",
+ "updated": "2026-12-06 23:06",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 13:00",
- "equity": 19360.9028,
+ "equity": 19252.6747,
  "start_cash": 10000.0,
  "pace_start_cash": 19133.5941,
- "pnl_pct": 1.19,
- "pnl_pct_since_start": 2.11,
- "deployed_pct": 63.4,
+ "pnl_pct": 0.62,
+ "pnl_pct_since_start": 1.54,
+ "deployed_pct": 43.7,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
   "max_pos": 6,
   "deploy_cap": 0.84,
-  "n_closed": 34,
-  "expectancy": 0.003074,
+  "n_closed": 36,
+  "expectancy": 0.004058,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": null,
@@ -36,12 +36,6 @@
  "halted": false,
  "entry_halt": null,
  "open_positions": {
-  "BCH-USDT": {
-   "qty": 11.088132852944321,
-   "entry": 168.34093763399218,
-   "t": 1796547600000,
-   "peak": 184.03
-  },
   "SHIB-USDT": {
    "qty": 607550210.7750859,
    "entry": 3.0717163853552204e-06,
@@ -53,12 +47,6 @@
    "entry": 4.406033186683902,
    "t": 1796547600000,
    "peak": 4.678
-  },
-  "SKY-USDT": {
-   "qty": 40111.217141244386,
-   "entry": 0.04493339537638901,
-   "t": 1796547600000,
-   "peak": 0.04593
   },
   "TRX-USDT": {
    "qty": 7021.783821198502,
@@ -813,6 +801,26 @@
    "fee": 2.7170142579070875,
    "why": "breakout",
    "panel": "HOLD"
+  },
+  {
+   "time": "2026-12-06 22:00",
+   "coin": "BCH-USDT",
+   "side": "SELL",
+   "price": 178.3071259651769,
+   "qty": 11.088132852944321,
+   "fee": 1.9770931013285595,
+   "why": "stop",
+   "pnl": 106.66274047123625
+  },
+  {
+   "time": "2026-12-06 22:00",
+   "coin": "SKY-USDT",
+   "side": "SELL",
+   "price": 0.044321742630810144,
+   "qty": 40111.217141244386,
+   "fee": 1.777799042742774,
+   "why": "stop",
+   "pnl": -28.11426831453059
   }
  ],
  "curve": [
@@ -1295,8 +1303,14 @@
    "equity": 19360.9028,
    "hold": 9381.9795,
    "hold_all": 9125.0344
+  },
+  {
+   "time": "2026-12-06 22:00",
+   "equity": 19252.6747,
+   "hold": 9298.6028,
+   "hold_all": 9043.756
   }
  ],
  "coins": 87,
- "bars_processed": 0
+ "bars_processed": 1
 }
