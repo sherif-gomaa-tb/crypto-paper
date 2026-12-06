@@ -56,7 +56,7 @@ function sm(v){const n=Number(v||0);return (n>0?'+':'')+money(n)}
 function fmtPrice(v){const n=Number(v);if(!n)return 'لسه متقيمش';return n>=1?n.toLocaleString('en-US',{maximumFractionDigits:4}):n.toPrecision(6)}
 function cls(n){return n>0?'pos':n<0?'neg':''}
 const WHY={stop:'وقف خسارة',trail:'وقف متحرك',time:'انتهاء المدة',timeout:'انتهاء المدة',max_hours:'انتهاء المدة',breakout:'اختراق'};
-const NM={crypto_majors:'البيتكوين والكبار',altcoins:'البدائل',technical:'فني',macro:'اقتصاد كلي'};
+const NM={crypto_majors:'البيتكوين والكبار',altcoins:'البدائل',technical:'فني',macro:'اقتصاد كلي',PANEL_SELL:'قرار اللوحة (بيع)',PANEL_BUY:'قرار اللوحة (شراء)'};
 function wil(w,n){if(!n)return 0;const z=1.96,p=w/n,a=p+z*z/(2*n),b=z*Math.sqrt(p*(1-p)/n+z*z/(4*n*n));return(a-b)/(1+z*z/n)}
 function curve(pts){const el=$('equityCurve');if(pts.length<2){el.hidden=true;return}el.hidden=false;const W=320,H=44,pad=3,mn=Math.min(...pts),mx=Math.max(...pts),sp=(mx-mn)||1;const xy=pts.map((v,i)=>(i*(W/(pts.length-1))).toFixed(1)+','+(H-pad-((v-mn)/sp)*(H-2*pad)).toFixed(1));el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" height="'+H+'"><polyline fill="none" stroke="#53e0d0" stroke-width="1.6" points="'+xy.join(' ')+'"/></svg>'}
 function setText(id,t){const e=$(id);if(e)e.textContent=t}
