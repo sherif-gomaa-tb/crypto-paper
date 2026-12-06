@@ -119,9 +119,9 @@
   "dimension": "btc_down_5pct",
   "value": false,
   "group": {
-   "n": 7,
-   "avg": -2.005,
-   "win": 0.143
+   "n": 8,
+   "avg": -2.171,
+   "win": 0.125
   },
   "rest": {
    "n": 19,
