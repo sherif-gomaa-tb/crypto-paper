@@ -1,0 +1,45 @@
+name: tb-advice
+
+# Analysis-only advisor feed for the external panel.
+# Reads public daily candles, runs the rule-based advisors from tb085 (the
+# tb-cloud-advisors 0.8.5 modules), and writes data/tb_advice.json.
+# No model calls, no keys, no orders, no positions, no book state. This workflow
+# touches exactly one file: data/tb_advice.json.
+
+on:
+  schedule:
+    - cron: "8,38 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tb-advice
+  cancel-in-progress: false
+
+jobs:
+  advice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build advice json
+        run: python3 tb_advice.py
+      - name: Commit advice json
+        run: |
+          git config user.name "tb-advice"
+          git config user.email "tb-advice@users.noreply.github.com"
+          git add data/tb_advice.json
+          if git diff --cached --quiet; then echo "no change this run"; exit 0; fi
+          git commit -m "tb advice $(date -u +%FT%TZ)"
+          for i in 1 2 3 4 5; do
+            if git push; then echo "pushed"; exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((i * 5))
+            git pull --rebase -q origin main || { git rebase --abort 2>/dev/null || true; git fetch -q origin main; }
+          done
+          echo "push failed after 5 tries"; exit 1
