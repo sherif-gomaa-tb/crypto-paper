@@ -1391,6 +1391,19 @@
   "btc24": -2.72
  },
  {
+  "book": "state_g",
+  "rule": "breakout",
+  "gated": true,
+  "coin": "TAO-USDT",
+  "entry": "2026-12-06 10:00",
+  "exit": "2026-12-06 19:00",
+  "panel": "HOLD",
+  "why_exit": "stop",
+  "pnl": 42.0495,
+  "pnl_pct": 2.299,
+  "btc24": 0.6
+ },
+ {
   "book": "dip_g_state",
   "rule": "dip",
   "gated": true,
