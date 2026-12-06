@@ -323,8 +323,10 @@ def step(st, series, t):
         if p and b["t"] > p["t"] - 1:
             exit_px = why = None
             stop = max(p["entry"] * (1 - HARD_STOP), p["peak"] * (1 - TRAIL))
-            if b["t"] > p["t"] and b["l"] <= stop:
-                exit_px, why = min(stop, b["o"]), "stop"
+            # the entry bar counts too: the entry filled at that bar's open, so a low after the open is a real trigger
+            # and the fill belongs at the stop, not at the low and not at the next bar's open (main's approval, 06 Dec 03:02 Cairo)
+            if b["t"] >= p["t"] and b["l"] <= stop:
+                exit_px, why = (min(stop, b["o"]) if b["t"] > p["t"] else stop), "stop"
             elif b["t"] - p["t"] >= MAX_HOURS * 3600000:
                 exit_px, why = b["c"], "time"
             p["peak"] = max(p["peak"], b["h"])
