@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-06 05:27",
+ "updated": "2026-12-06 06:43",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 13:00",
- "equity": 18795.8829,
+ "equity": 18763.7843,
  "start_cash": 10000.0,
  "pace_start_cash": 19133.5941,
- "pnl_pct": -1.77,
- "pnl_pct_since_start": 87.96,
- "deployed_pct": 35.3,
+ "pnl_pct": -1.93,
+ "pnl_pct_since_start": 87.64,
+ "deployed_pct": 25.3,
  "sizing": {
   "tier": "under_25_capped",
   "alloc": 0.1,
   "max_pos": 8,
   "deploy_cap": 0.8,
-  "n_closed": 24,
-  "expectancy": -0.001052,
+  "n_closed": 25,
+  "expectancy": -0.001949,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": null,
@@ -40,7 +40,7 @@
    "qty": 330219328.9050283,
    "entry": 3.001952149950414e-06,
    "t": 1796493600000,
-   "peak": 3.0856e-06
+   "peak": 3.1202e-06
   },
   "TRB-USDT": {
    "qty": 172.78859406779333,
@@ -53,12 +53,6 @@
    "entry": 59.15952923169511,
    "t": 1796526000000,
    "peak": 59.8
-  },
-  "HYPE-USDT": {
-   "qty": 31.01425536310491,
-   "entry": 61.046233314439164,
-   "t": 1796529600000,
-   "peak": 61.644
   }
  },
  "trades": [
@@ -581,6 +575,16 @@
    "fee": 1.8263709337050258,
    "why": "stop",
    "pnl": -64.82912629020575
+  },
+  {
+   "time": "2026-12-06 05:00",
+   "coin": "HYPE-USDT",
+   "side": "SELL",
+   "price": 59.7336979387819,
+   "qty": 31.01425536310491,
+   "fee": 1.8525961616559552,
+   "why": "stop",
+   "pnl": -44.4532069443685
   }
  ],
  "curve": [
@@ -961,6 +965,12 @@
    "equity": 18795.8829,
    "hold": 8950.5965,
    "hold_all": 8706.0805
+  },
+  {
+   "time": "2026-12-06 05:00",
+   "equity": 18763.7843,
+   "hold": 8943.8088,
+   "hold_all": 8699.276
   }
  ],
  "coins": 97,

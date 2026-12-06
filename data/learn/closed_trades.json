@@ -312,6 +312,19 @@
   "btc24": 0.04
  },
  {
+  "book": "state",
+  "rule": "breakout",
+  "gated": false,
+  "coin": "HYPE-USDT",
+  "entry": "2026-12-06 04:00",
+  "exit": "2026-12-06 05:00",
+  "panel": "SELL",
+  "why_exit": "stop",
+  "pnl": -44.4532,
+  "pnl_pct": -2.348,
+  "btc24": 0.04
+ },
+ {
   "book": "dip_state",
   "rule": "dip",
   "gated": false,
