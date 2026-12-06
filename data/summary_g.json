@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06 13:06",
+ "updated": "2026-12-06 13:25",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 14:00",
  "equity": 19462.5007,
@@ -794,5 +794,5 @@
   }
  ],
  "coins": 97,
- "bars_processed": 1
+ "bars_processed": 0
 }
