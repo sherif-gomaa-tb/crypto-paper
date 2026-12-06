@@ -11,3 +11,4 @@ if __name__ == "__main__":
     print("gated breakout equity", round(E.equity(s, s["last"]), 2), "open", list(s["pos"]), "trades", len(s["log"]))
     s = D.run(name="dip_g_state.json", summary_name="dip_g_summary.json")
     print("gated dip equity", round(D.equity(s, s["last"]), 2), "open", list(s["pos"]), "trades", len(s["log"]))
+    E.portfolio_guard()
