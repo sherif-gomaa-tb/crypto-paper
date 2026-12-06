@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-06 02:00",
+ "updated": "2026-12-06 03:14",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 14:00",
- "equity": 18829.441,
+ "equity": 18767.5643,
  "start_cash": 10000.0,
  "pace_start_cash": 18902.6651,
- "pnl_pct": -0.39,
- "pnl_pct_since_start": 88.29,
- "deployed_pct": 16.8,
+ "pnl_pct": -0.71,
+ "pnl_pct_since_start": 87.68,
+ "deployed_pct": 5.3,
  "sizing": {
   "tier": "under_25_capped",
   "alloc": 0.1,
   "max_pos": 8,
   "deploy_cap": 0.8,
-  "n_closed": 6,
-  "expectancy": -0.0327,
+  "n_closed": 8,
+  "expectancy": -0.007575,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": null,
@@ -40,19 +40,7 @@
    "qty": 327944650.00816214,
    "entry": 3.0019517831376275e-06,
    "t": 1796493600000,
-   "peak": 3.0523e-06
-  },
-  "XLM-USDT": {
-   "qty": 8939.990559498918,
-   "entry": 0.11009440423245821,
-   "t": 1796493600000,
-   "peak": 0.11962
-  },
-  "HBAR-USDT": {
-   "qty": 21134.893687871707,
-   "entry": 0.046559661803684774,
-   "t": 1796493600000,
-   "peak": 0.05533
+   "peak": 3.0702e-06
   }
  },
  "trades": [
@@ -205,6 +193,26 @@
    "fee": 1.8278495664994163,
    "why": "stop",
    "pnl": -63.247090068907255
+  },
+  {
+   "time": "2026-12-06 02:00",
+   "coin": "XLM-USDT",
+   "side": "SELL",
+   "price": 0.11437758384916694,
+   "qty": 8939.990559498918,
+   "fee": 1.0225345198298483,
+   "why": "stop",
+   "pnl": 36.284807883692565
+  },
+  {
+   "time": "2026-12-06 02:00",
+   "coin": "HBAR-USDT",
+   "side": "SELL",
+   "price": 0.05125439438491599,
+   "qty": 21134.893687871707,
+   "fee": 1.083256176361448,
+   "why": "stop",
+   "pnl": 97.15538431858397
   }
  ],
  "curve": [
@@ -561,6 +569,12 @@
    "equity": 18829.441,
    "hold": 8718.9687,
    "hold_all": 8548.0966
+  },
+  {
+   "time": "2026-12-06 02:00",
+   "equity": 18767.5643,
+   "hold": 8766.158,
+   "hold_all": 8594.5888
   }
  ],
  "coins": 97,

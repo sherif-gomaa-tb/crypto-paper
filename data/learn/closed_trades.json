@@ -244,7 +244,33 @@
   "why_exit": "stop",
   "pnl": -63.9056,
   "pnl_pct": -3.352,
-  "btc24": null
+  "btc24": -1.98
+ },
+ {
+  "book": "state",
+  "rule": "breakout",
+  "gated": false,
+  "coin": "XLM-USDT",
+  "entry": "2026-12-05 18:00",
+  "exit": "2026-12-06 02:00",
+  "panel": "HOLD",
+  "why_exit": "stop",
+  "pnl": 36.5357,
+  "pnl_pct": 3.686,
+  "btc24": -11.49
+ },
+ {
+  "book": "state",
+  "rule": "breakout",
+  "gated": false,
+  "coin": "HBAR-USDT",
+  "entry": "2026-12-05 18:00",
+  "exit": "2026-12-06 02:00",
+  "panel": "HOLD",
+  "why_exit": "stop",
+  "pnl": 97.7785,
+  "pnl_pct": 9.873,
+  "btc24": -11.49
  },
  {
   "book": "dip_state",
@@ -1076,7 +1102,33 @@
   "why_exit": "stop",
   "pnl": -63.2471,
   "pnl_pct": -3.351,
-  "btc24": null
+  "btc24": -1.98
+ },
+ {
+  "book": "state_g",
+  "rule": "breakout",
+  "gated": true,
+  "coin": "XLM-USDT",
+  "entry": "2026-12-05 18:00",
+  "exit": "2026-12-06 02:00",
+  "panel": "HOLD",
+  "why_exit": "stop",
+  "pnl": 36.2848,
+  "pnl_pct": 3.687,
+  "btc24": -11.49
+ },
+ {
+  "book": "state_g",
+  "rule": "breakout",
+  "gated": true,
+  "coin": "HBAR-USDT",
+  "entry": "2026-12-05 18:00",
+  "exit": "2026-12-06 02:00",
+  "panel": "HOLD",
+  "why_exit": "stop",
+  "pnl": 97.1554,
+  "pnl_pct": 9.873,
+  "btc24": -11.49
  },
  {
   "book": "dip_g_state",

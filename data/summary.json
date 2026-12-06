@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-06 02:00",
+ "updated": "2026-12-06 03:14",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 13:00",
- "equity": 19022.1614,
+ "equity": 18961.5611,
  "start_cash": 10000.0,
  "pace_start_cash": 19133.5941,
- "pnl_pct": -0.58,
- "pnl_pct_since_start": 90.22,
- "deployed_pct": 26.7,
+ "pnl_pct": -0.9,
+ "pnl_pct_since_start": 89.62,
+ "deployed_pct": 25.3,
  "sizing": {
   "tier": "under_25_capped",
   "alloc": 0.1,
   "max_pos": 8,
   "deploy_cap": 0.8,
-  "n_closed": 19,
-  "expectancy": -0.005047,
+  "n_closed": 21,
+  "expectancy": 0.001891,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": null,
@@ -40,25 +40,19 @@
    "qty": 330219328.9050283,
    "entry": 3.001952149950414e-06,
    "t": 1796493600000,
-   "peak": 3.0523e-06
-  },
-  "XLM-USDT": {
-   "qty": 9001.99830901112,
-   "entry": 0.11009443492016394,
-   "t": 1796493600000,
-   "peak": 0.11962
-  },
-  "HBAR-USDT": {
-   "qty": 21270.662235249114,
-   "entry": 0.046559682051951434,
-   "t": 1796493600000,
-   "peak": 0.05533
+   "peak": 3.0702e-06
   },
   "WIF-USDT": {
    "qty": 15663.727640508767,
    "entry": 0.12188138147683956,
    "t": 1796515200000,
-   "peak": 0.1236
+   "peak": 0.1241
+  },
+  "TRB-USDT": {
+   "qty": 172.78859406779333,
+   "entry": 10.963668621825759,
+   "t": 1796522400000,
+   "peak": 10.99
   }
  },
  "trades": [
@@ -481,6 +475,36 @@
    "fee": 1.8465476320999175,
    "why": "stop",
    "pnl": -63.90561812577039
+  },
+  {
+   "time": "2026-12-06 02:00",
+   "coin": "XLM-USDT",
+   "side": "SELL",
+   "price": 0.11437752894276691,
+   "qty": 9001.99830901112,
+   "fee": 1.0296263221316582,
+   "why": "stop",
+   "pnl": 36.535708909693085
+  },
+  {
+   "time": "2026-12-06 02:00",
+   "coin": "HBAR-USDT",
+   "side": "SELL",
+   "price": 0.051254366790293146,
+   "qty": 21270.662235249114,
+   "fee": 1.0902143240778948,
+   "why": "stop",
+   "pnl": 97.77848377546013
+  },
+  {
+   "time": "2026-12-06 02:00",
+   "coin": "TRB-USDT",
+   "side": "BUY",
+   "price": 10.963668621825759,
+   "qty": 172.78859406779333,
+   "fee": 1.8943968869904542,
+   "why": "breakout",
+   "panel": "SELL"
   }
  ],
  "curve": [
@@ -843,6 +867,12 @@
    "equity": 19022.1614,
    "hold": 8965.7373,
    "hold_all": 8718.9687
+  },
+  {
+   "time": "2026-12-06 02:00",
+   "equity": 18961.5611,
+   "hold": 9013.5717,
+   "hold_all": 8766.158
   }
  ],
  "coins": 97,
