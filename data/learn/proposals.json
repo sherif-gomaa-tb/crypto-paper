@@ -119,9 +119,9 @@
   "dimension": "btc_down_5pct",
   "value": false,
   "group": {
-   "n": 10,
-   "avg": -1.568,
-   "win": 0.2
+   "n": 11,
+   "avg": -1.283,
+   "win": 0.273
   },
   "rest": {
    "n": 20,
@@ -157,9 +157,9 @@
   "dimension": "panel",
   "value": "SELL",
   "group": {
-   "n": 18,
-   "avg": -0.475,
-   "win": 0.278
+   "n": 19,
+   "avg": -0.367,
+   "win": 0.316
   },
   "rest": {
    "n": 12,

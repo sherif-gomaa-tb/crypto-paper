@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-06 13:25",
+ "updated": "2026-12-06 14:09",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 14:00",
- "equity": 19462.5007,
+ "equity": 19399.4318,
  "start_cash": 10000.0,
  "pace_start_cash": 18902.6651,
- "pnl_pct": 2.96,
- "pnl_pct_since_start": 94.63,
- "deployed_pct": 70.4,
+ "pnl_pct": 2.63,
+ "pnl_pct_since_start": 93.99,
+ "deployed_pct": 70.1,
  "sizing": {
   "tier": "under_25_capped",
   "alloc": 0.1,
   "max_pos": 8,
   "deploy_cap": 0.8,
-  "n_closed": 11,
-  "expectancy": 0.001097,
+  "n_closed": 12,
+  "expectancy": 0.002256,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": null,
@@ -40,13 +40,13 @@
    "qty": 1708.8268961250658,
    "entry": 1.0966640242500632,
    "t": 1796536800000,
-   "peak": 1.2723
+   "peak": 1.3105
   },
   "BCH-USDT": {
    "qty": 11.16041158027189,
    "entry": 168.34102093220824,
    "t": 1796547600000,
-   "peak": 176.24
+   "peak": 177.29
   },
   "SHIB-USDT": {
    "qty": 611509997.9183551,
@@ -64,19 +64,19 @@
    "qty": 18719.294631727877,
    "entry": 0.10029678708825682,
    "t": 1796547600000,
-   "peak": 0.1012
-  },
-  "ENS-USDT": {
-   "qty": 676.1100737650181,
-   "entry": 2.7766241450192806,
-   "t": 1796547600000,
-   "peak": 2.918
+   "peak": 0.1018
   },
   "TAO-USDT": {
    "qty": 12.121594022873866,
    "entry": 150.8732437634925,
    "t": 1796551200000,
    "peak": 156.75
+  },
+  "INJ-USDT": {
+   "qty": 342.5833025683717,
+   "entry": 5.446800555439338,
+   "t": 1796562000000,
+   "peak": 5.486
   }
  },
  "trades": [
@@ -369,6 +369,26 @@
    "fee": 1.977221444000747,
    "why": "stop",
    "pnl": 96.49152766862244
+  },
+  {
+   "time": "2026-12-06 13:00",
+   "coin": "INJ-USDT",
+   "side": "BUY",
+   "price": 5.446800555439338,
+   "qty": 342.5833025683717,
+   "fee": 1.8659829227136497,
+   "why": "breakout",
+   "panel": "HOLD"
+  },
+  {
+   "time": "2026-12-06 13:00",
+   "coin": "ENS-USDT",
+   "side": "SELL",
+   "price": 2.823867334152691,
+   "qty": 676.1100737650181,
+   "fee": 1.9092451515966011,
+   "why": "stop",
+   "pnl": 28.15504738278173
   }
  ],
  "curve": [
@@ -791,8 +811,14 @@
    "equity": 19462.5007,
    "hold": 9171.2488,
    "hold_all": 8992.4144
+  },
+  {
+   "time": "2026-12-06 13:00",
+   "equity": 19399.4318,
+   "hold": 9135.699,
+   "hold_all": 8957.7656
   }
  ],
  "coins": 97,
- "bars_processed": 0
+ "bars_processed": 1
 }
