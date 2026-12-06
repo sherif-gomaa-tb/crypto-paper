@@ -108,7 +108,9 @@ def daily_review(trades, per):
     except Exception:
         DP = None
     rules = dict(breakout=dict(lookback=E.LOOKBACK, vol_mult=E.VOL_MULT, stop=E.HARD_STOP, trail=E.TRAIL, max_hours=E.MAX_HOURS),
-                 shared=dict(alloc=E.ALLOC, max_pos=E.MAX_POS, daily_cap=E.DAILY_CAP, halt=E.MAX_DRAWDOWN, fee=E.FEE, slip=E.SLIP))
+                 shared=dict(alloc_main=E.SIZE_MAIN["alloc"], max_pos_main=E.SIZE_MAIN["max_pos"], deploy_main=E.SIZE_MAIN["deploy"],
+                             alloc_under_25=E.SIZE_SMALL["alloc"], max_pos_under_25=E.SIZE_SMALL["max_pos"], deploy_under_25=E.SIZE_SMALL["deploy"],
+                             gate_min_trades=E.GATE_MIN_TRADES, daily_cap=E.DAILY_CAP, halt=E.MAX_DRAWDOWN, fee=E.FEE, slip=E.SLIP))
     if DP:
         rules["dip"] = dict(drop=DP.DROP, rsi_max=DP.RSI_MAX, max_hours=DP.MAX_HOURS, cooldown=DP.COOLDOWN_H)
     rules["avoid"] = [dict(rule=a.get("rule"), panel=a.get("panel"), coin=a.get("coin"))
