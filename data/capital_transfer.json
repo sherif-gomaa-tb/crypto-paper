@@ -21,5 +21,5 @@
  "total_after": 38036.2592,
  "baseline": 38036.26,
  "target": 45643.51,
- "reverse": "Move the two amounts back to the dip books and delete this file to undo. Each state file keeps its capital_events row."
+ "reverse": "To undo: move the two amounts back to the dip books, set halted to false in BOTH dip state files (the zero-equity halt is latched and nothing in the code ever clears it, so restoring the cash alone leaves both books halted for good), then delete this file. Each state file keeps its capital_events row."
 }
