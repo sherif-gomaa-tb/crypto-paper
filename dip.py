@@ -65,11 +65,12 @@ def step(st, series, t):
                     st["log"].append(dict(time=E.iso(b["t"]), coin=c, side="BUY", price=fill, qty=qty, fee=spend * FEE, why="dip", panel=E.panel_for(c)))
             del st["pending"][c]
         p = st["pos"].get(c)
-        if p and b["t"] > p["t"]:
+        if p and b["t"] >= p["t"]:      # entry bar included, same reason as engine.py: the fill was at that bar's open
             stop, tp = p["entry"] * (1 - STOP), p["entry"] * (1 + TP)
             xp = why = None
-            if b["l"] <= stop: xp, why = min(stop, b["o"]), "stop"
-            elif b["h"] >= tp: xp, why = max(tp, b["o"]), "target"
+            same = b["t"] == p["t"]
+            if b["l"] <= stop: xp, why = (stop if same else min(stop, b["o"])), "stop"
+            elif b["h"] >= tp: xp, why = (tp if same else max(tp, b["o"])), "target"
             elif b["t"] - p["t"] >= MAX_HOURS * H: xp, why = b["c"], "time"
             if xp:
                 sell = xp * (1 - E.slip_for(p["qty"] * xp, bars, b["t"])); gross = p["qty"] * sell
