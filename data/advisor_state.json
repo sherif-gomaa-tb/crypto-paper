@@ -1,519 +1,1203 @@
 {
- "last_date": "2026-12-04",
+ "last_date": "2026-12-05",
  "pending": [
   {
    "coin": "AAVE",
-   "close": 77.27,
+   "close": 76.4,
+   "advisor": "macro",
+   "stance": -0.35
+  },
+  {
+   "coin": "ACT",
+   "close": 0.009471,
+   "advisor": "technical",
+   "stance": -0.4
+  },
+  {
+   "coin": "ACT",
+   "close": 0.009471,
    "advisor": "macro",
    "stance": -0.35
   },
   {
    "coin": "ADA",
-   "close": 0.1215,
+   "close": 0.1223,
    "advisor": "macro",
    "stance": -0.35
   },
   {
    "coin": "ALGO",
-   "close": 0.10555,
+   "close": 0.13101,
    "advisor": "technical",
    "stance": -0.7
   },
   {
    "coin": "ALGO",
-   "close": 0.10555,
+   "close": 0.13101,
+   "advisor": "macro",
+   "stance": -0.35
+  },
+  {
+   "coin": "APE",
+   "close": 0.03365,
+   "advisor": "macro",
+   "stance": -0.35
+  },
+  {
+   "coin": "APT",
+   "close": 0.3252,
+   "advisor": "technical",
+   "stance": -0.4
+  },
+  {
+   "coin": "APT",
+   "close": 0.3252,
+   "advisor": "macro",
+   "stance": -0.35
+  },
+  {
+   "coin": "AR",
+   "close": 1.899,
    "advisor": "macro",
    "stance": -0.35
   },
   {
    "coin": "ARB",
-   "close": 0.10401,
+   "close": 0.10136,
    "advisor": "technical",
    "stance": -0.4
   },
   {
    "coin": "ARB",
-   "close": 0.10401,
+   "close": 0.10136,
    "advisor": "macro",
    "stance": -0.35
   },
   {
    "coin": "ASTER",
-   "close": 0.3407,
+   "close": 0.3854,
    "advisor": "macro",
    "stance": -0.35
   },
   {
    "coin": "AVAX",
-   "close": 5.444,
+   "close": 5.364,
    "advisor": "macro",
    "stance": -0.35
   },
   {
    "coin": "BCH",
-   "close": 173.14,
-   "advisor": "technical",
-   "stance": -0.4
+   "close": 157.99,
+   "advisor": "macro",
+   "stance": -0.35
   },
   {
-   "coin": "BCH",
-   "close": 173.14,
+   "coin": "BERA",
+   "close": 0.0573,
    "advisor": "macro",
    "stance": -0.35
   },
   {
    "coin": "BNB",
-   "close": 430.66,
+   "close": 425.21,
    "advisor": "macro",
    "stance": -0.35
   },
   {
    "coin": "BONK",
-   "close": 1.704e-06,
+   "close": 1.753e-06,
+   "advisor": "technical",
+   "stance": -0.4
+  },
+  {
+   "coin": "BONK",
+   "close": 1.753e-06,
    "advisor": "macro",
    "stance": -0.35
   },
   {
    "coin": "BTC",
-   "close": 45492.2,
+   "close": 43078.9,
    "advisor": "crypto_majors",
    "stance": -1.0
   },
   {
    "coin": "BTC",
-   "close": 45492.2,
+   "close": 43078.9,
+   "advisor": "macro",
+   "stance": -0.35
+  },
+  {
+   "coin": "CC",
+   "close": 0.06921,
+   "advisor": "technical",
+   "stance": -0.4
+  },
+  {
+   "coin": "CC",
+   "close": 0.06921,
+   "advisor": "macro",
+   "stance": -0.35
+  },
+  {
+   "coin": "CFX",
+   "close": 0.02416,
+   "advisor": "macro",
+   "stance": -0.35
+  },
+  {
+   "coin": "COMP",
+   "close": 11.14,
+   "advisor": "macro",
+   "stance": -0.35
+  },
+  {
+   "coin": "CRO",
+   "close": 0.03183,
+   "advisor": "macro",
+   "stance": -0.35
+  },
+  {
+   "coin": "CRV",
+   "close": 0.1289,
    "advisor": "macro",
    "stance": -0.35
   },
   {
    "coin": "CT",
-   "close": 0.12491,
+   "close": 0.13994,
    "advisor": "technical",
    "stance": -0.4
   },
   {
    "coin": "CT",
-   "close": 0.12491,
+   "close": 0.13994,
+   "advisor": "macro",
+   "stance": -0.35
+  },
+  {
+   "coin": "DASH",
+   "close": 27.54,
+   "advisor": "macro",
+   "stance": -0.35
+  },
+  {
+   "coin": "DATA",
+   "close": 0.0489,
    "advisor": "macro",
    "stance": -0.35
   },
   {
    "coin": "DOGE",
-   "close": 0.04703,
+   "close": 0.04456,
    "advisor": "macro",
    "stance": -0.35
   },
   {
    "coin": "DOT",
-   "close": 0.5088,
+   "close": 0.5097,
+   "advisor": "macro",
+   "stance": -0.35
+  },
+  {
+   "coin": "EIGEN",
+   "close": 0.0676,
    "advisor": "macro",
    "stance": -0.35
   },
   {
    "coin": "ENA",
-   "close": 0.08516,
+   "close": 0.08854,
+   "advisor": "technical",
+   "stance": -0.4
+  },
+  {
+   "coin": "ENA",
+   "close": 0.08854,
+   "advisor": "macro",
+   "stance": -0.35
+  },
+  {
+   "coin": "ENS",
+   "close": 2.695,
+   "advisor": "macro",
+   "stance": -0.35
+  },
+  {
+   "coin": "ETC",
+   "close": 4.318,
    "advisor": "macro",
    "stance": -0.35
   },
   {
    "coin": "ETH",
-   "close": 1415.04,
+   "close": 1329.84,
    "advisor": "crypto_majors",
    "stance": -1.0
   },
   {
    "coin": "ETH",
-   "close": 1415.04,
+   "close": 1329.84,
+   "advisor": "macro",
+   "stance": -0.35
+  },
+  {
+   "coin": "ETHFI",
+   "close": 0.3731,
+   "advisor": "macro",
+   "stance": -0.35
+  },
+  {
+   "coin": "FET",
+   "close": 0.0954,
+   "advisor": "technical",
+   "stance": -0.4
+  },
+  {
+   "coin": "FET",
+   "close": 0.0954,
    "advisor": "macro",
    "stance": -0.35
   },
   {
    "coin": "FIL",
-   "close": 0.3973,
+   "close": 0.3963,
    "advisor": "macro",
    "stance": -0.35
   },
   {
    "coin": "GRAM",
-   "close": 0.6882,
+   "close": 0.7743,
+   "advisor": "macro",
+   "stance": -0.35
+  },
+  {
+   "coin": "GRASS",
+   "close": 0.2471,
+   "advisor": "macro",
+   "stance": -0.35
+  },
+  {
+   "coin": "GRVT",
+   "close": 0.09499,
+   "advisor": "macro",
+   "stance": -0.35
+  },
+  {
+   "coin": "HBAR",
+   "close": 0.05335,
+   "advisor": "technical",
+   "stance": -0.4
+  },
+  {
+   "coin": "HBAR",
+   "close": 0.05335,
    "advisor": "macro",
    "stance": -0.35
   },
   {
    "coin": "HYPE",
-   "close": 61.593,
+   "close": 58.876,
    "advisor": "technical",
    "stance": -0.4
   },
   {
    "coin": "HYPE",
-   "close": 61.593,
+   "close": 58.876,
+   "advisor": "macro",
+   "stance": -0.35
+  },
+  {
+   "coin": "ICP",
+   "close": 1.553,
    "advisor": "macro",
    "stance": -0.35
   },
   {
    "coin": "INJ",
-   "close": 5.111,
+   "close": 4.883,
+   "advisor": "macro",
+   "stance": -0.35
+  },
+  {
+   "coin": "IOTA",
+   "close": 0.02742,
+   "advisor": "technical",
+   "stance": -0.4
+  },
+  {
+   "coin": "IOTA",
+   "close": 0.02742,
+   "advisor": "macro",
+   "stance": -0.35
+  },
+  {
+   "coin": "JITOSOL",
+   "close": 74.28,
+   "advisor": "macro",
+   "stance": -0.35
+  },
+  {
+   "coin": "JTO",
+   "close": 0.1569,
+   "advisor": "macro",
+   "stance": -0.35
+  },
+  {
+   "coin": "JUP",
+   "close": 0.1933,
+   "advisor": "technical",
+   "stance": -0.4
+  },
+  {
+   "coin": "JUP",
+   "close": 0.1933,
+   "advisor": "macro",
+   "stance": -0.35
+  },
+  {
+   "coin": "LDO",
+   "close": 0.185,
    "advisor": "macro",
    "stance": -0.35
   },
   {
    "coin": "LINK",
-   "close": 7.569,
-   "advisor": "technical",
-   "stance": -0.4
-  },
-  {
-   "coin": "LINK",
-   "close": 7.569,
+   "close": 7.281,
    "advisor": "macro",
    "stance": -0.35
   },
   {
    "coin": "LIT",
-   "close": 2.0573,
+   "close": 2.0925,
    "advisor": "technical",
    "stance": -0.4
   },
   {
    "coin": "LIT",
-   "close": 2.0573,
+   "close": 2.0925,
    "advisor": "macro",
    "stance": -0.35
   },
   {
    "coin": "LTC",
-   "close": 33.64,
+   "close": 32.28,
+   "advisor": "macro",
+   "stance": -0.35
+  },
+  {
+   "coin": "MEME",
+   "close": 0.0004155,
+   "advisor": "technical",
+   "stance": -0.4
+  },
+  {
+   "coin": "MEME",
+   "close": 0.0004155,
+   "advisor": "macro",
+   "stance": -0.35
+  },
+  {
+   "coin": "MERL",
+   "close": 0.02919,
+   "advisor": "technical",
+   "stance": -0.4
+  },
+  {
+   "coin": "MERL",
+   "close": 0.02919,
+   "advisor": "macro",
+   "stance": -0.35
+  },
+  {
+   "coin": "MMT",
+   "close": 0.0964,
+   "advisor": "technical",
+   "stance": 0.8
+  },
+  {
+   "coin": "MMT",
+   "close": 0.0964,
    "advisor": "macro",
    "stance": -0.35
   },
   {
    "coin": "MON",
-   "close": 0.007652,
+   "close": 0.007527,
+   "advisor": "macro",
+   "stance": -0.35
+  },
+  {
+   "coin": "MORPHO",
+   "close": 1.2772,
    "advisor": "macro",
    "stance": -0.35
   },
   {
    "coin": "NEAR",
-   "close": 2.952,
+   "close": 2.82,
    "advisor": "technical",
    "stance": -0.4
   },
   {
    "coin": "NEAR",
-   "close": 2.952,
+   "close": 2.82,
    "advisor": "macro",
    "stance": -0.35
   },
   {
    "coin": "NIGHT",
-   "close": 0.045858,
+   "close": 0.043182,
    "advisor": "technical",
    "stance": 0.4
   },
   {
    "coin": "NIGHT",
-   "close": 0.045858,
+   "close": 0.043182,
    "advisor": "macro",
    "stance": -0.35
   },
   {
    "coin": "OKB",
-   "close": 73.73,
-   "advisor": "technical",
-   "stance": -0.4
+   "close": 69.35,
+   "advisor": "macro",
+   "stance": -0.35
   },
   {
-   "coin": "OKB",
-   "close": 73.73,
+   "coin": "OKSOL",
+   "close": 56.43,
    "advisor": "macro",
    "stance": -0.35
   },
   {
    "coin": "ONDO",
-   "close": 0.2263,
+   "close": 0.2234,
+   "advisor": "macro",
+   "stance": -0.35
+  },
+  {
+   "coin": "OP",
+   "close": 0.06173,
+   "advisor": "macro",
+   "stance": -0.35
+  },
+  {
+   "coin": "ORDI",
+   "close": 2.099,
+   "advisor": "macro",
+   "stance": -0.35
+  },
+  {
+   "coin": "PENDLE",
+   "close": 0.919,
+   "advisor": "macro",
+   "stance": -0.35
+  },
+  {
+   "coin": "PENGU",
+   "close": 0.003407,
    "advisor": "macro",
    "stance": -0.35
   },
   {
    "coin": "PEPE",
-   "close": 2.7937e-06,
+   "close": 3.0128e-06,
+   "advisor": "technical",
+   "stance": -0.4
+  },
+  {
+   "coin": "PEPE",
+   "close": 3.0128e-06,
+   "advisor": "macro",
+   "stance": -0.35
+  },
+  {
+   "coin": "PI",
+   "close": 0.0483,
+   "advisor": "technical",
+   "stance": -0.4
+  },
+  {
+   "coin": "PI",
+   "close": 0.0483,
+   "advisor": "macro",
+   "stance": -0.35
+  },
+  {
+   "coin": "PNUT",
+   "close": 0.0218,
+   "advisor": "technical",
+   "stance": -0.4
+  },
+  {
+   "coin": "PNUT",
+   "close": 0.0218,
+   "advisor": "macro",
+   "stance": -0.35
+  },
+  {
+   "coin": "POL",
+   "close": 0.05888,
    "advisor": "macro",
    "stance": -0.35
   },
   {
    "coin": "PONS",
-   "close": 0.07999,
+   "close": 0.08449,
    "advisor": "technical",
    "stance": -0.4
   },
   {
    "coin": "PONS",
-   "close": 0.07999,
+   "close": 0.08449,
+   "advisor": "macro",
+   "stance": -0.35
+  },
+  {
+   "coin": "PROS",
+   "close": 0.5584,
+   "advisor": "technical",
+   "stance": 0.4
+  },
+  {
+   "coin": "PROS",
+   "close": 0.5584,
    "advisor": "macro",
    "stance": -0.35
   },
   {
    "coin": "PUMP",
-   "close": 0.002205,
+   "close": 0.002204,
    "advisor": "technical",
    "stance": -0.4
   },
   {
    "coin": "PUMP",
-   "close": 0.002205,
+   "close": 0.002204,
+   "advisor": "macro",
+   "stance": -0.35
+  },
+  {
+   "coin": "RAY",
+   "close": 1.0637,
+   "advisor": "macro",
+   "stance": -0.35
+  },
+  {
+   "coin": "RE",
+   "close": 0.15737,
+   "advisor": "macro",
+   "stance": -0.35
+  },
+  {
+   "coin": "RENDER",
+   "close": 1.016,
+   "advisor": "macro",
+   "stance": -0.35
+  },
+  {
+   "coin": "SEI",
+   "close": 0.02958,
+   "advisor": "technical",
+   "stance": -0.4
+  },
+  {
+   "coin": "SEI",
+   "close": 0.02958,
    "advisor": "macro",
    "stance": -0.35
   },
   {
    "coin": "SHIB",
-   "close": 2.952e-06,
+   "close": 3e-06,
    "advisor": "macro",
    "stance": -0.35
   },
   {
-   "coin": "SOL",
-   "close": 57.6,
-   "advisor": "altcoins",
-   "stance": -0.819
-  },
-  {
-   "coin": "SOL",
-   "close": 57.6,
-   "advisor": "macro",
-   "stance": -0.35
-  },
-  {
-   "coin": "STRK",
-   "close": 0.03215,
+   "coin": "SKY",
+   "close": 0.0433,
    "advisor": "technical",
    "stance": -0.4
   },
   {
+   "coin": "SKY",
+   "close": 0.0433,
+   "advisor": "macro",
+   "stance": -0.35
+  },
+  {
+   "coin": "SOL",
+   "close": 56.63,
+   "advisor": "altcoins",
+   "stance": -0.973
+  },
+  {
+   "coin": "SOL",
+   "close": 56.63,
+   "advisor": "macro",
+   "stance": -0.35
+  },
+  {
    "coin": "STRK",
-   "close": 0.03215,
+   "close": 0.06352,
+   "advisor": "technical",
+   "stance": -0.7
+  },
+  {
+   "coin": "STRK",
+   "close": 0.06352,
+   "advisor": "macro",
+   "stance": -0.35
+  },
+  {
+   "coin": "STX",
+   "close": 0.1889,
    "advisor": "macro",
    "stance": -0.35
   },
   {
    "coin": "SUI",
-   "close": 0.5554,
+   "close": 0.5616,
    "advisor": "macro",
    "stance": -0.35
   },
   {
    "coin": "TAO",
-   "close": 143.42,
+   "close": 144.28,
+   "advisor": "macro",
+   "stance": -0.35
+  },
+  {
+   "coin": "TIA",
+   "close": 0.2361,
+   "advisor": "macro",
+   "stance": -0.35
+  },
+  {
+   "coin": "TRB",
+   "close": 10.82,
+   "advisor": "technical",
+   "stance": -0.4
+  },
+  {
+   "coin": "TRB",
+   "close": 10.82,
    "advisor": "macro",
    "stance": -0.35
   },
   {
    "coin": "TRUMP",
-   "close": 0.6907,
+   "close": 0.7504,
    "advisor": "technical",
    "stance": -0.4
   },
   {
    "coin": "TRUMP",
-   "close": 0.6907,
+   "close": 0.7504,
    "advisor": "macro",
    "stance": -0.35
   },
   {
    "coin": "TRX",
-   "close": 0.26608,
+   "close": 0.25509,
    "advisor": "macro",
    "stance": -0.35
   },
   {
    "coin": "UNI",
-   "close": 3.724,
+   "close": 3.756,
+   "advisor": "macro",
+   "stance": -0.35
+  },
+  {
+   "coin": "VIRTUAL",
+   "close": 0.259,
+   "advisor": "macro",
+   "stance": -0.35
+  },
+  {
+   "coin": "VVV",
+   "close": 23.7,
+   "advisor": "technical",
+   "stance": 0.4
+  },
+  {
+   "coin": "VVV",
+   "close": 23.7,
+   "advisor": "macro",
+   "stance": -0.35
+  },
+  {
+   "coin": "WIF",
+   "close": 0.1219,
+   "advisor": "technical",
+   "stance": -0.4
+  },
+  {
+   "coin": "WIF",
+   "close": 0.1219,
    "advisor": "macro",
    "stance": -0.35
   },
   {
    "coin": "WLD",
-   "close": 0.191,
+   "close": 0.1932,
    "advisor": "macro",
    "stance": -0.35
   },
   {
    "coin": "WLFI",
-   "close": 0.00841,
+   "close": 0.00717,
    "advisor": "macro",
    "stance": -0.35
   },
   {
    "coin": "XLM",
-   "close": 0.1036,
+   "close": 0.11757,
+   "advisor": "technical",
+   "stance": -0.4
+  },
+  {
+   "coin": "XLM",
+   "close": 0.11757,
    "advisor": "macro",
    "stance": -0.35
   },
   {
    "coin": "XMU",
-   "close": 712.5,
+   "close": 724.64,
    "advisor": "technical",
    "stance": -0.4
   },
   {
    "coin": "XMU",
-   "close": 712.5,
+   "close": 724.64,
+   "advisor": "macro",
+   "stance": -0.35
+  },
+  {
+   "coin": "XPL",
+   "close": 0.02466,
    "advisor": "macro",
    "stance": -0.35
   },
   {
    "coin": "XRP",
-   "close": 0.7355,
+   "close": 0.7382,
    "advisor": "macro",
    "stance": -0.35
   },
   {
    "coin": "ZEC",
-   "close": 914.19,
+   "close": 827.6,
    "advisor": "technical",
    "stance": -0.4
   },
   {
    "coin": "ZEC",
-   "close": 914.19,
+   "close": 827.6,
+   "advisor": "macro",
+   "stance": -0.35
+  },
+  {
+   "coin": "ZK",
+   "close": 0.006298,
+   "advisor": "technical",
+   "stance": -0.4
+  },
+  {
+   "coin": "ZK",
+   "close": 0.006298,
    "advisor": "macro",
    "stance": -0.35
   },
   {
    "coin": "ZRO",
-   "close": 0.6998,
+   "close": 0.6803,
    "advisor": "macro",
    "stance": -0.35
   },
   {
-   "coin": "ALGO",
-   "close": 0.10555,
+   "coin": "ACT",
+   "close": 0.009471,
    "advisor": "PANEL_SELL",
-   "stance": -1
+   "stance": -1,
+   "votes": {
+    "technical": -0.4,
+    "macro": -0.35
+   }
+  },
+  {
+   "coin": "ALGO",
+   "close": 0.13101,
+   "advisor": "PANEL_SELL",
+   "stance": -1,
+   "votes": {
+    "technical": -0.7,
+    "macro": -0.35
+   }
+  },
+  {
+   "coin": "APT",
+   "close": 0.3252,
+   "advisor": "PANEL_SELL",
+   "stance": -1,
+   "votes": {
+    "technical": -0.4,
+    "macro": -0.35
+   }
   },
   {
    "coin": "ARB",
-   "close": 0.10401,
+   "close": 0.10136,
    "advisor": "PANEL_SELL",
-   "stance": -1
+   "stance": -1,
+   "votes": {
+    "technical": -0.4,
+    "macro": -0.35
+   }
   },
   {
-   "coin": "BCH",
-   "close": 173.14,
+   "coin": "BONK",
+   "close": 1.753e-06,
    "advisor": "PANEL_SELL",
-   "stance": -1
+   "stance": -1,
+   "votes": {
+    "technical": -0.4,
+    "macro": -0.35
+   }
   },
   {
    "coin": "BTC",
-   "close": 45492.2,
+   "close": 43078.9,
    "advisor": "PANEL_SELL",
-   "stance": -1
+   "stance": -1,
+   "votes": {
+    "crypto_majors": -1.0,
+    "macro": -0.35
+   }
+  },
+  {
+   "coin": "CC",
+   "close": 0.06921,
+   "advisor": "PANEL_SELL",
+   "stance": -1,
+   "votes": {
+    "technical": -0.4,
+    "macro": -0.35
+   }
   },
   {
    "coin": "CT",
-   "close": 0.12491,
+   "close": 0.13994,
    "advisor": "PANEL_SELL",
-   "stance": -1
+   "stance": -1,
+   "votes": {
+    "technical": -0.4,
+    "macro": -0.35
+   }
+  },
+  {
+   "coin": "ENA",
+   "close": 0.08854,
+   "advisor": "PANEL_SELL",
+   "stance": -1,
+   "votes": {
+    "technical": -0.4,
+    "macro": -0.35
+   }
   },
   {
    "coin": "ETH",
-   "close": 1415.04,
+   "close": 1329.84,
    "advisor": "PANEL_SELL",
-   "stance": -1
+   "stance": -1,
+   "votes": {
+    "crypto_majors": -1.0,
+    "macro": -0.35
+   }
+  },
+  {
+   "coin": "FET",
+   "close": 0.0954,
+   "advisor": "PANEL_SELL",
+   "stance": -1,
+   "votes": {
+    "technical": -0.4,
+    "macro": -0.35
+   }
+  },
+  {
+   "coin": "HBAR",
+   "close": 0.05335,
+   "advisor": "PANEL_SELL",
+   "stance": -1,
+   "votes": {
+    "technical": -0.4,
+    "macro": -0.35
+   }
   },
   {
    "coin": "HYPE",
-   "close": 61.593,
+   "close": 58.876,
    "advisor": "PANEL_SELL",
-   "stance": -1
+   "stance": -1,
+   "votes": {
+    "technical": -0.4,
+    "macro": -0.35
+   }
   },
   {
-   "coin": "LINK",
-   "close": 7.569,
+   "coin": "IOTA",
+   "close": 0.02742,
    "advisor": "PANEL_SELL",
-   "stance": -1
+   "stance": -1,
+   "votes": {
+    "technical": -0.4,
+    "macro": -0.35
+   }
+  },
+  {
+   "coin": "JUP",
+   "close": 0.1933,
+   "advisor": "PANEL_SELL",
+   "stance": -1,
+   "votes": {
+    "technical": -0.4,
+    "macro": -0.35
+   }
   },
   {
    "coin": "LIT",
-   "close": 2.0573,
+   "close": 2.0925,
    "advisor": "PANEL_SELL",
-   "stance": -1
+   "stance": -1,
+   "votes": {
+    "technical": -0.4,
+    "macro": -0.35
+   }
+  },
+  {
+   "coin": "MEME",
+   "close": 0.0004155,
+   "advisor": "PANEL_SELL",
+   "stance": -1,
+   "votes": {
+    "technical": -0.4,
+    "macro": -0.35
+   }
+  },
+  {
+   "coin": "MERL",
+   "close": 0.02919,
+   "advisor": "PANEL_SELL",
+   "stance": -1,
+   "votes": {
+    "technical": -0.4,
+    "macro": -0.35
+   }
+  },
+  {
+   "coin": "MMT",
+   "close": 0.0964,
+   "advisor": "PANEL_BUY",
+   "stance": 1,
+   "votes": {
+    "technical": 0.8,
+    "macro": -0.35
+   }
   },
   {
    "coin": "NEAR",
-   "close": 2.952,
+   "close": 2.82,
    "advisor": "PANEL_SELL",
-   "stance": -1
+   "stance": -1,
+   "votes": {
+    "technical": -0.4,
+    "macro": -0.35
+   }
   },
   {
-   "coin": "OKB",
-   "close": 73.73,
+   "coin": "PEPE",
+   "close": 3.0128e-06,
    "advisor": "PANEL_SELL",
-   "stance": -1
+   "stance": -1,
+   "votes": {
+    "technical": -0.4,
+    "macro": -0.35
+   }
+  },
+  {
+   "coin": "PI",
+   "close": 0.0483,
+   "advisor": "PANEL_SELL",
+   "stance": -1,
+   "votes": {
+    "technical": -0.4,
+    "macro": -0.35
+   }
+  },
+  {
+   "coin": "PNUT",
+   "close": 0.0218,
+   "advisor": "PANEL_SELL",
+   "stance": -1,
+   "votes": {
+    "technical": -0.4,
+    "macro": -0.35
+   }
   },
   {
    "coin": "PONS",
-   "close": 0.07999,
+   "close": 0.08449,
    "advisor": "PANEL_SELL",
-   "stance": -1
+   "stance": -1,
+   "votes": {
+    "technical": -0.4,
+    "macro": -0.35
+   }
   },
   {
    "coin": "PUMP",
-   "close": 0.002205,
+   "close": 0.002204,
    "advisor": "PANEL_SELL",
-   "stance": -1
+   "stance": -1,
+   "votes": {
+    "technical": -0.4,
+    "macro": -0.35
+   }
+  },
+  {
+   "coin": "SEI",
+   "close": 0.02958,
+   "advisor": "PANEL_SELL",
+   "stance": -1,
+   "votes": {
+    "technical": -0.4,
+    "macro": -0.35
+   }
+  },
+  {
+   "coin": "SKY",
+   "close": 0.0433,
+   "advisor": "PANEL_SELL",
+   "stance": -1,
+   "votes": {
+    "technical": -0.4,
+    "macro": -0.35
+   }
   },
   {
    "coin": "SOL",
-   "close": 57.6,
+   "close": 56.63,
    "advisor": "PANEL_SELL",
-   "stance": -1
+   "stance": -1,
+   "votes": {
+    "altcoins": -0.973,
+    "macro": -0.35
+   }
   },
   {
    "coin": "STRK",
-   "close": 0.03215,
+   "close": 0.06352,
    "advisor": "PANEL_SELL",
-   "stance": -1
+   "stance": -1,
+   "votes": {
+    "technical": -0.7,
+    "macro": -0.35
+   }
+  },
+  {
+   "coin": "TRB",
+   "close": 10.82,
+   "advisor": "PANEL_SELL",
+   "stance": -1,
+   "votes": {
+    "technical": -0.4,
+    "macro": -0.35
+   }
   },
   {
    "coin": "TRUMP",
-   "close": 0.6907,
+   "close": 0.7504,
    "advisor": "PANEL_SELL",
-   "stance": -1
+   "stance": -1,
+   "votes": {
+    "technical": -0.4,
+    "macro": -0.35
+   }
+  },
+  {
+   "coin": "WIF",
+   "close": 0.1219,
+   "advisor": "PANEL_SELL",
+   "stance": -1,
+   "votes": {
+    "technical": -0.4,
+    "macro": -0.35
+   }
+  },
+  {
+   "coin": "XLM",
+   "close": 0.11757,
+   "advisor": "PANEL_SELL",
+   "stance": -1,
+   "votes": {
+    "technical": -0.4,
+    "macro": -0.35
+   }
   },
   {
    "coin": "XMU",
-   "close": 712.5,
+   "close": 724.64,
    "advisor": "PANEL_SELL",
-   "stance": -1
+   "stance": -1,
+   "votes": {
+    "technical": -0.4,
+    "macro": -0.35
+   }
   },
   {
    "coin": "ZEC",
-   "close": 914.19,
+   "close": 827.6,
    "advisor": "PANEL_SELL",
-   "stance": -1
+   "stance": -1,
+   "votes": {
+    "technical": -0.4,
+    "macro": -0.35
+   }
+  },
+  {
+   "coin": "ZK",
+   "close": 0.006298,
+   "advisor": "PANEL_SELL",
+   "stance": -1,
+   "votes": {
+    "technical": -0.4,
+    "macro": -0.35
+   }
   }
  ],
  "live": {
   "crypto_majors": [
-   4,
-   4
+   6,
+   6
   ],
   "macro": [
-   53,
-   52
+   97,
+   75
   ],
   "technical": [
-   31,
-   29
+   46,
+   36
   ],
   "PANEL_SELL": [
-   34,
-   33
+   51,
+   43
   ],
   "altcoins": [
-   1,
-   1
+   2,
+   2
   ]
  }
 }
