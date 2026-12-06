@@ -296,9 +296,19 @@ def guard_missing(st, px, t, cool=None):
         if cool is not None: cool[c] = t
         del st["pos"][c]
 
-def step(st, series, t):
+def step(st, series, t, allow_new=True):
     """Process the bar that closed at index time t for every coin. Decisions use bars <= t,
-    entries fill at the NEXT bar open (handled when that bar is processed via pending)."""
+    entries fill at the NEXT bar open (handled when that bar is processed via pending).
+
+    ORDERING GUARANTEE (main, 06 Dec 03:49 Cairo): a catch-up run must be indistinguishable from an on-time one.
+    Every bar in `series` must be at or before t, and a later bar raises instead of being silently usable. run()
+    passes a series truncated at t, so no price, high, low or volume from a later bar can reach a decision.
+    allow_new is False for a bar older than the newest closed bar: it is still evaluated and its exits managed,
+    but no new entry opens, because the advisor panel and the learn files are read at run time and are newer
+    than that bar."""
+    for _c, _bars in series.items():
+        if _bars and _bars[-1]["t"] > t:
+            raise SystemExit("bar-order violation: step(%s) given %s bar at %s" % (iso(t), _c, iso(_bars[-1]["t"])))
     rule = book_rule(st)
     px = {}
     for c, bars in series.items():
@@ -343,7 +353,7 @@ def step(st, series, t):
                                       pnl=gross * (1 - FEE) - p["qty"] * p["entry"] * (1 + FEE)))
                 del st["pos"][c]
         # 3) look for a new signal on this closed bar
-        if c not in st["pos"] and c not in st["pending"] and not st["halted"] and not entries_blocked() and len(st["pos"]) + len(st["pending"]) < rule["max_pos"] and entries_today(st, t) < DAILY_CAP:
+        if allow_new and c not in st["pos"] and c not in st["pending"] and not st["halted"] and not entries_blocked() and len(st["pos"]) + len(st["pending"]) < rule["max_pos"] and entries_today(st, t) < DAILY_CAP:
             hist = [x for x in bars if x["t"] < t][-LOOKBACK:]
             if len(hist) == LOOKBACK:
                 hi = max(x["h"] for x in hist); av = sum(x["v"] for x in hist) / LOOKBACK
@@ -371,8 +381,17 @@ def run(series=None, state_name="state.json", write=True, summary_name="summary.
         new = []
     else:
         new = [t for t in ts if t > st["done_t"]]
+    latest = ts[-1]
+    prev = st["done_t"]
+    if len(new) > 1:
+        print("BACKFILL", len(new), "bars", iso(new[0]), "to", iso(new[-1]), "- new entries only on the newest closed bar", iso(latest))
     for t in new:
-        eq = step(st, series, t)
+        if t <= prev:
+            raise SystemExit("bar-order violation: %s after %s" % (iso(t), iso(prev)))
+        if t - prev > 3600000:
+            print("WARN gap of", (t - prev) // 3600000, "hours before", iso(t))
+        prev = t
+        eq = step(st, {c: [x for x in bars if x["t"] <= t] for c, bars in series.items()}, t, allow_new=(t == latest))
         bench = START_CASH * sum(st["last"][c] / st["bench_start"][c] for c in st["bench_start"] if c in st["last"]) / len(st["bench_start"])
         if "bench_all" not in st: st["bench_all"] = dict(st["last"])   # all coins at the moment the universe was widened
         ba = START_CASH * sum(st["last"][c] / st["bench_all"][c] for c in st["bench_all"] if c in st["last"]) / len(st["bench_all"])
