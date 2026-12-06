@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-06 15:31",
+ "updated": "2026-12-06 16:09",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 13:00",
- "equity": 19262.6717,
+ "equity": 19384.9256,
  "start_cash": 10000.0,
  "pace_start_cash": 19133.5941,
- "pnl_pct": 0.67,
- "pnl_pct_since_start": 92.63,
- "deployed_pct": 68.7,
+ "pnl_pct": 1.31,
+ "pnl_pct_since_start": 93.85,
+ "deployed_pct": 59.3,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
   "max_pos": 6,
   "deploy_cap": 0.84,
-  "n_closed": 32,
-  "expectancy": 0.003559,
+  "n_closed": 33,
+  "expectancy": 0.00336,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": null,
@@ -40,25 +40,19 @@
    "qty": 11.088132852944321,
    "entry": 168.34093763399218,
    "t": 1796547600000,
-   "peak": 177.29
+   "peak": 179.35
   },
   "SHIB-USDT": {
    "qty": 607550210.7750859,
    "entry": 3.0717163853552204e-06,
    "t": 1796547600000,
-   "peak": 3.238e-06
+   "peak": 3.264e-06
   },
   "ETC-USDT": {
    "qty": 423.467064146888,
    "entry": 4.406033186683902,
    "t": 1796547600000,
-   "peak": 4.599
-  },
-  "CC-USDT": {
-   "qty": 25974.676782095976,
-   "entry": 0.07181325197580202,
-   "t": 1796547600000,
-   "peak": 0.07409
+   "peak": 4.631
   },
   "SKY-USDT": {
    "qty": 40111.217141244386,
@@ -70,13 +64,13 @@
    "qty": 354.29915515840145,
    "entry": 5.446847096487153,
    "t": 1796562000000,
-   "peak": 5.486
+   "peak": 5.543
   },
   "TRX-USDT": {
    "qty": 7021.783821198502,
    "entry": 0.2623536373095902,
    "t": 1796565600000,
-   "peak": 0.26236
+   "peak": 0.26299
   }
  },
  "trades": [
@@ -789,6 +783,16 @@
    "fee": 2.1699121832143753,
    "why": "stop",
    "pnl": 291.3638387920321
+  },
+  {
+   "time": "2026-12-06 15:00",
+   "coin": "CC-USDT",
+   "side": "SELL",
+   "price": 0.07174219520886124,
+   "qty": 25974.676782095976,
+   "fee": 1.8634803321882052,
+   "why": "stop",
+   "pnl": -5.574482895397978
   }
  ],
  "curve": [
@@ -1229,8 +1233,14 @@
    "equity": 19262.6717,
    "hold": 9415.7166,
    "hold_all": 9156.1885
+  },
+  {
+   "time": "2026-12-06 15:00",
+   "equity": 19384.9256,
+   "hold": 9503.9227,
+   "hold_all": 9241.9211
   }
  ],
  "coins": 97,
- "bars_processed": 0
+ "bars_processed": 1
 }
