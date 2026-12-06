@@ -1813,5 +1813,14 @@
    "equity_after": 0.0,
    "note": "Idle cash moved to the live books. Entries in this book stay stopped and its loss history is intact."
   }
- ]
+ ],
+ "retired": {
+  "date": "2026-12-06",
+  "closed": 58,
+  "wins": 23,
+  "equity_at_retirement": 9158.302,
+  "realized": -841.698,
+  "start_cash": 10000,
+  "reason": "no edge after costs; capital moved to the breakout books 01:48"
+ }
 }
