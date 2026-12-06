@@ -45,7 +45,10 @@ def rsi(closes, n=14):
 
 def equity(st, px): return st["cash"] + sum(p["qty"] * px[c] for c, p in st["pos"].items())
 
-def step(st, series, t):
+def step(st, series, t, allow_new=True):
+    for _c, _bars in series.items():
+        if _bars and _bars[-1]["t"] > t:
+            raise SystemExit("bar-order violation: step(%s) given %s bar at %s" % (E.iso(t), _c, E.iso(_bars[-1]["t"])))
     px = {}
     if not DIP_ENTRIES_ENABLED and not any(e.get("why") == DISABLE_NOTE for e in st.setdefault("events", [])):
         st["events"].append(dict(time=E.iso(t), why=DISABLE_NOTE))
@@ -79,7 +82,7 @@ def step(st, series, t):
                                       pnl=gross * (1 - FEE) - p["qty"] * p["entry"] * (1 + FEE)))
                 st["cool"][c] = b["t"]
                 del st["pos"][c]
-        if DIP_ENTRIES_ENABLED and c not in st["pos"] and c not in st["pending"] and not st["halted"] and len(st["pos"]) + len(st["pending"]) < MAX_POS and E.entries_today(st, t) < DAILY_CAP:
+        if allow_new and DIP_ENTRIES_ENABLED and c not in st["pos"] and c not in st["pending"] and not st["halted"] and len(st["pos"]) + len(st["pending"]) < MAX_POS and E.entries_today(st, t) < DAILY_CAP:
             hist = [x for x in bars if x["t"] <= t]
             if len(hist) >= 40 and t - st["cool"].get(c, 0) >= COOLDOWN_H * H:
                 last24 = hist[-25:-1]; hi = max(x["h"] for x in last24); prev = hist[-2]
@@ -106,8 +109,17 @@ def run(series=None, name="dip_state.json", write=True, summary_name="dip_summar
         new = []
     else:
         new = [t for t in ts if t > st["done_t"]]
+    latest = ts[-1]
+    prev = st["done_t"]
+    if len(new) > 1:
+        print("BACKFILL", len(new), "bars", E.iso(new[0]), "to", E.iso(new[-1]), "- new entries only on the newest closed bar", E.iso(latest))
     for t in new:
-        eq = step(st, series, t)
+        if t <= prev:
+            raise SystemExit("bar-order violation: %s after %s" % (E.iso(t), E.iso(prev)))
+        if t - prev > 3600000:
+            print("WARN gap of", (t - prev) // 3600000, "hours before", E.iso(t))
+        prev = t
+        eq = step(st, {c: [x for x in bars if x["t"] <= t] for c, bars in series.items()}, t, allow_new=(t == latest))
         hold = START_CASH * sum(st["last"][c] / st["bench_start"][c] for c in st["bench_start"] if c in st["last"]) / len(st["bench_start"])
         st["curve"].append(dict(time=E.iso(t), equity=round(eq, 4), hold=round(hold, 4)))
         st["done_t"] = t
