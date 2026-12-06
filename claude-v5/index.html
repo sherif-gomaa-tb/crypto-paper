@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Claude">
+<meta name="theme-color" content="#080d18">
+<meta name="color-scheme" content="dark">
+<title>Claude · خبراء التداول</title>
+<style>
+:root{color-scheme:dark;--bg:#080d18;--line:#25334b;--text:#eef4ff;--muted:#8ea0bb;--cyan:#53e0d0;--amber:#f4bd62;--up:#4be08a;--down:#ff7a6e;--warnbg:#2b2110;--dangerbg:#2b1218}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 90% 0%,#172c43 0,transparent 34%),var(--bg);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;padding:calc(env(safe-area-inset-top) + 6px) 14px calc(30px + env(safe-area-inset-bottom));line-height:1.45;-webkit-font-smoothing:antialiased}
+main{max-width:1060px;margin:auto}
+#app{display:grid;gap:13px}
+[hidden]{display:none!important}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 2px 4px}
+.eyebrow{font-size:10px;letter-spacing:.5px;color:var(--cyan);font-weight:800}
+h1{font-size:22px;letter-spacing:.5px;margin:6px 0 0;font-weight:800}
+h1 span{color:var(--cyan)}
+.status{font-size:10px;color:var(--muted);display:flex;gap:7px;align-items:center}
+.status i{width:7px;height:7px;border-radius:50%;background:var(--amber);display:inline-block}
+.status.ok i{background:var(--cyan)}
+.panel{background:linear-gradient(145deg,#131f33,#0e1727);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 10px 30px #0003}
+.hero{border-color:#2c5262}
+.hero-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.muted{font-size:10px;letter-spacing:.2px;font-weight:700;color:var(--muted)}
+.equityrow{display:flex;align-items:baseline;gap:8px;margin-top:5px;flex-wrap:wrap}
+.capital{font-size:36px;font-weight:800;letter-spacing:-1px;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+.cur{font-size:11px;font-weight:800;color:var(--muted);letter-spacing:1px}
+.pnl{font-size:13px;font-weight:700;margin-top:5px}
+.equityMeta{font-size:10px;color:var(--muted);margin-top:6px;line-height:1.55}
+.meter{height:5px;background:#25344b;border-radius:9px;margin:16px 0 0;overflow:hidden}
+.meter span{display:block;height:100%;width:0;background:var(--cyan);border-radius:9px;transition:width .4s ease}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.stat{display:flex;flex-direction:column;gap:3px;min-width:0}
+.stat>span{margin:0;font-size:10px;font-weight:700;letter-spacing:.2px;color:var(--muted)}
+.stat b{font-size:14px;font-weight:800;direction:ltr;unicode-bidi:isolate;text-align:end;font-variant-numeric:tabular-nums}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+h2{font-size:13px;letter-spacing:0;margin:0;font-weight:800}
+h3{font-size:13px;letter-spacing:0;margin:16px 0 8px;font-weight:800}
+.tag{font-size:9px;letter-spacing:1px;color:var(--cyan);border:1px solid #285c60;padding:6px 8px;border-radius:20px;display:inline-flex;gap:4px;align-items:baseline;white-space:nowrap}
+.tag.pos{color:var(--text);border-color:#3c5670}
+.tag.buy{color:var(--up);border-color:#2c6b4b}
+.tag.sell{color:var(--down);border-color:#6b2f2c}
+.tag.warn{color:var(--amber);border-color:#74582c}
+.tag .num{font-weight:700}
+.alerts{display:flex;flex-direction:column;gap:8px}
+.alert{border-radius:14px;padding:11px 13px;font-size:13px;line-height:1.5;border:1px solid transparent}
+.alert.red{background:var(--dangerbg);border-color:#77344a;color:#ffb7c3}
+.alert.amber{background:var(--warnbg);border-color:#74582c;color:var(--amber)}
+.lrow{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid #1e2a3e}
+.lrow:last-child{border-bottom:0;padding-bottom:0}
+.lrow .lbl{color:var(--muted);font-size:11px;font-weight:700}
+.lrow .val{font-weight:800;font-size:13px;text-align:end;font-variant-numeric:tabular-nums}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.filters button{width:auto;margin:0;padding:6px 12px;font-size:11px;font-weight:800;border-radius:999px;background:#0f1a2a;border:1px solid #2a3a53;color:var(--muted)}
+.filters button.on{color:#b8fff4;border-color:#287c78;background:#164a4d}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:8px}
+.group{font-size:10px;font-weight:800;letter-spacing:1px;color:var(--muted);margin:10px 0 0;grid-column:1/-1}
+.tile{width:100%;margin:0;padding:10px;border-radius:14px;border:1px solid #22314a;background:#0f1a2a;color:var(--text);text-align:start;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"sym price" "tag tag";align-items:baseline;gap:5px 8px;cursor:pointer;font-weight:400}
+.tile.sel{border-color:#287c78;background:#122a2e}
+.tile .sym{grid-area:sym;font-weight:800;font-size:13px;letter-spacing:.3px;direction:ltr;unicode-bidi:isolate;text-align:start}
+.tile .price{grid-area:price;font-variant-numeric:tabular-nums;font-size:12px;color:var(--muted);direction:ltr;unicode-bidi:isolate;text-align:end}
+.tile .tag{grid-area:tag;justify-self:start;font-size:10px;letter-spacing:0;padding:3px 8px}
+.panelhead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.panelhead h3{margin:0 0 4px}
+.experts{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:0 14px;margin-top:6px}
+.ex{display:flex;justify-content:space-between;gap:8px;font-size:11px;padding:8px 0;border-bottom:1px solid #1e2a3e}
+.ex .num{font-weight:800}
+.trades{margin-top:6px;font-size:11px}
+.trade{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #1e2a3e}
+.trade .why{color:var(--muted);flex:1;text-align:start}
+.actions{border-color:#5a4620}
+.actions h2{color:var(--amber)}
+.actions .warnline{font-size:11px;color:var(--amber);margin:0 0 10px;line-height:1.5}
+button,input{font:inherit;width:100%;padding:12px;border-radius:11px;border:1px solid #354765;background:#1b2940;color:var(--text);margin-top:8px}
+button{font-weight:800;font-size:11px;letter-spacing:.3px;cursor:pointer}
+.primary{background:#164a4d;border-color:#287c78;color:#b8fff4}
+.danger{background:#421e30;border-color:#77344a;color:#ffb7c3}
+input{background:#091321;border-color:#2a3a53;font-size:13px;color:#fff}
+input::placeholder{color:#5b6b83}
+.dim{color:var(--muted);font-size:10px;line-height:1.55;margin:10px 0 0}
+.up{color:var(--up)}.down{color:var(--down)}
+.num{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;white-space:nowrap}
+.login h3{margin:0 0 2px}
+#msg{margin-top:10px;font-size:12px}
+@media(max-width:639px){.lrow{flex-direction:column;align-items:flex-start;gap:2px}.lrow .val{text-align:start;font-size:16px}.capital{font-size:32px}}
+</style>
+</head>
+<body><main>
+<form id="login" class="panel login"><h3>دخول</h3><input id="pw" type="password" placeholder="كلمة المرور" autocomplete="current-password"><button class="primary">دخول</button></form>
+<div id="msg" class="down" role="alert"></div>
+<div id="app" hidden>
+  <header class="top">
+    <div><div class="eyebrow">CLAUDE V5.0 • خبراء التداول</div><h1>Claude <span>V5</span></h1></div>
+    <div class="status" id="conn"><i></i><span id="connText">—</span></div>
+  </header>
+
+  <section class="panel hero">
+    <div class="hero-head">
+      <div>
+        <div class="muted">قيمة المحفظة الآن</div>
+        <div class="equityrow"><span class="capital" id="equity"></span><span class="cur">USDT</span></div>
+        <div class="pnl" id="pnl"></div>
+        <div class="equityMeta" id="asof"></div>
+      </div>
+      <span class="tag" id="mode"></span>
+    </div>
+    <div class="meter"><span id="meterFill"></span></div>
+    <div class="stats" id="stats"></div>
+  </section>
+
+  <div class="alerts" id="alerts" hidden></div>
+
+  <section class="panel">
+    <div class="section-head"><h2>حدود الجولة</h2><span class="tag">من حالة الجولة</span></div>
+    <div id="limits"></div>
+  </section>
+
+  <section class="panel">
+    <div class="section-head"><h2>الأسواق</h2><div class="filters" id="filters"></div></div>
+    <div id="grid" class="grid"></div>
+  </section>
+
+  <section class="panel" id="panel"></section>
+
+  <section class="panel actions">
+    <div class="section-head"><h2>إجراءات الحساب — كل الأسواق</h2><span class="tag warn">تحكم</span></div>
+    <p class="warnline">هذه الأوامر تُطبَّق على المحفظة كاملة، وليست خاصة بالسوق المحدد.</p>
+    <button id="toggle"></button>
+    <button id="sell" class="danger">بيع كل المراكز وإيقاف الشراء — كل الأسواق</button>
+    <p class="dim" id="phone"></p>
+  </section>
+</div>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+let token='',data,current='',filter='all',expanded=false,lastStamp='',lastChangeAt=Date.now();
+try{token=localStorage.getItem('token')||''}catch(e){}
+const fmt=(n,d=2)=>(n==null||!isFinite(n))?'—':Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const usdt=(n,d=2)=>fmt(n,d)+' USDT';
+const signed=(n,d=2)=>(n>0?'+':'')+fmt(n,d);
+const px=n=>{const a=Math.abs(Number(n)||0);if(!a)return '0';const d=a>=1000?2:a>=10?3:a>=1?4:Math.min(8,Math.ceil(-Math.log10(a))+4);return fmt(n,d)};
+const iso=t=>'\u2066'+t+'\u2069';
+const MODES={paper:'محاكاة بأموال وهمية',testnet:'شبكة تجريبية',live:'تداول حقيقي'};
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function numEl(text){return el('span','num',text)}
+function lrow(parent,lbl,val){
+  const r=el('div','lrow');r.append(el('span','lbl',lbl));
+  const v=el('span','val');
+  if(typeof val==='string'){if(/^[-+\d]/.test(val)){v.classList.add('num')}v.textContent=val}
+  else v.append(val);
+  r.append(v);parent.append(r)}
+function ready(m){return !!(m.window&&m.bars!=null&&m.bars>=m.window)}
+function signal(m){if(m.bars==null)return {t:'بانتظار التقييم',c:'tag'};if(!ready(m))return {t:'بيانات غير كافية',c:'tag'};const s=Number(m.score||0),th=Number(m.threshold||0);
+  if(s>th)return {t:'شراء',c:'tag buy'};if(s<-th)return {t:'بيع',c:'tag sell'};return {t:'محايد',c:'tag'}}
+function logout(){token='';$('#login').hidden=false;$('#app').hidden=true}
+async function api(path,method,body){
+  try{
+    const r=await fetch(path,{method:method||'GET',headers:{'X-Token':token},body:body&&JSON.stringify(body)});
+    const d=await r.json();
+    if(!r.ok){if(r.status===401)logout();$('#msg').textContent=d.error||'';return}
+    return d
+  }catch(e){$('#msg').textContent='تعذر الاتصال بالخادم. البيانات الظاهرة قد تكون قديمة'}
+}
+async function load(path,method){const d=await api(path||'/api/status',method);if(d){data=d;show()}}
+
+function show(){
+  const d=data,ms=d.markets||[];
+  $('#login').hidden=true;$('#app').hidden=false;$('#msg').textContent='';
+  if(!ms.length){$('#grid').textContent='لا توجد أسواق';return}
+  const start=Number(d.start_equity||0),eq=Number(d.equity||0),pnl=Number(d.pnl||0);
+  const pct=start?(pnl/start*100):0;
+  const open=ms.filter(m=>Number(m.qty)>0);
+  const stamp=ms.map(m=>m.updated).filter(Boolean).sort().pop()||'';
+  if(stamp!==lastStamp){lastStamp=stamp;lastChangeAt=Date.now()}
+  const staleMs=Date.now()-lastChangeAt;
+  const cD=$('#conn'),cT=$('#connText');if(cD&&cT){const st=staleMs>12*60*1000;cD.classList.toggle('ok',!st);cT.textContent=st?'بيانات قديمة':'متصل'}
+
+  $('#mode').textContent=MODES[d.mode]||d.mode||'';
+  $('#equity').textContent=fmt(eq);
+  $('#asof').textContent=(stamp?'آخر تحديث '+stamp+' UTC':'لم يصل تحديث بعد');
+  if(d.deadline){$('#asof').append(document.createTextNode(' · الموعد النهائي '));$('#asof').append(numEl(d.deadline))}
+
+  const p=$('#pnl');p.textContent='';
+  p.append(document.createTextNode('الربح/الخسارة '));
+  p.append(numEl(signed(pnl)+' USDT ('+signed(pct,3)+'%)'));
+  if(start)p.append(document.createTextNode(' من رأس بداية '+fmt(start)+' USDT'));
+  p.className='pnl '+(pnl<0?'down':pnl>0?'up':'');
+
+  const st=$('#stats');st.textContent='';
+  const closed=ms.reduce((a,m)=>a+Number(m.closed||0),0), fees=ms.reduce((a,m)=>a+Number(m.fees||0),0);
+  const cap=eq*Number(d.max_deployment_pct||0);
+  const mF=$('#meterFill');if(mF)mF.style.width=(cap>0?Math.max(0,Math.min(100,Number(d.deployed||0)/cap*100)):0).toFixed(1)+'%';
+  const stats=[['المراكز المفتوحة',(d.open_positions!=null?d.open_positions:open.length)+' / '+(d.max_open_positions||'—')],
+    ['النقد الحر',usdt(d.free_cash)],['المشغَّل الآن',usdt(d.deployed)],['صفقات مغلقة',fmt(closed,0)],['رسوم مدفوعة',usdt(fees)]];
+  for(const [k,v] of stats){const c=el('div','stat');c.append(el('span','dim',k));c.append(el('b','',v));st.append(c)}
+
+  // account-level alerts: empty unless something real is wrong
+  const al=[],halt=d.halt;
+  if(halt)al.push(['red','توقف تلقائي: قيمة المحفظة '+usdt(halt.equity)+' عند أو تحت وقف الجولة '+usdt(d.stop_equity)+' منذ '+halt.at+' UTC. الشراء متوقف حتى استئناف صريح؛ المراكز المفتوحة تعمل بقواعدها.']);
+  const errs=ms.filter(m=>(m.alerts||[]).some(a=>/خطأ|أخطاء/.test(String(a))));
+  if(errs.length)al.push(['amber','أخطاء في '+errs.length+' سوق: '+errs.slice(0,4).map(m=>m.symbol).join('، ')+(errs.length>4?' وغيرها':'')+' — التفاصيل داخل بطاقة كل سوق.']);
+  if(staleMs>12*60*1000)al.push(['amber','لا تغيير في البيانات منذ '+Math.round(staleMs/60000)+' دقيقة. قد يكون المحرك متوقفاً أو الاتصال منقطعاً.']);
+  const ab=$('#alerts');ab.textContent='';ab.hidden=!al.length;
+  for(const [k,t] of al){const a=el('div','alert '+k,t);ab.append(a)}
+
+  // limits: each line carries its own basis in the label
+  const lim=$('#limits');lim.textContent='';
+  if(d.target_equity!=null)lrow(lim,'الهدف — أعلى '+iso(fmt(start?(d.target_equity/start-1)*100:0,1)+'%')+' من رأس البداية',usdt(d.target_equity));
+  if(d.stop_equity!=null)lrow(lim,'وقف الجولة — أدنى '+iso(fmt(start?Math.abs(d.stop_equity/start-1)*100:0,1)+'%')+' من رأس البداية',usdt(d.stop_equity));
+  if(d.stop_equity!=null)lrow(lim,'المسافة إلى وقف الجولة',usdt(Math.max(0,eq-Number(d.stop_equity)))+' · '+fmt(start?Math.max(0,eq-Number(d.stop_equity))/start*100:0,1)+'%');
+  if(d.max_deployment_pct!=null)lrow(lim,'سقف التشغيل — '+iso(fmt(Number(d.max_deployment_pct)*100,0)+'%')+' من القيمة الحالية',usdt(cap));
+  if(cap)lrow(lim,'المستخدم من السقف',fmt(Number(d.deployed||0)/cap*100,1)+'%');
+  if(d.take_profit_pct!=null)lrow(lim,'هدف المركز — من سعر الدخول','+'+fmt(d.take_profit_pct,1)+'%');
+  if(d.stop_loss_pct!=null)lrow(lim,'وقف المركز — من سعر الدخول','-'+fmt(d.stop_loss_pct,1)+'%');
+
+  // markets
+  const f=$('#filters');f.textContent='';
+  for(const [k,t] of [['all','الكل ('+ms.length+')'],['open','المراكز المفتوحة ('+open.length+')']]){
+    const b=el('button',filter===k?'on':'',t);b.onclick=()=>{filter=k;expanded=false;show()};f.append(b)}
+  if(!current||!ms.some(m=>m.symbol===current))current=(open[0]||ms[0]).symbol;
+  const shown=filter==='open'?open:ms;
+  const sorted=[...shown].sort((a,b)=>{
+    const ao=Number(a.qty)>0?1:0,bo=Number(b.qty)>0?1:0;
+    if(ao!==bo)return bo-ao;
+    if(ao){const pa=Number(a.pnl||0),pb=Number(b.pnl||0);if(pa!==pb)return pb-pa}
+    const sa=ready(a)?Math.abs(Number(a.score||0)):0,sb=ready(b)?Math.abs(Number(b.score||0)):0;
+    if(sa!==sb)return sb-sa;return a.symbol.localeCompare(b.symbol)});
+  const g=$('#grid');g.textContent='';
+  const openList=sorted.filter(m=>Number(m.qty)>0),restList=sorted.filter(m=>Number(m.qty)===0);
+  const LIMIT=11,cut=filter==='all'&&!expanded;
+  const visible=cut?[...openList,...restList.slice(0,LIMIT)]:sorted;
+  let group='';
+  for(const m of visible){
+    const isOpen=Number(m.qty)>0,want=isOpen?'مراكز مفتوحة':'بقية الأسواق';
+    if(want!==group&&filter==='all'){group=want;g.append(el('div','group',want))}
+    const b=el('button','tile'+(m.symbol===current?' sel':''));
+    b.append(el('span','sym',m.symbol));
+    b.append(el('span','price',px(m.price)));
+    if(isOpen){
+      const r=m.cost?(Number(m.pnl||0)/Number(m.cost)*100):0;
+      const tg=el('span','tag pos');tg.append(document.createTextNode('مركز '));tg.append(numEl(signed(r,2)+'%'));b.append(tg);
+    }else{const s=signal(m);b.append(el('span',s.c,s.t))}
+    b.onclick=()=>{current=m.symbol;show();$('#panel').scrollIntoView({behavior:'smooth',block:'start'})};
+    g.append(b)}
+  if(cut&&sorted.length>visible.length){
+    const more=el('button','tile','عرض كل الأسواق ('+sorted.length+')');
+    more.style.gridColumn='1/-1';more.onclick=()=>{expanded=true;show()};g.append(more)}
+
+  // selected market panel
+  const m=ms.find(x=>x.symbol===current)||ms[0];
+  const pn=$('#panel');pn.textContent='';
+  const ph=el('div','panelhead');
+  ph.append(el('h3','','السوق المحدد: '+m.symbol));
+  ph.append(el('span','dim',m.updated?('تحديث '+m.updated+' UTC'):''));
+  pn.append(ph);
+  lrow(pn,'السعر',px(m.price));
+  if(Number(m.qty)>0){
+    lrow(pn,'المركز — الكمية @ سعر الدخول',fmt(m.qty,6)+' @ '+px(m.entry));
+    lrow(pn,'تكلفة المركز',usdt(m.cost));
+    const diff=Number(m.pnl||0),r=m.cost?diff/Number(m.cost)*100:0;
+    const rv=el('span','val '+(r<0?'down':'up'));
+    rv.append(numEl(signed(diff)+' USDT ('+signed(r,2)+'%)'));
+    const rr=el('div','lrow');rr.append(el('span','lbl','ربح المركز'));rr.append(rv);pn.append(rr);
+    if(d.mode==='paper')lrow(pn,'وقف المركز — داخل المحرك','-'+fmt(d.stop_loss_pct,1)+'% من سعر الدخول');
+    else lrow(pn,'الوقف على المنصة',m.stop?px(m.stop):'لا يوجد أمر وقف مؤكد');
+  }else{
+    lrow(pn,'المركز','لا يوجد مركز مفتوح');
+  }
+  if(ready(m))lrow(pn,'نتيجة التصويت (العتبة '+fmt(m.threshold,2)+')',fmt(m.score,2));
+  else if(m.bars==null)lrow(pn,'نتيجة التصويت','لم يصل تقييم هذا السوق بعد — يعود بعد أول دورة مسح');
+  else lrow(pn,'نتيجة التصويت','لم يُقيَّم بعد — تاريخ السوق '+m.bars+' شمعة من '+(m.window||220)+' لازمة');
+  lrow(pn,'أيام التشغيل',fmt(m.days||0,0));
+  lrow(pn,(m.need?'صفقات مغلقة (التعلم يبدأ عند '+m.need+')':'صفقات مغلقة'),fmt(m.closed,0));
+  if(Number(m.fees))lrow(pn,'رسوم هذا السوق',usdt(m.fees));
+
+  const note=String(m.note||'');
+  const staleStop=/توقف تلقائي|بلغت المحفظة/.test(note);
+  if(note&&!(staleStop&&!m.paused&&!m.stop&&!m.halted)){
+    const n=el('div','dim','ملاحظة السوق: '+note);n.style.marginTop='8px';pn.append(n)}
+  const acts=(m.alerts||[]).filter(a=>m.paused||m.halted||/خطأ|أخطاء/.test(String(a)));
+  for(const a of acts){const n=el('div','alert amber',m.symbol+': '+a);n.style.marginTop='8px';pn.append(n)}
+
+  if(ready(m)){
+    pn.append(el('h3','','الخبراء العشرة'));const ex=el('div','experts');
+    for(const x of (m.experts||[])){
+      const v=x.vote,row=el('div','ex');
+      row.append(el('span','',x.name+' (وزن '+fmt(x.weight,2)+')'));
+      const cell=el('span',v==null?'dim':(v>0.1?'up':v<-0.1?'down':'dim'));
+      if(v==null)cell.textContent='ممتنع';
+      else{cell.textContent=(v>0.1?'شراء ':v<-0.1?'بيع ':'محايد ');cell.append(numEl(fmt(v,2)))}
+      row.append(cell);ex.append(row)}
+    const rrow=el('div','ex');rrow.append(el('span','',m.risk||'مدير المخاطر'));rrow.append(el('span','dim','يراقب'));ex.append(rrow);
+    pn.append(ex);
+  }else{
+    pn.append(el('p','dim',m.bars==null?'لم يصل تقييم هذا السوق بعد؛ يظهر بعد أول دورة مسح كاملة.':'لا يصوّت الخبراء قبل اكتمال '+((m.window||220))+' شمعة. الأسواق الأحدث تظهر «بيانات غير كافية»، وليست محايدة.'));
+  }
+
+  if((m.trades||[]).length){
+    pn.append(el('h3','','آخر الصفقات'));const t=el('div','trades');
+    for(const x of m.trades.slice(0,20)){
+      const row=el('div','trade');
+      const head=el('span','');head.append(document.createTextNode(x.side+' '));head.append(numEl(px(x.price)));
+      row.append(head);row.append(el('span','why',String(x.why||'')));
+      row.append(el('span',x.pnl==null?'dim':(x.pnl<0?'down':'up'),x.pnl==null?'':signed(x.pnl)));
+      t.append(row)}
+    pn.append(t)}
+
+  $('#toggle').textContent=ms.every(x=>x.paused)?'استئناف الشراء في كل الأسواق':'إيقاف الشراء في كل الأسواق';
+  $('#phone').textContent=d.phone_alerts?'تنبيهات الهاتف مفعّلة':'تنبيهات الهاتف (Telegram) غير مفعّلة';
+}
+
+$('#login').onsubmit=async e=>{e.preventDefault();$('#msg').textContent='';
+  const d=await api('/api/login','POST',{password:$('#pw').value});
+  if(d){token=d.token;$('#pw').value='';try{localStorage.setItem('token',token)}catch(e){}load()}};
+$('#toggle').onclick=()=>load('/api/'+(data.markets.every(x=>x.paused)?'resume':'pause'),'POST');
+$('#sell').onclick=()=>{if(confirm('تأكيد بيع كل المراكز في كل الأسواق وإيقاف الشراء؟'))load('/api/sell','POST')};
+if(token)load();
+setInterval(()=>{if(!$('#app').hidden)load()},15000);
+</script>
+</body></html>

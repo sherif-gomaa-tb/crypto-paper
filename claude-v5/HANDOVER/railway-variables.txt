@@ -1,0 +1,27 @@
+# Railway service variables - names only, secret values redacted
+# Service cryptobot (59b7e44e-d381-401e-9980-c6bc3d36c46c), environment production, project 18e0f73a-a66a-48f2-b8b0-733e91853bc2
+# Read from the Railway API at 2026-12-06 12:54 UTC. 18 variables total; 2 are secrets.
+
+DASH_PASSWORD = <redacted>   (secret, 24 chars)
+DATA_DIR = /data
+RAILWAY_ENVIRONMENT = production
+RAILWAY_ENVIRONMENT_ID = a0e70d70-816c-4da3-89b4-86466608ca7e
+RAILWAY_ENVIRONMENT_NAME = production
+RAILWAY_PRIVATE_DOMAIN = cryptobot.railway.internal
+RAILWAY_PROJECT_ID = 18e0f73a-a66a-48f2-b8b0-733e91853bc2
+RAILWAY_PROJECT_NAME = striking-celebration
+RAILWAY_PUBLIC_DOMAIN = cryptobot-production-ccc40b25.up.railway.app
+RAILWAY_SERVICE_CRYPTOBOT_URL = cryptobot-production-ccc40b25.up.railway.app
+RAILWAY_SERVICE_ID = 59b7e44e-d381-401e-9980-c6bc3d36c46c
+RAILWAY_SERVICE_NAME = cryptobot
+RAILWAY_STATIC_URL = cryptobot-production-ccc40b25.up.railway.app
+RAILWAY_VOLUME_ID = b07232f7-75f9-449d-8790-603c9dfe1af9
+RAILWAY_VOLUME_MOUNT_PATH = /data
+RAILWAY_VOLUME_NAME = cryptobot-volume
+STATE_BACKUP_REPO = sherif-gomaa-tb/cryptobot-state
+STATE_BACKUP_TOKEN = <redacted>   (secret, 93 chars)
+
+# Also read by the code but NOT set on the service (checked against the variable list):
+#   PORT          - Railway injects it at runtime; railway_start.py reads it (default 8080) and proxies to the app on 127.0.0.1:8081
+#   TELEGRAM_TOKEN, TELEGRAM_CHAT - optional phone alerts (app.py / watchdog.py / notify.py); unset, so alerts are off
+#   TLS_CERT / TLS_KEY equivalents live in config.json on the volume, not in env
