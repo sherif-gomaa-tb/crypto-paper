@@ -43,9 +43,9 @@
   "dimension": "panel",
   "value": "HOLD",
   "group": {
-   "n": 6,
-   "avg": -2.441,
-   "win": 0.333
+   "n": 7,
+   "avg": -2.571,
+   "win": 0.286
   },
   "rest": {
    "n": 12,
