@@ -77,7 +77,7 @@ const halted=B.filter(b=>b.s.halted),age=(Date.now()-ms(upd))/60000;
 const warns=[];if(halted.length)warns.push('كتاب واقف تلقائيا: '+halted.map(b=>b.n).join('، '));if(age>150)warns.push('آخر تحديث من '+Math.round(age/60)+' ساعة، الأرقام ممكن تكون قديمة');
 if(warns.length){$('equityWarn').hidden=false;$('equityWarn').textContent=warns.join(' · ')}
 const A=(s1.curve||[]),Bc=Object.fromEntries((s2.curve||[]).map(x=>[x.time,x.equity]));
-(function(){const all=A.filter(x=>Bc[x.time]!=null).map(x=>x.equity+Bc[x.time]);let k=0;for(let i=1;i<all.length;i++)if(Math.abs(all[i]/all[i-1]-1)>0.2)k=i;const seg=all.slice(k);if(seg.length>=8){curve(seg);$('equityMeta').textContent+=' · المنحنى من بعد نقل رأس المال بين الكتب'}else curve([])})();
+(function(){const all=A.filter(x=>Bc[x.time]!=null).map(x=>x.equity+Bc[x.time]);let k=0;for(let i=1;i<all.length;i++)if(Math.abs(all[i]/all[i-1]-1)>0.2)k=i;const seg=all.slice(k);if(seg.length>=8){curve(seg);$('equityMeta').textContent+=' · المنحنى محسوب من بعد نقل رأس المال بين الكتب'}else curve([])})();
 const run=B.length-halted.length;
 $('connection').textContent=run===B.length?'شغال':'شغال جزئيا';$('dot').style.background=run===B.length?'#4cd18a':'#f4bd62';
 $('modeTag').textContent=run===B.length?'كتابين شغالين':'شغال جزئيا';
@@ -90,7 +90,7 @@ $('pricesMeta').textContent=(held.length?'العملات اللي فيها صف�
 const cb=(ct||[]).filter(x=>x.rule==='breakout'&&!x.gated),cbw=cb.filter(x=>x.pnl>0).length,cbg=(ct||[]).filter(x=>x.rule==='breakout'&&x.gated);
 const pend=(pr||[]).filter(p=>p.rule!=='dip'&&p.status==='pending'),avoid=(av||[]).filter(a=>a.rule!=='dip');
 let h='';
-if(aw){h+=Object.keys(aw.weights).map(k=>{const r=(aw.resolved&&aw.resolved[k])||{n:0,hits:0};return '<div class="specialist"><b>'+esc(NM[k]||k)+'</b><span>وزنه <span dir="ltr">'+aw.weights[k]+'</span> · '+r.n+' من '+aw.gate+' رأي لازم يتحسموا، '+r.hits+' منهم صح'+(r.n>=aw.gate?' · العدد اكتمل':'')+'</span></div>'}).join('');h+='<div style="margin-top:10px">وزن أي مستشار مبيتحركش قبل ما يتحسم له <b>'+aw.gate+'</b> رأي. القاعدة موثقة ومتغيرتش.'+(aw.status==='no new scored day'?' مستنيين يوم جديد يتحسم.':'')+'</div>'}
+if(aw){h+=Object.keys(aw.weights).map(k=>{const r=(aw.resolved&&aw.resolved[k])||{n:0,hits:0};return '<div class="specialist"><b>'+esc(NM[k]||k)+'</b><span>وزنه <span dir="ltr">'+aw.weights[k]+'</span> · '+(r.n>=aw.gate?r.n+' رأي، '+r.hits+' منهم صح':r.n+' من '+aw.gate+' رأي لازم يتحسموا، '+r.hits+' منهم صح')+'</span></div>'}).join('');h+='<div style="margin-top:10px">وزن أي مستشار مبيتحركش قبل ما يتحسم له <b>'+aw.gate+'</b> رأي. القاعدة موثقة ومتغيرتش.'+(aw.status==='no new scored day'?' مستنيين يوم جديد يتحسم.':'')+'</div>'}
 h+='<div style="margin-top:10px">صفقات مقفولة: اختراق <b>'+cb.length+'</b> منها '+cbw+' ربحانة، واختراق بموافقة المستشارين <b>'+cbg.length+'</b> منها '+cbg.filter(x=>x.pnl>0).length+' ربحانة. لازم <b>'+(lst?lst.min_trades_for_threshold_change:50)+'</b> صفقة لكل قاعدة قبل أي اقتراح تعديل.</div>';
 h+='<div>اقتراحات مستنية موافقتك: <b>'+pend.length+'</b> · قواعد تجنب مفعّلة: <b>'+avoid.length+'</b></div>';
 const PV={SELL:'المستشارين قالوا بيع',HOLD:'المستشارين قالوا استنى',BUY:'المستشارين قالوا اشتري'};const plab=p=>{const v=String(p.value);if(p.dimension==='panel')return PV[v]?'صفقات دخلناها و'+PV[v]:null;if(p.dimension==='btc_down_5pct')return v==='true'?'صفقات دخلناها والبيتكوين نازل أكتر من 5%':v==='false'?'صفقات دخلناها والبيتكوين مش نازل 5%':null;return null};
