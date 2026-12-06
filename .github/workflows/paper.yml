@@ -37,13 +37,26 @@ jobs:
           git diff --cached --quiet || git commit -m "paper update $(date -u +%F\ %H:%M)"
           ok=0
           for i in 1 2 3 4 5; do
-            git push && ok=1 && break
+            if git push; then ok=1; break; fi
             echo "push failed (try $i), rebasing on the latest main and retrying"
+            git rebase --abort 2>/dev/null || true
             sleep $((i * 5))
-            git pull --rebase origin main || git rebase --abort
+            if ! git pull --rebase origin main; then
+              # a concurrent run (a keepalive dispatch landing on the same bar) committed first and the data files conflict.
+              # Its commit is the same bar or newer, so take the remote and leave this run's copy to the next run: every
+              # script re-processes all bars newer than its own done_t, so nothing is lost.
+              git rebase --abort 2>/dev/null || true
+              if git fetch origin main; then
+                echo "rebase conflict: a concurrent run saved this bar first; taking the remote data"
+                git reset --hard origin/main
+                ok=2
+                break
+              fi
+            fi
           done
           git status -sb | head -1
-          if [ "$ok" != 1 ]; then echo "PUSH FAILED after 5 tries"; exit 1; fi
+          if [ "$ok" = 0 ]; then echo "PUSH FAILED after 5 tries"; exit 1; fi
+          if [ "$ok" = 2 ]; then echo "superseded by a concurrent run; this run pushed nothing and the next run catches up"; exit 0; fi
           t="snapshot-$(date -u +%F)"
           if ! git ls-remote --exit-code --tags origin "refs/tags/$t" >/dev/null 2>&1; then
             git tag "$t" && git push origin "$t" || echo "snapshot tag not pushed"
