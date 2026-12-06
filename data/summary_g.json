@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-06 12:07",
+ "updated": "2026-12-06 13:06",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 14:00",
- "equity": 19232.5777,
+ "equity": 19462.5007,
  "start_cash": 10000.0,
  "pace_start_cash": 18902.6651,
- "pnl_pct": 1.75,
- "pnl_pct_since_start": 92.33,
- "deployed_pct": 80.3,
+ "pnl_pct": 2.96,
+ "pnl_pct_since_start": 94.63,
+ "deployed_pct": 70.4,
  "sizing": {
   "tier": "under_25_capped",
   "alloc": 0.1,
   "max_pos": 8,
   "deploy_cap": 0.8,
-  "n_closed": 10,
-  "expectancy": -0.003934,
+  "n_closed": 11,
+  "expectancy": 0.001097,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": null,
@@ -40,49 +40,43 @@
    "qty": 1708.8268961250658,
    "entry": 1.0966640242500632,
    "t": 1796536800000,
-   "peak": 1.2474
-  },
-  "INJ-USDT": {
-   "qty": 377.25300654990065,
-   "entry": 4.975111626634031,
-   "t": 1796544000000,
-   "peak": 5.41
+   "peak": 1.2723
   },
   "BCH-USDT": {
    "qty": 11.16041158027189,
    "entry": 168.34102093220824,
    "t": 1796547600000,
-   "peak": 174.85
+   "peak": 176.24
   },
   "SHIB-USDT": {
    "qty": 611509997.9183551,
    "entry": 3.071720612188729e-06,
    "t": 1796547600000,
-   "peak": 3.119e-06
+   "peak": 3.238e-06
   },
   "ETC-USDT": {
    "qty": 426.2259323686939,
    "entry": 4.406050358620878,
    "t": 1796547600000,
-   "peak": 4.468
+   "peak": 4.57
   },
   "MMT-USDT": {
    "qty": 18719.294631727877,
    "entry": 0.10029678708825682,
    "t": 1796547600000,
-   "peak": 0.101
+   "peak": 0.1012
   },
   "ENS-USDT": {
    "qty": 676.1100737650181,
    "entry": 2.7766241450192806,
    "t": 1796547600000,
-   "peak": 2.84
+   "peak": 2.918
   },
   "TAO-USDT": {
    "qty": 12.121594022873866,
    "entry": 150.8732437634925,
    "t": 1796551200000,
-   "peak": 153.05
+   "peak": 156.75
   }
  },
  "trades": [
@@ -365,6 +359,16 @@
    "fee": 1.8288242098151426,
    "why": "breakout",
    "panel": "HOLD"
+  },
+  {
+   "time": "2026-12-06 12:00",
+   "coin": "INJ-USDT",
+   "side": "SELL",
+   "price": 5.2411018856630704,
+   "qty": 377.25300654990065,
+   "fee": 1.977221444000747,
+   "why": "stop",
+   "pnl": 96.49152766862244
   }
  ],
  "curve": [
@@ -781,6 +785,12 @@
    "equity": 19232.5777,
    "hold": 9003.1158,
    "hold_all": 8827.6005
+  },
+  {
+   "time": "2026-12-06 12:00",
+   "equity": 19462.5007,
+   "hold": 9171.2488,
+   "hold_all": 8992.4144
   }
  ],
  "coins": 97,
