@@ -166,7 +166,7 @@ def apply_capital_transfer():
                    equity_after={n: round(eq(books[n]), 4) for n in names},
                    total_before=round(sum(before.values()), 4), total_after=round(sum(eq(books[n]) for n in names), 4),
                    baseline=GUARD_BASELINE, target=GUARD_TARGET,
-                   reverse="Move the two amounts back to the dip books and delete this file to undo. Each state file keeps its capital_events row.")
+                   reverse="To undo: move the two amounts back to the dip books, set halted to false in BOTH dip state files (the zero-equity halt is latched and nothing in the code ever clears it, so restoring the cash alone leaves both books halted for good), then delete this file. Each state file keeps its capital_events row.")
         save(CAPITAL_FILE, rec)
         print("CAPITAL TRANSFER:", json.dumps(rec))
         return rec
