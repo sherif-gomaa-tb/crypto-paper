@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-06 20:35",
+ "updated": "2026-12-06 21:01",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 14:00",
- "equity": 19524.0428,
+ "equity": 19592.0676,
  "start_cash": 10000.0,
  "pace_start_cash": 18902.6651,
- "pnl_pct": 3.29,
- "pnl_pct_since_start": 3.56,
- "deployed_pct": 50.5,
+ "pnl_pct": 3.65,
+ "pnl_pct_since_start": 3.92,
+ "deployed_pct": 50.6,
  "sizing": {
   "tier": "under_25_capped",
   "alloc": 0.1,
@@ -40,7 +40,7 @@
    "qty": 11.16041158027189,
    "entry": 168.34102093220824,
    "t": 1796547600000,
-   "peak": 181.43
+   "peak": 184.03
   },
   "SHIB-USDT": {
    "qty": 611509997.9183551,
@@ -64,7 +64,7 @@
    "qty": 3338.4442495035896,
    "entry": 0.5803029299149544,
    "t": 1796569200000,
-   "peak": 0.5859
+   "peak": 0.5876
   }
  },
  "trades": [
@@ -901,8 +901,14 @@
    "equity": 19524.0428,
    "hold": 9201.1532,
    "hold_all": 9021.2981
+  },
+  {
+   "time": "2026-12-06 20:00",
+   "equity": 19592.0676,
+   "hold": 9214.9299,
+   "hold_all": 9034.776
   }
  ],
- "coins": 97,
- "bars_processed": 0
+ "coins": 87,
+ "bars_processed": 1
 }

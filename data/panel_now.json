@@ -1,18 +1,12 @@
 {
  "date": "2026-12-05",
- "updated": "2026-12-06 20:34",
+ "updated": "2026-12-06 21:00",
  "panel": {
   "AAVE": {
    "action": "HOLD",
    "net": -0.315,
    "agree": 1.0,
    "votes": 1
-  },
-  "ACT": {
-   "action": "SELL",
-   "net": -0.342,
-   "agree": 1.0,
-   "votes": 2
   },
   "ADA": {
    "action": "HOLD",
@@ -38,12 +32,6 @@
    "agree": 1.0,
    "votes": 2
   },
-  "AR": {
-   "action": "HOLD",
-   "net": -0.315,
-   "agree": 1.0,
-   "votes": 1
-  },
   "ARB": {
    "action": "SELL",
    "net": -0.342,
@@ -63,12 +51,6 @@
    "votes": 1
   },
   "BCH": {
-   "action": "HOLD",
-   "net": -0.315,
-   "agree": 1.0,
-   "votes": 1
-  },
-  "BERA": {
    "action": "HOLD",
    "net": -0.315,
    "agree": 1.0,
@@ -127,12 +109,6 @@
    "net": -0.342,
    "agree": 1.0,
    "votes": 2
-  },
-  "DASH": {
-   "action": "HOLD",
-   "net": -0.315,
-   "agree": 1.0,
-   "votes": 1
   },
   "DATA": {
    "action": "HOLD",
@@ -212,12 +188,6 @@
    "agree": 1.0,
    "votes": 1
   },
-  "GRVT": {
-   "action": "HOLD",
-   "net": -0.315,
-   "agree": 1.0,
-   "votes": 1
-  },
   "HBAR": {
    "action": "SELL",
    "net": -0.342,
@@ -248,12 +218,6 @@
    "agree": 1.0,
    "votes": 2
   },
-  "JITOSOL": {
-   "action": "HOLD",
-   "net": -0.315,
-   "agree": 1.0,
-   "votes": 1
-  },
   "JTO": {
    "action": "HOLD",
    "net": -0.315,
@@ -265,12 +229,6 @@
    "net": -0.342,
    "agree": 1.0,
    "votes": 2
-  },
-  "LDO": {
-   "action": "HOLD",
-   "net": -0.315,
-   "agree": 1.0,
-   "votes": 1
   },
   "LINK": {
    "action": "HOLD",
@@ -301,6 +259,12 @@
    "net": -0.342,
    "agree": 1.0,
    "votes": 2
+  },
+  "MET": {
+   "action": "HOLD",
+   "net": -0.315,
+   "agree": 1.0,
+   "votes": 1
   },
   "MMT": {
    "action": "BUY",
@@ -338,12 +302,6 @@
    "agree": 1.0,
    "votes": 1
   },
-  "OKSOL": {
-   "action": "HOLD",
-   "net": -0.315,
-   "agree": 1.0,
-   "votes": 1
-  },
   "ONDO": {
    "action": "HOLD",
    "net": -0.315,
@@ -357,12 +315,6 @@
    "votes": 1
   },
   "ORDI": {
-   "action": "HOLD",
-   "net": -0.315,
-   "agree": 1.0,
-   "votes": 1
-  },
-  "PENDLE": {
    "action": "HOLD",
    "net": -0.315,
    "agree": 1.0,
@@ -417,12 +369,6 @@
    "votes": 2
   },
   "RAY": {
-   "action": "HOLD",
-   "net": -0.315,
-   "agree": 1.0,
-   "votes": 1
-  },
-  "RE": {
    "action": "HOLD",
    "net": -0.315,
    "agree": 1.0,
@@ -488,12 +434,6 @@
    "agree": 1.0,
    "votes": 1
   },
-  "TRB": {
-   "action": "SELL",
-   "net": -0.342,
-   "agree": 1.0,
-   "votes": 2
-  },
   "TRUMP": {
    "action": "SELL",
    "net": -0.342,
@@ -548,12 +488,6 @@
    "agree": 1.0,
    "votes": 2
   },
-  "XMU": {
-   "action": "SELL",
-   "net": -0.342,
-   "agree": 1.0,
-   "votes": 2
-  },
   "XPL": {
    "action": "HOLD",
    "net": -0.315,
@@ -567,6 +501,12 @@
    "votes": 1
   },
   "ZEC": {
+   "action": "SELL",
+   "net": -0.342,
+   "agree": 1.0,
+   "votes": 2
+  },
+  "ZETA": {
    "action": "SELL",
    "net": -0.342,
    "agree": 1.0,
