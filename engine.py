@@ -13,9 +13,11 @@ SLIP = 0.001               # 0.1% worse fill on every market fill
 DAILY_CAP = 20             # max new entries per UTC day (a ceiling, signals still decide)
 LOOKBACK = 12              # breakout window, hours (was 24; loosened Dec 3 at the owner's request)
 VOL_MULT = 1.2             # (was 1.5; loosened Dec 3 at the owner's request)
-HARD_STOP = 0.03
-TRAIL = 0.04
+HARD_STOP = 0.03          # best honest cell of the stop-distance study, 06 Dec 03:08 Cairo
+TRAIL = 0.03              # set equal to the hard stop: a trail wider than the stop makes the stop unreachable (same value, so both bind)
 MAX_HOURS = 48
+TRAIL_ARM = 0.0           # 0 = the trail runs from the entry price (live). Set to e.g. 0.015 in a replay to arm the trail only
+                          # after the position is that far up; replay-only, never set in the live books without written approval
 MAX_DRAWDOWN = 0.20        # engine halts itself at -20% from peak
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
 
@@ -322,7 +324,10 @@ def step(st, series, t):
         p = st["pos"].get(c)
         if p and b["t"] > p["t"] - 1:
             exit_px = why = None
-            stop = max(p["entry"] * (1 - HARD_STOP), p["peak"] * (1 - TRAIL))
+            if TRAIL_ARM and p["peak"] >= p["entry"] * (1 + TRAIL_ARM): p["armed"] = True
+            stop = p["entry"] * (1 - HARD_STOP)
+            if (not TRAIL_ARM) or p.get("armed"):
+                stop = max(stop, p["peak"] * (1 - TRAIL))
             # the entry bar counts too: the entry filled at that bar's open, so a low after the open is a real trigger
             # and the fill belongs at the stop, not at the low and not at the next bar's open (main's approval, 06 Dec 03:02 Cairo)
             if b["t"] >= p["t"] and b["l"] <= stop:
