@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-06 03:14",
+ "updated": "2026-12-06 04:23",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 14:00",
- "equity": 18767.5643,
+ "equity": 18784.1841,
  "start_cash": 10000.0,
  "pace_start_cash": 18902.6651,
- "pnl_pct": -0.71,
- "pnl_pct_since_start": 87.68,
- "deployed_pct": 5.3,
+ "pnl_pct": -0.63,
+ "pnl_pct_since_start": 87.84,
+ "deployed_pct": 15.4,
  "sizing": {
   "tier": "under_25_capped",
   "alloc": 0.1,
@@ -41,6 +41,12 @@
    "entry": 3.0019517831376275e-06,
    "t": 1796493600000,
    "peak": 3.0702e-06
+  },
+  "CFX-USDT": {
+   "qty": 75815.15277994034,
+   "entry": 0.024729641547488097,
+   "t": 1796526000000,
+   "peak": 0.02522
   }
  },
  "trades": [
@@ -213,6 +219,16 @@
    "fee": 1.083256176361448,
    "why": "stop",
    "pnl": 97.15538431858397
+  },
+  {
+   "time": "2026-12-06 03:00",
+   "coin": "CFX-USDT",
+   "side": "BUY",
+   "price": 0.024729641547488097,
+   "qty": 75815.15277994034,
+   "fee": 1.8748815521159705,
+   "why": "breakout",
+   "panel": "HOLD"
   }
  ],
  "curve": [
@@ -575,6 +591,12 @@
    "equity": 18767.5643,
    "hold": 8766.158,
    "hold_all": 8594.5888
+  },
+  {
+   "time": "2026-12-06 03:00",
+   "equity": 18784.1841,
+   "hold": 8773.4283,
+   "hold_all": 8601.5269
   }
  ],
  "coins": 97,
