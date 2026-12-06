@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-06 18:29",
+ "updated": "2026-12-06 19:06",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 14:00",
- "equity": 19521.0526,
+ "equity": 19442.8114,
  "start_cash": 10000.0,
  "pace_start_cash": 18902.6651,
- "pnl_pct": 3.27,
- "pnl_pct_since_start": 3.54,
- "deployed_pct": 69.5,
+ "pnl_pct": 2.86,
+ "pnl_pct_since_start": 3.13,
+ "deployed_pct": 59.9,
  "sizing": {
   "tier": "under_25_capped",
   "alloc": 0.1,
   "max_pos": 8,
   "deploy_cap": 0.8,
-  "n_closed": 14,
-  "expectancy": 0.012583,
+  "n_closed": 15,
+  "expectancy": 0.010891,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": null,
@@ -53,12 +53,6 @@
    "entry": 4.406050358620878,
    "t": 1796547600000,
    "peak": 4.669
-  },
-  "MMT-USDT": {
-   "qty": 18719.294631727877,
-   "entry": 0.10029678708825682,
-   "t": 1796547600000,
-   "peak": 0.1025
   },
   "TAO-USDT": {
    "qty": 12.121594022873866,
@@ -429,6 +423,16 @@
    "fee": 1.8578787922553075,
    "why": "stop",
    "pnl": -11.827992173311259
+  },
+  {
+   "time": "2026-12-06 18:00",
+   "coin": "MMT-USDT",
+   "side": "SELL",
+   "price": 0.09921180727717836,
+   "qty": 18719.294631727877,
+   "fee": 1.8571750513677057,
+   "why": "stop",
+   "pnl": -24.04471691254207
   }
  ],
  "curve": [
@@ -881,8 +885,14 @@
    "equity": 19521.0526,
    "hold": 9179.1263,
    "hold_all": 9000.0221
+  },
+  {
+   "time": "2026-12-06 18:00",
+   "equity": 19442.8114,
+   "hold": 9155.4311,
+   "hold_all": 8976.3492
   }
  ],
  "coins": 97,
- "bars_processed": 0
+ "bars_processed": 1
 }

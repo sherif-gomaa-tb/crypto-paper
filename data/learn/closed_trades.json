@@ -1378,6 +1378,19 @@
   "btc24": 12.47
  },
  {
+  "book": "state_g",
+  "rule": "breakout",
+  "gated": true,
+  "coin": "MMT-USDT",
+  "entry": "2026-12-06 09:00",
+  "exit": "2026-12-06 18:00",
+  "panel": "BUY",
+  "why_exit": "stop",
+  "pnl": -24.0447,
+  "pnl_pct": -1.281,
+  "btc24": -2.72
+ },
+ {
   "book": "dip_g_state",
   "rule": "dip",
   "gated": true,
