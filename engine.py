@@ -9,8 +9,7 @@ MAX_PART = 0.005           # realism guard: one order is at most 0.5% of the coi
 IMPACT = 0.5               # extra slippage = IMPACT x (order size / 24h turnover)
 FEE = 0.001                # 0.1% per side (spot taker)
 SLIP = 0.001               # 0.1% worse fill on every market fill
-ALLOC = 0.10               # share of equity per position (was 0.33 with 3 coins; 10% so up to 10 positions fit)
-MAX_POS = 10               # max positions open or pending at once (was 3 by cash size)
+# Position sizing is per book now: SIZE_MAIN / SIZE_SMALL below, chosen from that book's own equity and closed-trade count.
 DAILY_CAP = 20             # max new entries per UTC day (a ceiling, signals still decide)
 LOOKBACK = 12              # breakout window, hours (was 24; loosened Dec 3 at the owner's request)
 VOL_MULT = 1.2             # (was 1.5; loosened Dec 3 at the owner's request)
@@ -25,6 +24,149 @@ def _universe():
     try: return json.load(open(os.path.join(D, "universe.json")))["coins"]
     except Exception: return list(ORIG_COINS)
 COINS = _universe()
+
+# --- portfolio guard (owner's executive-manager directive, Dec 6 2026) ---
+# If combined equity of the four books is at or below FLOOR, stop opening new positions in every book. It is latched:
+# a bounce back above FLOOR does not resume. Resume only by deleting data/entry_halt.json on explicit instruction.
+# Open positions are never force-closed and keep their own exit rules. Checked at the start of the engine run and after
+# the gated books (so a trigger can lag by up to one hourly run).
+GUARD_BASELINE = 38036.26
+GUARD_FLOOR = 32330.82      # -15% from baseline
+GUARD_TARGET = 45643.51     # +20% by Dec 31
+HALT_FILE = "entry_halt.json"
+BOOK_FILES = ("state.json", "dip_state.json", "state_g.json", "dip_g_state.json")
+def entries_blocked():
+    return os.path.exists(os.path.join(D, HALT_FILE))
+def portfolio_guard():
+    try:
+        tot = 0.0
+        for f in BOOK_FILES:
+            st = json.load(open(os.path.join(D, f)))
+            tot += st["cash"] + sum(p["qty"] * st["last"].get(c, p["entry"]) for c, p in st["pos"].items())
+        now = iso(int(time.time() * 1000))
+        if tot <= GUARD_FLOOR and not entries_blocked():
+            json.dump(dict(latched=True, triggered=now, equity_at_trigger=round(tot, 2), floor=GUARD_FLOOR, baseline=GUARD_BASELINE,
+                           note="New entries stopped in all books. Open positions keep their own rules. Resume only on explicit instruction (delete this file)."),
+                      open(os.path.join(D, HALT_FILE), "w"), indent=1)
+            print("PORTFOLIO GUARD TRIGGERED: combined equity", round(tot, 2), "<=", GUARD_FLOOR)
+        halt = json.load(open(os.path.join(D, HALT_FILE))) if entries_blocked() else None
+        json.dump(dict(updated=now, combined_equity=round(tot, 2), baseline=GUARD_BASELINE, floor=GUARD_FLOOR, target=GUARD_TARGET,
+                       gap_to_target=round(GUARD_TARGET - tot, 2), room_above_floor=round(tot - GUARD_FLOOR, 2),
+                       paused=halt is not None, entry_halt=halt), open(os.path.join(D, "portfolio_guard.json"), "w"), indent=1)
+        return tot
+    except Exception as ex:
+        print("portfolio_guard skipped:", ex)
+        return None
+# ---- sizing tiers and the 11 Dec edge gate -------------------------------------------------------------------
+# Executive manager's ruling, relayed by main 06 Dec 02:48 Cairo. Both live books (breakout, gated breakout), each on
+# its own book equity: 14% per position, max 6 concurrent, 84% deployment cap. A book with fewer than 25 closed trades
+# is not stopped, it is capped at 10% per position and max 3 concurrent (30% deployed). On 11 Dec 23:59 Cairo: n >= 25
+# and expectancy <= 0 stops that book (latched, no new entries, open positions run to their own exits); n >= 25 and
+# expectancy > 0 goes to 14% / max 6.
+SIZE_MAIN = dict(alloc=0.14, max_pos=6, deploy=0.84)
+SIZE_SMALL = dict(alloc=0.10, max_pos=3, deploy=0.30)
+GATE_MIN_TRADES = 25
+GATE_COST = 0.002
+GATE_AT_MS = int(dt.datetime(2026, 12, 11, 21, 59, tzinfo=dt.timezone.utc).timestamp() * 1000)   # 23:59 Cairo (UTC+2)
+CAPITAL_FILE = "capital_transfer.json"
+
+def closed_trades(st):
+    return [x for x in st["log"] if x["side"] == "SELL"]
+
+def edge_stats(st):
+    """Expectancy per closed trade = mean(realized pnl / entry notional). The recorded pnl already has the 0.1% fee each
+    side and the 0.1% slippage each side taken out, so this number is already net of the round trip; expectancy_after_0p2
+    is shown only so the manager can see the literal formula with the 0.2% subtracted a second time."""
+    vals = []
+    for x in closed_trades(st):
+        gross = x.get("qty", 0) * x.get("price", 0)          # exit notional actually booked
+        if x.get("pnl") is None or gross <= 0: continue
+        notional = (gross * (1 - FEE) - x["pnl"]) / (1 + FEE)   # exact entry notional, rebuilt from the booked pnl
+        if notional > 0: vals.append(x["pnl"] / notional)
+    n = len(closed_trades(st))
+    m = (sum(vals) / len(vals)) if vals else None
+    return dict(n=n, expectancy=(round(m, 6) if m is not None else None),
+                expectancy_after_0p2=(round(m - GATE_COST, 6) if m is not None else None))
+
+def book_rule(st, now_ms=None):
+    """Sizing in force for this book right now, from the book's own equity and its own closed trades. Pure: no writes."""
+    now_ms = int(time.time() * 1000) if now_ms is None else now_ms
+    e = edge_stats(st)
+    if (st.get("edge_halt") or {}).get("latched"):
+        return dict(tier="stopped_edge_gate", alloc=0.0, max_pos=0, deploy=0.0, **e)
+    if e["n"] < GATE_MIN_TRADES:
+        return dict(tier="under_25_capped", **SIZE_SMALL, **e)
+    if (e["expectancy"] or 0) > 0:
+        return dict(tier="main_14_6", **SIZE_MAIN, **e)
+    if now_ms >= GATE_AT_MS:
+        return dict(tier="stopped_edge_gate", alloc=0.0, max_pos=0, deploy=0.0, **e)
+    return dict(tier="under_25_capped", **SIZE_SMALL, **e)
+
+def apply_edge_gate(st, now_ms=None):
+    """Evaluate the 11 Dec gate and latch a stop in this book's own state. Writes only once the gate date has passed."""
+    now_ms = int(time.time() * 1000) if now_ms is None else now_ms
+    if now_ms < GATE_AT_MS: return st.get("edge_halt")
+    e = edge_stats(st)
+    if e["n"] < GATE_MIN_TRADES: return st.get("edge_halt")
+    cur = st.get("edge_halt") or {}
+    if cur.get("latched"): return cur
+    eq = equity(st, st["last"]) if st["last"] else START_CASH
+    if (e["expectancy"] or 0) <= 0:
+        st["edge_halt"] = dict(latched=True, evaluated=iso(now_ms), equity=round(eq, 2), n_closed=e["n"],
+                               expectancy=e["expectancy"], expectancy_after_0p2=e["expectancy_after_0p2"],
+                               note="Edge gate 11 Dec: expectancy at or below zero in this book. No new entries. Open positions run to their own exits. Resume only on explicit instruction.")
+        print("EDGE GATE STOP:", st["edge_halt"])
+    else:
+        st["edge_halt"] = dict(latched=False, evaluated=iso(now_ms), equity=round(eq, 2), n_closed=e["n"],
+                               expectancy=e["expectancy"], expectancy_after_0p2=e["expectancy_after_0p2"],
+                               note="Edge gate 11 Dec passed: 14% per position, max 6 concurrent.")
+    return st["edge_halt"]
+
+def apply_capital_transfer():
+    """One-time, idempotent. Moves the idle cash of the two stopped dip books into the two live books, split in
+    proportion to the live books' equity at the moment of the transfer, and records it in every state file and in
+    data/capital_transfer.json so it is visible and reversible. The system baseline (38,036.26) and the target
+    (45,643.51) stay on the total; each receiving book gets a new pacing baseline (pace_start_cash).
+    A book that receives nothing keeps its own history untouched."""
+    try:
+        if os.path.exists(os.path.join(D, CAPITAL_FILE)): return None
+        names = ("state.json", "state_g.json", "dip_state.json", "dip_g_state.json")
+        if not all(os.path.exists(os.path.join(D, n)) for n in names): return None
+        books = {n: json.load(open(os.path.join(D, n))) for n in names}
+        live, idle = ["state.json", "state_g.json"], ["dip_state.json", "dip_g_state.json"]
+        def eq(st): return st["cash"] + sum(p["qty"] * st["last"].get(c, p["entry"]) for c, p in st["pos"].items())
+        if any(books[n]["pos"] for n in idle):
+            print("capital transfer skipped: a dip book still has an open position"); return None
+        pot = sum(books[n]["cash"] for n in idle)
+        before = {n: eq(books[n]) for n in names}
+        tot_live = sum(before[n] for n in live)
+        now = iso(int(time.time() * 1000))
+        moves = {n: round(pot * (before[n] / tot_live), 4) if tot_live > 0 else round(pot / len(live), 4) for n in live}
+        for n in idle:
+            cash_out = books[n]["cash"]; books[n]["cash"] = 0.0
+            books[n].setdefault("capital_events", []).append(dict(date=now, action="transfer_out", amount=round(cash_out, 4),
+                to_books=live, equity_after=0.0,
+                note="Idle cash moved to the live books. Entries in this book stay stopped and its loss history is intact."))
+            save(n, books[n])
+        for n in live:
+            books[n]["cash"] = round(books[n]["cash"] + moves[n], 4)
+            books[n]["pace_start_cash"] = round(eq(books[n]), 4)
+            books[n].setdefault("capital_events", []).append(dict(date=now, action="transfer_in", amount=moves[n],
+                from_books=idle, cash_before=round(before[n] - sum(p["qty"] * books[n]["last"].get(c, p["entry"]) for c, p in books[n]["pos"].items()), 4),
+                equity_before=round(before[n], 4), pace_start_cash=books[n]["pace_start_cash"],
+                note="Pacing baseline reset to post-transfer equity. The system baseline stays on the total."))
+            save(n, books[n])
+        rec = dict(date=now, pot=round(pot, 4), split=moves, equity_before={n: round(before[n], 4) for n in names},
+                   equity_after={n: round(eq(books[n]), 4) for n in names},
+                   total_before=round(sum(before.values()), 4), total_after=round(sum(eq(books[n]) for n in names), 4),
+                   baseline=GUARD_BASELINE, target=GUARD_TARGET,
+                   reverse="Move the two amounts back to the dip books and delete this file to undo. Each state file keeps its capital_events row.")
+        save(CAPITAL_FILE, rec)
+        print("CAPITAL TRANSFER:", json.dumps(rec))
+        return rec
+    except Exception as ex:
+        print("capital transfer skipped:", ex); return None
+
 
 def get(url):
     for i in range(3):
@@ -151,6 +293,7 @@ def guard_missing(st, px, t, cool=None):
 def step(st, series, t):
     """Process the bar that closed at index time t for every coin. Decisions use bars <= t,
     entries fill at the NEXT bar open (handled when that bar is processed via pending)."""
+    rule = book_rule(st)
     px = {}
     for c, bars in series.items():
         b = next((x for x in bars if x["t"] == t), None)
@@ -159,8 +302,10 @@ def step(st, series, t):
         # 1) fill pending entry at this bar's open
         if c in st["pending"]:
             eq = equity(st, st["last"])
-            if len(st["pos"]) >= MAX_POS: del st["pending"][c]; continue
-            spend = min(st["cash"], ALLOC * eq) / (1 + FEE)
+            if len(st["pos"]) >= rule["max_pos"] or entries_blocked(): del st["pending"][c]; continue
+            held = sum(p["qty"] * st["last"].get(k, p["entry"]) for k, p in st["pos"].items())
+            room = max(0.0, rule["deploy"] * eq - held)          # deployment cap for this book
+            spend = min(st["cash"], rule["alloc"] * eq, room) / (1 + FEE)
             spend = min(spend, MAX_PART * liq(bars, b["t"]))      # realism guard for thin coins
             fill = b["o"] * (1 + slip_for(spend, bars, b["t"]))
             if spend > START_CASH * 0.001:
@@ -187,7 +332,7 @@ def step(st, series, t):
                                       pnl=gross * (1 - FEE) - p["qty"] * p["entry"] * (1 + FEE)))
                 del st["pos"][c]
         # 3) look for a new signal on this closed bar
-        if c not in st["pos"] and c not in st["pending"] and not st["halted"] and len(st["pos"]) + len(st["pending"]) < MAX_POS and entries_today(st, t) < DAILY_CAP:
+        if c not in st["pos"] and c not in st["pending"] and not st["halted"] and not entries_blocked() and len(st["pos"]) + len(st["pending"]) < rule["max_pos"] and entries_today(st, t) < DAILY_CAP:
             hist = [x for x in bars if x["t"] < t][-LOOKBACK:]
             if len(hist) == LOOKBACK:
                 hi = max(x["h"] for x in hist); av = sum(x["v"] for x in hist) / LOOKBACK
@@ -225,17 +370,32 @@ def run(series=None, state_name="state.json", write=True, summary_name="summary.
     if first or not st["curve"]:
         pass
     if write:
+        apply_edge_gate(st)
         st["curve"] = st["curve"][-2000:]
         save(state_name, st)
         eq = equity(st, st["last"]) if st["last"] else START_CASH
+        base = st.get("pace_start_cash", START_CASH)
+        held = sum(p["qty"] * st["last"].get(c, p["entry"]) for c, p in st["pos"].items())
+        rule = book_rule(st)
         save(summary_name, dict(updated=iso(int(time.time() * 1000)), mode="PAPER ONLY", started=st["started"],
-             equity=round(eq, 4), start_cash=START_CASH, pnl_pct=round((eq / START_CASH - 1) * 100, 2),
-             halted=st["halted"], open_positions=st["pos"], trades=st["log"][-100:], curve=st["curve"], coins=len(COINS),
+             equity=round(eq, 4), start_cash=START_CASH, pace_start_cash=base,
+             pnl_pct=round((eq / base - 1) * 100, 2), pnl_pct_since_start=round((eq / START_CASH - 1) * 100, 2),
+             deployed_pct=round(held / eq * 100, 1) if eq else 0.0,
+             sizing=dict(tier=rule["tier"], alloc=rule["alloc"], max_pos=rule["max_pos"], deploy_cap=rule["deploy"],
+                         n_closed=rule["n"], expectancy=rule["expectancy"], expectancy_after_0p2=rule["expectancy_after_0p2"]),
+             edge_halt=st.get("edge_halt"), capital_events=st.get("capital_events", []),
+             halted=st["halted"], entry_halt=(load(HALT_FILE, None)), open_positions=st["pos"], trades=st["log"][-100:], curve=st["curve"], coins=len(COINS),
              bars_processed=len(new)))
     return st
 
 if __name__ == "__main__":
     if os.path.exists(os.path.join(D, "HALT")):
         print("HALT file present: not trading"); sys.exit(0)
+    apply_capital_transfer()
+    portfolio_guard()
     s = run()
-    print("equity", round(equity(s, s["last"]), 4), "open", list(s["pos"]), "trades", len(s["log"]), "halted", s["halted"])
+    r = book_rule(s)
+    held = sum(p["qty"] * s["last"].get(c, p["entry"]) for c, p in s["pos"].items())
+    print("equity", round(equity(s, s["last"]), 4), "deployed", round(held / equity(s, s["last"]) * 100, 1), "pct",
+          "open", list(s["pos"]), "trades", len(s["log"]), "halted", s["halted"],
+          "sizing", r["tier"], r["alloc"], "max", r["max_pos"], "n_closed", r["n"], "expectancy", r["expectancy"])
