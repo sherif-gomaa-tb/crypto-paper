@@ -367,6 +367,19 @@ def step(st, series, t, allow_new=True):
         st["halted"] = True
     return eq
 
+def contributed_capital(st):
+    """Money actually put into this book: the starting paper cash plus every transfer in, minus every transfer out.
+    A transfer moves capital between books, it is not profit, so it must not show up as return."""
+    total = float(st.get("start_cash", START_CASH) or START_CASH)
+    for e in st.get("capital_events", []) or []:
+        amount = float(e.get("amount") or 0)
+        if e.get("action") == "transfer_in":
+            total += amount
+        elif e.get("action") == "transfer_out":
+            total -= amount
+    return total or START_CASH
+
+
 def run(series=None, state_name="state.json", write=True, summary_name="summary.json"):
     series = series or fetch_all(COINS)
     if write: maybe_restart([state_name], [summary_name], START_CASH)
@@ -409,7 +422,7 @@ def run(series=None, state_name="state.json", write=True, summary_name="summary.
         rule = book_rule(st)
         save(summary_name, dict(updated=iso(int(time.time() * 1000)), mode="PAPER ONLY", started=st["started"],
              equity=round(eq, 4), start_cash=START_CASH, pace_start_cash=base,
-             pnl_pct=round((eq / base - 1) * 100, 2), pnl_pct_since_start=round((eq / START_CASH - 1) * 100, 2),
+             pnl_pct=round((eq / base - 1) * 100, 2), pnl_pct_since_start=round((eq / contributed_capital(st) - 1) * 100, 2),
              deployed_pct=round(held / eq * 100, 1) if eq else 0.0,
              sizing=dict(tier=rule["tier"], alloc=rule["alloc"], max_pos=rule["max_pos"], deploy_cap=rule["deploy"],
                          n_closed=rule["n"], expectancy=rule["expectancy"], formula=rule["formula"]),
