@@ -20,7 +20,7 @@ def replay(mod, params, series, t_from=None, t_to=None):
         ts = sorted({b["t"] for bars in series.values() for b in bars})[40:]
         if t_from: ts = [t for t in ts if t >= t_from]
         if t_to: ts = [t for t in ts if t < t_to]
-        for t in ts: mod.step(st, series, t)
+        for t in ts: mod.step(st, {c: [x for x in b if x["t"] <= t] for c, b in series.items()}, t)   # truncated: no bar later than t can reach a decision
         eq = mod.equity(st, st["last"]) if st["last"] else E.START_CASH
         sells = [x for x in st["log"] if x["side"] == "SELL"]
         return dict(equity=round(eq, 3), trades=len(sells), wins=sum(1 for x in sells if x["pnl"] > 0))
