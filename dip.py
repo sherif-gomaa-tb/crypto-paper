@@ -115,7 +115,9 @@ def run(series=None, name="dip_state.json", write=True, summary_name="dip_summar
         E.save(name, st)
         eq = equity(st, st["last"]) if st["last"] else START_CASH
         E.save(summary_name, dict(updated=E.iso(int(time.time() * 1000)), mode="PAPER ONLY", strategy="dip", started=st["started"],
-               equity=round(eq, 4), start_cash=START_CASH, pnl_pct=round((eq / START_CASH - 1) * 100, 2), halted=st["halted"],
+               equity=round(eq, 4), start_cash=START_CASH, pnl_pct=round((eq / START_CASH - 1) * 100, 2),
+               deployed_pct=round(sum(p["qty"] * st["last"].get(c, p["entry"]) for c, p in st["pos"].items()) / eq * 100, 1) if eq else 0.0,
+               capital_events=st.get("capital_events", []), halted=st["halted"],
                open_positions=st["pos"], trades=st["log"][-100:], curve=st["curve"], bars_processed=len(new)))
     return st
 
