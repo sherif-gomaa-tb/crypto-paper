@@ -1,7 +1,7 @@
 name: paper-trading
 on:
   schedule:
-    - cron: "23,53 * * * *"
+    - cron: "*/10 * * * *"
   workflow_dispatch:
 permissions:
   contents: write
@@ -11,25 +11,52 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: is a bar due?
+        id: due
+        run: |
+          python3 - <<'PY'
+          import json, os, time
+          done = []
+          for f in ("data/state.json", "data/state_g.json"):
+              try:
+                  done.append(int(json.load(open(f))["done_t"]) // 1000)
+              except Exception as e:
+                  print("cannot read", f, e)
+          newest_closed = (int(time.time()) // 3600) * 3600 - 3600
+          # fail open: if a state file cannot be read, let the engine run and fail loudly
+          due = True if not done else min(done) < newest_closed
+          print("done_t", done, "newest_closed", newest_closed, "due", due)
+          with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
+              fh.write("due=%s\n" % ("true" if due else "false"))
+          PY
       - run: python3 universe.py
+        if: steps.due.outputs.due == 'true'
         continue-on-error: true
       - run: python3 panel_now.py
+        if: steps.due.outputs.due == 'true'
         continue-on-error: true
       - run: python3 engine.py
+        if: steps.due.outputs.due == 'true'
       - run: python3 dip.py
+        if: steps.due.outputs.due == 'true'
         continue-on-error: true
       - run: python3 gated.py
+        if: steps.due.outputs.due == 'true'
         continue-on-error: true
       - run: python3 journal.py
+        if: steps.due.outputs.due == 'true'
         continue-on-error: true
       - run: python3 advisors_log.py
+        if: steps.due.outputs.due == 'true'
         continue-on-error: true
       - run: python3 review.py
+        if: steps.due.outputs.due == 'true'
         continue-on-error: true
       - run: python3 learn.py
+        if: steps.due.outputs.due == 'true'
         continue-on-error: true
       - name: save data (commit, push with retries, one snapshot tag per day)
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.due.outputs.due == 'true' }}
         run: |
           git config user.name "paper-engine"
           git config user.email "paper-engine@users.noreply.github.com"
