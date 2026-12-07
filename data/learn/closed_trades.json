@@ -481,6 +481,19 @@
   "btc24": 8.01
  },
  {
+  "book": "state",
+  "rule": "breakout",
+  "gated": false,
+  "coin": "VVV-USDT",
+  "entry": "2026-12-07 07:00",
+  "exit": "2026-12-07 08:00",
+  "panel": "HOLD",
+  "why_exit": "stop",
+  "pnl": -65.0546,
+  "pnl_pct": -2.392,
+  "btc24": 10.29
+ },
+ {
   "book": "dip_state",
   "rule": "dip",
   "gated": false,
@@ -1493,6 +1506,19 @@
   "pnl": -50.3158,
   "pnl_pct": -2.579,
   "btc24": 8.01
+ },
+ {
+  "book": "state_g",
+  "rule": "breakout",
+  "gated": true,
+  "coin": "VVV-USDT",
+  "entry": "2026-12-07 06:00",
+  "exit": "2026-12-07 08:00",
+  "panel": "HOLD",
+  "why_exit": "stop",
+  "pnl": -23.8534,
+  "pnl_pct": -1.283,
+  "btc24": 8.76
  },
  {
   "book": "dip_g_state",
