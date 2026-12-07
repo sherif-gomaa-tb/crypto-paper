@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-07 12:10",
+ "updated": "2026-12-07 13:13",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 14:00",
- "equity": 19408.0127,
+ "equity": 19232.3261,
  "start_cash": 10000.0,
  "pace_start_cash": 18902.6651,
- "pnl_pct": 2.67,
- "pnl_pct_since_start": 2.94,
- "deployed_pct": 60.8,
+ "pnl_pct": 1.74,
+ "pnl_pct_since_start": 2.01,
+ "deployed_pct": 41.2,
  "sizing": {
-  "tier": "under_25_capped",
-  "alloc": 0.1,
-  "max_pos": 8,
-  "deploy_cap": 0.8,
-  "n_closed": 24,
-  "expectancy": 0.005012,
+  "tier": "main_14_6",
+  "alloc": 0.14,
+  "max_pos": 6,
+  "deploy_cap": 0.84,
+  "n_closed": 26,
+  "expectancy": 0.002775,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": null,
@@ -54,23 +54,11 @@
    "t": 1796612400000,
    "peak": 0.03537
   },
-  "ENS-USDT": {
-   "qty": 630.7210566287154,
-   "entry": 2.936533211981603,
-   "t": 1796612400000,
-   "peak": 2.944
-  },
   "TRX-USDT": {
    "qty": 7324.999123875923,
    "entry": 0.26555499610351446,
    "t": 1796623200000,
    "peak": 0.2671
-  },
-  "MET-USDT": {
-   "qty": 11626.273674281962,
-   "entry": 0.1665513074392188,
-   "t": 1796641200000,
-   "peak": 0.1698
   }
  },
  "trades": [
@@ -613,6 +601,26 @@
    "fee": 1.9363710810978312,
    "why": "breakout",
    "panel": "HOLD"
+  },
+  {
+   "time": "2026-12-07 12:00",
+   "coin": "MET-USDT",
+   "side": "SELL",
+   "price": 0.16426264611249522,
+   "qty": 11626.273674281962,
+   "fee": 1.9097624781655973,
+   "why": "stop",
+   "pnl": -30.454736491497215
+  },
+  {
+   "time": "2026-12-07 12:00",
+   "coin": "ENS-USDT",
+   "side": "SELL",
+   "price": 2.847111328977072,
+   "qty": 630.7210566287154,
+   "fee": 1.795733065752005,
+   "why": "stop",
+   "pnl": -60.04813093038547
   }
  ],
  "curve": [
@@ -1173,6 +1181,12 @@
    "equity": 19408.0127,
    "hold": 9116.2468,
    "hold_all": 8938.9306
+  },
+  {
+   "time": "2026-12-07 12:00",
+   "equity": 19232.3261,
+   "hold": 8983.8052,
+   "hold_all": 8809.167
   }
  ],
  "coins": 87,

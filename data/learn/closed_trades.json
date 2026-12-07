@@ -533,6 +533,19 @@
   "btc24": 8.01
  },
  {
+  "book": "state",
+  "rule": "breakout",
+  "gated": false,
+  "coin": "MET-USDT",
+  "entry": "2026-12-07 12:00",
+  "exit": "2026-12-07 12:00",
+  "panel": "HOLD",
+  "why_exit": "stop",
+  "pnl": -94.5712,
+  "pnl_pct": -3.517,
+  "btc24": 5.81
+ },
+ {
   "book": "dip_state",
   "rule": "dip",
   "gated": false,
@@ -1596,6 +1609,32 @@
   "why_exit": "stop",
   "pnl": -39.2527,
   "pnl_pct": -2.012,
+  "btc24": 8.01
+ },
+ {
+  "book": "state_g",
+  "rule": "breakout",
+  "gated": true,
+  "coin": "MET-USDT",
+  "entry": "2026-12-07 11:00",
+  "exit": "2026-12-07 12:00",
+  "panel": "HOLD",
+  "why_exit": "stop",
+  "pnl": -30.4547,
+  "pnl_pct": -1.573,
+  "btc24": 5.93
+ },
+ {
+  "book": "state_g",
+  "rule": "breakout",
+  "gated": true,
+  "coin": "ENS-USDT",
+  "entry": "2026-12-07 03:00",
+  "exit": "2026-12-07 12:00",
+  "panel": "HOLD",
+  "why_exit": "stop",
+  "pnl": -60.0481,
+  "pnl_pct": -3.242,
   "btc24": 8.01
  },
  {
