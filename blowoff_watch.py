@@ -27,7 +27,7 @@ SL = 0.0005
 FEE = 0.001
 NOTIONAL = 425.0
 MAXHOLD = 24
-SCAN_BARS = 6          # how many recent closed bars to scan for new setups (covers short outages)
+SCAN_BARS = 24         # how many recent closed bars to scan for new setups (covers a late or skipped run)
 DATA = os.environ.get("BLOWOFF_DATA", "data/blowoff.jsonl")
 
 
