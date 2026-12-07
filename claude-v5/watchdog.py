@@ -41,3 +41,4 @@ if __name__ == "__main__":
     if not notify.enabled(config):
         print("تنبيه: Telegram غير مفعل، لن تصلك رسائل")
     check(HERE, config)
+

@@ -118,3 +118,4 @@ def synthetic(plan, seed):
             for key, value in zip(c, row):
                 c[key].append(value)
     return c
+

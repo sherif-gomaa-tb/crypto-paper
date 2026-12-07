@@ -38,6 +38,7 @@ def new_state(cfg):
         "last_candle": 0, "last_votes": {}, "last_close": 0.0, "last_score": 0.0,
         "day": "", "day_start": float(cfg["budget_usdt"]),
         "paused": False, "halted": "", "pending": None, "note": "",
+        "exit_fill_rule": "level", "exit_fill_rule_at": None,
         "trades": [], "last_tune": "",
     }
 
@@ -57,13 +58,13 @@ def learn(weights, last_votes, ret, scale=0.02, limit=3.0, rate=0.02):
         weights[name] = min(1.6, max(0.6, weights[name] / avg))
 
 
-def effective_weights(s, cfg):
+def effective_weights(s, cfg, closed_total=None):
     """لا تطبق الأوزان المتعلمة قبل حد أدنى من الصفقات المغلقة."""
-    ready = s["closed"] >= cfg["min_closed_trades"]
+    done = s["closed"] if closed_total is None else closed_total; ready = done >= cfg["min_closed_trades"]
     return {n: (w if ready else 1.0) * PRIOR.get(n, 1.0) for n, w in s["weights"].items()}
 
 
-def on_candle(s, candles, extra, cfg):
+def on_candle(s, candles, extra, cfg, closed_total=None):
     """يعالج شمعة مغلقة جديدة ويعيد 'buy' أو 'sell' أو None."""
     close = candles["close"][-1]
     # بعد فراغ (الجهاز كان مقفولاً) نقدم العداد بعدد الشموع الفائتة ولا نتعلم من الفرق كله
@@ -76,7 +77,7 @@ def on_candle(s, candles, extra, cfg):
         learn(s["weights"], s["last_votes"], close / s["last_close"] - 1,
               cfg["learn_scale"], cfg["learn_clip"])
     v = agents.votes(candles, extra)
-    score = agents.consensus(v, effective_weights(s, cfg))
+    score = agents.consensus(v, effective_weights(s, cfg, closed_total))
     s.update(last_votes=v, last_close=close, last_score=score)
 
     if s["qty"] > 0:
@@ -132,11 +133,16 @@ def trade_limit(cash, eq, cfg):
     return min(cash, eq * max(cfg["max_trade_fraction"], cfg["trade_fraction"]))
 
 
-def capital_stop(s, price, cfg, rules):
-    """رسالة إن صار رأس المال أصغر من أن يفتح أي صفقة، وإلا نص فارغ."""
+def capital_stop(s, price, cfg, rules, pool=None):
+    """رسالة إن صار رأس المال أصغر من أن يفتح أي صفقة، وإلا نص فارغ.
+
+    القياس على ما يمكن إنفاقه فعلاً: pool = (النقد الحر، المتاح تحت سقف التشغيل) من خطة
+    المحفظة، لأن حجم الأمر يأتي من المحفظة لا من شريحة السوق. بلا pool يُقاس على الشريحة.
+    """
     if s["qty"] > 0 or s["pending"]:
         return ""
-    floor, limit = min_trade(price, cfg, rules), trade_limit(s["cash"], equity(s, price), cfg)
+    floor = min_trade(price, cfg, rules)
+    limit = min(pool) if pool else trade_limit(s["cash"], equity(s, price), cfg)
     if limit + 1e-9 >= floor:
         return ""
     return f"البوت متوقف: رأس المال لا يكفي. أقل صفقة {floor:.2f} والمسموح {limit:.2f} USDT"
@@ -182,6 +188,7 @@ def apply_sell(s, qty, received, when, why, rules=RULES):
         s["qty"] = 0.0
     s["trades"].append({"time": when, "side": "بيع", "price": price, "pnl": pnl, "why": why,
                         "notional": round(basis, 4),
+                        "fill": s.get("exit_fill_rule", "level"),
                         "pnl_pct": round(pnl / basis * 100, 4) if basis else None})
     if s["qty"] <= 1e-12:
         s["cost"] = s["entry"] = 0.0
@@ -270,3 +277,4 @@ def tune(c, cfg, current, rules=RULES):
         if new["trades"] < max(3, need // 5) or new["return_pct"] < old["return_pct"] + 0.5:
             return current
     return best
+

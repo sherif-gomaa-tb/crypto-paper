@@ -116,3 +116,4 @@ def risk_veto(candles, day_loss_pct, cfg):
     if day_loss_pct >= cfg["max_daily_loss_pct"]:
         return "بلغت حد الخسارة اليومي"
     return None
+

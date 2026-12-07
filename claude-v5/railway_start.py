@@ -126,3 +126,4 @@ while True:
     subprocess.run([sys.executable, str(RUN / "app.py")], cwd=RUN)
     print("app exited, restarting in 15s", flush=True)
     time.sleep(15)
+

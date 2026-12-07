@@ -9,6 +9,7 @@ import ssl
 import threading
 import time
 import uuid
+from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -41,7 +42,10 @@ LOOPBACK = ("127.0.0.1", "localhost")
 GRACE, GIVE_UP = 120, 600
 STOP_RETRY, REPEAT, MAX_FAILS = 300, 3600, 3
 HEARTBEAT = "heartbeat.json"      # ثوان قبل التحقق من أمر لا يظهر، وقبل اعتباره غير موجود
+PRICE_REFRESH = 10                # ثوان بين تحديث أسعار العرض (طلب واحد لكل الأسواق)
+SOURCE_VERSION = "claude-v5.0"    # يظهر في تغذية الآراء التي يقرأها غيرنا
 CHECK_FILE = "live_check_ok.json"
+NOTICES = "notices_paper.json"   # سجل التنبيهات: نوع واحد لكل يوم
 
 
 def save(path, data):
@@ -106,6 +110,7 @@ def load_config(path=HERE / "config.json", checking=False):
     cfg["api_key"] = os.environ.get("BYBIT_API_KEY") or cfg["api_key"]
     cfg["api_secret"] = os.environ.get("BYBIT_API_SECRET") or cfg["api_secret"]
     cfg["telegram_token"] = os.environ.get("TELEGRAM_TOKEN") or cfg["telegram_token"]
+    cfg["telegram_chat"] = os.environ.get("TELEGRAM_CHAT") or cfg["telegram_chat"]
     validate(cfg, path.parent, checking)
     return cfg
 
@@ -235,6 +240,14 @@ class Bot:
             self.rebudget(old.get("budget", cfg["budget_usdt"]))
             if "voted_at" not in old:
                 self.state["voted_at"] = old.get("last_candle", 0)
+        # قاعدة تنفيذ الخروج: السعر المفحوص، والوقف/الهدف شرط فقط. الصفقات الأقدم توسم "level"
+        if self.state.get("exit_fill_rule") != "check_price":
+            self.state["exit_fill_rule"] = "check_price"
+            self.state["exit_fill_rule_at"] = self.now()
+            for t in self.state.get("trades", []):
+                if t.get("side") == "بيع" and "fill" not in t:
+                    t["fill"] = "level"      # قبل الإصلاح: نفذت عند مستوى الوقف/الهدف
+            save(self.path, self.state)
         self.failures = 0
         self.lock = threading.RLock()
         self.price, self.error, self.updated = 0.0, "", ""
@@ -471,14 +484,21 @@ class Bot:
     def watch_capital(self, price, today):
         """ينبه فور توقف البوت لنقص رأس المال، ويكرر التنبيه يومياً."""
         s = self.state
-        message = engine.capital_stop(s, price, self.cfg, self.rules())
+        pool = None
+        if self.fund:                       # الحجم يأتي من المحفظة، فالتنبيه يقاس عليها
+            try:
+                plan = self.fund()
+                room = plan["equity"] * self.cfg["max_deployment_pct"] - plan.get("deployed", 0.0)
+                pool = (plan["free_cash"], room)
+            except Exception:
+                pool = None
+        message = engine.capital_stop(s, price, self.cfg, self.rules(), pool)
         if message != s["stopped"] and not message:
             s["alerted"] = ""
         s["stopped"] = message
         if message and s["alerted"] != today:
             print("تنبيه:", self.cfg["symbol"], message, flush=True)
-            if notify.send(self.cfg, f"⚠️ {self.cfg['symbol']} ({self.cfg['mode']}): {message}"):
-                s["alerted"] = today
+            s["alerted"] = today          # يُرسل مرة واحدة يومياً من تنبيه المحفظة المجمّع
         self.persist()
 
     def alert_problems(self, now=None):
@@ -498,10 +518,9 @@ class Bot:
                     due[kind] = text
         for kind, text in due.items():
             print("تنبيه:", self.cfg["symbol"], text, flush=True)
-            if notify.send(self.cfg, f"🚨 {self.cfg['symbol']} ({self.cfg['mode']}): {text}"):
-                with self.lock:
-                    s["notices"][kind] = [now, text]
-                    self.persist()
+            with self.lock:               # الإرسال من تنبيه المحفظة المجمّع، مرة لكل نوع يومياً
+                s["notices"][kind] = [now, text]
+                self.persist()
 
     # ---------- الدورة ----------
     def step(self):
@@ -540,10 +559,8 @@ class Bot:
                 s["day"], s["day_start"] = today, engine.equity(s, price)
             reason = "بيع يدوي" if s["force_sell"] and s["qty"] > 0 else engine.exit_reason(s, price, cfg)
             if reason in ("وقف الخسارة", "جني الربح") and s["entry"]:
-                # الوقف والهدف أمران معلقان: ينفذان عند مستواهما لا عند السعر المأخوذ
-                level = s["entry"] * (1 - cfg["stop_loss_pct"] / 100 if reason == "وقف الخسارة"
-                                      else 1 + cfg["take_profit_pct"] / 100)
-                self.trade("sell", level, reason)
+                # الوقف والهدف شرطان فقط: البيع عند السعر المفحوص، لا عند مستوى الوقف أو الهدف
+                self.trade("sell", price, reason)
                 reason, done = None, True
             if not reason and s["qty"] > 0 and s["entry"]:
                 now = time.time()
@@ -554,8 +571,8 @@ class Bot:
                 self.persist()
                 if low is not None:
                     stop_px = s["entry"] * (1 - cfg["stop_loss_pct"] / 100)
-                    if low <= stop_px:            # الوقف حد لا أرضية: البيع عند مستوى الوقف
-                        self.trade("sell", stop_px, "وقف الخسارة (أدنى الفترة)")
+                    if low <= stop_px:            # الوقف شرط لا سعر: البيع عند السعر المفحوص
+                        self.trade("sell", price, "وقف الخسارة (أدنى الفترة)")
                         done = True
             if reason:
                 self.trade("sell", price, reason)
@@ -587,7 +604,7 @@ class Bot:
                 s["threshold"], s["last_tune"] = threshold, tuned
                 s["last_candle"] = candles["time"][-1]
                 window = engine.slice_candles(candles, -engine.WINDOW, None)
-                action = engine.on_candle(s, window, extra, cfg)
+                action = engine.on_candle(s, window, extra, cfg, getattr(self, "closed_total", None))
                 if today not in s["days"] and not s["stopped"]:     # أيام التوقف لا تحسب
                     s["days"] = (s["days"] + [today])[-400:]
                 self.persist()
@@ -619,7 +636,7 @@ class Bot:
             s, cfg = self.state, self.cfg
             price = self.price or s["last_close"]
             eq = engine.equity(s, price)
-            weights = engine.effective_weights(s, cfg)
+            weights = engine.effective_weights(s, cfg, getattr(self, "closed_total", None))
             experts = [{"name": n, "vote": s["last_votes"].get(n), "weight": weights[n]}
                        for n in agents.VOTERS]
             return {
@@ -631,6 +648,8 @@ class Bot:
                 "fees": s["fees"], "dust_value": s["dust_value"],
                 "stop": s["stop"]["trigger"] if s["stop"] and s["stop"].get("seen") else None,
                 "closed": s["closed"], "need": cfg["min_closed_trades"], "days": len(s["days"]),
+                "exit_fill_rule": s.get("exit_fill_rule", "level"),
+                "exit_fill_rule_at": s.get("exit_fill_rule_at"),
                 "bars": self.bars, "window": engine.WINDOW,
                 "updated": self.updated, "experts": experts, "risk": agents.RISK_NAME,
                 "trades": s["trades"][-20:][::-1],
@@ -667,8 +686,49 @@ class Portfolio:
             deployed += s["qty"] * price
             opened += 1 if s["qty"] > 0 else 0
         st = getattr(self, "equity_state", {}) or {}
-        return {"equity": equity, "free_cash": free, "open": opened, "deployed": deployed,
+        return {"equity": equity, "free_cash": free, "open": max(opened, self.book_open()),
+                "deployed": deployed,
                 "halted": bool(st.get("halt")), "entries_done": int(st.get("entries_done") or 0)}
+
+    def book_open(self):
+        """عدد المراكز المفتوحة من ملفات الحالة على القرص، لا من ذاكرة هذه النسخة وحدها.
+
+        الحد الأقصى للمراكز يجب أن يكون فاصلاً حقيقياً: لو عملت نسختان على نفس المجلد
+        (إعادة تشغيل متداخلة مع نشر جديد مثلاً) فكل نسخة ترى مراكزها في الذاكرة فقط،
+        والعدد من القرص هو الحقيقة المشتركة التي يقرأها الطرفان قبل أي شراء.
+        """
+        count = 0
+        for path in self.state_dir.glob(f"state_{self.cfg['mode']}_*.json"):
+            s = read_json(path, {})
+            if float(s.get("qty") or 0) > 0 or s.get("pending"):
+                count += 1
+        return count
+
+    def refresh_prices(self):
+        """أسعار العرض من نفس مصدر تقييم المحفظة، في طلب واحد لكل الأسواق.
+
+        المسح الكامل يمر على ١٠٠ سوق ويستغرق دقائق، فكان سعر البلاطة يتجمد بين دورات
+        المسح بينما تتحرك قيمة المحفظة. هنا يتحدث السعر كل عشر ثوانٍ دون أي طلب لكل عملة.
+        """
+        client = self.bots[0].client if self.bots else None
+        fetch = getattr(client, "prices", None)
+        if not fetch:
+            return
+        table = fetch()
+        stamp = time.strftime("%H:%M:%S")
+        for bot in self.bots:
+            price = table.get(bot.cfg["symbol"])
+            if price:
+                with bot.lock:
+                    bot.price, bot.updated = price, stamp
+
+    def run_prices(self):
+        while True:
+            try:
+                self.refresh_prices()
+            except Exception as e:
+                print("تعذر تحديث أسعار العرض:", e, flush=True)
+            time.sleep(PRICE_REFRESH)
 
     def mark_entry(self):
         """عدّاد الدخول: أول دخولين بحجم صغير لإثبات الأنابيب ثم الحجم الكامل."""
@@ -715,7 +775,8 @@ class Portfolio:
                 f"أُوقف الشراء، والمراكز المفتوحة {plan['open']} تعمل بقواعدها.")
         print(text, flush=True)
         try:
-            notify.send(self.cfg, text)
+            notify.once(self.cfg, self.state_dir / NOTICES, "halted", text,
+                        time.strftime("%Y-%m-%d", time.gmtime()))
         except Exception as e:
             print("تعذر إرسال تنبيه التوقف:", e, flush=True)
 
@@ -778,7 +839,7 @@ class Portfolio:
                 print(bot.cfg["symbol"], "خطأ (فحص الوقف):", e, flush=True)
         for bot in self.bots:         # المرحلة 2: مسح السوق للدخول، خطأ في عملة لا يوقف البقية
             try:
-                bot.scan()
+                bot.closed_total = sum(x.state.get("closed", 0) for x in self.bots); bot.scan()
                 bot.error, bot.failures = "", 0
             except Exception as e:
                 bot.error = str(e)
@@ -801,9 +862,44 @@ class Portfolio:
         except OSError as e:
             print("تعذرت كتابة النبض:", e, flush=True)
 
+    def notify_daily(self):
+        """تنبيهات المحفظة: رسالة واحدة لكل نوع في اليوم، ونبضة واحدة بعد السادسة صباحاً UTC."""
+        cfg, day = self.cfg, time.strftime("%Y-%m-%d", time.gmtime())
+        path = self.state_dir / NOTICES
+
+        def short(xs):
+            return "، ".join(x.replace("USDT", "") for x in xs[:5]) + (
+                f" و{len(xs) - 5} غيرها" if len(xs) > 5 else "")
+
+        stopped = [b.cfg["symbol"] for b in self.bots if b.state.get("stopped")]
+        if stopped:
+            notify.once(cfg, path, "capital",
+                        f"⚠️ V5: {len(stopped)} سوق متوقف لنقص رأس المال: {short(stopped)}", day)
+        broken = [b.cfg["symbol"] for b in self.bots
+                  if b.state.get("warn") or b.failures >= MAX_FAILS]
+        if broken:
+            notify.once(cfg, path, "exit_failure",
+                        f"🚨 V5: مشكلة في إغلاق مركز أو خطأ متكرر في {len(broken)} سوق: {short(broken)}", day)
+        halt = self.equity_state.get("halt")
+        if halt:
+            notify.once(cfg, path, "halted",
+                        f"🚨 V5: الشراء متوقف تلقائياً منذ {halt['at']} UTC عند قيمة {halt['equity']}", day)
+        if time.gmtime().tm_hour >= 6:
+            try:
+                plan = self.fund()
+                closed = sum(b.state.get("closed", 0) for b in self.bots)
+                notify.once(cfg, path, "heartbeat",
+                            f"V5 {day}: القيمة {plan['equity']:.2f}، مراكز {plan['open']}، مغلقة {closed}", day)
+            except Exception as e:
+                print("تعذر حساب النبضة:", e, flush=True)
+
     def run(self):
         while True:
             self.cycle()
+            try:
+                self.notify_daily()
+            except Exception as e:
+                print("تعذر تنبيه المحفظة:", e, flush=True)
             time.sleep(60)
 
     def command(self, name):
@@ -823,6 +919,36 @@ class Portfolio:
             save(self.equity_path, self.equity_state)
         if errors:
             raise RuntimeError(" | ".join(errors))
+
+    def opinions(self):
+        """رأي المحرك في كل سوق، مقروءاً من الحالة التي يحفظها أصلاً بلا أي حساب جديد.
+
+        للأنظمة الأخرى (مثل V17) التي تريد رأي هذا النظام كمستشار خارجي.
+        لا أوامر ولا تحكم: قراءة فقط.
+        """
+        rows = []
+        for bot in self.bots:
+            with bot.lock:
+                s = bot.state
+                score, candle = s.get("last_score"), s.get("last_candle")
+                if score is None or not candle:
+                    continue                      # لم يصوّت بعد على هذا السوق
+                limit = float(s.get("threshold") or 0.25)
+                signal = "BUY" if score >= limit else "SELL" if score <= -limit else "HOLD"
+                why = f"تصويت {score:.2f} مقابل عتبة {limit:.2f}"
+                if s["qty"] > 0:
+                    why += " · مركز مفتوح"
+                rows.append({
+                    "symbol": symbol_pair(bot.cfg["symbol"]),
+                    "signal": signal,
+                    "observed_at": datetime.fromtimestamp(int(candle) / 1000, timezone.utc).isoformat(),
+                    "rationale": why,
+                    "source_version": SOURCE_VERSION,
+                })
+        rows.sort(key=lambda r: r["symbol"])
+        return {"source_version": SOURCE_VERSION,
+                "generated_at": datetime.now(timezone.utc).isoformat(),
+                "count": len(rows), "opinions": rows}
 
     def status(self):
         markets = [b.status() for b in self.bots]
@@ -857,6 +983,32 @@ class Portfolio:
                 "pauses": st.get("pauses", [])[-10:],
                 "progress_pct": round((equity / st["start_equity"] - 1) * 100, 3) if st.get("start_equity") else 0.0,
                 "snapshots": st.get("snapshots", [])[-14:]}
+
+
+def config_identity(portfolio):
+    """بصمة القواعد الفعلية ووقت آخر تعديل — تُعرض في /api/status فقط، بلا لمس المحرك."""
+    path = HERE / "config.json"
+    cfg = portfolio.cfg
+    values = {key: cfg.get(key) for key in ("max_trade_fraction", "max_open_positions", "max_deployment_pct",
+                                            "take_profit_pct", "stop_loss_pct")}
+    rules = sorted({str(b.state.get("exit_fill_rule") or "level") for b in portfolio.bots})
+    values["execution_rule"] = "+".join(rules) or "level"
+    blob = json.dumps(values, sort_keys=True, ensure_ascii=False).encode()
+    try:
+        updated = datetime.fromtimestamp(path.stat().st_mtime, timezone.utc).isoformat()
+    except OSError:
+        updated = None
+    return {"version": SOURCE_VERSION, "config_fingerprint": hashlib.sha256(blob).hexdigest(),
+            "config_updated_at": updated}
+
+
+def opinions_token(cfg):
+    """رمز تغذية الآراء: من متغير البيئة أولاً حتى لا يُكتب في ملف الحالة أو النسخ الاحتياطي."""
+    return os.environ.get("OPINIONS_TOKEN") or str(cfg.get("opinions_token") or "")
+
+
+def symbol_pair(symbol):
+    return symbol[:-4] + "/USDT" if symbol.endswith("USDT") else symbol
 
 
 class Auth:
@@ -953,12 +1105,28 @@ def make_handler(portfolio, auth):
             self.send(401, {"error": "سجل الدخول من جديد"})
             return False
 
+        def send_opinions(self):
+            """تغذية الآراء: قراءة فقط، برمز خاص، لا تحكم ولا أوامر."""
+            want = opinions_token(portfolio.cfg)
+            if not want:
+                return self.send(503, {"error": "تغذية الآراء غير مهيأة"})
+            query = self.path.split("?", 1)[1] if "?" in self.path else ""
+            params = dict(p.split("=", 1) for p in query.split("&") if "=" in p)
+            got = self.headers.get("X-Feed-Token") or params.get("token", "")
+            if not hmac.compare_digest(str(got), want):
+                return self.send(401, {"error": "رمز غير صحيح"})
+            self.send(200, portfolio.opinions())
+
         def do_GET(self):
             if self.path == "/":
                 self.send(200, (HERE / "index.html").read_bytes(), "text/html")
             elif self.path == "/api/status":
                 if self.allowed():
-                    self.send(200, portfolio.status())
+                    data = portfolio.status()
+                    data.update(config_identity(portfolio))
+                    self.send(200, data)
+            elif self.path.split("?", 1)[0] == "/api/opinions":
+                self.send_opinions()
             else:
                 self.send(404, {"error": "غير موجود"})
 
@@ -1005,6 +1173,7 @@ def main():
     portfolio = Portfolio(cfg)
     server = make_server(cfg, portfolio)
     threading.Thread(target=portfolio.run, daemon=True).start()
+    threading.Thread(target=portfolio.run_prices, daemon=True).start()
     scheme = "https" if cfg["tls_cert"] else "http"
     print(f"Claude يعمل ({cfg['mode']}). افتح: {scheme}://{cfg['host']}:{cfg['port']}", flush=True)
     server.serve_forever()
@@ -1012,3 +1181,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

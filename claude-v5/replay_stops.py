@@ -28,3 +28,4 @@ out = {"stop_pct": stop, "bars_per_coin": N, "coins": coins, "coins_with_trades"
        "secs": round(time.time() - t0, 1)}
 json.dump(out, open('/tmp/cb/replay_%g.json' % stop, 'w'), ensure_ascii=False)
 print(json.dumps(out, ensure_ascii=False))
+

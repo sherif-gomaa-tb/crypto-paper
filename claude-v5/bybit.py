@@ -151,3 +151,4 @@ def market_extra(client, symbol):
     except Exception:
         pass
     return extra
+

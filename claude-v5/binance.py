@@ -98,6 +98,11 @@ class Binance:
             pass
         return float(self.call("/api/v3/ticker/price", {"symbol": symbol})["price"])
 
+    def prices(self):
+        """كل الأسعار في طلب واحد (كاش ١٠ ثوانٍ): للعرض فقط، بلا طلب لكل عملة."""
+        return {row["symbol"]: float(row["price"])
+                for row in _bulk("/api/v3/ticker/price", _PRICES, PRICE_TTL)}
+
     def rules(self, symbol):
         """حدود الأوامر الفعلية من المنصة."""
         try:
@@ -133,3 +138,4 @@ class Binance:
 
 def feed_name(client):
     return "Binance" if isinstance(client, Binance) else "Bybit"
+

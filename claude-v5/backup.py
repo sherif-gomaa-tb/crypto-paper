@@ -90,3 +90,4 @@ if __name__ == "__main__":
     action = sys.argv[1] if len(sys.argv) > 1 else "push"
     target = sys.argv[2] if len(sys.argv) > 2 else os.environ.get("DATA_DIR", "/data") + "/app"
     sys.exit(push(target) if action == "push" else restore(target))
+

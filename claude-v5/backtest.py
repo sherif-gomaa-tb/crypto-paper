@@ -15,3 +15,4 @@ for symbol in cfg["symbols"]:
     print(f"  أقصى تراجع:           {r['max_drawdown_pct']:.2f}%")
     print(f"  عدد الصفقات المغلقة:  {r['trades']}")
 print("نتائج الماضي لا تضمن المستقبل.")
+

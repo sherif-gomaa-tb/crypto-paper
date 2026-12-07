@@ -29,12 +29,19 @@ Read this before touching anything. It records what the running container actual
 4. check_halt() again, snapshot(), heartbeat.
 
 ## Stop behaviour (enforced in code, not watched)
-- Exit levels fill AT the level, not at the sampled price: a stop sells at entry*(1-3%) and a take profit at entry*(1+5%), matching the replay harness. Manual sells still fill at the market price.
-- Each open position stores stop_check_at. The stop check reads every 1-minute bar since that timestamp (3-4 bars typically, capped at 10) and, if any low traded through entry*(1-0.03), sells at the trigger level itself. A new position starts its window at its own fill.
+- Stop and target are TRIGGERS only. When the sampled check price is at or through entry*(1-3%) or entry*(1+5%), or a 1-minute low since the last check traded through entry*(1-0.03), the exit fills at that cycle's sampled check price. Changed 2026-12-06 22:50 UTC: the 01:20 UTC level-fill rule is retired.
+- Every sell record carries fill: "check_price" (new) or fill: "level" (closed before 2026-12-06 22:50 UTC). Do not mix the two series.
+- Each open position stores stop_check_at. The stop check reads every 1-minute bar since that timestamp (3-4 bars typically, capped at 10). A new position starts its window at its own fill.
 - check_halt trips when portfolio equity <= stop_equity: it pauses every bot, writes the halt record and an append-only entry in the "pauses" list of /data/app/equity_paper.json, alerts, and sets paused_at plus a notice in /api/status. Nothing is force-closed.
 - The latch survives restart. Only an explicit POST /api/resume clears it, and that appends a resume record to the same pauses list. Trip records carry test: true when halt_test was on.
 
-## BREAK IN THE SERIES - 2026-12-06 01:20 UTC
+## Alerts and phone notifications (2026-12-06 23:20 UTC)
+Phone alerts are off until TELEGRAM_TOKEN and TELEGRAM_CHAT exist in the environment; both are read in load_config, and config.json on the volume holds neither. When they are set, one message per alert type per UTC day is sent, deduplicated in notices_paper.json on the volume: halted (auto-stop on equity stop), capital (markets stopped for insufficient capital, aggregated with a count and the first five symbols), exit_failure (a position that could not be closed, or a market failing repeatedly), plus one heartbeat line after 06:00 UTC. Per-market sends were removed: 79 markets tripped the same capital message in one pass, which is the flood this replaces. notify.once sends only after Telegram accepts the message, so a failed send is retried on the next cycle instead of being counted as sent.
+
+## BREAK IN THE SERIES - 2026-12-06 22:50 UTC (second break, current rule)
+Exits fill at the sampled check price again, with the stop and target as triggers only. Reason: level fills recorded a constant -3.1455% or +4.8426% on every close, so the realised return carried no information about the exit and the learning loop was reading a manufactured number. Closes before 22:50 UTC carry fill "level" and are a different rule again; the three segments (before 01:20, 01:20-22:50, after 22:50) are not comparable. The replay harness (engine.backtest) still fills stops at the trigger level - that is a deliberate research assumption, not the live rule.
+
+## BREAK IN THE SERIES - 2026-12-06 01:20 UTC (retired rule)
 Every trade closed before deployment a4d2c5c3 (01:20 UTC) filled its exit at the sampled scan price, not at the stop or target level. STRK closed at +9.57% against a 5% target for exactly that reason. From that deployment on, stops fill at entry x 0.97 and targets at entry x 1.05. Trades closed before and after this line are NOT comparable: the earlier realised history is flattered, so a curve that looks like it degraded after this point is showing a rule change, not a strategy change. Do not compare the two.
 
 ## Replay harness
@@ -56,3 +63,4 @@ Every trade closed before deployment a4d2c5c3 (01:20 UTC) filled its exit at the
 3. No new entry had filled at 01:15 UTC (entries_done 0). Under the live-control size an entry is 15-20 USD, subject to the 5 USDT minimum notional floor.
 4. budget_usdt still 10000 while start equity is 10000.87. Do NOT re-slice it while positions are open: apply_allocation rewrites each bot's cash to pool/len and would double-count open positions' cost.
 5. This task agent expires 10:34 EET 2026-12-06. Wakes alive: hourly health check, 180-minute equity watch, one-shot 06:00 EET review.
+
