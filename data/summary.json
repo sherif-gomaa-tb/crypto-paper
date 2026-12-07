@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-07 06:25",
+ "updated": "2026-12-07 07:07",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 13:00",
- "equity": 19461.3563,
+ "equity": 19446.5639,
  "start_cash": 10000.0,
  "pace_start_cash": 19133.5941,
- "pnl_pct": 1.71,
- "pnl_pct_since_start": 2.64,
- "deployed_pct": 72.3,
+ "pnl_pct": 1.64,
+ "pnl_pct_since_start": 2.56,
+ "deployed_pct": 58.6,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
   "max_pos": 6,
   "deploy_cap": 0.84,
-  "n_closed": 36,
-  "expectancy": 0.004058,
+  "n_closed": 37,
+  "expectancy": 0.003215,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": null,
@@ -40,19 +40,19 @@
    "qty": 607550210.7750859,
    "entry": 3.0717163853552204e-06,
    "t": 1796547600000,
-   "peak": 3.317e-06
+   "peak": 3.342e-06
   },
   "ETC-USDT": {
    "qty": 423.467064146888,
    "entry": 4.406033186683902,
    "t": 1796547600000,
-   "peak": 4.783
+   "peak": 4.822
   },
   "TRX-USDT": {
    "qty": 7021.783821198502,
    "entry": 0.2623536373095902,
    "t": 1796565600000,
-   "peak": 0.26572
+   "peak": 0.26629
   },
   "LTC-USDT": {
    "qty": 78.25036059075478,
@@ -64,13 +64,7 @@
    "qty": 0.057424556967767264,
    "entry": 47299.71927531969,
    "t": 1796612400000,
-   "peak": 47993.0
-  },
-  "AAVE-USDT": {
-   "qty": 31.02054930099701,
-   "entry": 87.53614023766346,
-   "t": 1796612400000,
-   "peak": 88.09
+   "peak": 48460.9
   }
  },
  "trades": [
@@ -853,6 +847,16 @@
    "fee": 2.715419153861428,
    "why": "breakout",
    "panel": "SELL"
+  },
+  {
+   "time": "2026-12-07 06:00",
+   "coin": "AAVE-USDT",
+   "side": "SELL",
+   "price": 85.33507789068797,
+   "qty": 31.02054930099701,
+   "fee": 2.647140990812506,
+   "why": "stop",
+   "pnl": -73.64072319359548
   }
  ],
  "curve": [
@@ -1383,6 +1387,12 @@
    "equity": 19461.3563,
    "hold": 9410.6111,
    "hold_all": 9154.1636
+  },
+  {
+   "time": "2026-12-07 06:00",
+   "equity": 19446.5639,
+   "hold": 9444.8308,
+   "hold_all": 9187.2775
   }
  ],
  "coins": 87,
