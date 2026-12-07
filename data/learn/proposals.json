@@ -157,9 +157,9 @@
   "dimension": "panel",
   "value": "SELL",
   "group": {
-   "n": 27,
-   "avg": 0.413,
-   "win": 0.259
+   "n": 28,
+   "avg": 0.277,
+   "win": 0.25
   },
   "rest": {
    "n": 23,
