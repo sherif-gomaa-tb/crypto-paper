@@ -114,7 +114,11 @@ def load_rows(path):
 STATUS = os.path.join(os.path.dirname(DATA) or ".", "blowoff-status.json")
 
 
-def write_status(rows):
+def iso_ms(ms):
+    return datetime.datetime.utcfromtimestamp(ms / 1000.0).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def write_status(rows, pending=None):
     """Machine-readable summary for the five-system page. Recorder only: no capital, no orders."""
     setups = {r["id"]: r for r in rows if r.get("kind") == "setup"}
     res = [r for r in rows if r.get("kind") == "resolve"]
@@ -131,6 +135,8 @@ def write_status(rows):
         "average_excess_vs_market_pct": None if not ex else round(100 * sum(ex) / len(ex), 3),
         "average_net_pct": None if not nets else round(100 * sum(nets) / len(nets), 3),
         "newest_setup_at": newest,
+        "open_detail": pending or [],
+        "next_deadline_utc": min([p["deadline_utc"] for p in (pending or [])] or [None], key=lambda x: x or "9999") if pending else None,
         "note": "Recorder only: hypothetical short setups on real OKX prices. Holds no capital and places no orders.",
     }
     os.makedirs(os.path.dirname(STATUS) or ".", exist_ok=True)
@@ -188,7 +194,8 @@ def main():
                         "r24": round(bars[i][4] / bars[i - 24][4] - 1, 4), "atr": round(atr, 8),
                         "entry_bar_t": bars[e][0], "entry": round(ep, 8),
                         "stop": round(bars[i][4] + 2 * atr, 8), "target": round(bars[i][4] - 3 * atr, 8),
-                        "notional": NOTIONAL})
+                        "notional": NOTIONAL,
+                        "deadline_bar_t": bars[e][0] + MAXHOLD * 3600000})
             seen.add(sid)
 
     allsetups = {r["id"]: r for r in rows if r.get("kind") == "setup"}
@@ -243,19 +250,43 @@ def main():
                      "pnl_usd": round(net * NOTIONAL, 4),
                      "resolved_at": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ")})
 
+    # Pending detail: every setup still open, with its deadline and how far price is from stop/target.
+    # Recorder only. This is what makes a quiet log legible: it shows the setup is alive and when it must close.
+    pending = []
+    if not backfill:
+        done_ids = set(r["id"] for r in done)
+        for sid, st in sorted(allsetups.items(), key=lambda kv: kv[1]["bar_t"]):
+            if sid in resolved or sid in done_ids:
+                continue
+            bars = series.get(st["sym"])
+            if not bars:
+                continue
+            deadline = st.get("deadline_bar_t") or (st["entry_bar_t"] + MAXHOLD * 3600000)
+            lastb = bars[-1]
+            held = max(0, (lastb[0] - st["entry_bar_t"]) // 3600000 + 1)
+            last = lastb[4]
+            pending.append({"id": sid, "sym": st["sym"], "entry_bar_t": st["entry_bar_t"],
+                            "deadline_utc": iso_ms(deadline), "held_bars": held,
+                            "max_hold_bars": MAXHOLD, "last": round(last, 8),
+                            "stop": st["stop"], "target": st["target"],
+                            "to_stop_pct": round((st["stop"] / last - 1) * 100, 2) if last else None,
+                            "to_target_pct": round((last / st["target"] - 1) * 100, 2) if st["target"] else None,
+                            "closes_at_latest": "on stop, on target, or at the deadline, whichever comes first"})
+
     rows = rows + new + done
     if not backfill:
         rows.append({"kind": "run", "ts": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"),
                      "symbols_ok": len(series), "symbols_err": len(errors),
                      "new_setups": len(new), "resolved": len(done),
                      "n_setups": len(allsetups), "n_resolved": len(set(resolved) | set(r['id'] for r in done)),
+                     "open_setups": pending[:20],
                      "errors": errors[:10]})
         os.makedirs(os.path.dirname(DATA) or ".", exist_ok=True)
         with open(DATA, "a") as f:
             for r in new + done + rows[-1:]:
                 f.write(json.dumps(r, sort_keys=True) + "\n")
 
-    write_status(rows)
+    write_status(rows, pending)
     nres = [r for r in rows if r.get("kind") == "resolve"]
     nset = [r for r in rows if r.get("kind") == "setup"]
     print("setups=%d resolved=%d open=%d symbols_ok=%d errors=%d" %
