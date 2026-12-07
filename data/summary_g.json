@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-07 18:02",
+ "updated": "2026-12-07 19:06",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 14:00",
- "equity": 19148.1631,
+ "equity": 19124.5749,
  "start_cash": 10000.0,
  "pace_start_cash": 18902.6651,
- "pnl_pct": 1.3,
- "pnl_pct_since_start": 1.56,
- "deployed_pct": 24.4,
+ "pnl_pct": 1.17,
+ "pnl_pct_since_start": 1.44,
+ "deployed_pct": 10.2,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
   "max_pos": 6,
   "deploy_cap": 0.84,
-  "n_closed": 30,
-  "expectancy": 0.005278,
+  "n_closed": 31,
+  "expectancy": 0.005221,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": null,
@@ -41,12 +41,6 @@
    "entry": 0.26555499610351446,
    "t": 1796623200000,
    "peak": 0.2671
-  },
-  "XPL-USDT": {
-   "qty": 106195.90539161942,
-   "entry": 0.025272200661170762,
-   "t": 1796659200000,
-   "peak": 0.02623
   }
  },
  "trades": [
@@ -669,6 +663,16 @@
    "fee": 2.6110912822528087,
    "why": "stop",
    "pnl": -77.30204441547994
+  },
+  {
+   "time": "2026-12-07 18:00",
+   "coin": "XPL-USDT",
+   "side": "SELL",
+   "price": 0.025411216076122362,
+   "qty": 106195.90539161942,
+   "fee": 2.698567098305889,
+   "why": "stop",
+   "pnl": 9.380496525419403
   }
  ],
  "curve": [
@@ -1265,6 +1269,12 @@
    "equity": 19148.1631,
    "hold": 9008.8806,
    "hold_all": 8834.4723
+  },
+  {
+   "time": "2026-12-07 18:00",
+   "equity": 19124.5749,
+   "hold": 9037.1429,
+   "hold_all": 8862.4628
   }
  ],
  "coins": 87,

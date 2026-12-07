@@ -624,6 +624,19 @@
   "btc24": 2.59
  },
  {
+  "book": "state",
+  "rule": "breakout",
+  "gated": false,
+  "coin": "XPL-USDT",
+  "entry": "2026-12-07 16:00",
+  "exit": "2026-12-07 18:00",
+  "panel": "HOLD",
+  "why_exit": "stop",
+  "pnl": 9.6098,
+  "pnl_pct": 0.348,
+  "btc24": 2.59
+ },
+ {
   "book": "dip_state",
   "rule": "dip",
   "gated": false,
@@ -1765,6 +1778,19 @@
   "why_exit": "stop",
   "pnl": -77.302,
   "pnl_pct": -2.881,
+  "btc24": 2.59
+ },
+ {
+  "book": "state_g",
+  "rule": "breakout",
+  "gated": true,
+  "coin": "XPL-USDT",
+  "entry": "2026-12-07 16:00",
+  "exit": "2026-12-07 18:00",
+  "panel": "HOLD",
+  "why_exit": "stop",
+  "pnl": 9.3805,
+  "pnl_pct": 0.35,
   "btc24": 2.59
  },
  {

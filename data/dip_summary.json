@@ -1,11 +1,18 @@
 {
- "updated": "2026-12-07 18:02",
+ "updated": "2026-12-07 19:06",
  "mode": "PAPER ONLY",
  "strategy": "dip",
  "started": "2026-12-03 13:00",
  "equity": 0.0,
  "start_cash": 10000.0,
- "pnl_pct": -100.0,
+ "contributed_capital": 841.698,
+ "pnl_pct": null,
+ "pnl_pct_since_start": null,
+ "pnl_pct_lifetime": -8.42,
+ "capital_transferred_out": 9158.302,
+ "status": "capital_moved",
+ "status_label": "\u0631\u0623\u0633 \u0627\u0644\u0645\u0627\u0644 \u0627\u062a\u062d\u0648\u0644 \u0644\u0644\u0643\u062a\u0627\u0628 \u0627\u0644\u0631\u0626\u064a\u0633\u064a",
+ "capital_moved_on": "2026-12-06 01:48",
  "deployed_pct": 0.0,
  "capital_events": [
   {
@@ -1524,6 +1531,11 @@
    "time": "2026-12-07 17:00",
    "equity": 0.0,
    "hold": 9260.0338
+  },
+  {
+   "time": "2026-12-07 18:00",
+   "equity": 0.0,
+   "hold": 9288.7051
   }
  ],
  "bars_processed": 1
