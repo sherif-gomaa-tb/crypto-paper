@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-07 16:10",
+ "updated": "2026-12-07 17:02",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 13:00",
- "equity": 19745.2342,
+ "equity": 19610.566,
  "start_cash": 10000.0,
  "pace_start_cash": 19133.5941,
- "pnl_pct": 3.2,
- "pnl_pct_since_start": 4.13,
- "deployed_pct": 23.1,
+ "pnl_pct": 2.49,
+ "pnl_pct_since_start": 3.42,
+ "deployed_pct": 51.2,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
   "max_pos": 6,
   "deploy_cap": 0.84,
-  "n_closed": 45,
-  "expectancy": 0.009026,
+  "n_closed": 46,
+  "expectancy": 0.008558,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": null,
@@ -42,11 +42,23 @@
    "t": 1796565600000,
    "peak": 0.2671
   },
-  "XLM-USDT": {
-   "qty": 21788.17210963134,
-   "entry": 0.12346387790670645,
-   "t": 1796641200000,
-   "peak": 0.12611
+  "XPL-USDT": {
+   "qty": 109272.20835160642,
+   "entry": 0.025272402356074263,
+   "t": 1796659200000,
+   "peak": 0.02563
+  },
+  "PONS-USDT": {
+   "qty": 26394.547601182683,
+   "entry": 0.10445868105161561,
+   "t": 1796659200000,
+   "peak": 0.10629
+  },
+  "GRASS-USDT": {
+   "qty": 9761.31330026039,
+   "entry": 0.2824659654340615,
+   "t": 1796659200000,
+   "peak": 0.2843
   }
  },
  "trades": [
@@ -969,6 +981,46 @@
    "fee": 1.982779403536364,
    "why": "stop",
    "pnl": 113.1208760959396
+  },
+  {
+   "time": "2026-12-07 16:00",
+   "coin": "XPL-USDT",
+   "side": "BUY",
+   "price": 0.025272402356074263,
+   "qty": 109272.20835160642,
+   "fee": 2.761571215798576,
+   "why": "breakout",
+   "panel": "HOLD"
+  },
+  {
+   "time": "2026-12-07 16:00",
+   "coin": "XLM-USDT",
+   "side": "SELL",
+   "price": 0.12216699774587635,
+   "qty": 21788.17210963134,
+   "fee": 2.661795573004098,
+   "why": "stop",
+   "pnl": -33.60849594388992
+  },
+  {
+   "time": "2026-12-07 16:00",
+   "coin": "PONS-USDT",
+   "side": "BUY",
+   "price": 0.10445868105161561,
+   "qty": 26394.547601182683,
+   "fee": 2.757139629373628,
+   "why": "breakout",
+   "panel": "SELL"
+  },
+  {
+   "time": "2026-12-07 16:00",
+   "coin": "GRASS-USDT",
+   "side": "BUY",
+   "price": 0.2824659654340615,
+   "qty": 9761.31330026039,
+   "fee": 2.757238785262396,
+   "why": "breakout",
+   "panel": "HOLD"
   }
  ],
  "curve": [
@@ -1559,6 +1611,12 @@
    "equity": 19745.2342,
    "hold": 9376.4717,
    "hold_all": 9120.7594
+  },
+  {
+   "time": "2026-12-07 16:00",
+   "equity": 19610.566,
+   "hold": 9221.7917,
+   "hold_all": 8971.7327
   }
  ],
  "coins": 87,
