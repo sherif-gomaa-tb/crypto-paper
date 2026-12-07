@@ -559,6 +559,32 @@
   "btc24": -2.72
  },
  {
+  "book": "state",
+  "rule": "breakout",
+  "gated": false,
+  "coin": "ZETA-USDT",
+  "entry": "2026-12-07 12:00",
+  "exit": "2026-12-07 14:00",
+  "panel": "SELL",
+  "why_exit": "stop",
+  "pnl": 699.1287,
+  "pnl_pct": 26.13,
+  "btc24": 5.81
+ },
+ {
+  "book": "state",
+  "rule": "breakout",
+  "gated": false,
+  "coin": "ETC-USDT",
+  "entry": "2026-12-06 09:00",
+  "exit": "2026-12-07 14:00",
+  "panel": "HOLD",
+  "why_exit": "stop",
+  "pnl": 113.1209,
+  "pnl_pct": 6.063,
+  "btc24": -2.72
+ },
+ {
   "book": "dip_state",
   "rule": "dip",
   "gated": false,
@@ -1675,6 +1701,19 @@
   "pnl": -5.6856,
   "pnl_pct": -0.292,
   "btc24": 8.01
+ },
+ {
+  "book": "state_g",
+  "rule": "breakout",
+  "gated": true,
+  "coin": "ETC-USDT",
+  "entry": "2026-12-06 09:00",
+  "exit": "2026-12-07 14:00",
+  "panel": "HOLD",
+  "why_exit": "stop",
+  "pnl": 113.8449,
+  "pnl_pct": 6.062,
+  "btc24": -2.72
  },
  {
   "book": "dip_g_state",

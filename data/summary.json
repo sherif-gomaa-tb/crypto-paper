@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-07 14:05",
+ "updated": "2026-12-07 15:07",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 13:00",
- "equity": 19750.7789,
+ "equity": 19725.6589,
  "start_cash": 10000.0,
  "pace_start_cash": 19133.5941,
- "pnl_pct": 3.23,
- "pnl_pct_since_start": 4.16,
- "deployed_pct": 50.2,
+ "pnl_pct": 3.09,
+ "pnl_pct_since_start": 4.03,
+ "deployed_pct": 23.0,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
   "max_pos": 6,
   "deploy_cap": 0.84,
-  "n_closed": 43,
-  "expectancy": 0.001959,
+  "n_closed": 45,
+  "expectancy": 0.009026,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": null,
@@ -36,12 +36,6 @@
  "halted": false,
  "entry_halt": null,
  "open_positions": {
-  "ETC-USDT": {
-   "qty": 423.467064146888,
-   "entry": 4.406033186683902,
-   "t": 1796547600000,
-   "peak": 4.834
-  },
   "TRX-USDT": {
    "qty": 7021.783821198502,
    "entry": 0.2623536373095902,
@@ -53,12 +47,6 @@
    "entry": 0.12346387790670645,
    "t": 1796641200000,
    "peak": 0.12415
-  },
-  "ZETA-USDT": {
-   "qty": 64106.08239457185,
-   "entry": 0.04173704973944215,
-   "t": 1796644800000,
-   "peak": 0.0555
   }
  },
  "trades": [
@@ -961,6 +949,26 @@
    "fee": 1.9770357043036135,
    "why": "stop",
    "pnl": 106.97050929809689
+  },
+  {
+   "time": "2026-12-07 14:00",
+   "coin": "ZETA-USDT",
+   "side": "SELL",
+   "price": 0.05273733262555912,
+   "qty": 64106.08239457185,
+   "fee": 3.3807837905640357,
+   "why": "stop",
+   "pnl": 699.1286585209464
+  },
+  {
+   "time": "2026-12-07 14:00",
+   "coin": "ETC-USDT",
+   "side": "SELL",
+   "price": 4.68225175322867,
+   "qty": 423.467064146888,
+   "fee": 1.982779403536364,
+   "why": "stop",
+   "pnl": 113.1208760959396
   }
  ],
  "curve": [
@@ -1539,6 +1547,12 @@
    "equity": 19750.7789,
    "hold": 9201.5984,
    "hold_all": 8951.492
+  },
+  {
+   "time": "2026-12-07 14:00",
+   "equity": 19725.6589,
+   "hold": 9183.2715,
+   "hold_all": 8934.3071
   }
  ],
  "coins": 87,
