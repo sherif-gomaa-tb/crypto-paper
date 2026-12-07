@@ -1456,6 +1456,19 @@
   "btc24": 9.0
  },
  {
+  "book": "state_g",
+  "rule": "breakout",
+  "gated": true,
+  "coin": "PROS-USDT",
+  "entry": "2026-12-06 15:00",
+  "exit": "2026-12-07 03:00",
+  "panel": "HOLD",
+  "why_exit": "stop",
+  "pnl": -42.6602,
+  "pnl_pct": -2.202,
+  "btc24": 7.08
+ },
+ {
   "book": "dip_g_state",
   "rule": "dip",
   "gated": true,
