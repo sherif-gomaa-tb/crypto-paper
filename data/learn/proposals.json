@@ -119,9 +119,9 @@
   "dimension": "btc_down_5pct",
   "value": false,
   "group": {
-   "n": 18,
-   "avg": -0.025,
-   "win": 0.278
+   "n": 20,
+   "avg": -0.172,
+   "win": 0.3
   },
   "rest": {
    "n": 20,
@@ -162,8 +162,8 @@
    "win": 0.273
   },
   "rest": {
-   "n": 16,
-   "avg": 1.316,
+   "n": 18,
+   "avg": 1.003,
    "win": 0.5
   },
   "status": "pending",
