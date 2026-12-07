@@ -1,0 +1,1 @@
+{"ok": true, "version": "5.0.0", "mode": "simulation", "halted": false, "last_cycle": "2026-12-07T12:50:15+00:00", "cycles": 306, "last_error": null, "log_seq": 134305, "gates": {"g3": "pass"}, "entries_frozen": true}
