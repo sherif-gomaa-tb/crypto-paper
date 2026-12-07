@@ -45,6 +45,39 @@ def rsi(closes, n=14):
 
 def equity(st, px): return st["cash"] + sum(p["qty"] * px[c] for c, p in st["pos"].items())
 
+
+def contributed(st):
+    """Money actually put into this book: starting cash plus every transfer in, minus every transfer out.
+    A transfer moves capital between books, so it is not profit and not a loss."""
+    c = float(st.get("start_cash") or START_CASH)
+    for e in st.get("capital_events") or []:
+        a = float(e.get("amount") or 0)
+        if e.get("action") == "transfer_in":
+            c += a
+        elif e.get("action") == "transfer_out":
+            c -= a
+    return c
+
+
+def transfer_totals(st):
+    """Total moved in and out of this book, so a transfer is never counted as profit or as a loss."""
+    ins = sum(float(e.get("amount") or 0) for e in (st.get("capital_events") or []) if e.get("action") == "transfer_in")
+    outs = sum(float(e.get("amount") or 0) for e in (st.get("capital_events") or []) if e.get("action") == "transfer_out")
+    return ins, outs
+
+
+def book_status(st, eq):
+    """Distinguish a book whose capital was moved out from one that lost everything.
+    Returns (status, arabic label or None, date of the transfer or None)."""
+    outs = [e for e in (st.get("capital_events") or []) if e.get("action") == "transfer_out"]
+    if eq <= 0 and outs:
+        return "capital_moved", "رأس المال اتحول للكتاب الرئيسي", outs[-1].get("date")
+    if eq <= 0:
+        return "wiped_out", "خسر رأس المال بالكامل", None
+    if st.get("halted"):
+        return "stopped", None, None
+    return "running", None, None
+
 def step(st, series, t, allow_new=True):
     for _c, _bars in series.items():
         if _bars and _bars[-1]["t"] > t:
@@ -127,8 +160,15 @@ def run(series=None, name="dip_state.json", write=True, summary_name="dip_summar
         st["curve"] = st["curve"][-2000:]
         E.save(name, st)
         eq = equity(st, st["last"]) if st["last"] else START_CASH
+        contrib = contributed(st)
+        status, label, moved_on = book_status(st, eq)
         E.save(summary_name, dict(updated=E.iso(int(time.time() * 1000)), mode="PAPER ONLY", strategy="dip", started=st["started"],
-               equity=round(eq, 4), start_cash=START_CASH, pnl_pct=round((eq / START_CASH - 1) * 100, 2),
+               equity=round(eq, 4), start_cash=START_CASH, contributed_capital=round(contrib, 4),
+               pnl_pct=(None if status == "capital_moved" else round((eq / START_CASH - 1) * 100, 2)),
+               pnl_pct_since_start=(None if (transfer_totals(st)[1] > 0 or contrib <= 0) else round((eq / contrib - 1) * 100, 2)),
+               pnl_pct_lifetime=round((eq + transfer_totals(st)[1] - transfer_totals(st)[0] - START_CASH) / START_CASH * 100, 2),
+               capital_transferred_out=round(transfer_totals(st)[1], 4),
+               status=status, status_label=label, capital_moved_on=moved_on,
                deployed_pct=round(sum(p["qty"] * st["last"].get(c, p["entry"]) for c, p in st["pos"].items()) / eq * 100, 1) if eq else 0.0,
                capital_events=st.get("capital_events", []), halted=st["halted"],
                open_positions=st["pos"], trades=st["log"][-100:], curve=st["curve"], bars_processed=len(new)))
