@@ -546,6 +546,19 @@
   "btc24": 5.81
  },
  {
+  "book": "state",
+  "rule": "breakout",
+  "gated": false,
+  "coin": "SHIB-USDT",
+  "entry": "2026-12-06 09:00",
+  "exit": "2026-12-07 13:00",
+  "panel": "HOLD",
+  "why_exit": "stop",
+  "pnl": 106.9705,
+  "pnl_pct": 5.732,
+  "btc24": -2.72
+ },
+ {
   "book": "dip_state",
   "rule": "dip",
   "gated": false,
@@ -1635,6 +1648,32 @@
   "why_exit": "stop",
   "pnl": -60.0481,
   "pnl_pct": -3.242,
+  "btc24": 8.01
+ },
+ {
+  "book": "state_g",
+  "rule": "breakout",
+  "gated": true,
+  "coin": "SHIB-USDT",
+  "entry": "2026-12-06 09:00",
+  "exit": "2026-12-07 13:00",
+  "panel": "HOLD",
+  "why_exit": "stop",
+  "pnl": 107.6617,
+  "pnl_pct": 5.732,
+  "btc24": -2.72
+ },
+ {
+  "book": "state_g",
+  "rule": "breakout",
+  "gated": true,
+  "coin": "CRO-USDT",
+  "entry": "2026-12-07 03:00",
+  "exit": "2026-12-07 13:00",
+  "panel": "HOLD",
+  "why_exit": "stop",
+  "pnl": -5.6856,
+  "pnl_pct": -0.292,
   "btc24": 8.01
  },
  {

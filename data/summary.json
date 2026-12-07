@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-07 13:13",
+ "updated": "2026-12-07 14:05",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 13:00",
- "equity": 19284.1039,
+ "equity": 19750.7789,
  "start_cash": 10000.0,
  "pace_start_cash": 19133.5941,
- "pnl_pct": 0.79,
- "pnl_pct_since_start": 1.7,
- "deployed_pct": 59.2,
+ "pnl_pct": 3.23,
+ "pnl_pct_since_start": 4.16,
+ "deployed_pct": 50.2,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
   "max_pos": 6,
   "deploy_cap": 0.84,
-  "n_closed": 42,
-  "expectancy": 0.000641,
+  "n_closed": 43,
+  "expectancy": 0.001959,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": null,
@@ -36,12 +36,6 @@
  "halted": false,
  "entry_halt": null,
  "open_positions": {
-  "SHIB-USDT": {
-   "qty": 607550210.7750859,
-   "entry": 3.0717163853552204e-06,
-   "t": 1796547600000,
-   "peak": 3.359e-06
-  },
   "ETC-USDT": {
    "qty": 423.467064146888,
    "entry": 4.406033186683902,
@@ -64,7 +58,7 @@
    "qty": 64106.08239457185,
    "entry": 0.04173704973944215,
    "t": 1796644800000,
-   "peak": 0.04572
+   "peak": 0.0555
   }
  },
  "trades": [
@@ -957,6 +951,16 @@
    "fee": 2.6755987495030222,
    "why": "breakout",
    "panel": "SELL"
+  },
+  {
+   "time": "2026-12-07 13:00",
+   "coin": "SHIB-USDT",
+   "side": "SELL",
+   "price": 3.2541108030913167e-06,
+   "qty": 607550210.7750859,
+   "fee": 1.9770357043036135,
+   "why": "stop",
+   "pnl": 106.97050929809689
   }
  ],
  "curve": [
@@ -1529,6 +1533,12 @@
    "equity": 19284.1039,
    "hold": 9235.2524,
    "hold_all": 8983.8052
+  },
+  {
+   "time": "2026-12-07 13:00",
+   "equity": 19750.7789,
+   "hold": 9201.5984,
+   "hold_all": 8951.492
   }
  ],
  "coins": 87,

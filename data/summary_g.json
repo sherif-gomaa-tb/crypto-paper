@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-07 13:13",
+ "updated": "2026-12-07 14:05",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 14:00",
- "equity": 19232.3261,
+ "equity": 19193.6118,
  "start_cash": 10000.0,
  "pace_start_cash": 18902.6651,
- "pnl_pct": 1.74,
- "pnl_pct_since_start": 2.01,
- "deployed_pct": 41.2,
+ "pnl_pct": 1.54,
+ "pnl_pct_since_start": 1.8,
+ "deployed_pct": 20.6,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
   "max_pos": 6,
   "deploy_cap": 0.84,
-  "n_closed": 26,
-  "expectancy": 0.002775,
+  "n_closed": 28,
+  "expectancy": 0.004519,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": null,
@@ -36,23 +36,11 @@
  "halted": false,
  "entry_halt": null,
  "open_positions": {
-  "SHIB-USDT": {
-   "qty": 611509997.9183551,
-   "entry": 3.071720612188729e-06,
-   "t": 1796547600000,
-   "peak": 3.359e-06
-  },
   "ETC-USDT": {
    "qty": 426.2259323686939,
    "entry": 4.406050358620878,
    "t": 1796547600000,
    "peak": 4.834
-  },
-  "CRO-USDT": {
-   "qty": 56943.854140149124,
-   "entry": 0.03424618266374713,
-   "t": 1796612400000,
-   "peak": 0.03537
   },
   "TRX-USDT": {
    "qty": 7324.999123875923,
@@ -621,6 +609,26 @@
    "fee": 1.795733065752005,
    "why": "stop",
    "pnl": -60.04813093038547
+  },
+  {
+   "time": "2026-12-07 13:00",
+   "coin": "SHIB-USDT",
+   "side": "SELL",
+   "price": 3.254105191628041e-06,
+   "qty": 611509997.9183551,
+   "fee": 1.9899178589585718,
+   "why": "stop",
+   "pnl": 107.66168806914993
+  },
+  {
+   "time": "2026-12-07 13:00",
+   "coin": "CRO-USDT",
+   "side": "SELL",
+   "price": 0.03421479863231008,
+   "qty": 56943.854140149124,
+   "fee": 1.9483225027528388,
+   "why": "stop",
+   "pnl": -5.685559841695294
   }
  ],
  "curve": [
@@ -1187,6 +1195,12 @@
    "equity": 19232.3261,
    "hold": 8983.8052,
    "hold_all": 8809.167
+  },
+  {
+   "time": "2026-12-07 13:00",
+   "equity": 19193.6118,
+   "hold": 8951.492,
+   "hold_all": 8777.6192
   }
  ],
  "coins": 87,
