@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07 04:09",
+ "updated": "2026-12-07 04:43",
  "mode": "PAPER ONLY",
  "strategy": "dip",
  "started": "2026-12-03 13:00",
@@ -1456,5 +1456,5 @@
    "hold": 9332.7632
   }
  ],
- "bars_processed": 1
+ "bars_processed": 0
 }
