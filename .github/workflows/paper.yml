@@ -1,7 +1,12 @@
 name: paper-trading
 on:
   schedule:
-    - cron: "23,53 * * * *"
+    # 7 Dec 2026 (stability audit): the same scheduler delay that hit tb-advice
+    # hit this workflow - "every 30 minutes" arrived every 56-72 minutes and the
+    # gaps were filled by hand. Ask every 10 minutes instead; the "is a bar due?"
+    # step below keeps the engine to one run per closed bar, so this only buys
+    # more scheduler slots, not more work or more writes.
+    - cron: "*/10 * * * *"
   workflow_dispatch:
 permissions:
   contents: write
