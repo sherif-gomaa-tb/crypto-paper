@@ -228,6 +228,7 @@ class Bot:
 
     def __init__(self, cfg, client=None, state_dir=HERE, fund=None, mark_entry=None):
         self.cfg, self.client = cfg, client or make_client(cfg)
+        self.book = None  # shared book weights, passed in by the portfolio
         self.fund = fund
         self.mark_entry = mark_entry
         self.path = state_dir / f"state_{cfg['mode']}_{cfg['symbol']}.json"
@@ -604,7 +605,8 @@ class Bot:
                 s["threshold"], s["last_tune"] = threshold, tuned
                 s["last_candle"] = candles["time"][-1]
                 window = engine.slice_candles(candles, -engine.WINDOW, None)
-                action = engine.on_candle(s, window, extra, cfg, getattr(self, "closed_total", None))
+                action = engine.on_candle(s, window, extra, cfg, getattr(self, "closed_total", None),
+                                          getattr(self, "book", None))
                 if today not in s["days"] and not s["stopped"]:     # أيام التوقف لا تحسب
                     s["days"] = (s["days"] + [today])[-400:]
                 self.persist()
@@ -636,7 +638,8 @@ class Bot:
             s, cfg = self.state, self.cfg
             price = self.price or s["last_close"]
             eq = engine.equity(s, price)
-            weights = engine.effective_weights(s, cfg, getattr(self, "closed_total", None))
+            weights = engine.effective_weights(s, cfg, getattr(self, "closed_total", None),
+                                               getattr(self, "book", None))
             experts = [{"name": n, "vote": s["last_votes"].get(n), "weight": weights[n]}
                        for n in agents.VOTERS]
             return {
@@ -667,12 +670,33 @@ class Portfolio:
         self.dropped = [s for s in cfg["symbols"] if s not in shares]
         self.bots = [Bot({**cfg, "symbol": s, "budget_usdt": share}, client, state_dir,
                          fund=self.fund, mark_entry=self.mark_entry) for s, share in shares.items()]
+        self.book_path = state_dir / f"book_learn_{cfg['mode']}.json"
+        self.book = self.load_book()
+        self.closed_total = 0
         self.equity_path = state_dir / f"equity_{cfg['mode']}.json"
         self.equity_state = self.load_equity()
         if self.dropped:
             text = "الميزانية لا تكفي كل العملات. متوقف تشغيل: " + "، ".join(self.dropped)
             print("تنبيه:", text, flush=True)
             notify.send(cfg, "⚠️ " + text)
+
+    def load_book(self):
+        """أوزان الكتاب المشتركة من القرص، أو كتاب جديد محايد."""
+        try:
+            data = read_json(self.book_path, {})
+            book = engine.new_book()
+            book.update({k: v for k, v in (data or {}).items() if k in ("weights", "updates")})
+            for name in agents.VOTERS:
+                book["weights"].setdefault(name, 1.0)
+            return book
+        except Exception:
+            return engine.new_book()
+
+    def save_book(self):
+        try:
+            save(self.book_path, self.book)
+        except Exception as e:
+            print("تعذر حفظ أوزان الكتاب:", e, flush=True)
 
     def fund(self):
         """المحفظة المشتركة: قيمتها، نقدها الحر، وعدد المراكز المفتوحة."""
@@ -837,9 +861,10 @@ class Portfolio:
                 bot.error = str(e)
                 bot.failures += 1
                 print(bot.cfg["symbol"], "خطأ (فحص الوقف):", e, flush=True)
+        self.closed_total = sum(x.state.get("closed", 0) for x in self.bots)
         for bot in self.bots:         # المرحلة 2: مسح السوق للدخول، خطأ في عملة لا يوقف البقية
             try:
-                bot.closed_total = sum(x.state.get("closed", 0) for x in self.bots); bot.scan()
+                bot.closed_total = self.closed_total; bot.book = self.book; bot.scan()
                 bot.error, bot.failures = "", 0
             except Exception as e:
                 bot.error = str(e)
@@ -853,6 +878,10 @@ class Portfolio:
             self.check_halt()
         except Exception as e:
             print("تعذر فحص الوقف التلقائي:", e, flush=True)
+        try:
+            self.save_book()
+        except Exception as e:
+            print("تعذر حفظ أوزان الكتاب:", e, flush=True)
         try:
             self.snapshot()
         except Exception as e:

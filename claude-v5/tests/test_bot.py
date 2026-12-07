@@ -280,6 +280,40 @@ class Learning(Base):
         s["closed"] = 30
         self.assertEqual(engine.effective_weights(s, self.cfg)["الاختراق"], 2.0)
 
+    def test_book_learning_moves_shared_weights(self):
+        book = engine.new_book()
+        self.assertEqual(set(book["weights"]), set(agents.VOTERS))
+        self.assertEqual(book["updates"], 0)
+        engine.learn_book(book, {"الاختراق": 1.0, "الأخبار": -1.0}, 0.01, 0.02, 3.0)
+        self.assertEqual(book["updates"], 1)
+        self.assertGreater(book["weights"]["الاختراق"], 1.0)
+        self.assertLess(book["weights"]["الأخبار"], 1.0)
+
+    def test_book_layer_asleep_below_gate(self):
+        s = engine.new_state(self.cfg)
+        book = engine.new_book()
+        book["weights"]["الاختراق"], book["updates"] = 1.5, 5
+        cfg = {**self.cfg, "book_min_closed_trades": 60}
+        self.assertEqual(engine.effective_weights(s, cfg, 59, book)["الاختراق"], 1.0)
+        self.assertEqual(engine.effective_weights(s, cfg, 60, None)["الاختراق"], 1.0)
+
+    def test_book_layer_shrinks_when_it_starts(self):
+        s = engine.new_state(self.cfg)
+        book = engine.new_book()
+        book["weights"]["الاختراق"], book["updates"] = 2.0, 5
+        cfg = {**self.cfg, "book_min_closed_trades": 60, "book_shrink_k": 40}
+        w = engine.effective_weights(s, cfg, 60, book)["الاختراق"]
+        self.assertAlmostEqual(w, 1.6, places=6)          # 1 + (2-1) * 60/(60+40)
+        self.assertGreater(engine.effective_weights(s, cfg, 240, book)["الاختراق"], w)
+
+    def test_market_layer_beats_book_layer(self):
+        s = engine.new_state(self.cfg)
+        s["closed"], s["weights"]["الاختراق"] = 30, 2.0
+        book = engine.new_book()
+        book["weights"]["الاختراق"], book["updates"] = 0.8, 9
+        cfg = {**self.cfg, "book_min_closed_trades": 60}
+        self.assertEqual(engine.effective_weights(s, cfg, 100, book)["الاختراق"], 2.0)
+
     def test_tune_needs_trades(self):
         self.assertEqual(engine.tune(candles(), {**self.cfg, "min_closed_trades": 10_000}, .33), .33)
 

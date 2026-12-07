@@ -21,6 +21,8 @@ def size_factor(vol):
         if vol <= bound:
             return factor
     return VOL_TIERS[-1][1]
+BOOK_RATE_DIVISOR = 4      # معدل تعلم الكتاب = معدل السوق ÷ 4 (عيّناته أكثر بكثير)
+BOOK_SHRINK_K = 80         # تقليص أوزان الكتاب نحو 1.0 (60 قفلة تعطي 0.43 من الأثر)
 PRIOR = {"الأخبار": 0.3}   # خبير الأخبار مجرد عد كلمات، لذلك وزنه مخفف
 # قيم احتياطية للاختبار على الماضي فقط. التشغيل يقرأ الحدود الفعلية من المنصة.
 RULES = {"min_amt": 5.0, "min_qty": 0.0, "step": "0.000001", "tick": "0.01"}
@@ -58,13 +60,53 @@ def learn(weights, last_votes, ret, scale=0.02, limit=3.0, rate=0.02):
         weights[name] = min(1.6, max(0.6, weights[name] / avg))
 
 
-def effective_weights(s, cfg, closed_total=None):
-    """لا تطبق الأوزان المتعلمة قبل حد أدنى من الصفقات المغلقة."""
-    done = s["closed"] if closed_total is None else closed_total; ready = done >= cfg["min_closed_trades"]
-    return {n: (w if ready else 1.0) * PRIOR.get(n, 1.0) for n, w in s["weights"].items()}
+def new_book():
+    """أوزان الكتاب المشتركة: عينة واحدة من كل الأسواق، لا سوق واحد."""
+    return {"weights": {n: 1.0 for n in agents.VOTERS}, "updates": 0}
 
 
-def on_candle(s, candles, extra, cfg, closed_total=None):
+def learn_book(book, last_votes, ret, scale=0.02, limit=3.0, rate=0.02):
+    """نفس قاعدة التعلم، لكن على أوزان الكتاب المشتركة.
+
+    7 ديسمبر 2026 (موافقة صريحة من صاحب الحساب): التعلم انتقل من السوق الواحد إلى
+    الكتاب كله. السبب أن كل سوق كان يتعلم من قفلة أو قفلتين، أي من ضجة، فلا يتحرك
+    الوزن أبداً. الآن كل الأسواق تغذي قاموس أوزان واحد، وطبقة السوق تبقى نائمة حتى
+    يجمع السوق دليله بنفسه.
+    """
+    if not last_votes:
+        return book
+    learn(book["weights"], last_votes, ret, scale, limit, rate)
+    book["updates"] = int(book.get("updates", 0)) + 1
+    return book
+
+
+def shrink(weights, sample, k):
+    """تقليص نحو 1.0: العينة الصغيرة تحرك الوزن قليلاً، والكبيرة تقترب من كامل الأثر."""
+    factor = (float(sample) / (float(sample) + float(k))) if sample and k else 1.0
+    return {n: 1.0 + (float(w) - 1.0) * factor for n, w in weights.items()}
+
+
+def effective_weights(s, cfg, closed_total=None, book=None):
+    """مصدر الأوزان: طبقة السوق لو جمعت دليلها، وإلا طبقة الكتاب، وإلا محايد 1.0.
+
+    - طبقة السوق: تبقى نائمة حتى يبلغ هذا السوق نفسه min_closed_trades قفلة (30)،
+      وحين تستيقظ تعمل بلا تقليص تماماً كما كانت قبل هذا التغيير.
+    - طبقة الكتاب: تعمل بعد book_min_closed_trades قفلة في الكتاب كله (60)، ومقلَّصة
+      نحو 1.0 بمعامل closed_total/(closed_total+book_shrink_k=80) حتى لا تقفز.
+    - لا تغيير في الحجم ولا الوقف ولا قواعد الخروج: هذه الدالة تُرجع أوزاناً فقط.
+    """
+    own = int(s.get("closed") or 0)
+    book_closed = int(s.get("closed") or 0) if closed_total is None else int(closed_total or 0)
+    if own >= cfg["min_closed_trades"]:
+        base = s["weights"]   # طبقة السوق كما كانت: لا تقليص، سلوكها لم يتغير
+    elif book and int(book.get("updates", 0)) > 0 and book_closed >= cfg.get("book_min_closed_trades", 60):
+        base = shrink(book["weights"], book_closed, cfg.get("book_shrink_k", BOOK_SHRINK_K))
+    else:
+        base = {n: 1.0 for n in s["weights"]}
+    return {n: base[n] * PRIOR.get(n, 1.0) for n in base}
+
+
+def on_candle(s, candles, extra, cfg, closed_total=None, book=None):
     """يعالج شمعة مغلقة جديدة ويعيد 'buy' أو 'sell' أو None."""
     close = candles["close"][-1]
     # بعد فراغ (الجهاز كان مقفولاً) نقدم العداد بعدد الشموع الفائتة ولا نتعلم من الفرق كله
@@ -74,10 +116,14 @@ def on_candle(s, candles, extra, cfg, closed_total=None):
     s["bar"] += elapsed
     s["voted_at"] = now
     if s["last_close"] and elapsed == 1:
-        learn(s["weights"], s["last_votes"], close / s["last_close"] - 1,
-              cfg["learn_scale"], cfg["learn_clip"])
+        move = close / s["last_close"] - 1
+        learn(s["weights"], s["last_votes"], move, cfg["learn_scale"], cfg["learn_clip"])
+        if book is not None:
+            # الكتاب يرى نحو 100 ضعف عينات السوق، فمعدل تعلمه أبطأ أربع مرات حتى لا يقفز
+            learn_book(book, s["last_votes"], move, cfg["learn_scale"], cfg["learn_clip"],
+                       rate=cfg["learn_scale"] / BOOK_RATE_DIVISOR)
     v = agents.votes(candles, extra)
-    score = agents.consensus(v, effective_weights(s, cfg, closed_total))
+    score = agents.consensus(v, effective_weights(s, cfg, closed_total, book))
     s.update(last_votes=v, last_close=close, last_score=score)
 
     if s["qty"] > 0:
