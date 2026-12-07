@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-06 23:29",
+ "updated": "2026-12-07 00:09",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 14:00",
- "equity": 19414.7387,
+ "equity": 19489.6304,
  "start_cash": 10000.0,
  "pace_start_cash": 18902.6651,
- "pnl_pct": 2.71,
- "pnl_pct_since_start": 2.98,
- "deployed_pct": 40.2,
+ "pnl_pct": 3.11,
+ "pnl_pct_since_start": 3.37,
+ "deployed_pct": 40.4,
  "sizing": {
   "tier": "under_25_capped",
   "alloc": 0.1,
@@ -52,7 +52,7 @@
    "qty": 3338.4442495035896,
    "entry": 0.5803029299149544,
    "t": 1796569200000,
-   "peak": 0.5886
+   "peak": 0.5889
   },
   "LTC-USDT": {
    "qty": 56.37239170430631,
@@ -943,8 +943,14 @@
    "equity": 19414.7387,
    "hold": 9043.756,
    "hold_all": 8866.9477
+  },
+  {
+   "time": "2026-12-06 23:00",
+   "equity": 19489.6304,
+   "hold": 9083.6943,
+   "hold_all": 8906.0995
   }
  ],
  "coins": 87,
- "bars_processed": 0
+ "bars_processed": 1
 }

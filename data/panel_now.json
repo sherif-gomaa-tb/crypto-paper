@@ -1,18 +1,18 @@
 {
- "date": "2026-12-05",
- "updated": "2026-12-06 23:28",
+ "date": "2026-12-06",
+ "updated": "2026-12-07 00:08",
  "panel": {
   "AAVE": {
-   "action": "HOLD",
-   "net": -0.315,
+   "action": "SELL",
+   "net": -0.342,
    "agree": 1.0,
-   "votes": 1
+   "votes": 2
   },
   "ADA": {
-   "action": "HOLD",
-   "net": -0.315,
+   "action": "SELL",
+   "net": -0.342,
    "agree": 1.0,
-   "votes": 1
+   "votes": 2
   },
   "ALGO": {
    "action": "SELL",
@@ -51,10 +51,10 @@
    "votes": 1
   },
   "BCH": {
-   "action": "HOLD",
-   "net": -0.315,
+   "action": "SELL",
+   "net": -0.342,
    "agree": 1.0,
-   "votes": 1
+   "votes": 2
   },
   "BNB": {
    "action": "HOLD",
@@ -81,10 +81,10 @@
    "votes": 2
   },
   "CFX": {
-   "action": "HOLD",
-   "net": -0.315,
+   "action": "SELL",
+   "net": -0.342,
    "agree": 1.0,
-   "votes": 1
+   "votes": 2
   },
   "COMP": {
    "action": "HOLD",
@@ -117,10 +117,10 @@
    "votes": 1
   },
   "DOGE": {
-   "action": "HOLD",
-   "net": -0.315,
+   "action": "SELL",
+   "net": -0.342,
    "agree": 1.0,
-   "votes": 1
+   "votes": 2
   },
   "DOT": {
    "action": "HOLD",
@@ -207,10 +207,10 @@
    "votes": 1
   },
   "INJ": {
-   "action": "HOLD",
-   "net": -0.315,
+   "action": "SELL",
+   "net": -0.342,
    "agree": 1.0,
-   "votes": 1
+   "votes": 2
   },
   "IOTA": {
    "action": "SELL",
@@ -243,10 +243,10 @@
    "votes": 2
   },
   "LTC": {
-   "action": "HOLD",
-   "net": -0.315,
+   "action": "SELL",
+   "net": -0.342,
    "agree": 1.0,
-   "votes": 1
+   "votes": 2
   },
   "MEME": {
    "action": "SELL",
@@ -297,10 +297,10 @@
    "votes": 2
   },
   "OKB": {
-   "action": "HOLD",
-   "net": -0.315,
+   "action": "SELL",
+   "net": -0.342,
    "agree": 1.0,
-   "votes": 1
+   "votes": 2
   },
   "ONDO": {
    "action": "HOLD",
@@ -309,16 +309,16 @@
    "votes": 1
   },
   "OP": {
-   "action": "HOLD",
-   "net": -0.315,
+   "action": "SELL",
+   "net": -0.342,
    "agree": 1.0,
-   "votes": 1
+   "votes": 2
   },
   "ORDI": {
-   "action": "HOLD",
-   "net": -0.315,
+   "action": "SELL",
+   "net": -0.342,
    "agree": 1.0,
-   "votes": 1
+   "votes": 2
   },
   "PENGU": {
    "action": "HOLD",
@@ -369,10 +369,10 @@
    "votes": 2
   },
   "RAY": {
-   "action": "HOLD",
-   "net": -0.315,
+   "action": "SELL",
+   "net": -0.342,
    "agree": 1.0,
-   "votes": 1
+   "votes": 2
   },
   "RENDER": {
    "action": "HOLD",
@@ -387,10 +387,10 @@
    "votes": 2
   },
   "SHIB": {
-   "action": "HOLD",
-   "net": -0.315,
+   "action": "SELL",
+   "net": -0.342,
    "agree": 1.0,
-   "votes": 1
+   "votes": 2
   },
   "SKY": {
    "action": "SELL",
@@ -400,7 +400,7 @@
   },
   "SOL": {
    "action": "SELL",
-   "net": -0.645,
+   "net": -0.479,
    "agree": 1.0,
    "votes": 2
   },
@@ -417,10 +417,10 @@
    "votes": 1
   },
   "SUI": {
-   "action": "HOLD",
-   "net": -0.315,
+   "action": "SELL",
+   "net": -0.342,
    "agree": 1.0,
-   "votes": 1
+   "votes": 2
   },
   "TAO": {
    "action": "HOLD",
@@ -447,10 +447,10 @@
    "votes": 1
   },
   "UNI": {
-   "action": "HOLD",
-   "net": -0.315,
+   "action": "SELL",
+   "net": -0.342,
    "agree": 1.0,
-   "votes": 1
+   "votes": 2
   },
   "VIRTUAL": {
    "action": "HOLD",

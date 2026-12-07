@@ -2,20 +2,20 @@
  "weights": {
   "crypto_majors": 1.0,
   "altcoins": 1.0,
-  "technical": 1.2,
-  "macro": 1.2
+  "technical": 1.3,
+  "macro": 1.1
  },
  "threshold_offset": 0.0,
- "learned_date": "2026-12-05",
+ "learned_date": "2026-12-06",
  "frozen": false,
  "last_adjustment": {
-  "ts": "2026-12-06 00:32",
-  "batch": "2026-12-06 00:32",
-  "scored_date": "2026-12-05",
+  "ts": "2026-12-07 00:09",
+  "batch": "2026-12-07 00:09",
+  "scored_date": "2026-12-06",
   "changes": 2,
   "fingerprint": "6ddb19e34b6d"
  },
- "status": "no new scored day",
+ "status": "adjusted",
  "gate": 20,
  "fingerprint": "6ddb19e34b6d",
  "rules": {
@@ -30,32 +30,32 @@
   "panel_lo": 0.45,
   "panel_hi": 0.6
  },
- "updated": "2026-12-06 23:29",
+ "updated": "2026-12-07 00:09",
  "base_min_net_score": null,
  "resolved": {
   "crypto_majors": {
-   "n": 6,
+   "n": 8,
    "hits": 6,
    "past_gate": false
   },
   "altcoins": {
-   "n": 2,
+   "n": 3,
    "hits": 2,
    "past_gate": false
   },
   "technical": {
-   "n": 46,
-   "hits": 36,
+   "n": 79,
+   "hits": 49,
    "past_gate": true
   },
   "macro": {
-   "n": 97,
-   "hits": 75,
+   "n": 182,
+   "hits": 91,
    "past_gate": true
   },
   "PANEL": {
-   "n": 51,
-   "hits": 43,
+   "n": 84,
+   "hits": 54,
    "past_gate": true
   }
  }
