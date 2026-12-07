@@ -1,13 +1,40 @@
 {
- "updated": "2026-12-07 19:06",
+ "updated": "2026-12-07 20:16",
  "closed_by_rule": {
+  "breakout": 80,
+  "dip": 100
+ },
+ "closed_by_rule_ungated": {
   "breakout": 49,
   "dip": 58
  },
+ "closed_by_rule_gated": {
+  "breakout": 31,
+  "dip": 42
+ },
+ "closed_by_rule_note": "closed_by_rule counts every book and sums to closed_trades_total. The gated books repeat the same signals with the advisor filter, so the 50-trade gate reads closed_by_rule_ungated instead of double-counting them.",
+ "threshold_gate": {
+  "min_trades": 50,
+  "basis": "original books only",
+  "by_rule": {
+   "breakout": {
+    "n": 49,
+    "passed": false,
+    "remaining": 1
+   },
+   "dip": {
+    "n": 58,
+    "passed": true,
+    "remaining": 0
+   }
+  },
+  "passed_all": false
+ },
  "min_trades_for_threshold_change": 50,
- "threshold_proposals": "not yet: need 50 closed trades per rule (have breakout 49, dip 58)",
+ "threshold_proposals": "not yet: need 50 closed trades per rule on the original books (have breakout 49, dip 58)",
  "pattern_min_repeats": 5,
  "closed_trades_total": 180,
+ "by_book_trades_total": 180,
  "mistakes_logged": 98,
  "pending_proposals": 4,
  "avoid_rules_active": 1,
