@@ -157,14 +157,14 @@
   "dimension": "panel",
   "value": "SELL",
   "group": {
-   "n": 25,
-   "avg": 0.521,
-   "win": 0.28
+   "n": 26,
+   "avg": 0.439,
+   "win": 0.269
   },
   "rest": {
-   "n": 21,
-   "avg": 1.254,
-   "win": 0.524
+   "n": 22,
+   "avg": 1.066,
+   "win": 0.5
   },
   "status": "pending",
   "first_seen": "2026-12-06 13:06",

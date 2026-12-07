@@ -598,6 +598,32 @@
   "btc24": 5.93
  },
  {
+  "book": "state",
+  "rule": "breakout",
+  "gated": false,
+  "coin": "PONS-USDT",
+  "entry": "2026-12-07 16:00",
+  "exit": "2026-12-07 17:00",
+  "panel": "SELL",
+  "why_exit": "stop",
+  "pnl": -44.8914,
+  "pnl_pct": -1.628,
+  "btc24": 2.59
+ },
+ {
+  "book": "state",
+  "rule": "breakout",
+  "gated": false,
+  "coin": "GRASS-USDT",
+  "entry": "2026-12-07 16:00",
+  "exit": "2026-12-07 17:00",
+  "panel": "HOLD",
+  "why_exit": "stop",
+  "pnl": -79.6832,
+  "pnl_pct": -2.89,
+  "btc24": 2.59
+ },
+ {
   "book": "dip_state",
   "rule": "dip",
   "gated": false,
@@ -1727,6 +1753,19 @@
   "pnl": 113.8449,
   "pnl_pct": 6.062,
   "btc24": -2.72
+ },
+ {
+  "book": "state_g",
+  "rule": "breakout",
+  "gated": true,
+  "coin": "GRASS-USDT",
+  "entry": "2026-12-07 16:00",
+  "exit": "2026-12-07 17:00",
+  "panel": "HOLD",
+  "why_exit": "stop",
+  "pnl": -77.302,
+  "pnl_pct": -2.881,
+  "btc24": 2.59
  },
  {
   "book": "dip_g_state",
