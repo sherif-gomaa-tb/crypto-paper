@@ -47,14 +47,16 @@ def portfolio_guard():
             tot += st["cash"] + sum(p["qty"] * st["last"].get(c, p["entry"]) for c, p in st["pos"].items())
         now = iso(int(time.time() * 1000))
         if tot <= GUARD_FLOOR and not entries_blocked():
-            json.dump(dict(latched=True, triggered=now, equity_at_trigger=round(tot, 2), floor=GUARD_FLOOR, baseline=GUARD_BASELINE,
-                           note="New entries stopped in all books. Open positions keep their own rules. Resume only on explicit instruction (delete this file)."),
-                      open(os.path.join(D, HALT_FILE), "w"), indent=1)
+            write_json(os.path.join(D, HALT_FILE),
+                       dict(latched=True, triggered=now, equity_at_trigger=round(tot, 2), floor=GUARD_FLOOR, baseline=GUARD_BASELINE,
+                            note="New entries stopped in all books. Open positions keep their own rules. Resume only on explicit instruction (delete this file)."),
+                       indent=1)
             print("PORTFOLIO GUARD TRIGGERED: combined equity", round(tot, 2), "<=", GUARD_FLOOR)
         halt = json.load(open(os.path.join(D, HALT_FILE))) if entries_blocked() else None
-        json.dump(dict(updated=now, combined_equity=round(tot, 2), baseline=GUARD_BASELINE, floor=GUARD_FLOOR, target=GUARD_TARGET,
-                       gap_to_target=round(GUARD_TARGET - tot, 2), room_above_floor=round(tot - GUARD_FLOOR, 2),
-                       paused=halt is not None, entry_halt=halt), open(os.path.join(D, "portfolio_guard.json"), "w"), indent=1)
+        write_json(os.path.join(D, "portfolio_guard.json"),
+                   dict(updated=now, combined_equity=round(tot, 2), baseline=GUARD_BASELINE, floor=GUARD_FLOOR, target=GUARD_TARGET,
+                        gap_to_target=round(GUARD_TARGET - tot, 2), room_above_floor=round(tot - GUARD_FLOOR, 2),
+                        paused=halt is not None, entry_halt=halt), indent=1)
         return tot
     except Exception as ex:
         print("portfolio_guard skipped:", ex)
@@ -194,7 +196,7 @@ def cached_get(url, ttl=240, pause=0.12):
         return json.load(open(p))
     time.sleep(pause)
     j = get(url)
-    json.dump(j, open(p, "w"))
+    write_json(p, j)
     return j
 
 def fetch_all(coins):
@@ -245,9 +247,20 @@ def load(name, default):
     p = os.path.join(D, name)
     return json.load(open(p)) if os.path.exists(p) else default
 
+def write_json(path, obj, indent=None):
+    """Write atomically: a reader either sees the old file or the new one, never a half-written mix."""
+    folder = os.path.dirname(path) or "."
+    os.makedirs(folder, exist_ok=True)
+    tmp = os.path.join(folder, ".%s.tmp%d" % (os.path.basename(path), os.getpid()))
+    with open(tmp, "w") as f:
+        json.dump(obj, f, indent=indent)
+        f.flush()
+        os.fsync(f.fileno())
+    os.replace(tmp, path)
+
 def save(name, obj):
     os.makedirs(D, exist_ok=True)
-    json.dump(obj, open(os.path.join(D, name), "w"), indent=1)
+    write_json(os.path.join(D, name), obj, indent=1)
 
 def iso(ms): return dt.datetime.fromtimestamp(ms / 1000, dt.timezone.utc).strftime("%Y-%m-%d %H:%M")
 
