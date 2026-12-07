@@ -111,6 +111,35 @@ def load_rows(path):
     return rows
 
 
+STATUS = os.path.join(os.path.dirname(DATA) or ".", "blowoff-status.json")
+
+
+def write_status(rows):
+    """Machine-readable summary for the five-system page. Recorder only: no capital, no orders."""
+    setups = {r["id"]: r for r in rows if r.get("kind") == "setup"}
+    res = [r for r in rows if r.get("kind") == "resolve"]
+    nets = [r["net"] for r in res if r.get("net") is not None]
+    ex = [r["excess"] for r in res if r.get("excess") is not None]
+    newest = max([r.get("detected_at") or "" for r in setups.values()] or [""]) or None
+    st = {
+        "generated_at": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "setups_recorded": len(setups),
+        "setups_resolved": len({r["id"] for r in res}),
+        "open_setups": len(setups) - len({r["id"] for r in res}),
+        "wins": sum(1 for x in nets if x > 0),
+        "losses": sum(1 for x in nets if x <= 0),
+        "average_excess_vs_market_pct": None if not ex else round(100 * sum(ex) / len(ex), 3),
+        "average_net_pct": None if not nets else round(100 * sum(nets) / len(nets), 3),
+        "newest_setup_at": newest,
+        "note": "Recorder only: hypothetical short setups on real OKX prices. Holds no capital and places no orders.",
+    }
+    os.makedirs(os.path.dirname(STATUS) or ".", exist_ok=True)
+    with open(STATUS, "w") as f:
+        json.dump(st, f, indent=1, sort_keys=True)
+        f.write("\n")
+    return st
+
+
 def main():
     backfill = None
     if len(sys.argv) > 2 and sys.argv[1] == "--backfill":
@@ -226,6 +255,7 @@ def main():
             for r in new + done + rows[-1:]:
                 f.write(json.dumps(r, sort_keys=True) + "\n")
 
+    write_status(rows)
     nres = [r for r in rows if r.get("kind") == "resolve"]
     nset = [r for r in rows if r.get("kind") == "setup"]
     print("setups=%d resolved=%d open=%d symbols_ok=%d errors=%d" %
