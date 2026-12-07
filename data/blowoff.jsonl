@@ -2,3 +2,4 @@
 {"atr": 0.00118968, "bar_t": 1796580000000, "detected_at": "2026-12-07T11:41:34Z", "entry": 0.03749125, "entry_bar_t": 1796583600000, "id": "APE-USDT@1796580000000", "kind": "setup", "notional": 425.0, "r24": 0.1396, "stop": 0.03983936, "sym": "APE-USDT", "target": 0.03389096}
 {"errors": [], "kind": "run", "n_resolved": 0, "n_setups": 1, "new_setups": 1, "resolved": 0, "symbols_err": 0, "symbols_ok": 100, "ts": "2026-12-07T11:41:34Z"}
 {"errors": [], "kind": "run", "n_resolved": 0, "n_setups": 1, "new_setups": 0, "resolved": 0, "symbols_err": 0, "symbols_ok": 100, "ts": "2026-12-07T11:56:36Z"}
+{"errors": [], "kind": "run", "n_resolved": 0, "n_setups": 1, "new_setups": 0, "resolved": 0, "symbols_err": 0, "symbols_ok": 100, "ts": "2026-12-07T13:11:18Z"}
