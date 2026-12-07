@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-07 20:16",
+ "updated": "2026-12-07 21:03",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 13:00",
- "equity": 19601.8634,
+ "equity": 19557.003,
  "start_cash": 10000.0,
  "pace_start_cash": 19133.5941,
- "pnl_pct": 2.45,
- "pnl_pct_since_start": 3.38,
- "deployed_pct": 34.6,
+ "pnl_pct": 2.21,
+ "pnl_pct_since_start": 3.14,
+ "deployed_pct": 20.4,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
   "max_pos": 6,
   "deploy_cap": 0.84,
-  "n_closed": 49,
-  "expectancy": 0.007183,
+  "n_closed": 50,
+  "expectancy": 0.006988,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": null,
@@ -42,12 +42,6 @@
    "t": 1796565600000,
    "peak": 0.2671
   },
-  "PONS-USDT": {
-   "qty": 25169.777568956135,
-   "entry": 0.10894936088706472,
-   "t": 1796670000000,
-   "peak": 0.1124
-  },
   "ZK-USDT": {
    "qty": 338695.25551347045,
    "entry": 0.0064013265,
@@ -56,16 +50,6 @@
   }
  },
  "trades": [
-  {
-   "time": "2026-12-03 15:00",
-   "coin": "NEAR-USDT",
-   "side": "BUY",
-   "price": 3.4344591077306212,
-   "qty": 290.82265537284104,
-   "fee": 0.9988185174796577,
-   "why": "breakout",
-   "panel": "SELL"
-  },
   {
    "time": "2026-12-03 15:00",
    "coin": "TRUMP-USDT",
@@ -1055,6 +1039,16 @@
    "fee": 2.1680989145426497,
    "why": "breakout",
    "panel": "SELL"
+  },
+  {
+   "time": "2026-12-07 20:00",
+   "coin": "PONS-USDT",
+   "side": "SELL",
+   "price": 0.10888946109971641,
+   "qty": 25169.777568956135,
+   "fee": 2.740723515483364,
+   "why": "stop",
+   "pnl": -6.990619019274618
   }
  ],
  "curve": [
@@ -1669,8 +1663,14 @@
    "equity": 19601.8634,
    "hold": 9296.3875,
    "hold_all": 9044.5092
+  },
+  {
+   "time": "2026-12-07 20:00",
+   "equity": 19557.003,
+   "hold": 9316.0005,
+   "hold_all": 9063.6883
   }
  ],
- "coins": 87,
+ "coins": 78,
  "bars_processed": 1
 }

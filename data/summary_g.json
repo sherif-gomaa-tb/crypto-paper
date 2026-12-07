@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-07 20:16",
+ "updated": "2026-12-07 21:03",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 14:00",
- "equity": 19123.4029,
+ "equity": 19123.4762,
  "start_cash": 10000.0,
  "pace_start_cash": 18902.6651,
  "pnl_pct": 1.17,
@@ -1281,8 +1281,14 @@
    "equity": 19123.4029,
    "hold": 9044.5092,
    "hold_all": 8869.6032
+  },
+  {
+   "time": "2026-12-07 20:00",
+   "equity": 19123.4762,
+   "hold": 9063.6883,
+   "hold_all": 8888.3376
   }
  ],
- "coins": 87,
+ "coins": 78,
  "bars_processed": 1
 }
