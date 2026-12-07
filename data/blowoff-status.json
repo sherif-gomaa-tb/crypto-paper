@@ -1,12 +1,12 @@
 {
  "average_excess_vs_market_pct": null,
  "average_net_pct": null,
- "generated_at": "2026-12-07T15:00:30Z",
+ "generated_at": "2026-12-07T16:03:38Z",
  "losses": 0,
- "newest_setup_at": "2026-12-07T11:41:34Z",
+ "newest_setup_at": "2026-12-07T16:03:38Z",
  "note": "Recorder only: hypothetical short setups on real OKX prices. Holds no capital and places no orders.",
- "open_setups": 1,
- "setups_recorded": 1,
+ "open_setups": 2,
+ "setups_recorded": 2,
  "setups_resolved": 0,
  "wins": 0
 }
