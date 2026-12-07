@@ -8,7 +8,12 @@ name: tb-advice
 
 on:
   schedule:
-    - cron: "8,38 * * * *"
+    # 7 Dec 2026 (stability audit): GitHub's cron was landing about one run in
+    # three, so a workflow scheduled every 30 minutes actually ran every 72-85
+    # minutes. The trigger now asks every 10 minutes and the job itself decides
+    # whether the advice is stale (>= 25 minutes), so there are three times as
+    # many scheduler slots while the file is still rebuilt about twice an hour.
+    - cron: "*/10 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -27,9 +32,28 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Is the advice due?
+        id: due
+        run: |
+          python3 - <<'PY'
+          import json, os, time
+          from datetime import datetime
+          try:
+              gen = json.load(open("data/tb_advice.json"))["generated_at"]
+              age = time.time() - datetime.fromisoformat(gen.replace("Z", "+00:00")).timestamp()
+          except Exception as exc:
+              print("cannot read data/tb_advice.json:", exc)
+              age = 10 ** 9
+          due = age >= 25 * 60
+          print("advice age %ds due=%s" % (age, due))
+          with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
+              fh.write("due=%s\n" % ("true" if due else "false"))
+          PY
       - name: Build advice json
+        if: steps.due.outputs.due == 'true'
         run: python3 tb_advice.py
       - name: Commit advice json
+        if: steps.due.outputs.due == 'true'
         run: |
           git config user.name "tb-advice"
           git config user.email "tb-advice@users.noreply.github.com"
