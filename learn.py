@@ -85,12 +85,27 @@ def main():
                                           evidence_notes=[dict(id=i, title=notes[i]) for i in NOTE_PICKS if i in notes],
                                           caution="small samples can be luck; the pattern is only a suggestion until approved")
     sj("proposals.json", list(props.values()))
-    per = {r: len([t for t in trades if t["rule"] == r and not t["gated"]]) for r in ("breakout", "dip")}
-    sj("status.json", dict(updated=E.iso(int(__import__("time").time() * 1000)), closed_by_rule=per, min_trades_for_threshold_change=MIN_RULE_TRADES,
-                           threshold_proposals="not yet: need %d closed trades per rule (have breakout %d, dip %d)" % (MIN_RULE_TRADES, per["breakout"], per["dip"]) if min(per.values()) < MIN_RULE_TRADES else "enough trades to start proposing (needs review and the user's approval)",
-                           pattern_min_repeats=MIN_PATTERN, closed_trades_total=len(trades), mistakes_logged=sum(1 for _ in open(mp)) if os.path.exists(mp) else 0,
+    # Counters, all read off the same closed-trades list so every total agrees.
+    by_rule_all = {r: len([t for t in trades if t["rule"] == r]) for r in ("breakout", "dip")}
+    by_rule_ungated = {r: len([t for t in trades if t["rule"] == r and not t["gated"]]) for r in ("breakout", "dip")}
+    by_rule_gated = {r: by_rule_all[r] - by_rule_ungated[r] for r in by_rule_all}
+    by_book = {b: stats([t for t in trades if t["book"] == b]) for b in sorted({t["book"] for t in trades})}
+    per = by_rule_ungated          # what the 50-trade gate reads: the original books only
+    gate = {r: dict(n=per[r], passed=per[r] >= MIN_RULE_TRADES, remaining=max(0, MIN_RULE_TRADES - per[r])) for r in per}
+    gate_all = all(g["passed"] for g in gate.values())
+    short = ", ".join("%s %d" % (r, per[r]) for r in ("breakout", "dip"))
+    sj("status.json", dict(updated=E.iso(int(__import__("time").time() * 1000)),
+                           closed_by_rule=by_rule_all,
+                           closed_by_rule_ungated=by_rule_ungated,
+                           closed_by_rule_gated=by_rule_gated,
+                           closed_by_rule_note="closed_by_rule counts every book and sums to closed_trades_total. The gated books repeat the same signals with the advisor filter, so the 50-trade gate reads closed_by_rule_ungated instead of double-counting them.",
+                           threshold_gate=dict(min_trades=MIN_RULE_TRADES, basis="original books only", by_rule=gate, passed_all=gate_all),
+                           min_trades_for_threshold_change=MIN_RULE_TRADES,
+                           threshold_proposals=("not yet: need %d closed trades per rule on the original books (have %s)" % (MIN_RULE_TRADES, short)) if not gate_all else "enough trades to start proposing (needs review and the user's approval)",
+                           pattern_min_repeats=MIN_PATTERN, closed_trades_total=len(trades), by_book_trades_total=sum(v["n"] for v in by_book.values()),
+                           mistakes_logged=sum(1 for _ in open(mp)) if os.path.exists(mp) else 0,
                            pending_proposals=sum(1 for p in props.values() if p["status"] == "pending"), avoid_rules_active=len(lj("avoid.json", [])),
-                           by_book={b: stats([t for t in trades if t["book"] == b]) for b in sorted({t["book"] for t in trades})}))
+                           by_book=by_book))
     for name, default in (("avoid.json", []), ("changelog.json", []), ("web_evidence.json", [])):
         if not os.path.exists(os.path.join(L, name)): sj(name, default)
     try:
