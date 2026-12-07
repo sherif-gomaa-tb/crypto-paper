@@ -7,3 +7,4 @@
 {"atr": 0.00456291, "bar_t": 1796652000000, "detected_at": "2026-12-07T16:03:38Z", "entry": 0.04401798, "entry_bar_t": 1796655600000, "id": "ZETA-USDT@1796652000000", "kind": "setup", "notional": 425.0, "r24": 0.4132, "stop": 0.05290582, "sym": "ZETA-USDT", "target": 0.03009127}
 {"errors": [], "kind": "run", "n_resolved": 0, "n_setups": 2, "new_setups": 1, "resolved": 0, "symbols_err": 0, "symbols_ok": 100, "ts": "2026-12-07T16:03:38Z"}
 {"errors": [], "kind": "run", "n_resolved": 0, "n_setups": 2, "new_setups": 0, "resolved": 0, "symbols_err": 0, "symbols_ok": 100, "ts": "2026-12-07T17:02:39Z"}
+{"errors": [], "kind": "run", "n_resolved": 0, "n_setups": 2, "new_setups": 0, "resolved": 0, "symbols_err": 0, "symbols_ok": 100, "ts": "2026-12-07T18:00:21Z"}
