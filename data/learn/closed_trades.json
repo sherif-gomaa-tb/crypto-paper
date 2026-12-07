@@ -1469,6 +1469,19 @@
   "btc24": 7.08
  },
  {
+  "book": "state_g",
+  "rule": "breakout",
+  "gated": true,
+  "coin": "ETHFI-USDT",
+  "entry": "2026-12-07 03:00",
+  "exit": "2026-12-07 04:00",
+  "panel": "HOLD",
+  "why_exit": "stop",
+  "pnl": -50.3158,
+  "pnl_pct": -2.579,
+  "btc24": 8.01
+ },
+ {
   "book": "dip_g_state",
   "rule": "dip",
   "gated": true,
