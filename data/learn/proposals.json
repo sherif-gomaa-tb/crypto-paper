@@ -35,7 +35,8 @@
     "title": "إدارة المخاطر ووقف الخسارة"
    }
   ],
-  "caution": "small samples can be luck; the pattern is only a suggestion until approved"
+  "caution": "small samples can be luck; the pattern is only a suggestion until approved",
+  "qualifies_now": true
  },
  {
   "id": "breakout|panel|HOLD",
@@ -90,7 +91,8 @@
     "win": 0.265
    }
   },
-  "decision_reason": "numbers no longer hold: with 24 closed trades this group is now the book's best (avg +1.566%, win 54.2%, against +0.278% and 26.5% for the rest). Skipping it would have removed +37.6 of the book's +47.05 realized points."
+  "decision_reason": "numbers no longer hold: with 24 closed trades this group is now the book's best (avg +1.566%, win 54.2%, against +0.278% and 26.5% for the rest). Skipping it would have removed +37.6 of the book's +47.05 realized points.",
+  "qualifies_now": false
  },
  {
   "id": "dip|btc_down_5pct|False",
@@ -129,10 +131,11 @@
    }
   ],
   "caution": "small samples can be luck; the pattern is only a suggestion until approved",
+  "qualifies_now": true,
   "decided_at": "2026-12-08 09:23",
   "decided_at_cairo": "2026-12-08 11:23",
   "decided_by": "Sherif (via Main), message 77813487: موافق على رأيك",
-  "numbers_stale_at_decision": false,
+  "decision_reason": "still qualifies numerically but has no effect: only 5 trades, all entered on 2026-12-04, and both dip books stopped taking entries on 2026-12-05 07:00Z (capital moved to the main book, cash 0). Five is the minimum sample the learning layer allows.",
   "numbers_at_decision": {
    "group": {
     "n": 5,
@@ -145,7 +148,7 @@
     "win": 0.415
    }
   },
-  "decision_reason": "still qualifies numerically but has no effect: only 5 trades, all entered on 2026-12-04, and both dip books stopped taking entries on 2026-12-05 07:00Z (capital moved to the main book, cash 0). Five is the minimum sample the learning layer allows."
+  "numbers_stale_at_decision": false
  },
  {
   "id": "breakout|btc_down_5pct|False",
@@ -200,7 +203,8 @@
     "win": 0.45
    }
   },
-  "decision_reason": "numbers no longer hold: the group is now 38 trades at avg +0.976% against +0.498% for the rest, so the pattern reversed and no longer qualifies."
+  "decision_reason": "numbers no longer hold: the group is now 38 trades at avg +0.976% against +0.498% for the rest, so the pattern reversed and no longer qualifies.",
+  "qualifies_now": false
  },
  {
   "id": "breakout|panel|SELL",
@@ -239,10 +243,11 @@
    }
   ],
   "caution": "small samples can be luck; the pattern is only a suggestion until approved",
+  "qualifies_now": true,
   "decided_at": "2026-12-08 09:23",
   "decided_at_cairo": "2026-12-08 11:23",
   "decided_by": "Sherif (via Main), message 77813487: موافق على رأيك",
-  "numbers_stale_at_decision": false,
+  "decision_reason": "the group is profitable, not losing: 33 trades at avg +0.392% (+12.95 realized points). Skipping it lifts the book average to +1.364% but removes +12.95 points of profit, so it cuts total return.",
   "numbers_at_decision": {
    "group": {
     "n": 33,
@@ -255,6 +260,6 @@
     "win": 0.52
    }
   },
-  "decision_reason": "the group is profitable, not losing: 33 trades at avg +0.392% (+12.95 realized points). Skipping it lifts the book average to +1.364% but removes +12.95 points of profit, so it cuts total return."
+  "numbers_stale_at_decision": false
  }
 ]
