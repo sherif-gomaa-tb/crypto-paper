@@ -9,6 +9,8 @@ L = os.path.join(E.D, "learn")
 BOOKS = [("state.json", "breakout", False), ("dip_state.json", "dip", False), ("state_g.json", "breakout", True), ("dip_g_state.json", "dip", True)]
 MIN_RULE_TRADES = 50
 MIN_PATTERN = 5
+KEEP_DECISION = ("decided_at", "decided_at_cairo", "decided_by", "decision_reason",
+                 "numbers_at_decision", "numbers_stale_at_decision")
 LOSS_LOG_PCT = -2.0
 NOTE_PICKS = ["small-samples", "variance-streaks", "backtest-pitfalls", "risk-management"]
 
@@ -79,11 +81,24 @@ def main():
                         pid = "%s|%s|%s" % (rule, dn, v)
                         cands.append(pid)
                         old = props.get(pid, {})
-                        props[pid] = dict(id=pid, rule=rule, dimension=dn, value=v, group=sg, rest=sr, status=old.get("status", "pending"),
-                                          first_seen=old.get("first_seen", E.iso(int(__import__("time").time() * 1000))),
-                                          proposed_action="skip entries matching this pattern (needs the user's yes, then add to data/learn/avoid.json)",
-                                          evidence_notes=[dict(id=i, title=notes[i]) for i in NOTE_PICKS if i in notes],
-                                          caution="small samples can be luck; the pattern is only a suggestion until approved")
+                        st = old.get("status", "pending")
+                        if st == "stale": st = "pending"   # qualifies again: a live proposal again, with fresh numbers
+                        rec = dict(id=pid, rule=rule, dimension=dn, value=v, group=sg, rest=sr, status=st,
+                                   first_seen=old.get("first_seen", E.iso(int(__import__("time").time() * 1000))),
+                                   proposed_action="skip entries matching this pattern (needs the user's yes, then add to data/learn/avoid.json)",
+                                   evidence_notes=[dict(id=i, title=notes[i]) for i in NOTE_PICKS if i in notes],
+                                   caution="small samples can be luck; the pattern is only a suggestion until approved",
+                                   qualifies_now=True)
+                        for k in KEEP_DECISION:      # keep what was already decided about this pattern
+                            if k in old: rec[k] = old[k]
+                        props[pid] = rec
+    # a proposal that stopped qualifying keeps its numbers, but is no longer shown as waiting for approval
+    for pid, p in props.items():
+        if pid in cands: continue
+        p["qualifies_now"] = False
+        if p.get("status") == "pending":
+            p["status"] = "stale"
+            p["stale_since"] = E.iso(int(__import__("time").time() * 1000))
     sj("proposals.json", list(props.values()))
     # Counters, all read off the same closed-trades list so every total agrees.
     by_rule_all = {r: len([t for t in trades if t["rule"] == r]) for r in ("breakout", "dip")}
