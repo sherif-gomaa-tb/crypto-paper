@@ -52,7 +52,7 @@
    "avg": 0.701,
    "win": 0.417
   },
-  "status": "pending",
+  "status": "rejected",
   "first_seen": "2026-12-04 19:54",
   "proposed_action": "skip entries matching this pattern (needs the user's yes, then add to data/learn/avoid.json)",
   "evidence_notes": [
@@ -73,7 +73,24 @@
     "title": "إدارة المخاطر ووقف الخسارة"
    }
   ],
-  "caution": "small samples can be luck; the pattern is only a suggestion until approved"
+  "caution": "small samples can be luck; the pattern is only a suggestion until approved",
+  "decided_at": "2026-12-08 09:23",
+  "decided_at_cairo": "2026-12-08 11:23",
+  "decided_by": "Sherif (via Main), message 77813487: موافق على رأيك",
+  "numbers_stale_at_decision": true,
+  "numbers_at_decision": {
+   "group": {
+    "n": 24,
+    "avg": 1.566,
+    "win": 0.542
+   },
+   "rest": {
+    "n": 34,
+    "avg": 0.278,
+    "win": 0.265
+   }
+  },
+  "decision_reason": "numbers no longer hold: with 24 closed trades this group is now the book's best (avg +1.566%, win 54.2%, against +0.278% and 26.5% for the rest). Skipping it would have removed +37.6 of the book's +47.05 realized points."
  },
  {
   "id": "dip|btc_down_5pct|False",
@@ -90,7 +107,7 @@
    "avg": -1.335,
    "win": 0.415
   },
-  "status": "pending",
+  "status": "rejected",
   "first_seen": "2026-12-04 21:12",
   "proposed_action": "skip entries matching this pattern (needs the user's yes, then add to data/learn/avoid.json)",
   "evidence_notes": [
@@ -111,7 +128,24 @@
     "title": "إدارة المخاطر ووقف الخسارة"
    }
   ],
-  "caution": "small samples can be luck; the pattern is only a suggestion until approved"
+  "caution": "small samples can be luck; the pattern is only a suggestion until approved",
+  "decided_at": "2026-12-08 09:23",
+  "decided_at_cairo": "2026-12-08 11:23",
+  "decided_by": "Sherif (via Main), message 77813487: موافق على رأيك",
+  "numbers_stale_at_decision": false,
+  "numbers_at_decision": {
+   "group": {
+    "n": 5,
+    "avg": -2.905,
+    "win": 0.2
+   },
+   "rest": {
+    "n": 53,
+    "avg": -1.335,
+    "win": 0.415
+   }
+  },
+  "decision_reason": "still qualifies numerically but has no effect: only 5 trades, all entered on 2026-12-04, and both dip books stopped taking entries on 2026-12-05 07:00Z (capital moved to the main book, cash 0). Five is the minimum sample the learning layer allows."
  },
  {
   "id": "breakout|btc_down_5pct|False",
@@ -128,7 +162,7 @@
    "avg": 0.498,
    "win": 0.45
   },
-  "status": "pending",
+  "status": "rejected",
   "first_seen": "2026-12-06 05:27",
   "proposed_action": "skip entries matching this pattern (needs the user's yes, then add to data/learn/avoid.json)",
   "evidence_notes": [
@@ -149,7 +183,24 @@
     "title": "إدارة المخاطر ووقف الخسارة"
    }
   ],
-  "caution": "small samples can be luck; the pattern is only a suggestion until approved"
+  "caution": "small samples can be luck; the pattern is only a suggestion until approved",
+  "decided_at": "2026-12-08 09:23",
+  "decided_at_cairo": "2026-12-08 11:23",
+  "decided_by": "Sherif (via Main), message 77813487: موافق على رأيك",
+  "numbers_stale_at_decision": true,
+  "numbers_at_decision": {
+   "group": {
+    "n": 38,
+    "avg": 0.976,
+    "win": 0.342
+   },
+   "rest": {
+    "n": 20,
+    "avg": 0.498,
+    "win": 0.45
+   }
+  },
+  "decision_reason": "numbers no longer hold: the group is now 38 trades at avg +0.976% against +0.498% for the rest, so the pattern reversed and no longer qualifies."
  },
  {
   "id": "breakout|panel|SELL",
@@ -166,7 +217,7 @@
    "avg": 1.364,
    "win": 0.52
   },
-  "status": "pending",
+  "status": "rejected",
   "first_seen": "2026-12-06 13:06",
   "proposed_action": "skip entries matching this pattern (needs the user's yes, then add to data/learn/avoid.json)",
   "evidence_notes": [
@@ -187,6 +238,23 @@
     "title": "إدارة المخاطر ووقف الخسارة"
    }
   ],
-  "caution": "small samples can be luck; the pattern is only a suggestion until approved"
+  "caution": "small samples can be luck; the pattern is only a suggestion until approved",
+  "decided_at": "2026-12-08 09:23",
+  "decided_at_cairo": "2026-12-08 11:23",
+  "decided_by": "Sherif (via Main), message 77813487: موافق على رأيك",
+  "numbers_stale_at_decision": false,
+  "numbers_at_decision": {
+   "group": {
+    "n": 33,
+    "avg": 0.392,
+    "win": 0.273
+   },
+   "rest": {
+    "n": 25,
+    "avg": 1.364,
+    "win": 0.52
+   }
+  },
+  "decision_reason": "the group is profitable, not losing: 33 trades at avg +0.392% (+12.95 realized points). Skipping it lifts the book average to +1.364% but removes +12.95 points of profit, so it cuts total return."
  }
 ]
