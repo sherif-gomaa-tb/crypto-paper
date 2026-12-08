@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-08 07:01",
+ "updated": "2026-12-08 08:08",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 14:00",
- "equity": 19402.9415,
+ "equity": 19362.0395,
  "start_cash": 10000.0,
  "pace_start_cash": 18902.6651,
- "pnl_pct": 2.65,
- "pnl_pct_since_start": 2.91,
- "deployed_pct": 39.5,
+ "pnl_pct": 2.43,
+ "pnl_pct_since_start": 2.7,
+ "deployed_pct": 51.7,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
   "max_pos": 6,
   "deploy_cap": 0.84,
-  "n_closed": 32,
-  "expectancy": 0.003966,
+  "n_closed": 33,
+  "expectancy": 0.00803,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": null,
@@ -48,11 +48,17 @@
    "t": 1796680800000,
    "peak": 0.5358
   },
-  "APE-USDT": {
-   "qty": 64551.84770835053,
-   "entry": 0.04120535477364676,
-   "t": 1796702400000,
-   "peak": 0.04973
+  "CRV-USDT": {
+   "qty": 20419.10275148279,
+   "entry": 0.13283635989118092,
+   "t": 1796713200000,
+   "peak": 0.13283635989118092
+  },
+  "CFX-USDT": {
+   "qty": 96570.46438501387,
+   "entry": 0.028070422750807067,
+   "t": 1796713200000,
+   "peak": 0.02833
   }
  },
  "trades": [
@@ -723,6 +729,36 @@
    "price": 0.04120535477364676,
    "qty": 64551.84770835053,
    "fee": 2.6598817861170003,
+   "why": "breakout",
+   "panel": "HOLD"
+  },
+  {
+   "time": "2026-12-08 07:00",
+   "coin": "APE-USDT",
+   "side": "SELL",
+   "price": 0.046983119825031325,
+   "qty": 64551.84770835053,
+   "fee": 3.0328471958086065,
+   "why": "stop",
+   "pnl": 367.272680709681
+  },
+  {
+   "time": "2026-12-08 07:00",
+   "coin": "CRV-USDT",
+   "side": "BUY",
+   "price": 0.13283635989118092,
+   "qty": 20419.10275148279,
+   "fee": 2.7123992817509706,
+   "why": "breakout",
+   "panel": "HOLD"
+  },
+  {
+   "time": "2026-12-08 07:00",
+   "coin": "CFX-USDT",
+   "side": "BUY",
+   "price": 0.028070422750807067,
+   "qty": 96570.46438501387,
+   "fee": 2.7107737605290967,
    "why": "breakout",
    "panel": "HOLD"
   }
@@ -1399,6 +1435,12 @@
    "equity": 19402.9415,
    "hold": 9167.2559,
    "hold_all": 8990.3695
+  },
+  {
+   "time": "2026-12-08 07:00",
+   "equity": 19362.0395,
+   "hold": 9119.4944,
+   "hold_all": 8943.3507
   }
  ],
  "coins": 78,

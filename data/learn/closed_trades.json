@@ -715,6 +715,32 @@
   "btc24": 0.6
  },
  {
+  "book": "state",
+  "rule": "breakout",
+  "gated": false,
+  "coin": "ZETA-USDT",
+  "entry": "2026-12-08 06:00",
+  "exit": "2026-12-08 07:00",
+  "panel": "SELL",
+  "why_exit": "stop",
+  "pnl": 87.6479,
+  "pnl_pct": 3.152,
+  "btc24": -0.58
+ },
+ {
+  "book": "state",
+  "rule": "breakout",
+  "gated": false,
+  "coin": "APE-USDT",
+  "entry": "2026-12-08 04:00",
+  "exit": "2026-12-08 07:00",
+  "panel": "HOLD",
+  "why_exit": "stop",
+  "pnl": 374.5329,
+  "pnl_pct": 13.805,
+  "btc24": -0.31
+ },
+ {
   "book": "dip_state",
   "rule": "dip",
   "gated": false,
@@ -1883,6 +1909,19 @@
   "pnl": -93.4089,
   "pnl_pct": -3.492,
   "btc24": 1.9
+ },
+ {
+  "book": "state_g",
+  "rule": "breakout",
+  "gated": true,
+  "coin": "APE-USDT",
+  "entry": "2026-12-08 04:00",
+  "exit": "2026-12-08 07:00",
+  "panel": "HOLD",
+  "why_exit": "stop",
+  "pnl": 367.2727,
+  "pnl_pct": 13.808,
+  "btc24": -0.31
  },
  {
   "book": "dip_g_state",
