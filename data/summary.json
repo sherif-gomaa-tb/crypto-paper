@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-08 08:08",
+ "updated": "2026-12-08 09:02",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 13:00",
- "equity": 19977.6249,
+ "equity": 19987.0641,
  "start_cash": 10000.0,
  "pace_start_cash": 19133.5941,
- "pnl_pct": 4.41,
- "pnl_pct_since_start": 5.36,
- "deployed_pct": 50.8,
+ "pnl_pct": 4.46,
+ "pnl_pct_since_start": 5.41,
+ "deployed_pct": 65.2,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
   "max_pos": 6,
   "deploy_cap": 0.84,
-  "n_closed": 57,
-  "expectancy": 0.008834,
+  "n_closed": 58,
+  "expectancy": 0.008112,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": null,
@@ -40,58 +40,34 @@
    "qty": 7021.783821198502,
    "entry": 0.2623536373095902,
    "t": 1796565600000,
-   "peak": 0.2671
+   "peak": 0.2678
   },
   "DOT-USDT": {
    "qty": 5107.967739435688,
    "entry": 0.5333133762540181,
    "t": 1796680800000,
-   "peak": 0.5358
+   "peak": 0.5402
   },
   "OKB-USDT": {
    "qty": 36.025185896922515,
    "entry": 77.8102323858932,
    "t": 1796713200000,
-   "peak": 78.05
+   "peak": 78.72
   },
   "CRV-USDT": {
    "qty": 21082.024356599497,
    "entry": 0.1328429888601994,
    "t": 1796713200000,
    "peak": 0.1328429888601994
+  },
+  "PNUT-USDT": {
+   "qty": 113097.64977553037,
+   "entry": 0.024590973771333593,
+   "t": 1796716800000,
+   "peak": 0.02479
   }
  },
  "trades": [
-  {
-   "time": "2026-12-04 14:00",
-   "coin": "TRX-USDT",
-   "side": "BUY",
-   "price": 0.28512676637551904,
-   "qty": 3459.8637197917005,
-   "fee": 0.9864997545241825,
-   "why": "breakout",
-   "panel": "HOLD"
-  },
-  {
-   "time": "2026-12-04 18:00",
-   "coin": "TRX-USDT",
-   "side": "SELL",
-   "price": 0.2762851893198651,
-   "qty": 3459.8637197917005,
-   "fee": 0.9559091028435828,
-   "why": "stop",
-   "pnl": -32.533060537967344
-  },
-  {
-   "time": "2026-12-04 21:00",
-   "coin": "ZEC-USDT",
-   "side": "BUY",
-   "price": 972.9764386920465,
-   "qty": 1.0105585905534846,
-   "fee": 0.9832496985263834,
-   "why": "breakout",
-   "panel": "SELL"
-  },
   {
    "time": "2026-12-04 22:00",
    "coin": "ZEC-USDT",
@@ -1061,6 +1037,36 @@
    "fee": 2.8005991267541996,
    "why": "breakout",
    "panel": "HOLD"
+  },
+  {
+   "time": "2026-12-08 08:00",
+   "coin": "ZETA-USDT",
+   "side": "BUY",
+   "price": 0.08591053247517672,
+   "qty": 32523.06004985,
+   "fee": 2.794073406604761,
+   "why": "breakout",
+   "panel": "SELL"
+  },
+  {
+   "time": "2026-12-08 08:00",
+   "coin": "ZETA-USDT",
+   "side": "SELL",
+   "price": 0.08324544463908452,
+   "qty": 32523.06004985,
+   "fee": 2.7073965948734093,
+   "why": "stop",
+   "pnl": -92.17828173282942
+  },
+  {
+   "time": "2026-12-08 08:00",
+   "coin": "PNUT-USDT",
+   "side": "BUY",
+   "price": 0.024590973771333593,
+   "qty": 113097.64977553037,
+   "fee": 2.7811813392295397,
+   "why": "breakout",
+   "panel": "SELL"
   }
  ],
  "curve": [
@@ -1747,6 +1753,12 @@
    "equity": 19977.6249,
    "hold": 9374.5981,
    "hold_all": 9119.4944
+  },
+  {
+   "time": "2026-12-08 08:00",
+   "equity": 19987.0641,
+   "hold": 9381.7548,
+   "hold_all": 9126.7931
   }
  ],
  "coins": 78,

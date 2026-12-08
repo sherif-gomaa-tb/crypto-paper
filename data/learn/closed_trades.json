@@ -741,6 +741,19 @@
   "btc24": -0.31
  },
  {
+  "book": "state",
+  "rule": "breakout",
+  "gated": false,
+  "coin": "ZETA-USDT",
+  "entry": "2026-12-08 08:00",
+  "exit": "2026-12-08 08:00",
+  "panel": "SELL",
+  "why_exit": "stop",
+  "pnl": -92.1783,
+  "pnl_pct": -3.299,
+  "btc24": -0.54
+ },
+ {
   "book": "dip_state",
   "rule": "dip",
   "gated": false,
