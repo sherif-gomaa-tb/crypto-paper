@@ -754,6 +754,19 @@
   "btc24": -0.54
  },
  {
+  "book": "state",
+  "rule": "breakout",
+  "gated": false,
+  "coin": "BCH-USDT",
+  "entry": "2026-12-08 09:00",
+  "exit": "2026-12-08 12:00",
+  "panel": "SELL",
+  "why_exit": "stop",
+  "pnl": -52.2101,
+  "pnl_pct": -1.868,
+  "btc24": -1.6
+ },
+ {
   "book": "dip_state",
   "rule": "dip",
   "gated": false,

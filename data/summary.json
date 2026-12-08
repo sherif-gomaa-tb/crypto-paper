@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-08 12:05",
+ "updated": "2026-12-08 13:09",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 13:00",
- "equity": 20011.7461,
+ "equity": 19908.9048,
  "start_cash": 10000.0,
  "pace_start_cash": 19133.5941,
- "pnl_pct": 4.59,
- "pnl_pct_since_start": 5.54,
- "deployed_pct": 79.2,
+ "pnl_pct": 4.05,
+ "pnl_pct_since_start": 5.0,
+ "deployed_pct": 65.3,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
   "max_pos": 6,
   "deploy_cap": 0.84,
-  "n_closed": 58,
-  "expectancy": 0.008112,
+  "n_closed": 59,
+  "expectancy": 0.007658,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": null,
@@ -40,7 +40,7 @@
    "qty": 7021.783821198502,
    "entry": 0.2623536373095902,
    "t": 1796565600000,
-   "peak": 0.2686
+   "peak": 0.26866
   },
   "DOT-USDT": {
    "qty": 5107.967739435688,
@@ -65,25 +65,9 @@
    "entry": 0.024590973771333593,
    "t": 1796716800000,
    "peak": 0.02494
-  },
-  "BCH-USDT": {
-   "qty": 14.664303798175263,
-   "entry": 190.62572739837685,
-   "t": 1796720400000,
-   "peak": 193.52
   }
  },
  "trades": [
-  {
-   "time": "2026-12-05 05:00",
-   "coin": "STRK-USDT",
-   "side": "BUY",
-   "price": 0.03903976915692968,
-   "qty": 25105.80532693367,
-   "fee": 0.980124844462306,
-   "why": "breakout",
-   "panel": "SELL"
-  },
   {
    "time": "2026-12-05 06:00",
    "coin": "STRK-USDT",
@@ -1073,6 +1057,16 @@
    "fee": 2.79539357831794,
    "why": "breakout",
    "panel": "SELL"
+  },
+  {
+   "time": "2026-12-08 12:00",
+   "coin": "BCH-USDT",
+   "side": "SELL",
+   "price": 187.44344260398682,
+   "qty": 14.664303798175263,
+   "fee": 2.748727587320691,
+   "why": "stop",
+   "pnl": -52.210112162887526
   }
  ],
  "curve": [
@@ -1783,6 +1777,12 @@
    "equity": 20011.7461,
    "hold": 9408.1159,
    "hold_all": 9152.5804
+  },
+  {
+   "time": "2026-12-08 12:00",
+   "equity": 19908.9048,
+   "hold": 9371.1695,
+   "hold_all": 9117.0128
   }
  ],
  "coins": 78,
