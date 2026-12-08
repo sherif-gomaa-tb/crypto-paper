@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-08 13:09",
+ "updated": "2026-12-08 14:02",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 14:00",
- "equity": 19535.1722,
+ "equity": 19507.8344,
  "start_cash": 10000.0,
  "pace_start_cash": 18902.6651,
- "pnl_pct": 3.35,
- "pnl_pct_since_start": 3.62,
- "deployed_pct": 75.8,
+ "pnl_pct": 3.2,
+ "pnl_pct_since_start": 3.47,
+ "deployed_pct": 75.7,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
@@ -58,7 +58,7 @@
    "qty": 96570.46438501387,
    "entry": 0.028070422750807067,
    "t": 1796713200000,
-   "peak": 0.02969
+   "peak": 0.02988
   },
   "RENDER-USDT": {
    "qty": 2473.499673651096,
@@ -1503,6 +1503,12 @@
    "equity": 19535.1722,
    "hold": 9117.0128,
    "hold_all": 8940.8275
+  },
+  {
+   "time": "2026-12-08 13:00",
+   "equity": 19507.8344,
+   "hold": 9088.7155,
+   "hold_all": 8913.3017
   }
  ],
  "coins": 78,
