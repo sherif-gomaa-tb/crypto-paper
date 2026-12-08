@@ -1,0 +1,148 @@
+[
+ {
+  "logged": "2026-12-08 09:23",
+  "decided_at_cairo": "2026-12-08 11:23",
+  "decided_by": "Sherif (via Main), message 77813487: موافق على رأيك",
+  "decision": "rejected",
+  "scope": "the four pending pattern proposals in data/learn/proposals.json",
+  "user_words": "موافق على رأيك",
+  "summary": "All four pending pattern proposals were rejected on the recommendation that none of them would have helped. Two had numbers that reversed with later trades, one would change nothing because the dip books stopped trading, one would have removed profitable trades.",
+  "items": [
+   {
+    "id": "breakout|panel|HOLD",
+    "rule": "breakout",
+    "dimension": "panel",
+    "value": "HOLD",
+    "first_seen": "2026-12-04 19:54",
+    "numbers_when_proposed": {
+     "group": {
+      "n": 7,
+      "avg": -2.571,
+      "win": 0.286
+     },
+     "rest": {
+      "n": 12,
+      "avg": 0.701,
+      "win": 0.417
+     }
+    },
+    "numbers_at_decision": {
+     "group": {
+      "n": 24,
+      "avg": 1.566,
+      "win": 0.542
+     },
+     "rest": {
+      "n": 34,
+      "avg": 0.278,
+      "win": 0.265
+     }
+    },
+    "numbers_stale_at_decision": true,
+    "reason": "numbers no longer hold: with 24 closed trades this group is now the book's best (avg +1.566%, win 54.2%, against +0.278% and 26.5% for the rest). Skipping it would have removed +37.6 of the book's +47.05 realized points."
+   },
+   {
+    "id": "dip|btc_down_5pct|False",
+    "rule": "dip",
+    "dimension": "btc_down_5pct",
+    "value": false,
+    "first_seen": "2026-12-04 21:12",
+    "numbers_when_proposed": {
+     "group": {
+      "n": 5,
+      "avg": -2.905,
+      "win": 0.2
+     },
+     "rest": {
+      "n": 53,
+      "avg": -1.335,
+      "win": 0.415
+     }
+    },
+    "numbers_at_decision": {
+     "group": {
+      "n": 5,
+      "avg": -2.905,
+      "win": 0.2
+     },
+     "rest": {
+      "n": 53,
+      "avg": -1.335,
+      "win": 0.415
+     }
+    },
+    "numbers_stale_at_decision": false,
+    "reason": "still qualifies numerically but has no effect: only 5 trades, all entered on 2026-12-04, and both dip books stopped taking entries on 2026-12-05 07:00Z (capital moved to the main book, cash 0). Five is the minimum sample the learning layer allows."
+   },
+   {
+    "id": "breakout|btc_down_5pct|False",
+    "rule": "breakout",
+    "dimension": "btc_down_5pct",
+    "value": false,
+    "first_seen": "2026-12-06 05:27",
+    "numbers_when_proposed": {
+     "group": {
+      "n": 23,
+      "avg": -0.067,
+      "win": 0.304
+     },
+     "rest": {
+      "n": 20,
+      "avg": 0.498,
+      "win": 0.45
+     }
+    },
+    "numbers_at_decision": {
+     "group": {
+      "n": 38,
+      "avg": 0.976,
+      "win": 0.342
+     },
+     "rest": {
+      "n": 20,
+      "avg": 0.498,
+      "win": 0.45
+     }
+    },
+    "numbers_stale_at_decision": true,
+    "reason": "numbers no longer hold: the group is now 38 trades at avg +0.976% against +0.498% for the rest, so the pattern reversed and no longer qualifies."
+   },
+   {
+    "id": "breakout|panel|SELL",
+    "rule": "breakout",
+    "dimension": "panel",
+    "value": "SELL",
+    "first_seen": "2026-12-06 13:06",
+    "numbers_when_proposed": {
+     "group": {
+      "n": 33,
+      "avg": 0.392,
+      "win": 0.273
+     },
+     "rest": {
+      "n": 25,
+      "avg": 1.364,
+      "win": 0.52
+     }
+    },
+    "numbers_at_decision": {
+     "group": {
+      "n": 33,
+      "avg": 0.392,
+      "win": 0.273
+     },
+     "rest": {
+      "n": 25,
+      "avg": 1.364,
+      "win": 0.52
+     }
+    },
+    "numbers_stale_at_decision": false,
+    "reason": "the group is profitable, not losing: 33 trades at avg +0.392% (+12.95 realized points). Skipping it lifts the book average to +1.364% but removes +12.95 points of profit, so it cuts total return."
+   }
+  ],
+  "applied_to_rules": false,
+  "restart_or_deploy": false,
+  "note": "No change to entry logic: data/learn/avoid.json and engine.py untouched, learn.py untouched. Rejection is recorded in this file and in the status field of proposals.json; the learning layer keeps that status on later runs."
+ }
+]
