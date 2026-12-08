@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-07 23:11",
+ "updated": "2026-12-08 00:04",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 13:00",
- "equity": 19380.0014,
+ "equity": 19365.1025,
  "start_cash": 10000.0,
  "pace_start_cash": 19133.5941,
- "pnl_pct": 1.29,
- "pnl_pct_since_start": 2.21,
- "deployed_pct": 51.2,
+ "pnl_pct": 1.21,
+ "pnl_pct_since_start": 2.13,
+ "deployed_pct": 37.5,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
   "max_pos": 6,
   "deploy_cap": 0.84,
-  "n_closed": 51,
-  "expectancy": 0.006185,
+  "n_closed": 52,
+  "expectancy": 0.005456,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": null,
@@ -48,12 +48,6 @@
    "t": 1796677200000,
    "peak": 0.1047217582677532
   },
-  "PONS-USDT": {
-   "qty": 23795.73855046575,
-   "entry": 0.11451218358873466,
-   "t": 1796680800000,
-   "peak": 0.11525
-  },
   "DOT-USDT": {
    "qty": 5107.967739435688,
    "entry": 0.5333133762540181,
@@ -62,16 +56,6 @@
   }
  },
  "trades": [
-  {
-   "time": "2026-12-03 17:00",
-   "coin": "ZEC-USDT",
-   "side": "SELL",
-   "price": 879.9060353846662,
-   "qty": 1.166512825873122,
-   "fee": 1.0264216758393823,
-   "why": "stop",
-   "pnl": 25.39525416354286
-  },
   {
    "time": "2026-12-03 17:00",
    "coin": "NEAR-USDT",
@@ -1061,6 +1045,16 @@
    "fee": 2.7241475209150514,
    "why": "breakout",
    "panel": "HOLD"
+  },
+  {
+   "time": "2026-12-07 23:00",
+   "coin": "PONS-USDT",
+   "side": "SELL",
+   "price": 0.11110297722531488,
+   "qty": 23795.73855046575,
+   "fee": 2.6437773982319435,
+   "why": "stop",
+   "pnl": -86.49326266827347
   }
  ],
  "curve": [
@@ -1693,6 +1687,12 @@
    "equity": 19380.0014,
    "hold": 9313.4857,
    "hold_all": 9060.7946
+  },
+  {
+   "time": "2026-12-07 23:00",
+   "equity": 19365.1025,
+   "hold": 9268.0158,
+   "hold_all": 9016.6562
   }
  ],
  "coins": 78,

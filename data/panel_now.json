@@ -1,6 +1,6 @@
 {
- "date": "2026-12-06",
- "updated": "2026-12-07 23:10",
+ "date": "2026-12-07",
+ "updated": "2026-12-08 00:03",
  "panel": {
   "A": {
    "action": "HOLD",
@@ -15,14 +15,14 @@
    "votes": 2
   },
   "ADA": {
-   "action": "SELL",
-   "net": -0.343,
+   "action": "HOLD",
+   "net": -0.315,
    "agree": 1.0,
-   "votes": 2
+   "votes": 1
   },
   "ALGO": {
    "action": "SELL",
-   "net": -0.529,
+   "net": -0.343,
    "agree": 1.0,
    "votes": 2
   },
@@ -87,10 +87,10 @@
    "votes": 2
   },
   "CFX": {
-   "action": "SELL",
-   "net": -0.343,
+   "action": "HOLD",
+   "net": -0.315,
    "agree": 1.0,
-   "votes": 2
+   "votes": 1
   },
   "COMP": {
    "action": "HOLD",
@@ -159,10 +159,10 @@
    "votes": 1
   },
   "FET": {
-   "action": "SELL",
-   "net": -0.343,
+   "action": "HOLD",
+   "net": -0.315,
    "agree": 1.0,
-   "votes": 2
+   "votes": 1
   },
   "FIL": {
    "action": "HOLD",
@@ -231,14 +231,14 @@
    "votes": 2
   },
   "LTC": {
-   "action": "SELL",
-   "net": -0.343,
+   "action": "HOLD",
+   "net": -0.315,
    "agree": 1.0,
-   "votes": 2
+   "votes": 1
   },
   "MMT": {
-   "action": "BUY",
-   "net": 0.403,
+   "action": "HOLD",
+   "net": 0.112,
    "agree": 0.5,
    "votes": 2
   },
@@ -285,10 +285,10 @@
    "votes": 2
   },
   "ORDI": {
-   "action": "SELL",
-   "net": -0.343,
+   "action": "HOLD",
+   "net": -0.315,
    "agree": 1.0,
-   "votes": 2
+   "votes": 1
   },
   "PENGU": {
    "action": "HOLD",
@@ -303,10 +303,10 @@
    "votes": 2
   },
   "PI": {
-   "action": "SELL",
-   "net": -0.343,
+   "action": "HOLD",
+   "net": -0.315,
    "agree": 1.0,
-   "votes": 2
+   "votes": 1
   },
   "PNUT": {
    "action": "SELL",
@@ -346,13 +346,13 @@
   },
   "SOL": {
    "action": "SELL",
-   "net": -0.485,
+   "net": -0.613,
    "agree": 1.0,
    "votes": 2
   },
   "STRK": {
    "action": "SELL",
-   "net": -0.529,
+   "net": -0.343,
    "agree": 1.0,
    "votes": 2
   },
@@ -363,10 +363,10 @@
    "votes": 1
   },
   "SUI": {
-   "action": "SELL",
-   "net": -0.343,
+   "action": "HOLD",
+   "net": -0.315,
    "agree": 1.0,
-   "votes": 2
+   "votes": 1
   },
   "TAO": {
    "action": "HOLD",
@@ -387,10 +387,10 @@
    "votes": 1
   },
   "UNI": {
-   "action": "SELL",
-   "net": -0.343,
+   "action": "HOLD",
+   "net": -0.315,
    "agree": 1.0,
-   "votes": 2
+   "votes": 1
   },
   "VIRTUAL": {
    "action": "HOLD",
@@ -454,7 +454,7 @@
   },
   "ZETA": {
    "action": "SELL",
-   "net": -0.343,
+   "net": -0.529,
    "agree": 1.0,
    "votes": 2
   },
