@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-08 02:06",
+ "updated": "2026-12-08 03:02",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 13:00",
- "equity": 19314.0489,
+ "equity": 19446.1522,
  "start_cash": 10000.0,
  "pace_start_cash": 19133.5941,
- "pnl_pct": 0.94,
- "pnl_pct_since_start": 1.86,
- "deployed_pct": 37.3,
+ "pnl_pct": 1.63,
+ "pnl_pct_since_start": 2.56,
+ "deployed_pct": 38.0,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
   "max_pos": 6,
   "deploy_cap": 0.84,
-  "n_closed": 52,
-  "expectancy": 0.005456,
+  "n_closed": 53,
+  "expectancy": 0.004693,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": null,
@@ -42,40 +42,20 @@
    "t": 1796565600000,
    "peak": 0.2671
   },
-  "MMT-USDT": {
-   "qty": 26119.16781228455,
-   "entry": 0.1047217582677532,
-   "t": 1796677200000,
-   "peak": 0.1047217582677532
-  },
   "DOT-USDT": {
    "qty": 5107.967739435688,
    "entry": 0.5333133762540181,
    "t": 1796680800000,
    "peak": 0.5333133762540181
+  },
+  "ZK-USDT": {
+   "qty": 411017.54002758855,
+   "entry": 0.006565604330687663,
+   "t": 1796695200000,
+   "peak": 0.006934
   }
  },
  "trades": [
-  {
-   "time": "2026-12-03 17:00",
-   "coin": "NEAR-USDT",
-   "side": "SELL",
-   "price": 3.393057259232524,
-   "qty": 290.82265537284104,
-   "fee": 0.9867779219620969,
-   "why": "stop",
-   "pnl": -14.026191957002425
-  },
-  {
-   "time": "2026-12-03 17:00",
-   "coin": "TRUMP-USDT",
-   "side": "SELL",
-   "price": 0.8391333285573022,
-   "qty": 1178.205158181027,
-   "fee": 0.9886712161078278,
-   "why": "stop",
-   "pnl": -11.934310564125326
-  },
   {
    "time": "2026-12-03 17:00",
    "coin": "INJ-USDT",
@@ -1055,6 +1035,26 @@
    "fee": 2.6437773982319435,
    "why": "stop",
    "pnl": -86.49326266827347
+  },
+  {
+   "time": "2026-12-08 02:00",
+   "coin": "MMT-USDT",
+   "side": "SELL",
+   "price": 0.10126570069252026,
+   "qty": 26119.16781228455,
+   "fee": 2.644975830016517,
+   "why": "stop",
+   "pnl": -95.64956878423527
+  },
+  {
+   "time": "2026-12-08 02:00",
+   "coin": "ZK-USDT",
+   "side": "BUY",
+   "price": 0.006565604330687663,
+   "qty": 411017.54002758855,
+   "fee": 2.6985785407937253,
+   "why": "breakout",
+   "panel": "SELL"
   }
  ],
  "curve": [
@@ -1705,6 +1705,12 @@
    "equity": 19314.0489,
    "hold": 9231.0653,
    "hold_all": 8980.0836
+  },
+  {
+   "time": "2026-12-08 02:00",
+   "equity": 19446.1522,
+   "hold": 9293.9292,
+   "hold_all": 9040.3555
   }
  ],
  "coins": 78,

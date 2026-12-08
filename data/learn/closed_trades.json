@@ -676,6 +676,19 @@
   "btc24": 2.48
  },
  {
+  "book": "state",
+  "rule": "breakout",
+  "gated": false,
+  "coin": "MMT-USDT",
+  "entry": "2026-12-07 21:00",
+  "exit": "2026-12-08 02:00",
+  "panel": "BUY",
+  "why_exit": "stop",
+  "pnl": -95.6496,
+  "pnl_pct": -3.497,
+  "btc24": 1.9
+ },
+ {
   "book": "dip_state",
   "rule": "dip",
   "gated": false,
@@ -1831,6 +1844,19 @@
   "pnl": 9.3805,
   "pnl_pct": 0.35,
   "btc24": 2.59
+ },
+ {
+  "book": "state_g",
+  "rule": "breakout",
+  "gated": true,
+  "coin": "MMT-USDT",
+  "entry": "2026-12-07 21:00",
+  "exit": "2026-12-08 02:00",
+  "panel": "BUY",
+  "why_exit": "stop",
+  "pnl": -93.4089,
+  "pnl_pct": -3.492,
+  "btc24": 1.9
  },
  {
   "book": "dip_g_state",
