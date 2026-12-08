@@ -1,13 +1,7 @@
 {
  "date": "2026-12-07",
- "updated": "2026-12-08 20:05",
+ "updated": "2026-12-08 21:09",
  "panel": {
-  "A": {
-   "action": "HOLD",
-   "net": -0.315,
-   "agree": 1.0,
-   "votes": 1
-  },
   "AAVE": {
    "action": "SELL",
    "net": -0.344,
@@ -44,7 +38,7 @@
    "agree": 1.0,
    "votes": 2
   },
-  "ASTER": {
+  "ATOM": {
    "action": "HOLD",
    "net": -0.315,
    "agree": 1.0,
@@ -92,13 +86,7 @@
    "agree": 1.0,
    "votes": 1
   },
-  "COMP": {
-   "action": "HOLD",
-   "net": -0.315,
-   "agree": 1.0,
-   "votes": 1
-  },
-  "CRO": {
+  "CP": {
    "action": "HOLD",
    "net": -0.315,
    "agree": 1.0,
@@ -182,6 +170,12 @@
    "agree": 1.0,
    "votes": 1
   },
+  "GRVT": {
+   "action": "SELL",
+   "net": -0.344,
+   "agree": 1.0,
+   "votes": 2
+  },
   "HBAR": {
    "action": "SELL",
    "net": -0.344,
@@ -212,7 +206,7 @@
    "agree": 1.0,
    "votes": 1
   },
-  "JUP": {
+  "LINEA": {
    "action": "SELL",
    "net": -0.344,
    "agree": 1.0,
@@ -225,6 +219,12 @@
    "votes": 1
   },
   "LIT": {
+   "action": "SELL",
+   "net": -0.344,
+   "agree": 1.0,
+   "votes": 2
+  },
+  "LPT": {
    "action": "SELL",
    "net": -0.344,
    "agree": 1.0,
@@ -265,6 +265,12 @@
    "net": 0.124,
    "agree": 0.5,
    "votes": 2
+  },
+  "NMR": {
+   "action": "HOLD",
+   "net": -0.315,
+   "agree": 1.0,
+   "votes": 1
   },
   "OKB": {
    "action": "SELL",
@@ -326,12 +332,6 @@
    "agree": 1.0,
    "votes": 2
   },
-  "RAY": {
-   "action": "SELL",
-   "net": -0.344,
-   "agree": 1.0,
-   "votes": 2
-  },
   "RENDER": {
    "action": "HOLD",
    "net": -0.315,
@@ -339,6 +339,12 @@
    "votes": 1
   },
   "SHIB": {
+   "action": "SELL",
+   "net": -0.344,
+   "agree": 1.0,
+   "votes": 2
+  },
+  "SLX": {
    "action": "SELL",
    "net": -0.344,
    "agree": 1.0,

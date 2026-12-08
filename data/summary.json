@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-08 20:06",
+ "updated": "2026-12-08 21:10",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 13:00",
- "equity": 19776.4971,
+ "equity": 19755.4994,
  "start_cash": 10000.0,
  "pace_start_cash": 19133.5941,
- "pnl_pct": 3.36,
- "pnl_pct_since_start": 4.3,
- "deployed_pct": 56.6,
+ "pnl_pct": 3.25,
+ "pnl_pct_since_start": 4.19,
+ "deployed_pct": 42.1,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
   "max_pos": 6,
   "deploy_cap": 0.84,
-  "n_closed": 64,
-  "expectancy": 0.006014,
+  "n_closed": 65,
+  "expectancy": 0.006432,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": null,
@@ -40,7 +40,7 @@
    "qty": 36.025185896922515,
    "entry": 77.8102323858932,
    "t": 1796713200000,
-   "peak": 79.5
+   "peak": 79.6
   },
   "CT-USDT": {
    "qty": 18364.59127460457,
@@ -53,25 +53,9 @@
    "entry": 60.76207842319189,
    "t": 1796756400000,
    "peak": 60.81
-  },
-  "ENA-USDT": {
-   "qty": 26150.738763005225,
-   "entry": 0.10536096448876582,
-   "t": 1796756400000,
-   "peak": 0.11296
   }
  },
  "trades": [
-  {
-   "time": "2026-12-05 18:00",
-   "coin": "ALGO-USDT",
-   "side": "SELL",
-   "price": 0.12743706356609813,
-   "qty": 8564.617915045754,
-   "fee": 1.0914497576590285,
-   "why": "stop",
-   "pnl": 114.47786446174598
-  },
   {
    "time": "2026-12-05 18:00",
    "coin": "PONS-USDT",
@@ -1061,6 +1045,16 @@
    "fee": 2.7552670581639855,
    "why": "breakout",
    "panel": "SELL"
+  },
+  {
+   "time": "2026-12-08 20:00",
+   "coin": "ENA-USDT",
+   "side": "SELL",
+   "price": 0.10907551449922029,
+   "qty": 26150.738763005225,
+   "fee": 2.8524052851094983,
+   "why": "stop",
+   "pnl": 91.53055460224004
   }
  ],
  "curve": [
@@ -1819,8 +1813,14 @@
    "equity": 19776.4971,
    "hold": 9316.3966,
    "hold_all": 9063.8124
+  },
+  {
+   "time": "2026-12-08 20:00",
+   "equity": 19755.4994,
+   "hold": 9310.1265,
+   "hold_all": 9057.3922
   }
  ],
- "coins": 78,
+ "coins": 79,
  "bars_processed": 1
 }
