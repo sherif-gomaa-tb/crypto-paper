@@ -210,5 +210,33 @@
   "commits": [
    "0ab3b70"
   ]
+ },
+ {
+  "date": "2026-12-09",
+  "time": "2026-12-09 16:31",
+  "change": "blocked entries leave a permanent trace: a tracked daily summary (data/learn/skipped_daily.jsonl) plus the raw log archived as a GitHub Actions artifact",
+  "kind": "logging / memory fix (no trading rule, no entry, no exit, no size, no limit)",
+  "before": "engine.avoid() appended one line per blocked entry to data/learn/skipped.jsonl, and that file has been gitignored since 2026-12-08 (commit d855022), so a skip wrote only to the runner and nothing survived the run: no durable record that a rule blocked an entry on a given day",
+  "after": "engine.avoid() also records the book (main or gated) on each line; skip_report.py turns the raw log into data/learn/skipped_daily.jsonl, one line per UTC day with the total and, for each rule + coin + book + pattern, the count, the first skip, the last skip and the minutes already counted (so a retry or a second dispatch on the same bar cannot double a day). The workflow uploads the raw file as an artifact when it has content (90-day retention) and the summary is committed by the existing git add data step",
+  "what_did_not_change": [
+   "no trading rule",
+   "no entry condition",
+   "no exit rule",
+   "no position size",
+   "no limit",
+   "the rules fingerprint (avoid.json and the engine constants are untouched; the fingerprint is not affected by a log line)",
+   "data/learn/skipped.jsonl stays gitignored"
+  ],
+  "why_raw_stays_out_of_git": "the old committed raw file was 46.8 MB: all 77,958 lines were written in one what-if burst on 2026-12-05 21:32 (rule dip, the whole rule object inline per line). A committed file cannot be shrunk later, so the raw detail goes to artifacts and the repo keeps the small summary",
+  "evidence": "engine.py diff at 76d9152 (the book field), skip_report.py, paper.yml steps 'daily summary of the blocked entries' and 'archive the raw skip log off the repo'; tested: missing file and empty file exit 0 with no write, a fake log summarised 4 skips into 2 days, re-running on the same log added nothing, one new bar added exactly its own rows",
+  "approved_by": "user message 'ثبته' 2026-12-09 16:29 Cairo (make the skip log leave a permanent trace), relayed by main",
+  "files": [
+   "engine.py",
+   "skip_report.py",
+   ".github/workflows/paper.yml"
+  ],
+  "commits": [
+   "76d9152"
+  ]
  }
 ]
