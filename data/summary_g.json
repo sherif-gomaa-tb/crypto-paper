@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-09 08:11",
+ "updated": "2026-12-09 09:04",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 14:00",
- "equity": 19293.635,
+ "equity": 19348.7886,
  "start_cash": 10000.0,
  "pace_start_cash": 18902.6651,
- "pnl_pct": 2.07,
- "pnl_pct_since_start": 2.34,
- "deployed_pct": 0.0,
+ "pnl_pct": 2.36,
+ "pnl_pct_since_start": 2.63,
+ "deployed_pct": 14.2,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
@@ -35,7 +35,14 @@
  ],
  "halted": false,
  "entry_halt": null,
- "open_positions": {},
+ "open_positions": {
+  "ONDO-USDT": {
+   "qty": 11849.79572025392,
+   "entry": 0.2277178907074197,
+   "t": 1796803200000,
+   "peak": 0.2386
+  }
+ },
  "trades": [
   {
    "time": "2026-12-03 16:00",
@@ -856,6 +863,16 @@
    "fee": 1.9644333521245818,
    "why": "time",
    "pnl": 15.333614859540603
+  },
+  {
+   "time": "2026-12-09 08:00",
+   "coin": "ONDO-USDT",
+   "side": "BUY",
+   "price": 0.2277178907074197,
+   "qty": 11849.79572025392,
+   "fee": 2.6984104867300323,
+   "why": "breakout",
+   "panel": "HOLD"
   }
  ],
  "curve": [
@@ -1680,6 +1697,12 @@
    "equity": 19293.635,
    "hold": 8994.8923,
    "hold_all": 8821.8891
+  },
+  {
+   "time": "2026-12-09 08:00",
+   "equity": 19348.7886,
+   "hold": 9019.9399,
+   "hold_all": 8846.6063
   }
  ],
  "coins": 79,
