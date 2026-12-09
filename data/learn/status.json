@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09 13:10",
+ "updated": "2026-12-09 14:03",
  "closed_by_rule": {
   "breakout": 115,
   "dip": 100
@@ -37,7 +37,7 @@
  "by_book_trades_total": 215,
  "mistakes_logged": 114,
  "pending_proposals": 1,
- "avoid_rules_active": 1,
+ "avoid_rules_active": 2,
  "by_book": {
   "dip_g_state": {
    "n": 42,

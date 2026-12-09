@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09 13:10",
+ "updated": "2026-12-09 14:03",
  "start_ms": 1796302800000,
  "end_ms": 1798894800000,
  "day": 7,
@@ -34,18 +34,23 @@
   },
   "avoid": [
    {
+    "rule": "breakout",
+    "panel": null,
+    "coin": "PONS-USDT"
+   },
+   {
     "rule": "dip",
     "panel": "HOLD",
     "coin": null
    }
   ]
  },
- "rules_fingerprint": "6275835764d9",
+ "rules_fingerprint": "b275c4711962",
  "rules_fingerprint_at_start": "2278ef7bca8c",
  "rules_changed_since_start": true,
  "reviewed": {
-  "rules": 21,
-  "lessons": 6,
+  "rules": 22,
+  "lessons": 7,
   "reference_notes": 24,
   "mistakes": 114,
   "closed_trades": 215,
@@ -174,11 +179,11 @@
     "breakout": 73,
     "dip": 58
    },
-   "rules_fingerprint": "6275835764d9",
+   "rules_fingerprint": "b275c4711962",
    "rules_changed_since_start": true,
    "reviewed": {
-    "rules": 21,
-    "lessons": 6,
+    "rules": 22,
+    "lessons": 7,
     "reference_notes": 24,
     "mistakes": 114,
     "closed_trades": 215,
