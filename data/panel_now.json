@@ -1,6 +1,6 @@
 {
  "date": "2026-12-08",
- "updated": "2026-12-09 20:06",
+ "updated": "2026-12-09 21:10",
  "panel": {
   "AAVE": {
    "action": "SELL",
@@ -15,6 +15,12 @@
    "votes": 1
   },
   "ALGO": {
+   "action": "SELL",
+   "net": -0.343,
+   "agree": 1.0,
+   "votes": 2
+  },
+  "ALLO": {
    "action": "SELL",
    "net": -0.343,
    "agree": 1.0,
@@ -37,12 +43,6 @@
    "net": -0.343,
    "agree": 1.0,
    "votes": 2
-  },
-  "ATOM": {
-   "action": "HOLD",
-   "net": -0.315,
-   "agree": 1.0,
-   "votes": 1
   },
   "AVAX": {
    "action": "HOLD",
@@ -75,12 +75,6 @@
    "votes": 2
   },
   "CC": {
-   "action": "SELL",
-   "net": -0.343,
-   "agree": 1.0,
-   "votes": 2
-  },
-  "CFX": {
    "action": "SELL",
    "net": -0.343,
    "agree": 1.0,
@@ -206,6 +200,12 @@
    "agree": 1.0,
    "votes": 1
   },
+  "KAT": {
+   "action": "HOLD",
+   "net": -0.315,
+   "agree": 1.0,
+   "votes": 1
+  },
   "LINEA": {
    "action": "SELL",
    "net": -0.343,
@@ -224,22 +224,10 @@
    "agree": 1.0,
    "votes": 2
   },
-  "LPT": {
-   "action": "SELL",
-   "net": -0.343,
-   "agree": 1.0,
-   "votes": 2
-  },
   "LTC": {
    "action": "SELL",
    "net": -0.343,
    "agree": 1.0,
-   "votes": 2
-  },
-  "MMT": {
-   "action": "BUY",
-   "net": 0.392,
-   "agree": 0.5,
    "votes": 2
   },
   "MON": {
@@ -290,12 +278,6 @@
    "agree": 1.0,
    "votes": 2
   },
-  "ORDI": {
-   "action": "SELL",
-   "net": -0.343,
-   "agree": 1.0,
-   "votes": 2
-  },
   "PENGU": {
    "action": "HOLD",
    "net": -0.315,
@@ -324,6 +306,12 @@
    "action": "SELL",
    "net": -0.343,
    "agree": 1.0,
+   "votes": 2
+  },
+  "PROS": {
+   "action": "HOLD",
+   "net": 0.104,
+   "agree": 0.5,
    "votes": 2
   },
   "PUMP": {
@@ -410,6 +398,12 @@
    "agree": 0.5,
    "votes": 2
   },
+  "WET": {
+   "action": "HOLD",
+   "net": -0.315,
+   "agree": 1.0,
+   "votes": 1
+  },
   "WIF": {
    "action": "SELL",
    "net": -0.343,
@@ -461,12 +455,6 @@
   "ZETA": {
    "action": "SELL",
    "net": -0.526,
-   "agree": 1.0,
-   "votes": 2
-  },
-  "ZK": {
-   "action": "SELL",
-   "net": -0.343,
    "agree": 1.0,
    "votes": 2
   },
