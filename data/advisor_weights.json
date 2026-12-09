@@ -15,7 +15,7 @@
   "changes": 2,
   "fingerprint": "6ddb19e34b6d"
  },
- "status": "adjusted",
+ "status": "no new scored day",
  "gate": 20,
  "fingerprint": "6ddb19e34b6d",
  "rules": {
@@ -30,7 +30,7 @@
   "panel_lo": 0.45,
   "panel_hi": 0.6
  },
- "updated": "2026-12-09 00:11",
+ "updated": "2026-12-09 01:04",
  "base_min_net_score": null,
  "resolved": {
   "crypto_majors": {

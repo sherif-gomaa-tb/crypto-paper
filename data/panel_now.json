@@ -1,10 +1,10 @@
 {
  "date": "2026-12-08",
- "updated": "2026-12-09 00:11",
+ "updated": "2026-12-09 01:04",
  "panel": {
   "AAVE": {
    "action": "SELL",
-   "net": -0.344,
+   "net": -0.343,
    "agree": 1.0,
    "votes": 2
   },
@@ -16,7 +16,7 @@
   },
   "ALGO": {
    "action": "SELL",
-   "net": -0.344,
+   "net": -0.343,
    "agree": 1.0,
    "votes": 2
   },
@@ -28,13 +28,13 @@
   },
   "APT": {
    "action": "SELL",
-   "net": -0.344,
+   "net": -0.343,
    "agree": 1.0,
    "votes": 2
   },
   "ARB": {
    "action": "SELL",
-   "net": -0.344,
+   "net": -0.343,
    "agree": 1.0,
    "votes": 2
   },
@@ -52,7 +52,7 @@
   },
   "BCH": {
    "action": "SELL",
-   "net": -0.344,
+   "net": -0.343,
    "agree": 1.0,
    "votes": 2
   },
@@ -64,25 +64,25 @@
   },
   "BONK": {
    "action": "SELL",
-   "net": -0.344,
+   "net": -0.343,
    "agree": 1.0,
    "votes": 2
   },
   "BTC": {
    "action": "SELL",
-   "net": -0.723,
+   "net": -0.713,
    "agree": 1.0,
    "votes": 2
   },
   "CC": {
    "action": "SELL",
-   "net": -0.344,
+   "net": -0.343,
    "agree": 1.0,
    "votes": 2
   },
   "CFX": {
    "action": "SELL",
-   "net": -0.344,
+   "net": -0.343,
    "agree": 1.0,
    "votes": 2
   },
@@ -100,7 +100,7 @@
   },
   "CT": {
    "action": "SELL",
-   "net": -0.344,
+   "net": -0.343,
    "agree": 1.0,
    "votes": 2
   },
@@ -112,7 +112,7 @@
   },
   "DOGE": {
    "action": "SELL",
-   "net": -0.344,
+   "net": -0.343,
    "agree": 1.0,
    "votes": 2
   },
@@ -124,7 +124,7 @@
   },
   "ENA": {
    "action": "SELL",
-   "net": -0.344,
+   "net": -0.343,
    "agree": 1.0,
    "votes": 2
   },
@@ -136,7 +136,7 @@
   },
   "ETH": {
    "action": "SELL",
-   "net": -0.723,
+   "net": -0.713,
    "agree": 1.0,
    "votes": 2
   },
@@ -148,7 +148,7 @@
   },
   "FET": {
    "action": "SELL",
-   "net": -0.344,
+   "net": -0.343,
    "agree": 1.0,
    "votes": 2
   },
@@ -172,19 +172,19 @@
   },
   "GRVT": {
    "action": "SELL",
-   "net": -0.344,
+   "net": -0.343,
    "agree": 1.0,
    "votes": 2
   },
   "HBAR": {
    "action": "SELL",
-   "net": -0.344,
+   "net": -0.343,
    "agree": 1.0,
    "votes": 2
   },
   "HYPE": {
    "action": "SELL",
-   "net": -0.344,
+   "net": -0.343,
    "agree": 1.0,
    "votes": 2
   },
@@ -196,7 +196,7 @@
   },
   "INJ": {
    "action": "SELL",
-   "net": -0.344,
+   "net": -0.343,
    "agree": 1.0,
    "votes": 2
   },
@@ -208,7 +208,7 @@
   },
   "LINEA": {
    "action": "SELL",
-   "net": -0.344,
+   "net": -0.343,
    "agree": 1.0,
    "votes": 2
   },
@@ -220,31 +220,31 @@
   },
   "LIT": {
    "action": "SELL",
-   "net": -0.344,
+   "net": -0.343,
    "agree": 1.0,
    "votes": 2
   },
   "LPT": {
    "action": "SELL",
-   "net": -0.344,
+   "net": -0.343,
    "agree": 1.0,
    "votes": 2
   },
   "LTC": {
    "action": "SELL",
-   "net": -0.344,
+   "net": -0.343,
    "agree": 1.0,
    "votes": 2
   },
   "MMT": {
    "action": "BUY",
-   "net": 0.42,
+   "net": 0.392,
    "agree": 0.5,
    "votes": 2
   },
   "MON": {
    "action": "SELL",
-   "net": -0.344,
+   "net": -0.343,
    "agree": 1.0,
    "votes": 2
   },
@@ -256,25 +256,25 @@
   },
   "NEAR": {
    "action": "SELL",
-   "net": -0.344,
+   "net": -0.343,
    "agree": 1.0,
    "votes": 2
   },
   "NIGHT": {
    "action": "HOLD",
-   "net": 0.124,
+   "net": 0.104,
    "agree": 0.5,
    "votes": 2
   },
   "NMR": {
    "action": "SELL",
-   "net": -0.344,
+   "net": -0.343,
    "agree": 1.0,
    "votes": 2
   },
   "OKB": {
    "action": "SELL",
-   "net": -0.344,
+   "net": -0.343,
    "agree": 1.0,
    "votes": 2
   },
@@ -286,13 +286,13 @@
   },
   "OP": {
    "action": "SELL",
-   "net": -0.344,
+   "net": -0.343,
    "agree": 1.0,
    "votes": 2
   },
   "ORDI": {
    "action": "SELL",
-   "net": -0.344,
+   "net": -0.343,
    "agree": 1.0,
    "votes": 2
   },
@@ -304,31 +304,31 @@
   },
   "PEPE": {
    "action": "SELL",
-   "net": -0.344,
+   "net": -0.343,
    "agree": 1.0,
    "votes": 2
   },
   "PI": {
    "action": "SELL",
-   "net": -0.344,
+   "net": -0.343,
    "agree": 1.0,
    "votes": 2
   },
   "PNUT": {
    "action": "SELL",
-   "net": -0.344,
+   "net": -0.343,
    "agree": 1.0,
    "votes": 2
   },
   "PONS": {
    "action": "SELL",
-   "net": -0.344,
+   "net": -0.343,
    "agree": 1.0,
    "votes": 2
   },
   "PUMP": {
    "action": "SELL",
-   "net": -0.344,
+   "net": -0.343,
    "agree": 1.0,
    "votes": 2
   },
@@ -340,25 +340,25 @@
   },
   "SHIB": {
    "action": "SELL",
-   "net": -0.344,
+   "net": -0.343,
    "agree": 1.0,
    "votes": 2
   },
   "SLX": {
    "action": "SELL",
-   "net": -0.344,
+   "net": -0.343,
    "agree": 1.0,
    "votes": 2
   },
   "SOL": {
    "action": "SELL",
-   "net": -0.516,
+   "net": -0.51,
    "agree": 1.0,
    "votes": 2
   },
   "STRK": {
    "action": "SELL",
-   "net": -0.344,
+   "net": -0.343,
    "agree": 1.0,
    "votes": 2
   },
@@ -370,7 +370,7 @@
   },
   "SUI": {
    "action": "SELL",
-   "net": -0.344,
+   "net": -0.343,
    "agree": 1.0,
    "votes": 2
   },
@@ -382,7 +382,7 @@
   },
   "TRUMP": {
    "action": "SELL",
-   "net": -0.344,
+   "net": -0.343,
    "agree": 1.0,
    "votes": 2
   },
@@ -406,19 +406,19 @@
   },
   "VVV": {
    "action": "HOLD",
-   "net": 0.124,
+   "net": 0.104,
    "agree": 0.5,
    "votes": 2
   },
   "WIF": {
    "action": "SELL",
-   "net": -0.344,
+   "net": -0.343,
    "agree": 1.0,
    "votes": 2
   },
   "WLD": {
    "action": "SELL",
-   "net": -0.344,
+   "net": -0.343,
    "agree": 1.0,
    "votes": 2
   },
@@ -430,13 +430,13 @@
   },
   "XLM": {
    "action": "SELL",
-   "net": -0.344,
+   "net": -0.343,
    "agree": 1.0,
    "votes": 2
   },
   "XMU": {
    "action": "SELL",
-   "net": -0.344,
+   "net": -0.343,
    "agree": 1.0,
    "votes": 2
   },
@@ -454,19 +454,19 @@
   },
   "ZEC": {
    "action": "SELL",
-   "net": -0.344,
+   "net": -0.343,
    "agree": 1.0,
    "votes": 2
   },
   "ZETA": {
    "action": "SELL",
-   "net": -0.535,
+   "net": -0.526,
    "agree": 1.0,
    "votes": 2
   },
   "ZK": {
    "action": "SELL",
-   "net": -0.344,
+   "net": -0.343,
    "agree": 1.0,
    "votes": 2
   },
