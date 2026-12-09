@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-09 16:00",
+ "updated": "2026-12-09 17:01",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 14:00",
- "equity": 19532.7394,
+ "equity": 19415.6924,
  "start_cash": 10000.0,
  "pace_start_cash": 18902.6651,
- "pnl_pct": 3.33,
- "pnl_pct_since_start": 3.6,
- "deployed_pct": 84.1,
+ "pnl_pct": 2.71,
+ "pnl_pct_since_start": 2.98,
+ "deployed_pct": 84.0,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
@@ -40,7 +40,7 @@
    "qty": 10020.818142086147,
    "entry": 0.27005023310424375,
    "t": 1796806800000,
-   "peak": 0.27179
+   "peak": 0.27231
   },
   "BNB-USDT": {
    "qty": 5.906980798818086,
@@ -1845,6 +1845,12 @@
    "equity": 19532.7394,
    "hold": 9291.4872,
    "hold_all": 9112.7543
+  },
+  {
+   "time": "2026-12-09 16:00",
+   "equity": 19415.6924,
+   "hold": 9191.3552,
+   "hold_all": 9014.336
   }
  ],
  "coins": 79,
