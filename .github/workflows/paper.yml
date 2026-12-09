@@ -60,6 +60,19 @@ jobs:
       - run: python3 learn.py
         if: steps.due.outputs.due == 'true'
         continue-on-error: true
+      - name: daily summary of the blocked entries (the raw log is gitignored on purpose)
+        run: python3 skip_report.py
+        if: steps.due.outputs.due == 'true'
+        continue-on-error: true
+      - name: archive the raw skip log off the repo (it can grow without bound)
+        if: ${{ !cancelled() && steps.due.outputs.due == 'true' }}
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: skipped-raw-${{ github.run_id }}-${{ github.run_attempt }}
+          path: data/learn/skipped.jsonl
+          if-no-files-found: ignore
+          retention-days: 90
       - name: save data (commit, push with retries, one snapshot tag per day)
         if: ${{ !cancelled() && steps.due.outputs.due == 'true' }}
         run: |

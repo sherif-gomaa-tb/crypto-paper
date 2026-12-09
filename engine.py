@@ -237,7 +237,7 @@ def avoid(rule, c):
             if a.get("rule") in (None, rule) and a.get("panel") in (None, p) and a.get("coin") in (None, c):
                 if LOG_SKIPS:
                     os.makedirs(os.path.join(D, "learn"), exist_ok=True)
-                    open(os.path.join(D, "learn", "skipped.jsonl"), "a").write(json.dumps(dict(logged=iso(int(time.time() * 1000)), rule=rule, coin=c, pattern=a.get("id"))) + "\n")
+                    open(os.path.join(D, "learn", "skipped.jsonl"), "a").write(json.dumps(dict(logged=iso(int(time.time() * 1000)), rule=rule, coin=c, pattern=a.get("id"), book=("gated" if GATED else "main"))) + "\n")
                 return True
     except Exception:
         return False
