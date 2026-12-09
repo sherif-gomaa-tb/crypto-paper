@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-09 21:10",
+ "updated": "2026-12-09 22:04",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 14:00",
- "equity": 19219.3406,
+ "equity": 19131.0589,
  "start_cash": 10000.0,
  "pace_start_cash": 18902.6651,
- "pnl_pct": 1.68,
- "pnl_pct_since_start": 1.94,
+ "pnl_pct": 1.21,
+ "pnl_pct_since_start": 1.47,
  "deployed_pct": 14.2,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
   "max_pos": 6,
   "deploy_cap": 0.84,
-  "n_closed": 47,
-  "expectancy": 0.003965,
+  "n_closed": 48,
+  "expectancy": 0.003187,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": null,
@@ -993,6 +993,26 @@
    "fee": 2.6830319021330133,
    "why": "stop",
    "pnl": -22.125387253965528
+  },
+  {
+   "time": "2026-12-09 21:00",
+   "coin": "APE-USDT",
+   "side": "BUY",
+   "price": 0.05016475390894989,
+   "qty": 53583.83032375553,
+   "fee": 2.688019661690123,
+   "why": "breakout",
+   "panel": "HOLD"
+  },
+  {
+   "time": "2026-12-09 21:00",
+   "coin": "APE-USDT",
+   "side": "SELL",
+   "price": 0.048587910575607116,
+   "qty": 53583.83032375553,
+   "fee": 2.6035263560691386,
+   "why": "stop",
+   "pnl": -89.78485163874302
   }
  ],
  "curve": [
@@ -1895,6 +1915,12 @@
    "equity": 19219.3406,
    "hold": 9147.7624,
    "hold_all": 8971.7028
+  },
+  {
+   "time": "2026-12-09 21:00",
+   "equity": 19131.0589,
+   "hold": 9153.6697,
+   "hold_all": 8977.6921
   }
  ],
  "coins": 78,
