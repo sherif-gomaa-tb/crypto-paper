@@ -61,5 +61,128 @@
   ],
   "rules_fingerprint_before": "6275835764d9",
   "rules_fingerprint_after": "b275c4711962"
+ },
+ {
+  "date": "2026-12-06",
+  "time": "2026-12-06 00:51",
+  "change": "dip: no new entries (DIP_ENTRIES_ENABLED = False); open dip positions keep their normal exits",
+  "kind": "owner instruction, relayed by main",
+  "before": "dip.py had no on/off switch: step() opened a dip entry whenever the dip conditions, MAX_POS and DAILY_CAP allowed it",
+  "after": "DIP_ENTRIES_ENABLED = False stops both the pending fill (if DIP_ENTRIES_ENABLED and len(pos) < MAX_POS) and the new-signal branch; exits (stop, target, time) are untouched, and the first step writes a one-time event why=\"dip entries disabled by owner 2026-12-06\"",
+  "what_did_not_change": [
+   "no exit rule",
+   "no dip entry condition",
+   "no position size",
+   "the switch is not part of the rules fingerprint"
+  ],
+  "evidence": "dip.py diff at c6a33ab; commit message: 'dip entries disabled by owner 2026-12-06 (single switch DIP_ENTRIES_ENABLED); open dip positions keep normal exits'",
+  "approved_by": "owner decision 2026-12-06, recorded in the commit message c6a33ab",
+  "files": [
+   "dip.py"
+  ],
+  "commits": [
+   "c6a33ab"
+  ]
+ },
+ {
+  "date": "2026-12-06",
+  "time": "2026-12-06 03:09",
+  "change": "breakout: trailing stop 0.04 -> 0.03, equal to the hard stop",
+  "kind": "rule change (engine constants)",
+  "before": "HARD_STOP = 0.03, TRAIL = 0.04; stop = max(entry*(1-0.03), peak*(1-0.04)). The trail sat wider than the hard stop, so the hard stop always won and the trail never bound",
+  "after": "HARD_STOP = 0.03, TRAIL = 0.03; stop = max(entry*(1-0.03), peak*(1-0.03)), both bind at the same distance. New TRAIL_ARM = 0.0 keeps the trail running from the entry price in the live books; any non-zero value is replay-only",
+  "evidence": "engine.py diff at bfdea9b and the comments on the two constants",
+  "approved_by": "commit bfdea9b ('best honest cell of the stop-distance study, 06 Dec 03:08 Cairo')",
+  "files": [
+   "engine.py"
+  ],
+  "commits": [
+   "bfdea9b"
+  ],
+  "rules_fingerprint_before": "f0e22180b3c6",
+  "rules_fingerprint_after": "6275835764d9",
+  "fingerprint_note": "the fingerprint moved once, at 0d9d23e (2026-12-06 01:48 UTC): trail and the sizing change below landed in the same hour, so daily.json went from f0e22180b3c6 to 6275835764d9 in a single learn run"
+ },
+ {
+  "date": "2026-12-06",
+  "time": "2026-12-06 03:01",
+  "change": "position sizing per book: 14% per name, max 6, 84% deployed above 25 closed trades; 10% per name, max 8, 80% deployed below; GATE_MIN_TRADES 25",
+  "kind": "sizing change (engine constants and book_rule)",
+  "before": "one sizing for every book: ALLOC = 0.10 and MAX_POS = 10, no deployment cap, no per-book tier and no edge gate",
+  "after": "book_rule() reads the book's own equity and its own closed trades: n >= 25 -> SIZE_MAIN (alloc 0.14, max_pos 6, deploy 0.84); n < 25 -> SIZE_SMALL (alloc 0.10, max_pos 8, deploy 0.80). A pending fill now also respects max_pos and the deployment cap (room = deploy*equity - held). GATE_MIN_TRADES = 25 arms the 11 Dec 23:59 Cairo edge gate: expectancy <= 0 latches that book stopped",
+  "what_changed": [
+   "5c196ee first set the under-25 tier to 10% per name, max 3, 30% deployed",
+   "bb76885 reshaped that tier to 10% per name, max 8, 80% deployed and made the gate use the recorded pnl with no second 0.2% subtraction"
+  ],
+  "evidence": "engine.py diffs at 5c196ee and bb76885; the constants and the book_rule docstring in the current engine.py",
+  "approved_by": "commit messages 5c196ee ('Executive manager's ruling, relayed by main 06 Dec 02:48 Cairo') and bb76885 ('relayed by main 06 Dec 03:00 Cairo')",
+  "files": [
+   "engine.py"
+  ],
+  "commits": [
+   "5c196ee",
+   "bb76885"
+  ],
+  "rules_fingerprint_before": "f0e22180b3c6",
+  "rules_fingerprint_after": "6275835764d9",
+  "fingerprint_note": "recorded at 0d9d23e (2026-12-06 01:48 UTC), the first learn run after this change and the trail change; shared.alloc/shared.max_pos were replaced in the hashed rules by alloc_main/max_pos_main/deploy_main/alloc_under_25/max_pos_under_25/deploy_under_25/gate_min_trades"
+ },
+ {
+  "date": "2026-12-06",
+  "time": "2026-12-06 03:07",
+  "change": "the stop and the target are checked on the entry bar too, and fill at the stop/target price",
+  "kind": "exit check change",
+  "before": "dip.py checked exits only when b['t'] > p['t'] and engine.py only when b['t'] > p['t'], so a stop hit on the entry bar itself was ignored until the next bar and filled at that bar's open or low",
+  "after": "both engines check the entry bar: dip.py uses b['t'] >= p['t'] and fills at the stop/target price when b['t'] == p['t'] (otherwise min(stop, open) / max(target, open)); engine.py uses b['t'] >= p['t'] and fills at the stop price on the entry bar, min(stop, open) on a later bar",
+  "evidence": "dip.py diff at 6690294 and engine.py diff at 51aa75f, including the inline comments",
+  "approved_by": "commit messages 6690294 ('same as engine.py') and 51aa75f ('main's approval, 06 Dec 03:02 Cairo')",
+  "files": [
+   "dip.py",
+   "engine.py"
+  ],
+  "commits": [
+   "6690294",
+   "51aa75f"
+  ]
+ },
+ {
+  "date": "2026-12-06",
+  "time": "2026-12-06 02:55",
+  "change": "capital transfer from the stopped dip books into the two breakout books, and the written reverse instruction",
+  "kind": "capital move (one-time, file driven)",
+  "before": "the two dip books were stopped but still held their equity (dip_state 9158.30 USD, dip_g_state 8656.63 USD) while the breakout books ran on 10172.05 and 10049.28",
+  "after": "apply_capital_transfer() moved the 17814.93 pot (state.json +8961.54 -> 19133.59, state_g.json +8853.38 -> 18902.67) and left both dip books at 0.0, which latches their zero-equity halt. The record in data/capital_transfer.json carries the reverse instruction, extended at fa4eda0: move the two amounts back, set halted to false in BOTH dip state files (nothing in the code clears that latch), then delete the file",
+  "what_did_not_change": [
+   "no entry condition",
+   "no exit rule",
+   "no per-position size; total capital is unchanged (38036.26 before and after)"
+  ],
+  "evidence": "engine.py diff at 5c196ee (apply_capital_transfer), engine.py diff at fa4eda0 (the reverse string), and data/capital_transfer.json itself (equity_before / equity_after / total_before / total_after)",
+  "approved_by": "commit 5c196ee ('Executive manager's ruling, relayed by main 06 Dec 02:48 Cairo') and fa4eda0",
+  "files": [
+   "engine.py",
+   "data/capital_transfer.json"
+  ],
+  "commits": [
+   "5c196ee",
+   "fa4eda0"
+  ]
+ },
+ {
+  "date": "2026-12-06",
+  "time": "2026-12-06 03:48",
+  "change": "note: DIP_ENTRIES_ENABLED is not part of the rules fingerprint",
+  "kind": "fingerprint coverage note (no rule change)",
+  "before": "the fingerprint hashes breakout (lookback, vol_mult, stop, trail, max_hours), shared (alloc, max_pos, deploy, gate_min_trades, daily_cap, halt, fee, slip), dip (drop, rsi_max, max_hours, cooldown) and the avoid list",
+  "after": "the same, unchanged: DIP_ENTRIES_ENABLED is not in that list, so disabling dip entries never shows in the fingerprint",
+  "evidence": "learn.py daily_review() builds the rules dict from those constants only; the fingerprint stayed f0e22180b3c6 across c6a33ab (dip entries disabled 2026-12-05 22:51 UTC) and only moved at 0d9d23e with the sizing and trail change",
+  "approved_by": "note added 2026-12-09 at the user's request (memory audit)",
+  "files": [
+   "learn.py"
+  ],
+  "commits": [
+   "c6a33ab",
+   "0d9d23e"
+  ]
  }
 ]
