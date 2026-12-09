@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-09 01:04",
+ "updated": "2026-12-09 02:08",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 14:00",
- "equity": 19289.0118,
+ "equity": 19228.7048,
  "start_cash": 10000.0,
  "pace_start_cash": 18902.6651,
- "pnl_pct": 2.04,
- "pnl_pct_since_start": 2.31,
- "deployed_pct": 33.7,
+ "pnl_pct": 1.72,
+ "pnl_pct_since_start": 1.99,
+ "deployed_pct": 38.1,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
   "max_pos": 6,
   "deploy_cap": 0.84,
-  "n_closed": 37,
-  "expectancy": 0.006358,
+  "n_closed": 38,
+  "expectancy": 0.005244,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": null,
@@ -42,17 +42,17 @@
    "t": 1796623200000,
    "peak": 0.26957
   },
-  "ORDI-USDT": {
-   "qty": 817.7121631463883,
-   "entry": 2.3010255,
-   "t": 1796720400000,
-   "peak": 2.3010255
-  },
   "ETHFI-USDT": {
    "qty": 7352.8893959923,
    "entry": 0.36710165586074767,
    "t": 1796763600000,
    "peak": 0.3687
+  },
+  "CP-USDT": {
+   "qty": 590143.4120589525,
+   "entry": 0.004571370008271209,
+   "t": 1796778000000,
+   "peak": 0.004632
   }
  },
  "trades": [
@@ -825,6 +825,26 @@
    "fee": 2.699257872629706,
    "why": "breakout",
    "panel": "HOLD"
+  },
+  {
+   "time": "2026-12-09 01:00",
+   "coin": "CP-USDT",
+   "side": "BUY",
+   "price": 0.004571370008271209,
+   "qty": 590143.4120589525,
+   "fee": 2.697763894465133,
+   "why": "breakout",
+   "panel": "HOLD"
+  },
+  {
+   "time": "2026-12-09 01:00",
+   "coin": "ORDI-USDT",
+   "side": "SELL",
+   "price": 2.2227588986343183,
+   "qty": 817.7121631463883,
+   "fee": 1.8175769871551521,
+   "why": "stop",
+   "pnl": -67.69870543106276
   }
  ],
  "curve": [
@@ -1607,6 +1627,12 @@
    "equity": 19289.0118,
    "hold": 9008.568,
    "hold_all": 8834.991
+  },
+  {
+   "time": "2026-12-09 01:00",
+   "equity": 19228.7048,
+   "hold": 8994.1698,
+   "hold_all": 8820.7848
   }
  ],
  "coins": 79,

@@ -2080,6 +2080,19 @@
   "btc24": -1.06
  },
  {
+  "book": "state_g",
+  "rule": "breakout",
+  "gated": true,
+  "coin": "ORDI-USDT",
+  "entry": "2026-12-08 09:00",
+  "exit": "2026-12-09 01:00",
+  "panel": "HOLD",
+  "why_exit": "stop",
+  "pnl": -67.6987,
+  "pnl_pct": -3.598,
+  "btc24": -1.6
+ },
+ {
   "book": "dip_g_state",
   "rule": "dip",
   "gated": true,
