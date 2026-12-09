@@ -46,5 +46,19 @@
   ],
   "rules_fingerprint_before": "f0e22180b3c6",
   "rules_fingerprint_after": "f0e22180b3c6"
+ },
+ {
+  "date": "2026-12-09",
+  "time": "2026-12-09 15:24",
+  "change": "breakout: skip entries on PONS-USDT",
+  "kind": "avoid rule (approved by the user, not automatic)",
+  "before": "PONS-USDT breakout entries were taken normally",
+  "after": "PONS-USDT breakout entries are skipped in both breakout books",
+  "evidence": "5 closed trades avg -0.225% win 20% (first seen 2026-12-09 12:06)",
+  "approved_by": "user message 'اعتمد' 2026-12-09 15:24 Cairo, relayed by main",
+  "files": [
+   "data/learn/avoid.json"
+  ],
+  "rules_fingerprint_before": "6275835764d9"
  }
 ]

@@ -22,5 +22,23 @@
   },
   "scope": "dip strategy, both dip books (dip_state.json and dip_g_state.json); panel NA is not affected",
   "logged": "2026-12-05 16:55"
+ },
+ {
+  "id": "breakout|coin|PONS-USDT",
+  "rule": "breakout",
+  "coin": "PONS-USDT",
+  "panel": null,
+  "action": "skip entry",
+  "approved_by": "user (Sherif) via main, 2026-12-09 15:24 Cairo",
+  "approved_at": "2026-12-09 15:24",
+  "evidence": {
+   "group": {
+    "n": 5,
+    "avg_pct": -0.225,
+    "win": 0.2
+   },
+   "first_seen": "2026-12-09 12:06"
+  },
+  "scope": "breakout only; dip unaffected"
  }
 ]
