@@ -212,9 +212,9 @@
   "dimension": "panel",
   "value": "SELL",
   "group": {
-   "n": 43,
-   "avg": 0.354,
-   "win": 0.302
+   "n": 47,
+   "avg": 0.424,
+   "win": 0.319
   },
   "rest": {
    "n": 31,
@@ -273,9 +273,9 @@
    "win": 0.2
   },
   "rest": {
-   "n": 69,
-   "avg": 0.736,
-   "win": 0.406
+   "n": 73,
+   "avg": 0.759,
+   "win": 0.411
   },
   "status": "pending",
   "first_seen": "2026-12-09 12:06",
