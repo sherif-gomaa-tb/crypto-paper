@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-09 06:03",
+ "updated": "2026-12-09 07:07",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 14:00",
- "equity": 19297.9283,
+ "equity": 19293.635,
  "start_cash": 10000.0,
  "pace_start_cash": 18902.6651,
- "pnl_pct": 2.09,
- "pnl_pct_since_start": 2.36,
- "deployed_pct": 10.2,
+ "pnl_pct": 2.07,
+ "pnl_pct_since_start": 2.34,
+ "deployed_pct": 0.0,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
   "max_pos": 6,
   "deploy_cap": 0.84,
-  "n_closed": 40,
-  "expectancy": 0.005268,
+  "n_closed": 41,
+  "expectancy": 0.005332,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": null,
@@ -35,14 +35,7 @@
  ],
  "halted": false,
  "entry_halt": null,
- "open_positions": {
-  "TRX-USDT": {
-   "qty": 7324.999123875923,
-   "entry": 0.26555499610351446,
-   "t": 1796623200000,
-   "peak": 0.26957
-  }
- },
+ "open_positions": {},
  "trades": [
   {
    "time": "2026-12-03 16:00",
@@ -853,6 +846,16 @@
    "fee": 2.6236956443158768,
    "why": "stop",
    "pnl": -80.88518183077485
+  },
+  {
+   "time": "2026-12-09 06:00",
+   "coin": "TRX-USDT",
+   "side": "SELL",
+   "price": 0.26818205967035375,
+   "qty": 7324.999123875923,
+   "fee": 1.9644333521245818,
+   "why": "time",
+   "pnl": 15.333614859540603
   }
  ],
  "curve": [
@@ -1665,6 +1668,12 @@
    "equity": 19297.9283,
    "hold": 8939.2435,
    "hold_all": 8767.3596
+  },
+  {
+   "time": "2026-12-09 06:00",
+   "equity": 19293.635,
+   "hold": 8919.4791,
+   "hold_all": 8748.0609
   }
  ],
  "coins": 79,
