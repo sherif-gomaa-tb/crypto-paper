@@ -59,6 +59,7 @@
   "files": [
    "data/learn/avoid.json"
   ],
-  "rules_fingerprint_before": "6275835764d9"
+  "rules_fingerprint_before": "6275835764d9",
+  "rules_fingerprint_after": "b275c4711962"
  }
 ]
