@@ -936,6 +936,19 @@
   "btc24": 1.39
  },
  {
+  "book": "state",
+  "rule": "breakout",
+  "gated": false,
+  "coin": "PONS-USDT",
+  "entry": "2026-12-09 06:00",
+  "exit": "2026-12-09 11:00",
+  "panel": "SELL",
+  "why_exit": "stop",
+  "pnl": 217.4027,
+  "pnl_pct": 7.897,
+  "btc24": 0.03
+ },
+ {
   "book": "dip_state",
   "rule": "dip",
   "gated": false,

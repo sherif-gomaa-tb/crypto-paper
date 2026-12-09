@@ -212,9 +212,9 @@
   "dimension": "panel",
   "value": "SELL",
   "group": {
-   "n": 41,
-   "avg": 0.108,
-   "win": 0.268
+   "n": 42,
+   "avg": 0.294,
+   "win": 0.286
   },
   "rest": {
    "n": 31,
@@ -261,5 +261,44 @@
    }
   },
   "numbers_stale_at_decision": false
+ },
+ {
+  "id": "breakout|coin|PONS-USDT",
+  "rule": "breakout",
+  "dimension": "coin",
+  "value": "PONS-USDT",
+  "group": {
+   "n": 5,
+   "avg": -0.225,
+   "win": 0.2
+  },
+  "rest": {
+   "n": 68,
+   "avg": 0.704,
+   "win": 0.397
+  },
+  "status": "pending",
+  "first_seen": "2026-12-09 12:06",
+  "proposed_action": "skip entries matching this pattern (needs the user's yes, then add to data/learn/avoid.json)",
+  "evidence_notes": [
+   {
+    "id": "small-samples",
+    "title": "فخ العينات الصغيرة"
+   },
+   {
+    "id": "variance-streaks",
+    "title": "التباين والسلاسل: لماذا يخدع الحظ القصير"
+   },
+   {
+    "id": "backtest-pitfalls",
+    "title": "فخاخ اختبار الاستراتيجيات على الماضي"
+   },
+   {
+    "id": "risk-management",
+    "title": "إدارة المخاطر ووقف الخسارة"
+   }
+  ],
+  "caution": "small samples can be luck; the pattern is only a suggestion until approved",
+  "qualifies_now": true
  }
 ]
