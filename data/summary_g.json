@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-09 09:04",
+ "updated": "2026-12-09 10:08",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 14:00",
- "equity": 19348.7886,
+ "equity": 19323.5734,
  "start_cash": 10000.0,
  "pace_start_cash": 18902.6651,
- "pnl_pct": 2.36,
- "pnl_pct_since_start": 2.63,
- "deployed_pct": 14.2,
+ "pnl_pct": 2.23,
+ "pnl_pct_since_start": 2.49,
+ "deployed_pct": 14.0,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
   "max_pos": 6,
   "deploy_cap": 0.84,
-  "n_closed": 41,
-  "expectancy": 0.005332,
+  "n_closed": 42,
+  "expectancy": 0.005513,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": null,
@@ -36,11 +36,11 @@
  "halted": false,
  "entry_halt": null,
  "open_positions": {
-  "ONDO-USDT": {
-   "qty": 11849.79572025392,
-   "entry": 0.2277178907074197,
-   "t": 1796803200000,
-   "peak": 0.2386
+  "TRX-USDT": {
+   "qty": 10020.818142086147,
+   "entry": 0.27005023310424375,
+   "t": 1796806800000,
+   "peak": 0.27005023310424375
   }
  },
  "trades": [
@@ -873,6 +873,26 @@
    "fee": 2.6984104867300323,
    "why": "breakout",
    "panel": "HOLD"
+  },
+  {
+   "time": "2026-12-09 09:00",
+   "coin": "TRX-USDT",
+   "side": "BUY",
+   "price": 0.27005023310424375,
+   "qty": 10020.818142086147,
+   "fee": 2.706124275165599,
+   "why": "breakout",
+   "panel": "HOLD"
+  },
+  {
+   "time": "2026-12-09 09:00",
+   "coin": "ONDO-USDT",
+   "side": "SELL",
+   "price": 0.23112629699669288,
+   "qty": 11849.79572025392,
+   "fee": 2.738799404989548,
+   "why": "stop",
+   "pnl": 34.95170836779653
   }
  ],
  "curve": [
@@ -1703,6 +1723,12 @@
    "equity": 19348.7886,
    "hold": 9019.9399,
    "hold_all": 8846.6063
+  },
+  {
+   "time": "2026-12-09 09:00",
+   "equity": 19323.5734,
+   "hold": 8968.0752,
+   "hold_all": 8795.7172
   }
  ],
  "coins": 79,

@@ -923,6 +923,19 @@
   "btc24": 0.03
  },
  {
+  "book": "state",
+  "rule": "breakout",
+  "gated": false,
+  "coin": "ONDO-USDT",
+  "entry": "2026-12-09 08:00",
+  "exit": "2026-12-09 09:00",
+  "panel": "HOLD",
+  "why_exit": "stop",
+  "pnl": 35.7633,
+  "pnl_pct": 1.293,
+  "btc24": 1.39
+ },
+ {
   "book": "dip_state",
   "rule": "dip",
   "gated": false,
@@ -2208,6 +2221,19 @@
   "pnl": 15.3336,
   "pnl_pct": 0.788,
   "btc24": 8.76
+ },
+ {
+  "book": "state_g",
+  "rule": "breakout",
+  "gated": true,
+  "coin": "ONDO-USDT",
+  "entry": "2026-12-09 08:00",
+  "exit": "2026-12-09 09:00",
+  "panel": "HOLD",
+  "why_exit": "stop",
+  "pnl": 34.9517,
+  "pnl_pct": 1.295,
+  "btc24": 1.39
  },
  {
   "book": "dip_g_state",
