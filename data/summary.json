@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-09 05:09",
+ "updated": "2026-12-09 06:03",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 13:00",
- "equity": 19773.652,
+ "equity": 19683.5019,
  "start_cash": 10000.0,
  "pace_start_cash": 19133.5941,
- "pnl_pct": 3.35,
- "pnl_pct_since_start": 4.28,
- "deployed_pct": 43.0,
+ "pnl_pct": 2.87,
+ "pnl_pct_since_start": 3.81,
+ "deployed_pct": 0.0,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
   "max_pos": 6,
   "deploy_cap": 0.84,
-  "n_closed": 67,
-  "expectancy": 0.005362,
+  "n_closed": 70,
+  "expectancy": 0.005575,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": null,
@@ -35,57 +35,8 @@
  ],
  "halted": false,
  "entry_halt": null,
- "open_positions": {
-  "OKB-USDT": {
-   "qty": 36.025185896922515,
-   "entry": 77.8102323858932,
-   "t": 1796713200000,
-   "peak": 82.05
-  },
-  "ETHFI-USDT": {
-   "qty": 7526.333577993166,
-   "entry": 0.36711193776628387,
-   "t": 1796763600000,
-   "peak": 0.3687
-  },
-  "CP-USDT": {
-   "qty": 603245.0486128946,
-   "entry": 0.004571476864626827,
-   "t": 1796778000000,
-   "peak": 0.004934
-  }
- },
+ "open_positions": {},
  "trades": [
-  {
-   "time": "2026-12-05 23:00",
-   "coin": "GRAM-USDT",
-   "side": "SELL",
-   "price": 0.7599040547049347,
-   "qty": 1308.1099368830687,
-   "fee": 0.9940380450372602,
-   "why": "stop",
-   "pnl": 7.601786634047471
-  },
-  {
-   "time": "2026-12-06 00:00",
-   "coin": "STRK-USDT",
-   "side": "SELL",
-   "price": 0.06223027596296813,
-   "qty": 17260.424213703758,
-   "fee": 1.0741209620566823,
-   "why": "stop",
-   "pnl": 72.00133387505082
-  },
-  {
-   "time": "2026-12-06 00:00",
-   "coin": "WIF-USDT",
-   "side": "BUY",
-   "price": 0.12188138147683956,
-   "qty": 15663.727640508767,
-   "fee": 1.9091167639021651,
-   "why": "breakout",
-   "panel": "SELL"
-  },
   {
    "time": "2026-12-06 01:00",
    "coin": "DATA-USDT",
@@ -1055,6 +1006,36 @@
    "fee": 2.681879003215607,
    "why": "stop",
    "pnl": -73.2879691457415
+  },
+  {
+   "time": "2026-12-09 05:00",
+   "coin": "OKB-USDT",
+   "side": "SELL",
+   "price": 79.49788701207737,
+   "qty": 36.025185896922515,
+   "fee": 2.8639261580226294,
+   "why": "stop",
+   "pnl": 55.131017393679485
+  },
+  {
+   "time": "2026-12-09 05:00",
+   "coin": "CP-USDT",
+   "side": "SELL",
+   "price": 0.004769947660938731,
+   "qty": 603245.0486128946,
+   "fee": 2.8774473086039474,
+   "why": "stop",
+   "pnl": 114.0913570773755
+  },
+  {
+   "time": "2026-12-09 05:00",
+   "coin": "ETHFI-USDT",
+   "side": "SELL",
+   "price": 0.3568143583766359,
+   "qty": 7526.333577993166,
+   "fee": 2.685503886560162,
+   "why": "stop",
+   "pnl": -82.95152832301028
   }
  ],
  "curve": [
@@ -1867,6 +1848,12 @@
    "equity": 19773.652,
    "hold": 9187.1754,
    "hold_all": 8938.8541
+  },
+  {
+   "time": "2026-12-09 05:00",
+   "equity": 19683.5019,
+   "hold": 9187.7752,
+   "hold_all": 8939.2435
   }
  ],
  "coins": 79,

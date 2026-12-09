@@ -871,6 +871,45 @@
   "btc24": -2.59
  },
  {
+  "book": "state",
+  "rule": "breakout",
+  "gated": false,
+  "coin": "OKB-USDT",
+  "entry": "2026-12-08 07:00",
+  "exit": "2026-12-09 05:00",
+  "panel": "SELL",
+  "why_exit": "stop",
+  "pnl": 55.131,
+  "pnl_pct": 1.967,
+  "btc24": -1.06
+ },
+ {
+  "book": "state",
+  "rule": "breakout",
+  "gated": false,
+  "coin": "CP-USDT",
+  "entry": "2026-12-09 01:00",
+  "exit": "2026-12-09 05:00",
+  "panel": "HOLD",
+  "why_exit": "stop",
+  "pnl": 114.0914,
+  "pnl_pct": 4.137,
+  "btc24": 0.88
+ },
+ {
+  "book": "state",
+  "rule": "breakout",
+  "gated": false,
+  "coin": "ETHFI-USDT",
+  "entry": "2026-12-08 21:00",
+  "exit": "2026-12-09 05:00",
+  "panel": "HOLD",
+  "why_exit": "stop",
+  "pnl": -82.9515,
+  "pnl_pct": -3.002,
+  "btc24": -0.39
+ },
+ {
   "book": "dip_state",
   "rule": "dip",
   "gated": false,
@@ -2117,6 +2156,32 @@
   "pnl": -67.6987,
   "pnl_pct": -3.598,
   "btc24": -1.6
+ },
+ {
+  "book": "state_g",
+  "rule": "breakout",
+  "gated": true,
+  "coin": "CP-USDT",
+  "entry": "2026-12-09 01:00",
+  "exit": "2026-12-09 05:00",
+  "panel": "HOLD",
+  "why_exit": "stop",
+  "pnl": 111.7441,
+  "pnl_pct": 4.142,
+  "btc24": 0.88
+ },
+ {
+  "book": "state_g",
+  "rule": "breakout",
+  "gated": true,
+  "coin": "ETHFI-USDT",
+  "entry": "2026-12-08 21:00",
+  "exit": "2026-12-09 05:00",
+  "panel": "HOLD",
+  "why_exit": "stop",
+  "pnl": -80.8852,
+  "pnl_pct": -2.997,
+  "btc24": -0.39
  },
  {
   "book": "dip_g_state",

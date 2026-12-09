@@ -212,13 +212,13 @@
   "dimension": "panel",
   "value": "SELL",
   "group": {
-   "n": 39,
-   "avg": 0.101,
-   "win": 0.256
+   "n": 40,
+   "avg": 0.148,
+   "win": 0.275
   },
   "rest": {
-   "n": 28,
-   "avg": 1.142,
+   "n": 30,
+   "avg": 1.104,
    "win": 0.5
   },
   "status": "rejected",

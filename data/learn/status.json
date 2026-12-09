@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-09 05:09",
+ "updated": "2026-12-09 06:03",
  "closed_by_rule": {
-  "breakout": 105,
+  "breakout": 110,
   "dip": 100
  },
  "closed_by_rule_ungated": {
-  "breakout": 67,
+  "breakout": 70,
   "dip": 58
  },
  "closed_by_rule_gated": {
-  "breakout": 38,
+  "breakout": 40,
   "dip": 42
  },
  "closed_by_rule_note": "closed_by_rule counts every book and sums to closed_trades_total. The gated books repeat the same signals with the advisor filter, so the 50-trade gate reads closed_by_rule_ungated instead of double-counting them.",
@@ -18,7 +18,7 @@
   "basis": "original books only",
   "by_rule": {
    "breakout": {
-    "n": 67,
+    "n": 70,
     "passed": true,
     "remaining": 0
    },
@@ -33,9 +33,9 @@
  "min_trades_for_threshold_change": 50,
  "threshold_proposals": "enough trades to start proposing (needs review and the user's approval)",
  "pattern_min_repeats": 5,
- "closed_trades_total": 205,
- "by_book_trades_total": 205,
- "mistakes_logged": 112,
+ "closed_trades_total": 210,
+ "by_book_trades_total": 210,
+ "mistakes_logged": 114,
  "pending_proposals": 0,
  "avoid_rules_active": 1,
  "by_book": {
@@ -50,14 +50,14 @@
    "win": 0.397
   },
   "state": {
-   "n": 67,
-   "avg": 0.536,
-   "win": 0.358
+   "n": 70,
+   "avg": 0.558,
+   "win": 0.371
   },
   "state_g": {
-   "n": 38,
-   "avg": 0.524,
-   "win": 0.395
+   "n": 40,
+   "avg": 0.527,
+   "win": 0.4
   }
  }
 }
