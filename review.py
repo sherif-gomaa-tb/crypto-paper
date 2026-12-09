@@ -7,6 +7,35 @@ import engine as E, dip as D
 E.LOG_SKIPS = False   # what-if replays must not write to the live skipped log
 
 MIN_TRADES = 20
+
+ARCHIVE = os.path.join(E.D, "learn", "review_archive.jsonl")
+def archive_lessons(lessons, generated):
+    """Append this run's lessons to the permanent archive so that rewriting review.json never loses one.
+    review.json stays exactly as it is (the display copy); this file is append-only and deduped by exact text.
+    Never raises: a review run must not fail because the archive did."""
+    try:
+        seen = set()
+        if os.path.exists(ARCHIVE):
+            for line in open(ARCHIVE, encoding="utf-8"):
+                line = line.strip()
+                if not line: continue
+                try: seen.add(json.loads(line)["text"])
+                except Exception: pass
+        try:
+            import subprocess
+            commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True, timeout=10).stdout.strip() or None
+        except Exception:
+            commit = None
+        os.makedirs(os.path.dirname(ARCHIVE), exist_ok=True)
+        added = 0
+        with open(ARCHIVE, "a", encoding="utf-8") as fh:
+            for t in lessons:
+                if not isinstance(t, str) or not t.strip() or t in seen: continue
+                fh.write(json.dumps(dict(text=t, first_seen=generated, commit=commit, source="review.py run"), ensure_ascii=False) + "\n")
+                seen.add(t); added += 1
+        print("archive:", added, "new lessons,", len(seen), "in total")
+    except Exception as e:
+        print("archive skipped:", e)
 def series_from_store():
     store = E.load("candles.json", {})
     return {c: [dict(t=int(t), o=v[0], h=v[1], l=v[2], c=v[3], v=v[4]) for t, v in sorted(store.get(c, {}).items(), key=lambda kv: int(kv[0]))[-400:]] for c in store}
@@ -147,6 +176,7 @@ def main(force=False):
     except Exception as e:
         print("advisor section skipped:", e)
     out["notes_cited"] = sorted(CITED)
+    archive_lessons(L, out["generated"])
     E.save("review.json", out)
     open(os.path.join(E.D, "review.md"), "w").write("\n".join(["Review " + out["generated"] + " UTC"] + L + [json.dumps(p, ensure_ascii=False) for p in out["proposals"]]))
     print("review written:", len(L), "lessons,", len(out["proposals"]), "proposals")
