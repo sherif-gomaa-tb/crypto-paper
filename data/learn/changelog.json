@@ -184,5 +184,31 @@
    "c6a33ab",
    "0d9d23e"
   ]
+ },
+ {
+  "date": "2026-12-09",
+  "time": "2026-12-09 16:27",
+  "change": "review lessons kept in a permanent archive: data/learn/review_archive.jsonl (append-only) instead of only the latest review.json snapshot",
+  "kind": "memory fix (no trading rule, no entry, no exit, no size)",
+  "before": "review.py rewrote data/review.json on every review run, so each snapshot replaced the last one: 132 distinct lessons had been written across 28 versions and only the 7 of the last snapshot were still readable",
+  "after": "review.py appends every new lesson to data/learn/review_archive.jsonl (one JSON line: text, first_seen, commit, source), deduped by exact text, and still writes review.json and review.md exactly as before. The archive was backfilled from all 28 versions in git history, so it starts with 132 lessons (first seen 2026-12-03 10:28 through 2026-12-09 14:03)",
+  "what_did_not_change": [
+   "no trading rule",
+   "no entry condition",
+   "no exit rule",
+   "no position size",
+   "no limit",
+   "the shape of review.json and review.md that other code reads",
+   "the rules fingerprint (learn.py does not hash review.py or the lessons)"
+  ],
+  "evidence": "review.py diff at 0ab3b70 (archive_lessons() plus one call before E.save('review.json', out)); data/learn/review_archive.jsonl at 0ab3b70 has 132 lines with 132 distinct texts; checked on GitHub after the push",
+  "approved_by": "user approved 2026-12-09 16:26 Cairo (fixing the learning-memory gaps found in the audit), relayed by main",
+  "files": [
+   "review.py",
+   "data/learn/review_archive.jsonl"
+  ],
+  "commits": [
+   "0ab3b70"
+  ]
  }
 ]
