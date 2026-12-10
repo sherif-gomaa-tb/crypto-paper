@@ -18,23 +18,28 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: close every requested position
-        run: python3 close_now.py
-      - name: save data
-        if: ${{ !cancelled() }}
         run: |
-          git config user.name "paper-engine"
-          git config user.email "paper-engine@users.noreply.github.com"
-          git add data
-          git diff --cached --quiet && { echo "nothing to save"; exit 0; }
-          git commit -q -m "manual close $(date -u +%FT%TZ)"
           for i in 1 2 3 4 5; do
-            if git push; then exit 0; fi
-            echo "push failed (try $i), rebasing and retrying"
-            git rebase --abort 2>/dev/null || true
-            sleep $((i * 5))
+            python3 close_now.py
+            git add data
+            if git diff --cached --quiet; then
+              echo "nothing left to commit on try $i"
+              break
+            fi
+            git commit -q -m "manual close $(date -u +%FT%TZ)"
+            if git push -q; then break; fi
+            echo "push rejected on try $i, syncing and running again"
             if ! git pull --rebase origin main; then
               git rebase --abort 2>/dev/null || true
-              if git fetch origin main; then git reset --hard origin/main; fi
+              git reset --hard origin/main
             fi
+            sleep $((i * 3))
           done
-          echo "PUSH FAILED after 5 tries"; exit 1
+          # Whatever is still in data/requests was not executed. Fail loudly instead of
+          # reporting a green run: the next push or dispatch retries it.
+          left=$(ls data/requests/*.json 2>/dev/null | wc -l)
+          if [ "$left" -gt 0 ]; then
+            echo "::error::$left close request(s) still waiting after 5 tries"
+            ls -l data/requests
+            exit 1
+          fi
