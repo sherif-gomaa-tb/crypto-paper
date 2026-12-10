@@ -243,7 +243,7 @@
    }
   ],
   "caution": "small samples can be luck; the pattern is only a suggestion until approved",
-  "qualifies_now": true,
+  "qualifies_now": false,
   "decided_at": "2026-12-08 09:23",
   "decided_at_cairo": "2026-12-08 11:23",
   "decided_by": "Sherif (via Main), message 77813487: موافق على رأيك",
@@ -273,9 +273,9 @@
    "win": 0.2
   },
   "rest": {
-   "n": 74,
-   "avg": 0.704,
-   "win": 0.405
+   "n": 75,
+   "avg": 0.668,
+   "win": 0.4
   },
   "status": "pending",
   "first_seen": "2026-12-09 12:06",
