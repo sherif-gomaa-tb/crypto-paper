@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-10 09:04",
+ "updated": "2026-12-10 10:05",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 14:00",
- "equity": 18870.9692,
+ "equity": 18791.8039,
  "start_cash": 10000.0,
  "pace_start_cash": 18902.6651,
- "pnl_pct": -0.17,
- "pnl_pct_since_start": 0.09,
- "deployed_pct": 56.1,
+ "pnl_pct": -0.59,
+ "pnl_pct_since_start": -0.33,
+ "deployed_pct": 28.2,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
   "max_pos": 6,
   "deploy_cap": 0.84,
-  "n_closed": 51,
-  "expectancy": 0.002128,
+  "n_closed": 53,
+  "expectancy": 0.001053,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": null,
@@ -42,46 +42,14 @@
    "t": 1796806800000,
    "peak": 0.27231
   },
-  "VVV-USDT": {
-   "qty": 104.55316443444396,
-   "entry": 25.510071521847582,
-   "t": 1796875200000,
-   "peak": 25.81
-  },
   "LTC-USDT": {
    "qty": 73.23462211873309,
    "entry": 36.36743962166664,
    "t": 1796886000000,
    "peak": 36.37
-  },
-  "FIL-USDT": {
-   "qty": 6470.95807804642,
-   "entry": 0.4114375085389255,
-   "t": 1796886000000,
-   "peak": 0.4125
   }
  },
  "trades": [
-  {
-   "time": "2026-12-04 14:00",
-   "coin": "TRX-USDT",
-   "side": "BUY",
-   "price": 0.285126752328604,
-   "qty": 3455.7922678373793,
-   "fee": 0.9853388260507733,
-   "why": "breakout",
-   "panel": "HOLD"
-  },
-  {
-   "time": "2026-12-04 18:00",
-   "coin": "TRX-USDT",
-   "side": "SELL",
-   "price": 0.2762851888901666,
-   "qty": 3455.7922678373793,
-   "fee": 0.9547842194846277,
-   "why": "stop",
-   "pnl": -32.494729611680896
-  },
   {
    "time": "2026-12-05 17:00",
    "coin": "GRAM-USDT",
@@ -1061,6 +1029,26 @@
    "fee": 2.6913733276010063,
    "why": "stop",
    "pnl": 20.016667667693582
+  },
+  {
+   "time": "2026-12-10 09:00",
+   "coin": "FIL-USDT",
+   "side": "SELL",
+   "price": 0.39961062130151737,
+   "qty": 6470.95807804642,
+   "fee": 2.5858635779842025,
+   "why": "stop",
+   "pnl": -81.77954995452592
+  },
+  {
+   "time": "2026-12-10 09:00",
+   "coin": "VVV-USDT",
+   "side": "SELL",
+   "price": 24.998087523917956,
+   "qty": 104.55316443444396,
+   "fee": 2.613629155434816,
+   "why": "stop",
+   "pnl": -58.8103349813332
   }
  ],
  "curve": [
@@ -2035,6 +2023,12 @@
    "equity": 18870.9692,
    "hold": 9102.1603,
    "hold_all": 8926.7384
+  },
+  {
+   "time": "2026-12-10 09:00",
+   "equity": 18791.8039,
+   "hold": 9031.4077,
+   "hold_all": 8857.4303
   }
  ],
  "coins": 78,

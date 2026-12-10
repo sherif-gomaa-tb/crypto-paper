@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-10 09:04",
+ "updated": "2026-12-10 10:05",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 13:00",
- "equity": 19786.3046,
+ "equity": 19670.738,
  "start_cash": 10000.0,
  "pace_start_cash": 19133.5941,
- "pnl_pct": 3.41,
- "pnl_pct_since_start": 4.35,
- "deployed_pct": 13.7,
+ "pnl_pct": 2.81,
+ "pnl_pct_since_start": 3.74,
+ "deployed_pct": 0.0,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
   "max_pos": 6,
   "deploy_cap": 0.84,
-  "n_closed": 88,
-  "expectancy": 0.005096,
+  "n_closed": 90,
+  "expectancy": 0.004249,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": null,
@@ -35,45 +35,8 @@
  ],
  "halted": false,
  "entry_halt": null,
- "open_positions": {
-  "FIL-USDT": {
-   "qty": 6709.046281506543,
-   "entry": 0.411442168377478,
-   "t": 1796886000000,
-   "peak": 0.4125
-  }
- },
+ "open_positions": {},
  "trades": [
-  {
-   "time": "2026-12-07 03:00",
-   "coin": "AAVE-USDT",
-   "side": "BUY",
-   "price": 87.53614023766346,
-   "qty": 31.02054930099701,
-   "fee": 2.715419153861428,
-   "why": "breakout",
-   "panel": "SELL"
-  },
-  {
-   "time": "2026-12-07 06:00",
-   "coin": "AAVE-USDT",
-   "side": "SELL",
-   "price": 85.33507789068797,
-   "qty": 31.02054930099701,
-   "fee": 2.647140990812506,
-   "why": "stop",
-   "pnl": -73.64072319359548
-  },
-  {
-   "time": "2026-12-07 07:00",
-   "coin": "VVV-USDT",
-   "side": "BUY",
-   "price": 24.961909546084005,
-   "qty": 108.9579761497037,
-   "fee": 2.7197991449732823,
-   "why": "breakout",
-   "panel": "HOLD"
-  },
   {
    "time": "2026-12-07 08:00",
    "coin": "VVV-USDT",
@@ -1043,6 +1006,36 @@
    "fee": 2.8129979553389797,
    "why": "manual",
    "pnl": 42.71905598697276
+  },
+  {
+   "time": "2026-12-10 09:00",
+   "coin": "FIL-USDT",
+   "side": "SELL",
+   "price": 0.3996064175255877,
+   "qty": 6709.046281506543,
+   "fee": 2.680977949566195,
+   "why": "stop",
+   "pnl": -84.84796274108612
+  },
+  {
+   "time": "2026-12-10 09:00",
+   "coin": "NMR-USDT",
+   "side": "BUY",
+   "price": 7.756051500000001,
+   "qty": 309.6449524525069,
+   "fee": 2.401622197936695,
+   "why": "breakout",
+   "panel": "SELL"
+  },
+  {
+   "time": "2026-12-10 09:00",
+   "coin": "NMR-USDT",
+   "side": "SELL",
+   "price": 7.497602412904126,
+   "qty": 309.6449524525069,
+   "fee": 2.321594742651499,
+   "why": "stop",
+   "pnl": -84.750672225784
   }
  ],
  "curve": [
@@ -2023,6 +2016,12 @@
    "equity": 19786.3046,
    "hold": 9356.0968,
    "hold_all": 9102.1603
+  },
+  {
+   "time": "2026-12-10 09:00",
+   "equity": 19670.738,
+   "hold": 9282.4523,
+   "hold_all": 9031.4077
   }
  ],
  "coins": 78,
