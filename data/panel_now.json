@@ -1,6 +1,6 @@
 {
  "date": "2026-12-09",
- "updated": "2026-12-10 00:00",
+ "updated": "2026-12-10 01:04",
  "panel": {
   "AAVE": {
    "action": "SELL",
@@ -70,7 +70,7 @@
   },
   "BTC": {
    "action": "SELL",
-   "net": -0.713,
+   "net": -0.725,
    "agree": 1.0,
    "votes": 2
   },
@@ -130,7 +130,7 @@
   },
   "ETH": {
    "action": "SELL",
-   "net": -0.713,
+   "net": -0.725,
    "agree": 1.0,
    "votes": 2
   },
@@ -250,7 +250,7 @@
   },
   "NIGHT": {
    "action": "HOLD",
-   "net": 0.104,
+   "net": 0.106,
    "agree": 0.5,
    "votes": 2
   },
@@ -310,7 +310,7 @@
   },
   "PROS": {
    "action": "HOLD",
-   "net": 0.104,
+   "net": 0.106,
    "agree": 0.5,
    "votes": 2
   },
@@ -340,7 +340,7 @@
   },
   "SOL": {
    "action": "SELL",
-   "net": -0.573,
+   "net": -0.577,
    "agree": 1.0,
    "votes": 3
   },
@@ -400,7 +400,7 @@
   },
   "VVV": {
    "action": "BUY",
-   "net": 0.392,
+   "net": 0.394,
    "agree": 0.5,
    "votes": 2
   },
