@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-10 10:05",
+ "updated": "2026-12-10 11:02",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 14:00",
- "equity": 18791.8039,
+ "equity": 18776.0624,
  "start_cash": 10000.0,
  "pace_start_cash": 18902.6651,
- "pnl_pct": -0.59,
- "pnl_pct_since_start": -0.33,
- "deployed_pct": 28.2,
+ "pnl_pct": -0.67,
+ "pnl_pct_since_start": -0.41,
+ "deployed_pct": 14.5,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
   "max_pos": 6,
   "deploy_cap": 0.84,
-  "n_closed": 53,
-  "expectancy": 0.001053,
+  "n_closed": 54,
+  "expectancy": 0.000418,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": null,
@@ -41,25 +41,9 @@
    "entry": 0.27005023310424375,
    "t": 1796806800000,
    "peak": 0.27231
-  },
-  "LTC-USDT": {
-   "qty": 73.23462211873309,
-   "entry": 36.36743962166664,
-   "t": 1796886000000,
-   "peak": 36.37
   }
  },
  "trades": [
-  {
-   "time": "2026-12-05 17:00",
-   "coin": "GRAM-USDT",
-   "side": "BUY",
-   "price": 0.7525802268485241,
-   "qty": 1304.9673168120728,
-   "fee": 0.9820925993163396,
-   "why": "breakout",
-   "panel": "HOLD"
-  },
   {
    "time": "2026-12-05 18:00",
    "coin": "PEPE-USDT",
@@ -1049,6 +1033,16 @@
    "fee": 2.613629155434816,
    "why": "stop",
    "pnl": -58.8103349813332
+  },
+  {
+   "time": "2026-12-10 10:00",
+   "coin": "LTC-USDT",
+   "side": "SELL",
+   "price": 35.23207641400363,
+   "qty": 73.23462211873309,
+   "fee": 2.5802078026378847,
+   "why": "stop",
+   "pnl": -88.39145898146944
   }
  ],
  "curve": [
@@ -2029,6 +2023,12 @@
    "equity": 18791.8039,
    "hold": 9031.4077,
    "hold_all": 8857.4303
+  },
+  {
+   "time": "2026-12-10 10:00",
+   "equity": 18776.0624,
+   "hold": 9044.7827,
+   "hold_all": 8870.3289
   }
  ],
  "coins": 78,
