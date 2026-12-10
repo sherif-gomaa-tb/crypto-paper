@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-10 20:05",
+ "updated": "2026-12-10 21:05",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 13:00",
- "equity": 19306.5262,
+ "equity": 19301.8477,
  "start_cash": 10000.0,
  "pace_start_cash": 19133.5941,
- "pnl_pct": 0.9,
- "pnl_pct_since_start": 1.82,
- "deployed_pct": 28.4,
+ "pnl_pct": 0.88,
+ "pnl_pct_since_start": 1.79,
+ "deployed_pct": 14.0,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
   "max_pos": 6,
   "deploy_cap": 0.84,
-  "n_closed": 100,
-  "expectancy": 0.002208,
+  "n_closed": 101,
+  "expectancy": 0.002588,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": null,
@@ -41,25 +41,9 @@
    "entry": 1.31342340235642,
    "t": 1796911200000,
    "peak": 1.32
-  },
-  "ALGO-USDT": {
-   "qty": 28266.722299486988,
-   "entry": 0.09457888364486698,
-   "t": 1796922000000,
-   "peak": 0.09982
   }
  },
  "trades": [
-  {
-   "time": "2026-12-07 21:00",
-   "coin": "MMT-USDT",
-   "side": "BUY",
-   "price": 0.1047217582677532,
-   "qty": 26119.16781228455,
-   "fee": 2.7352451777929434,
-   "why": "breakout",
-   "panel": "BUY"
-  },
   {
    "time": "2026-12-07 21:00",
    "coin": "ZK-USDT",
@@ -1049,6 +1033,16 @@
    "fee": 2.759661851753357,
    "why": "stop",
    "pnl": 80.1743013273549
+  },
+  {
+   "time": "2026-12-10 19:00",
+   "coin": "ALGO-USDT",
+   "side": "SELL",
+   "price": 0.09861495188066169,
+   "qty": 28266.722299486988,
+   "fee": 2.787521459387936,
+   "why": "manual",
+   "pnl": 108.6254635042169
   }
  ],
  "curve": [
@@ -2095,6 +2089,12 @@
    "equity": 19306.5262,
    "hold": 9232.715,
    "hold_all": 8983.6015
+  },
+  {
+   "time": "2026-12-10 20:00",
+   "equity": 19301.8477,
+   "hold": 9168.4027,
+   "hold_all": 8921.5771
   }
  ],
  "coins": 78,
