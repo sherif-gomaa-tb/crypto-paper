@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-10 13:05",
+ "updated": "2026-12-10 14:03",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 13:00",
- "equity": 19617.8588,
+ "equity": 19502.2477,
  "start_cash": 10000.0,
  "pace_start_cash": 19133.5941,
- "pnl_pct": 2.53,
- "pnl_pct_since_start": 3.46,
- "deployed_pct": 14.2,
+ "pnl_pct": 1.93,
+ "pnl_pct_since_start": 2.85,
+ "deployed_pct": 13.9,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
   "max_pos": 6,
   "deploy_cap": 0.84,
-  "n_closed": 91,
-  "expectancy": 0.00382,
+  "n_closed": 93,
+  "expectancy": 0.003521,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": null,
@@ -36,54 +36,14 @@
  "halted": false,
  "entry_halt": null,
  "open_positions": {
-  "VVV-USDT": {
-   "qty": 105.6345128893774,
-   "entry": 25.917137977629277,
-   "t": 1796904000000,
-   "peak": 26.53
+  "FET-USDT": {
+   "qty": 29169.6630584679,
+   "entry": 0.09359079625164934,
+   "t": 1796907600000,
+   "peak": 0.09467
   }
  },
  "trades": [
-  {
-   "time": "2026-12-07 10:00",
-   "coin": "GRASS-USDT",
-   "side": "SELL",
-   "price": 0.2700510778793108,
-   "qty": 9793.351053959314,
-   "fee": 2.6447050081721972,
-   "why": "stop",
-   "pnl": -82.40884312084245
-  },
-  {
-   "time": "2026-12-07 11:00",
-   "coin": "BTC-USDT",
-   "side": "SELL",
-   "price": 47253.72004921046,
-   "qty": 0.057424556967767264,
-   "fee": 2.713523938904812,
-   "why": "stop",
-   "pnl": -8.071174543172674
-  },
-  {
-   "time": "2026-12-07 11:00",
-   "coin": "XLM-USDT",
-   "side": "BUY",
-   "price": 0.12346387790670645,
-   "qty": 21788.17210963134,
-   "fee": 2.6900522211538305,
-   "why": "breakout",
-   "panel": "SELL"
-  },
-  {
-   "time": "2026-12-07 12:00",
-   "coin": "MET-USDT",
-   "side": "BUY",
-   "price": 0.16947012560287733,
-   "qty": 15866.073598976536,
-   "fee": 2.6888254856430494,
-   "why": "breakout",
-   "panel": "HOLD"
-  },
   {
    "time": "2026-12-07 12:00",
    "coin": "MET-USDT",
@@ -1043,6 +1003,46 @@
    "fee": 2.7377442457536527,
    "why": "breakout",
    "panel": "BUY"
+  },
+  {
+   "time": "2026-12-10 12:00",
+   "coin": "VVV-USDT",
+   "side": "SELL",
+   "price": 26.311996126285468,
+   "qty": 105.6345128893774,
+   "fee": 2.7794548939473507,
+   "why": "manual",
+   "pnl": 36.19344905399748
+  },
+  {
+   "time": "2026-12-10 13:00",
+   "coin": "ZETA-USDT",
+   "side": "BUY",
+   "price": 0.03588158560968944,
+   "qty": 76440.49782068994,
+   "fee": 2.742806266600365,
+   "why": "breakout",
+   "panel": "SELL"
+  },
+  {
+   "time": "2026-12-10 13:00",
+   "coin": "ZETA-USDT",
+   "side": "SELL",
+   "price": 0.03475548710695595,
+   "qty": 76440.49782068994,
+   "fee": 2.6567267364562834,
+   "why": "stop",
+   "pnl": -91.47906314713782
+  },
+  {
+   "time": "2026-12-10 13:00",
+   "coin": "FET-USDT",
+   "side": "BUY",
+   "price": 0.09359079625164934,
+   "qty": 29169.6630584679,
+   "fee": 2.7300119920343318,
+   "why": "breakout",
+   "panel": "HOLD"
   }
  ],
  "curve": [
@@ -2047,6 +2047,12 @@
    "equity": 19617.8588,
    "hold": 9359.966,
    "hold_all": 9106.355
+  },
+  {
+   "time": "2026-12-10 13:00",
+   "equity": 19502.2477,
+   "hold": 9385.2777,
+   "hold_all": 9131.024
   }
  ],
  "coins": 78,

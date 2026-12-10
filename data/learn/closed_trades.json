@@ -1183,6 +1183,32 @@
   "btc24": -1.35
  },
  {
+  "book": "state",
+  "rule": "breakout",
+  "gated": false,
+  "coin": "VVV-USDT",
+  "entry": "2026-12-10 12:00",
+  "exit": "2026-12-10 12:00",
+  "panel": "BUY",
+  "why_exit": "manual",
+  "pnl": 36.1934,
+  "pnl_pct": 1.322,
+  "btc24": -0.71
+ },
+ {
+  "book": "state",
+  "rule": "breakout",
+  "gated": false,
+  "coin": "ZETA-USDT",
+  "entry": "2026-12-10 13:00",
+  "exit": "2026-12-10 13:00",
+  "panel": "SELL",
+  "why_exit": "stop",
+  "pnl": -91.4791,
+  "pnl_pct": -3.335,
+  "btc24": -2.78
+ },
+ {
   "book": "dip_state",
   "rule": "dip",
   "gated": false,

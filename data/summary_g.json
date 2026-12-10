@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-10 13:05",
+ "updated": "2026-12-10 14:03",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 14:00",
- "equity": 18821.8564,
+ "equity": 18797.4856,
  "start_cash": 10000.0,
  "pace_start_cash": 18902.6651,
- "pnl_pct": -0.43,
- "pnl_pct_since_start": -0.17,
- "deployed_pct": 28.6,
+ "pnl_pct": -0.56,
+ "pnl_pct_since_start": -0.3,
+ "deployed_pct": 42.6,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
@@ -46,20 +46,16 @@
    "qty": 101.33585921955718,
    "entry": 25.916679658467224,
    "t": 1796904000000,
-   "peak": 26.53
+   "peak": 27.16
+  },
+  "FET-USDT": {
+   "qty": 28128.037115734387,
+   "entry": 0.09358731481376022,
+   "t": 1796907600000,
+   "peak": 0.09467
   }
  },
  "trades": [
-  {
-   "time": "2026-12-05 18:00",
-   "coin": "XLM-USDT",
-   "side": "BUY",
-   "price": 0.11009440423245821,
-   "qty": 8939.990559498918,
-   "fee": 0.9842429344918342,
-   "why": "breakout",
-   "panel": "HOLD"
-  },
   {
    "time": "2026-12-05 18:00",
    "coin": "HBAR-USDT",
@@ -1049,6 +1045,16 @@
    "fee": 2.626289001308796,
    "why": "breakout",
    "panel": "BUY"
+  },
+  {
+   "time": "2026-12-10 13:00",
+   "coin": "FET-USDT",
+   "side": "BUY",
+   "price": 0.09358731481376022,
+   "qty": 28128.037115734387,
+   "fee": 2.632427464643366,
+   "why": "breakout",
+   "panel": "HOLD"
   }
  ],
  "curve": [
@@ -2047,6 +2053,12 @@
    "equity": 18821.8564,
    "hold": 9106.355,
    "hold_all": 8930.7599
+  },
+  {
+   "time": "2026-12-10 13:00",
+   "equity": 18797.4856,
+   "hold": 9131.024,
+   "hold_all": 8955.2164
   }
  ],
  "coins": 78,
