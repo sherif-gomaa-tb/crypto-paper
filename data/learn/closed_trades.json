@@ -1261,6 +1261,32 @@
   "btc24": -2.78
  },
  {
+  "book": "state",
+  "rule": "breakout",
+  "gated": false,
+  "coin": "PEPE-USDT",
+  "entry": "2026-12-10 14:00",
+  "exit": "2026-12-10 16:00",
+  "panel": "SELL",
+  "why_exit": "stop",
+  "pnl": -83.7425,
+  "pnl_pct": -3.07,
+  "btc24": -2.95
+ },
+ {
+  "book": "state",
+  "rule": "breakout",
+  "gated": false,
+  "coin": "JTO-USDT",
+  "entry": "2026-12-10 16:00",
+  "exit": "2026-12-10 16:00",
+  "panel": "HOLD",
+  "why_exit": "stop",
+  "pnl": -90.4835,
+  "pnl_pct": -3.372,
+  "btc24": -6.59
+ },
+ {
   "book": "dip_state",
   "rule": "dip",
   "gated": false,
@@ -2754,6 +2780,32 @@
   "pnl": -59.0339,
   "pnl_pct": -2.243,
   "btc24": -2.78
+ },
+ {
+  "book": "state_g",
+  "rule": "breakout",
+  "gated": true,
+  "coin": "GRASS-USDT",
+  "entry": "2026-12-10 15:00",
+  "exit": "2026-12-10 16:00",
+  "panel": "HOLD",
+  "why_exit": "stop",
+  "pnl": -89.8091,
+  "pnl_pct": -3.435,
+  "btc24": -5.31
+ },
+ {
+  "book": "state_g",
+  "rule": "breakout",
+  "gated": true,
+  "coin": "JTO-USDT",
+  "entry": "2026-12-10 14:00",
+  "exit": "2026-12-10 16:00",
+  "panel": "HOLD",
+  "why_exit": "stop",
+  "pnl": 101.1634,
+  "pnl_pct": 3.852,
+  "btc24": -2.95
  },
  {
   "book": "dip_g_state",

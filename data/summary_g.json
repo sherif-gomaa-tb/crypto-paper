@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-10 16:00",
+ "updated": "2026-12-10 17:04",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 14:00",
- "equity": 18692.1678,
+ "equity": 18635.0165,
  "start_cash": 10000.0,
  "pace_start_cash": 18902.6651,
- "pnl_pct": -1.11,
- "pnl_pct_since_start": -0.86,
- "deployed_pct": 56.8,
+ "pnl_pct": -1.42,
+ "pnl_pct_since_start": -1.16,
+ "deployed_pct": 28.5,
  "sizing": {
   "tier": "under_25_capped",
   "alloc": 0.1,
   "max_pos": 8,
   "deploy_cap": 0.8,
-  "n_closed": 57,
-  "expectancy": -0.000384,
+  "n_closed": 59,
+  "expectancy": -0.000301,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": null,
@@ -47,41 +47,9 @@
    "entry": 1.313339094434921,
    "t": 1796911200000,
    "peak": 1.32
-  },
-  "JTO-USDT": {
-   "qty": 16055.503464910258,
-   "entry": 0.1635764614243434,
-   "t": 1796911200000,
-   "peak": 0.1758
-  },
-  "GRASS-USDT": {
-   "qty": 8858.431256160413,
-   "entry": 0.2951244107478346,
-   "t": 1796914800000,
-   "peak": 0.2951244107478346
   }
  },
  "trades": [
-  {
-   "time": "2026-12-06 04:00",
-   "coin": "CFX-USDT",
-   "side": "SELL",
-   "price": 0.024413559062771213,
-   "qty": 75815.15277994034,
-   "fee": 1.8509177102460967,
-   "why": "stop",
-   "pnl": -27.689641132235465
-  },
-  {
-   "time": "2026-12-06 06:00",
-   "coin": "RAY-USDT",
-   "side": "BUY",
-   "price": 1.0966640242500632,
-   "qty": 1708.8268961250658,
-   "fee": 1.8740089806512592,
-   "why": "breakout",
-   "panel": "HOLD"
-  },
   {
    "time": "2026-12-06 08:00",
    "coin": "PEPE-USDT",
@@ -1061,6 +1029,26 @@
    "fee": 2.614339304624542,
    "why": "breakout",
    "panel": "HOLD"
+  },
+  {
+   "time": "2026-12-10 16:00",
+   "coin": "GRASS-USDT",
+   "side": "SELL",
+   "price": 0.28556684021929546,
+   "qty": 8858.431256160413,
+   "fee": 2.5296742231215736,
+   "why": "stop",
+   "pnl": -89.80909503071416
+  },
+  {
+   "time": "2026-12-10 16:00",
+   "coin": "JTO-USDT",
+   "side": "SELL",
+   "price": 0.17021110199726827,
+   "qty": 16055.503464910258,
+   "fee": 2.7328249378833345,
+   "why": "stop",
+   "pnl": 101.16336732597028
   }
  ],
  "curve": [
@@ -2077,6 +2065,12 @@
    "equity": 18692.1678,
    "hold": 8985.8085,
    "hold_all": 8812.0732
+  },
+  {
+   "time": "2026-12-10 16:00",
+   "equity": 18635.0165,
+   "hold": 9017.0322,
+   "hold_all": 8842.5337
   }
  ],
  "coins": 78,

@@ -212,14 +212,14 @@
   "dimension": "panel",
   "value": "SELL",
   "group": {
-   "n": 55,
-   "avg": 0.008,
-   "win": 0.291
+   "n": 56,
+   "avg": -0.047,
+   "win": 0.286
   },
   "rest": {
-   "n": 42,
-   "avg": 0.597,
-   "win": 0.476
+   "n": 43,
+   "avg": 0.505,
+   "win": 0.465
   },
   "status": "rejected",
   "first_seen": "2026-12-06 13:06",
@@ -277,7 +277,7 @@
    "avg": 0.29,
    "win": 0.38
   },
-  "status": "pending",
+  "status": "stale",
   "first_seen": "2026-12-09 12:06",
   "proposed_action": "skip entries matching this pattern (needs the user's yes, then add to data/learn/avoid.json)",
   "evidence_notes": [
@@ -299,6 +299,7 @@
    }
   ],
   "caution": "small samples can be luck; the pattern is only a suggestion until approved",
-  "qualifies_now": true
+  "qualifies_now": false,
+  "stale_since": "2026-12-10 17:04"
  }
 ]
