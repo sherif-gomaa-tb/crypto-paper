@@ -1170,6 +1170,19 @@
   "btc24": -1.88
  },
  {
+  "book": "state",
+  "rule": "breakout",
+  "gated": false,
+  "coin": "NMR-USDT",
+  "entry": "2026-12-10 11:00",
+  "exit": "2026-12-10 11:00",
+  "panel": "SELL",
+  "why_exit": "stop",
+  "pnl": -95.8666,
+  "pnl_pct": -3.485,
+  "btc24": -1.35
+ },
+ {
   "book": "dip_state",
   "rule": "dip",
   "gated": false,
