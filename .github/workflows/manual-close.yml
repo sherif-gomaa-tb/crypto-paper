@@ -1,10 +1,12 @@
 name: manual-close
-# Closes ONE position on request. The board's sell button writes data/close-request.json;
-# this workflow reads it, closes that position through the engine's own sell path
-# (same slip, fee and log), and removes the request. Nothing else runs here.
+# Closes every position the board asked for. Each sell click writes its own file into
+# data/requests/<symbol>.json; this workflow runs once per push and executes every
+# request file that is present, then deletes each one it handled. A push that lands
+# while a run is queued only needs one more run, because one run drains the folder.
 on:
   push:
     paths:
+      - data/requests/**
       - data/close-request.json
   workflow_dispatch:
 permissions:
@@ -15,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: close the requested position
+      - name: close every requested position
         run: python3 close_now.py
       - name: save data
         if: ${{ !cancelled() }}
