@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-10 08:01",
+ "updated": "2026-12-10 09:04",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 14:00",
- "equity": 19092.0416,
+ "equity": 18870.9692,
  "start_cash": 10000.0,
  "pace_start_cash": 18902.6651,
- "pnl_pct": 1.0,
- "pnl_pct_since_start": 1.27,
- "deployed_pct": 84.1,
+ "pnl_pct": -0.17,
+ "pnl_pct_since_start": 0.09,
+ "deployed_pct": 56.1,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
   "max_pos": 6,
   "deploy_cap": 0.84,
-  "n_closed": 49,
-  "expectancy": 0.002716,
+  "n_closed": 51,
+  "expectancy": 0.002128,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": null,
@@ -46,13 +46,7 @@
    "qty": 104.55316443444396,
    "entry": 25.510071521847582,
    "t": 1796875200000,
-   "peak": 25.78
-  },
-  "FET-USDT": {
-   "qty": 29895.559905046877,
-   "entry": 0.08917709839809113,
-   "t": 1796878800000,
-   "peak": 0.09301
+   "peak": 25.81
   },
   "LTC-USDT": {
    "qty": 73.23462211873309,
@@ -65,35 +59,9 @@
    "entry": 0.4114375085389255,
    "t": 1796886000000,
    "peak": 0.4125
-  },
-  "ZRO-USDT": {
-   "qty": 3666.6435446555756,
-   "entry": 0.7193884400587401,
-   "t": 1796886000000,
-   "peak": 0.7203
   }
  },
  "trades": [
-  {
-   "time": "2026-12-03 22:00",
-   "coin": "AAVE-USDT",
-   "side": "BUY",
-   "price": 93.5318423563934,
-   "qty": 10.568643949379071,
-   "fee": 0.9885047397941742,
-   "why": "breakout",
-   "panel": "HOLD"
-  },
-  {
-   "time": "2026-12-04 04:00",
-   "coin": "AAVE-USDT",
-   "side": "SELL",
-   "price": 90.7175238151556,
-   "qty": 10.568643949379071,
-   "fee": 0.958761209171696,
-   "why": "stop",
-   "pnl": -31.69079657144391
-  },
   {
    "time": "2026-12-04 14:00",
    "coin": "TRX-USDT",
@@ -1073,6 +1041,26 @@
    "fee": 2.637740979841224,
    "why": "breakout",
    "panel": "HOLD"
+  },
+  {
+   "time": "2026-12-10 08:00",
+   "coin": "ZRO-USDT",
+   "side": "SELL",
+   "price": 0.6977445929304563,
+   "qty": 3666.6435446555756,
+   "fee": 2.55838070748679,
+   "why": "stop",
+   "pnl": -84.5563940417619
+  },
+  {
+   "time": "2026-12-10 08:00",
+   "coin": "FET-USDT",
+   "side": "SELL",
+   "price": 0.09002585454660299,
+   "qty": 29895.559905046877,
+   "fee": 2.6913733276010063,
+   "why": "stop",
+   "pnl": 20.016667667693582
   }
  ],
  "curve": [
@@ -2041,6 +2029,12 @@
    "equity": 19092.0416,
    "hold": 9206.1101,
    "hold_all": 9028.7218
+  },
+  {
+   "time": "2026-12-10 08:00",
+   "equity": 18870.9692,
+   "hold": 9102.1603,
+   "hold_all": 8926.7384
   }
  ],
  "coins": 78,

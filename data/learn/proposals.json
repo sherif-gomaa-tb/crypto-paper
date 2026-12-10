@@ -212,14 +212,14 @@
   "dimension": "panel",
   "value": "SELL",
   "group": {
-   "n": 49,
-   "avg": 0.281,
-   "win": 0.306
+   "n": 51,
+   "avg": 0.277,
+   "win": 0.314
   },
   "rest": {
-   "n": 34,
-   "avg": 0.855,
-   "win": 0.5
+   "n": 37,
+   "avg": 0.831,
+   "win": 0.486
   },
   "status": "rejected",
   "first_seen": "2026-12-06 13:06",
@@ -273,9 +273,9 @@
    "win": 0.2
   },
   "rest": {
-   "n": 78,
-   "avg": 0.564,
-   "win": 0.397
+   "n": 83,
+   "avg": 0.554,
+   "win": 0.398
   },
   "status": "pending",
   "first_seen": "2026-12-09 12:06",
