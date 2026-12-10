@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-10 05:09",
+ "updated": "2026-12-10 06:03",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 14:00",
- "equity": 19061.8949,
+ "equity": 19033.5452,
  "start_cash": 10000.0,
  "pace_start_cash": 18902.6651,
- "pnl_pct": 0.84,
- "pnl_pct_since_start": 1.11,
- "deployed_pct": 28.2,
+ "pnl_pct": 0.69,
+ "pnl_pct_since_start": 0.96,
+ "deployed_pct": 42.1,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
@@ -47,19 +47,15 @@
    "entry": 25.510071521847582,
    "t": 1796875200000,
    "peak": 25.78
+  },
+  "FET-USDT": {
+   "qty": 29895.559905046877,
+   "entry": 0.08917709839809113,
+   "t": 1796878800000,
+   "peak": 0.08948
   }
  },
  "trades": [
-  {
-   "time": "2026-12-03 16:00",
-   "coin": "NIGHT-USDT",
-   "side": "BUY",
-   "price": 0.0516125667250124,
-   "qty": 19355.770549517445,
-   "fee": 0.999000999000999,
-   "why": "breakout",
-   "panel": "HOLD"
-  },
   {
    "time": "2026-12-03 18:00",
    "coin": "STRK-USDT",
@@ -1049,6 +1045,16 @@
    "fee": 2.6671587025581562,
    "why": "breakout",
    "panel": "BUY"
+  },
+  {
+   "time": "2026-12-10 05:00",
+   "coin": "FET-USDT",
+   "side": "BUY",
+   "price": 0.08917709839809113,
+   "qty": 29895.559905046877,
+   "fee": 2.6659992873183933,
+   "why": "breakout",
+   "panel": "HOLD"
   }
  ],
  "curve": [
@@ -1999,6 +2005,12 @@
    "equity": 19061.8949,
    "hold": 9152.5244,
    "hold_all": 8976.3746
+  },
+  {
+   "time": "2026-12-10 05:00",
+   "equity": 19033.5452,
+   "hold": 9156.5876,
+   "hold_all": 8980.3248
   }
  ],
  "coins": 78,
