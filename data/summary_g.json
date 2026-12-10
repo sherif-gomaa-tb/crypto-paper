@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-10 15:05",
+ "updated": "2026-12-10 16:00",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 14:00",
- "equity": 18850.207,
+ "equity": 18692.1678,
  "start_cash": 10000.0,
  "pace_start_cash": 18902.6651,
- "pnl_pct": -0.28,
- "pnl_pct_since_start": -0.02,
- "deployed_pct": 56.5,
+ "pnl_pct": -1.11,
+ "pnl_pct_since_start": -0.86,
+ "deployed_pct": 56.8,
  "sizing": {
-  "tier": "main_14_6",
-  "alloc": 0.14,
-  "max_pos": 6,
-  "deploy_cap": 0.84,
-  "n_closed": 55,
-  "expectancy": 0.000618,
+  "tier": "under_25_capped",
+  "alloc": 0.1,
+  "max_pos": 8,
+  "deploy_cap": 0.8,
+  "n_closed": 57,
+  "expectancy": -0.000384,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": null,
@@ -42,12 +42,6 @@
    "t": 1796806800000,
    "peak": 0.27231
   },
-  "FET-USDT": {
-   "qty": 28128.037115734387,
-   "entry": 0.09358731481376022,
-   "t": 1796907600000,
-   "peak": 0.0947
-  },
   "MORPHO-USDT": {
    "qty": 2000.8970106484362,
    "entry": 1.313339094434921,
@@ -58,50 +52,16 @@
    "qty": 16055.503464910258,
    "entry": 0.1635764614243434,
    "t": 1796911200000,
-   "peak": 0.1684
+   "peak": 0.1758
+  },
+  "GRASS-USDT": {
+   "qty": 8858.431256160413,
+   "entry": 0.2951244107478346,
+   "t": 1796914800000,
+   "peak": 0.2951244107478346
   }
  },
  "trades": [
-  {
-   "time": "2026-12-06 01:00",
-   "coin": "DATA-USDT",
-   "side": "SELL",
-   "price": 0.0502273876972078,
-   "qty": 36391.49177971342,
-   "fee": 1.8278495664994163,
-   "why": "stop",
-   "pnl": -63.247090068907255
-  },
-  {
-   "time": "2026-12-06 02:00",
-   "coin": "XLM-USDT",
-   "side": "SELL",
-   "price": 0.11437758384916694,
-   "qty": 8939.990559498918,
-   "fee": 1.0225345198298483,
-   "why": "stop",
-   "pnl": 36.284807883692565
-  },
-  {
-   "time": "2026-12-06 02:00",
-   "coin": "HBAR-USDT",
-   "side": "SELL",
-   "price": 0.05125439438491599,
-   "qty": 21134.893687871707,
-   "fee": 1.083256176361448,
-   "why": "stop",
-   "pnl": 97.15538431858397
-  },
-  {
-   "time": "2026-12-06 03:00",
-   "coin": "CFX-USDT",
-   "side": "BUY",
-   "price": 0.024729641547488097,
-   "qty": 75815.15277994034,
-   "fee": 1.8748815521159705,
-   "why": "breakout",
-   "panel": "HOLD"
-  },
   {
    "time": "2026-12-06 04:00",
    "coin": "CFX-USDT",
@@ -1059,6 +1019,46 @@
    "price": 0.1635764614243434,
    "qty": 16055.503464910258,
    "fee": 2.626302443176305,
+   "why": "breakout",
+   "panel": "HOLD"
+  },
+  {
+   "time": "2026-12-10 15:00",
+   "coin": "APE-USDT",
+   "side": "BUY",
+   "price": 0.05480618217398672,
+   "qty": 48103.9270028327,
+   "fee": 2.636392586601408,
+   "why": "breakout",
+   "panel": "HOLD"
+  },
+  {
+   "time": "2026-12-10 15:00",
+   "coin": "APE-USDT",
+   "side": "SELL",
+   "price": 0.05307918532919587,
+   "qty": 48103.9270028327,
+   "fee": 2.553317256445467,
+   "why": "stop",
+   "pnl": -88.26503999898841
+  },
+  {
+   "time": "2026-12-10 15:00",
+   "coin": "FET-USDT",
+   "side": "SELL",
+   "price": 0.09167381849499723,
+   "qty": 28128.037115734387,
+   "fee": 2.5786045691683794,
+   "why": "stop",
+   "pnl": -59.033927508798115
+  },
+  {
+   "time": "2026-12-10 15:00",
+   "coin": "GRASS-USDT",
+   "side": "BUY",
+   "price": 0.2951244107478346,
+   "qty": 8858.431256160413,
+   "fee": 2.614339304624542,
    "why": "breakout",
    "panel": "HOLD"
   }
@@ -2071,6 +2071,12 @@
    "equity": 18850.207,
    "hold": 9096.8175,
    "hold_all": 8921.3595
+  },
+  {
+   "time": "2026-12-10 15:00",
+   "equity": 18692.1678,
+   "hold": 8985.8085,
+   "hold_all": 8812.0732
   }
  ],
  "coins": 78,
