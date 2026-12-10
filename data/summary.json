@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-10 04:06",
+ "updated": "2026-12-10 05:09",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 13:00",
- "equity": 19785.1604,
+ "equity": 19774.7332,
  "start_cash": 10000.0,
  "pace_start_cash": 19133.5941,
- "pnl_pct": 3.41,
- "pnl_pct_since_start": 4.34,
- "deployed_pct": 0.0,
+ "pnl_pct": 3.35,
+ "pnl_pct_since_start": 4.29,
+ "deployed_pct": 14.0,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
@@ -35,18 +35,15 @@
  ],
  "halted": false,
  "entry_halt": null,
- "open_positions": {},
+ "open_positions": {
+  "VVV-USDT": {
+   "qty": 108.47072394234601,
+   "entry": 25.510618959313213,
+   "t": 1796875200000,
+   "peak": 25.78
+  }
+ },
  "trades": [
-  {
-   "time": "2026-12-06 12:00",
-   "coin": "INJ-USDT",
-   "side": "SELL",
-   "price": 5.241105213105702,
-   "qty": 376.3234490781443,
-   "fee": 1.97235079077738,
-   "why": "stop",
-   "pnl": 96.25608275858326
-  },
   {
    "time": "2026-12-06 13:00",
    "coin": "SOL-USDT",
@@ -1036,6 +1033,16 @@
    "fee": 2.794770006305597,
    "why": "manual",
    "pnl": 0.5213155948690655
+  },
+  {
+   "time": "2026-12-10 04:00",
+   "coin": "VVV-USDT",
+   "side": "BUY",
+   "price": 25.510618959313213,
+   "qty": 108.47072394234601,
+   "fee": 2.767155306734042,
+   "why": "breakout",
+   "panel": "BUY"
   }
  ],
  "curve": [
@@ -1986,6 +1993,12 @@
    "equity": 19785.1604,
    "hold": 9410.855,
    "hold_all": 9155.8413
+  },
+  {
+   "time": "2026-12-10 04:00",
+   "equity": 19774.7332,
+   "hold": 9407.3502,
+   "hold_all": 9152.5244
   }
  ],
  "coins": 78,
