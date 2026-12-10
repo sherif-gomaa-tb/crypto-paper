@@ -1066,6 +1066,19 @@
   "btc24": 6.55
  },
  {
+  "book": "state",
+  "rule": "breakout",
+  "gated": false,
+  "coin": "TRX-USDT",
+  "entry": "2026-12-09 09:00",
+  "exit": "2026-12-10 03:00",
+  "panel": "HOLD",
+  "why_exit": "manual",
+  "pnl": 0.5213,
+  "pnl_pct": 0.019,
+  "btc24": 1.54
+ },
+ {
   "book": "dip_state",
   "rule": "dip",
   "gated": false,

@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-10 03:02",
+ "updated": "2026-12-10 04:06",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 13:00",
- "equity": 19789.3609,
+ "equity": 19785.1604,
  "start_cash": 10000.0,
  "pace_start_cash": 19133.5941,
- "pnl_pct": 3.43,
- "pnl_pct_since_start": 4.37,
- "deployed_pct": 14.1,
+ "pnl_pct": 3.41,
+ "pnl_pct_since_start": 4.34,
+ "deployed_pct": 0.0,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
   "max_pos": 6,
   "deploy_cap": 0.84,
-  "n_closed": 82,
-  "expectancy": 0.005224,
+  "n_closed": 83,
+  "expectancy": 0.005163,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": null,
@@ -35,25 +35,8 @@
  ],
  "halted": false,
  "entry_halt": null,
- "open_positions": {
-  "TRX-USDT": {
-   "qty": 10326.37468165843,
-   "entry": 0.27005268948861255,
-   "t": 1796806800000,
-   "peak": 0.27231
-  }
- },
+ "open_positions": {},
  "trades": [
-  {
-   "time": "2026-12-06 09:00",
-   "coin": "SKY-USDT",
-   "side": "BUY",
-   "price": 0.04493339537638901,
-   "qty": 40111.217141244386,
-   "fee": 1.8023331788357262,
-   "why": "breakout",
-   "panel": "SELL"
-  },
   {
    "time": "2026-12-06 12:00",
    "coin": "INJ-USDT",
@@ -1043,6 +1026,16 @@
    "fee": 2.7063109800946203,
    "why": "stop",
    "pnl": -93.17006555356875
+  },
+  {
+   "time": "2026-12-10 03:00",
+   "coin": "TRX-USDT",
+   "side": "SELL",
+   "price": 0.27064386994107725,
+   "qty": 10326.37468165843,
+   "fee": 2.794770006305597,
+   "why": "manual",
+   "pnl": 0.5213155948690655
   }
  ],
  "curve": [
@@ -1987,6 +1980,12 @@
    "equity": 19789.3609,
    "hold": 9387.5112,
    "hold_all": 9133.4934
+  },
+  {
+   "time": "2026-12-10 03:00",
+   "equity": 19785.1604,
+   "hold": 9410.855,
+   "hold_all": 9155.8413
   }
  ],
  "coins": 78,
