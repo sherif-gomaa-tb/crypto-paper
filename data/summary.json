@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-10 12:05",
+ "updated": "2026-12-10 13:05",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 13:00",
- "equity": 19574.8714,
+ "equity": 19617.8588,
  "start_cash": 10000.0,
  "pace_start_cash": 19133.5941,
- "pnl_pct": 2.31,
- "pnl_pct_since_start": 3.23,
- "deployed_pct": 0.0,
+ "pnl_pct": 2.53,
+ "pnl_pct_since_start": 3.46,
+ "deployed_pct": 14.2,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
@@ -35,18 +35,15 @@
  ],
  "halted": false,
  "entry_halt": null,
- "open_positions": {},
+ "open_positions": {
+  "VVV-USDT": {
+   "qty": 105.6345128893774,
+   "entry": 25.917137977629277,
+   "t": 1796904000000,
+   "peak": 26.53
+  }
+ },
  "trades": [
-  {
-   "time": "2026-12-07 10:00",
-   "coin": "LTC-USDT",
-   "side": "SELL",
-   "price": 34.80173997450609,
-   "qty": 78.25036059075478,
-   "fee": 2.7232487021907867,
-   "why": "stop",
-   "pnl": 0.7941813236020607
-  },
   {
    "time": "2026-12-07 10:00",
    "coin": "GRASS-USDT",
@@ -1036,6 +1033,16 @@
    "fee": 2.6606973838275083,
    "why": "stop",
    "pnl": -95.86663204154092
+  },
+  {
+   "time": "2026-12-10 12:00",
+   "coin": "VVV-USDT",
+   "side": "BUY",
+   "price": 25.917137977629277,
+   "qty": 105.6345128893774,
+   "fee": 2.7377442457536527,
+   "why": "breakout",
+   "panel": "BUY"
   }
  ],
  "curve": [
@@ -2034,6 +2041,12 @@
    "equity": 19574.8714,
    "hold": 9352.6485,
    "hold_all": 9098.9764
+  },
+  {
+   "time": "2026-12-10 12:00",
+   "equity": 19617.8588,
+   "hold": 9359.966,
+   "hold_all": 9106.355
   }
  ],
  "coins": 78,
