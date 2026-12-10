@@ -1313,6 +1313,19 @@
   "btc24": -6.13
  },
  {
+  "book": "state",
+  "rule": "breakout",
+  "gated": false,
+  "coin": "MORPHO-USDT",
+  "entry": "2026-12-10 14:00",
+  "exit": "2026-12-10 21:00",
+  "panel": "HOLD",
+  "why_exit": "stop",
+  "pnl": -81.8278,
+  "pnl_pct": -3.0,
+  "btc24": -2.95
+ },
+ {
   "book": "dip_state",
   "rule": "dip",
   "gated": false,
@@ -2845,6 +2858,19 @@
   "pnl": -50.1603,
   "pnl_pct": -2.691,
   "btc24": -6.86
+ },
+ {
+  "book": "state_g",
+  "rule": "breakout",
+  "gated": true,
+  "coin": "MORPHO-USDT",
+  "entry": "2026-12-10 14:00",
+  "exit": "2026-12-10 21:00",
+  "panel": "HOLD",
+  "why_exit": "stop",
+  "pnl": -78.4994,
+  "pnl_pct": -2.987,
+  "btc24": -2.95
  },
  {
   "book": "dip_g_state",

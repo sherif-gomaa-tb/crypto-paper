@@ -1,43 +1,43 @@
 {
- "generated": "2026-12-09 21:10",
+ "generated": "2026-12-10 22:02",
  "days": 238,
- "samples": 16946,
- "coins": 78,
+ "samples": 16051,
+ "coins": 73,
  "base_up_rate": 0.469,
  "advisors": {
   "technical": {
-   "n": 12632,
-   "hits": 6550,
-   "rate": 0.519
+   "n": 12033,
+   "hits": 6229,
+   "rate": 0.518
   },
   "macro": {
-   "n": 15214,
-   "hits": 7975,
-   "rate": 0.524
+   "n": 14463,
+   "hits": 7516,
+   "rate": 0.52
   },
   "crypto_majors": {
    "n": 454,
-   "hits": 250,
-   "rate": 0.551
+   "hits": 248,
+   "rate": 0.546
   },
   "altcoins": {
-   "n": 158,
+   "n": 159,
    "hits": 81,
-   "rate": 0.513
+   "rate": 0.509
   }
  },
  "panel": {
   "BUY": {
-   "n": 3728,
-   "hits": 1914,
-   "rate": 0.513,
-   "avg_next_day_pct": 0.38
+   "n": 3639,
+   "hits": 1847,
+   "rate": 0.508,
+   "avg_next_day_pct": 0.36
   },
   "SELL": {
-   "n": 3891,
-   "hits": 2281,
-   "rate": 0.586,
-   "avg_next_day_pct": 0.48
+   "n": 3705,
+   "hits": 2166,
+   "rate": 0.585,
+   "avg_next_day_pct": 0.47
   }
  },
  "note": "BACKTEST on stored daily history with fixed rules. Not live. Different market periods can behave differently."

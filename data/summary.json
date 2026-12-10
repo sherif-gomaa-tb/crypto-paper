@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-10 21:05",
+ "updated": "2026-12-10 22:02",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 13:00",
- "equity": 19301.8477,
+ "equity": 19255.3958,
  "start_cash": 10000.0,
  "pace_start_cash": 19133.5941,
- "pnl_pct": 0.88,
- "pnl_pct_since_start": 1.79,
- "deployed_pct": 14.0,
+ "pnl_pct": 0.64,
+ "pnl_pct_since_start": 1.55,
+ "deployed_pct": 0.0,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
   "max_pos": 6,
   "deploy_cap": 0.84,
-  "n_closed": 101,
-  "expectancy": 0.002588,
+  "n_closed": 102,
+  "expectancy": 0.002269,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": null,
@@ -35,25 +35,8 @@
  ],
  "halted": false,
  "entry_halt": null,
- "open_positions": {
-  "MORPHO-USDT": {
-   "qty": 2076.434057051388,
-   "entry": 1.31342340235642,
-   "t": 1796911200000,
-   "peak": 1.32
-  }
- },
+ "open_positions": {},
  "trades": [
-  {
-   "time": "2026-12-07 21:00",
-   "coin": "ZK-USDT",
-   "side": "SELL",
-   "price": 0.006196488168745735,
-   "qty": 338695.25551347045,
-   "fee": 2.0987211435995334,
-   "why": "stop",
-   "pnl": -73.6445910012585
-  },
   {
    "time": "2026-12-07 22:00",
    "coin": "PONS-USDT",
@@ -1043,6 +1026,16 @@
    "fee": 2.787521459387936,
    "why": "manual",
    "pnl": 108.6254635042169
+  },
+  {
+   "time": "2026-12-10 21:00",
+   "coin": "MORPHO-USDT",
+   "side": "SELL",
+   "price": 1.276605570504117,
+   "qty": 2076.434057051388,
+   "fee": 2.650787284016266,
+   "why": "stop",
+   "pnl": -81.82782433291004
   }
  ],
  "curve": [
@@ -2095,8 +2088,14 @@
    "equity": 19301.8477,
    "hold": 9168.4027,
    "hold_all": 8921.5771
+  },
+  {
+   "time": "2026-12-10 21:00",
+   "equity": 19255.3958,
+   "hold": 9169.3013,
+   "hold_all": 8922.5086
   }
  ],
- "coins": 78,
+ "coins": 73,
  "bars_processed": 1
 }

@@ -277,7 +277,7 @@
    "avg": 0.284,
    "win": 0.385
   },
-  "status": "pending",
+  "status": "stale",
   "first_seen": "2026-12-09 12:06",
   "proposed_action": "skip entries matching this pattern (needs the user's yes, then add to data/learn/avoid.json)",
   "evidence_notes": [
@@ -299,6 +299,7 @@
    }
   ],
   "caution": "small samples can be luck; the pattern is only a suggestion until approved",
-  "qualifies_now": true
+  "qualifies_now": false,
+  "stale_since": "2026-12-10 22:02"
  }
 ]
