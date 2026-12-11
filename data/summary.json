@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-11 15:04",
+ "updated": "2026-12-11 16:01",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 13:00",
- "equity": 18923.8816,
+ "equity": 19128.9751,
  "start_cash": 10000.0,
  "pace_start_cash": 19133.5941,
- "pnl_pct": -1.1,
- "pnl_pct_since_start": -0.2,
- "deployed_pct": 55.9,
+ "pnl_pct": -0.02,
+ "pnl_pct_since_start": 0.88,
+ "deployed_pct": 42.7,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
   "max_pos": 6,
   "deploy_cap": 0.84,
-  "n_closed": 109,
-  "expectancy": 0.001352,
+  "n_closed": 110,
+  "expectancy": 0.001164,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": null,
@@ -40,38 +40,22 @@
    "qty": 32.85814939750022,
    "entry": 81.9439630505241,
    "t": 1796986800000,
-   "peak": 82.6
+   "peak": 83.7
   },
   "GRAM-USDT": {
    "qty": 3503.072453173887,
    "entry": 0.757574479699126,
    "t": 1796986800000,
-   "peak": 0.7728
+   "peak": 0.7823
   },
   "LTC-USDT": {
    "qty": 71.56569302754124,
    "entry": 37.363762695641206,
    "t": 1796997600000,
-   "peak": 37.56
-  },
-  "GRASS-USDT": {
-   "qty": 8208.809353151046,
-   "entry": 0.32446553368726927,
-   "t": 1796997600000,
-   "peak": 0.3296
+   "peak": 38.41
   }
  },
  "trades": [
-  {
-   "time": "2026-12-08 12:00",
-   "coin": "BCH-USDT",
-   "side": "SELL",
-   "price": 187.44344260398682,
-   "qty": 14.664303798175263,
-   "fee": 2.748727587320691,
-   "why": "stop",
-   "pnl": -52.210112162887526
-  },
   {
    "time": "2026-12-08 13:00",
    "coin": "AAVE-USDT",
@@ -1061,6 +1045,16 @@
    "fee": 2.6634757077072018,
    "why": "breakout",
    "panel": "SELL"
+  },
+  {
+   "time": "2026-12-11 15:00",
+   "coin": "GRASS-USDT",
+   "side": "SELL",
+   "price": 0.3188426441312667,
+   "qty": 8208.809353151046,
+   "fee": 2.6173184793281523,
+   "why": "stop",
+   "pnl": -51.43802256608478
   }
  ],
  "curve": [
@@ -2221,6 +2215,12 @@
    "equity": 18923.8816,
    "hold": 8905.0897,
    "hold_all": 8666.7387
+  },
+  {
+   "time": "2026-12-11 15:00",
+   "equity": 19128.9751,
+   "hold": 9059.5792,
+   "hold_all": 8817.0144
   }
  ],
  "coins": 73,
