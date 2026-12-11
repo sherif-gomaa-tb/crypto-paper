@@ -1430,6 +1430,32 @@
   "btc24": -3.22
  },
  {
+  "book": "state",
+  "rule": "breakout",
+  "gated": false,
+  "coin": "GRAM-USDT",
+  "entry": "2026-12-11 11:00",
+  "exit": "2026-12-11 15:00",
+  "panel": "HOLD",
+  "why_exit": "manual",
+  "pnl": 54.4374,
+  "pnl_pct": 2.051,
+  "btc24": -2.24
+ },
+ {
+  "book": "state",
+  "rule": "breakout",
+  "gated": false,
+  "coin": "LTC-USDT",
+  "entry": "2026-12-11 14:00",
+  "exit": "2026-12-11 15:00",
+  "panel": "HOLD",
+  "why_exit": "manual",
+  "pnl": 56.2607,
+  "pnl_pct": 2.104,
+  "btc24": -3.22
+ },
+ {
   "book": "dip_state",
   "rule": "dip",
   "gated": false,
