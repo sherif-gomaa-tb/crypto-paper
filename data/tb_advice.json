@@ -4,7 +4,7 @@
  "state": "price_only",
  "version": "0.8.5",
  "source": "tb-advisors 0.8.5 (rule-based, deterministic)",
- "generated_at": "2026-12-11T00:00:07Z",
+ "generated_at": "2026-12-11T00:21:28Z",
  "observed_at": "2026-12-11T00:00:00Z",
  "note": "آراء على بيانات سعرية يومية فقط: بلا مراكز ولا محفظة ولا أوامر، تحليل فقط. Price-data opinions only: no position state, no book, no orders, analysis only.",
  "advisors": [
@@ -75,7 +75,7 @@
   },
   "HYPEUSDT": {
    "symbol": "HYPEUSDT",
-   "observed_at": "2026-12-10T00:00:00Z",
+   "observed_at": "2026-12-11T00:00:00Z",
    "action": "SELL",
    "net": -0.342,
    "agreement": 1.0,
@@ -129,7 +129,7 @@
   },
   "ALGOUSDT": {
    "symbol": "ALGOUSDT",
-   "observed_at": "2026-12-10T00:00:00Z",
+   "observed_at": "2026-12-11T00:00:00Z",
    "action": "SELL",
    "net": -0.342,
    "agreement": 1.0,
@@ -642,7 +642,7 @@
   },
   "ETHFIUSDT": {
    "symbol": "ETHFIUSDT",
-   "observed_at": "2026-12-10T00:00:00Z",
+   "observed_at": "2026-12-11T00:00:00Z",
    "action": "HOLD",
    "net": -0.315,
    "agreement": 1.0,
