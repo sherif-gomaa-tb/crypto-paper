@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-11 19:04",
+ "updated": "2026-12-11 20:04",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 14:00",
- "equity": 18629.9862,
+ "equity": 18503.2971,
  "start_cash": 10000.0,
  "pace_start_cash": 18902.6651,
- "pnl_pct": -1.44,
- "pnl_pct_since_start": -1.18,
- "deployed_pct": 69.9,
+ "pnl_pct": -2.11,
+ "pnl_pct_since_start": -1.86,
+ "deployed_pct": 40.3,
  "sizing": {
   "tier": "under_25_capped",
   "alloc": 0.1,
   "max_pos": 8,
   "deploy_cap": 0.8,
-  "n_closed": 67,
-  "expectancy": -0.002215,
+  "n_closed": 70,
+  "expectancy": -0.001651,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": null,
@@ -48,12 +48,6 @@
    "t": 1796986800000,
    "peak": 0.5578
   },
-  "LTC-USDT": {
-   "qty": 49.42118840790842,
-   "entry": 37.36176890101661,
-   "t": 1796997600000,
-   "peak": 40.7
-  },
   "FIL-USDT": {
    "qty": 4658.73354315856,
    "entry": 0.396217339488753,
@@ -65,51 +59,9 @@
    "entry": 4.576953148310264,
    "t": 1797008400000,
    "peak": 4.639
-  },
-  "JTO-USDT": {
-   "qty": 11738.63518224292,
-   "entry": 0.15869074926032023,
-   "t": 1797012000000,
-   "peak": 0.1588
-  },
-  "APE-USDT": {
-   "qty": 31419.71092707947,
-   "entry": 0.05294401722908826,
-   "t": 1797012000000,
-   "peak": 0.05579
   }
  },
  "trades": [
-  {
-   "time": "2026-12-07 03:00",
-   "coin": "ETHFI-USDT",
-   "side": "BUY",
-   "price": 0.39469195247296596,
-   "qty": 4942.449169342829,
-   "fee": 1.9507449126463101,
-   "why": "breakout",
-   "panel": "HOLD"
-  },
-  {
-   "time": "2026-12-07 03:00",
-   "coin": "CRO-USDT",
-   "side": "BUY",
-   "price": 0.03424618266374713,
-   "qty": 56943.854140149124,
-   "fee": 1.95010963046132,
-   "why": "breakout",
-   "panel": "HOLD"
-  },
-  {
-   "time": "2026-12-07 03:00",
-   "coin": "ENS-USDT",
-   "side": "BUY",
-   "price": 2.936533211981603,
-   "qty": 630.7210566287154,
-   "fee": 1.8521333302863523,
-   "why": "breakout",
-   "panel": "HOLD"
-  },
   {
    "time": "2026-12-07 03:00",
    "coin": "PROS-USDT",
@@ -1079,6 +1031,36 @@
    "fee": 1.8863037531688023,
    "why": "stop",
    "pnl": 37.17275766784246
+  },
+  {
+   "time": "2026-12-11 19:00",
+   "coin": "LTC-USDT",
+   "side": "SELL",
+   "price": 39.436448975137885,
+   "qty": 49.42118840790842,
+   "fee": 1.9489961749391562,
+   "why": "stop",
+   "pnl": 98.73769563423207
+  },
+  {
+   "time": "2026-12-11 19:00",
+   "coin": "JTO-USDT",
+   "side": "SELL",
+   "price": 0.15374308211909382,
+   "qty": 11738.63518224292,
+   "fee": 1.8047339527896573,
+   "why": "stop",
+   "pnl": -61.74640633918057
+  },
+  {
+   "time": "2026-12-11 19:00",
+   "coin": "APE-USDT",
+   "side": "SELL",
+   "price": 0.05371370232386339,
+   "qty": 31419.71092707947,
+   "fee": 1.6876689998389847,
+   "why": "stop",
+   "pnl": 20.83212846622132
   }
  ],
  "curve": [
@@ -2257,6 +2239,12 @@
    "equity": 18629.9862,
    "hold": 8882.4489,
    "hold_all": 8711.298
+  },
+  {
+   "time": "2026-12-11 19:00",
+   "equity": 18503.2971,
+   "hold": 8834.0505,
+   "hold_all": 8663.807
   }
  ],
  "coins": 73,
