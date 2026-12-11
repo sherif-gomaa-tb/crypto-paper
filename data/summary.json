@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-11 17:04",
+ "updated": "2026-12-11 18:04",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 13:00",
- "equity": 19089.6921,
+ "equity": 19167.6644,
  "start_cash": 10000.0,
  "pace_start_cash": 19133.5941,
- "pnl_pct": -0.23,
- "pnl_pct_since_start": 0.68,
- "deployed_pct": 42.1,
+ "pnl_pct": 0.18,
+ "pnl_pct_since_start": 1.09,
+ "deployed_pct": 68.3,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
   "max_pos": 6,
   "deploy_cap": 0.84,
-  "n_closed": 112,
-  "expectancy": 0.001514,
+  "n_closed": 113,
+  "expectancy": 0.001361,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": null,
@@ -46,56 +46,28 @@
    "qty": 6747.027702856963,
    "entry": 0.39627188908317146,
    "t": 1797004800000,
-   "peak": 0.39627188908317146
+   "peak": 0.4027
   },
-  "ALGO-USDT": {
-   "qty": 26035.183280997528,
-   "entry": 0.10265529629607296,
-   "t": 1797004800000,
-   "peak": 0.1045
+  "LTC-USDT": {
+   "qty": 68.39937486672241,
+   "entry": 39.033792579896264,
+   "t": 1797008400000,
+   "peak": 40.29
+  },
+  "DATA-USDT": {
+   "qty": 48470.44539222101,
+   "entry": 0.054996578164969334,
+   "t": 1797008400000,
+   "peak": 0.05808
+  },
+  "ETC-USDT": {
+   "qty": 491.26582189746154,
+   "entry": 4.5789705,
+   "t": 1797008400000,
+   "peak": 4.631
   }
  },
  "trades": [
-  {
-   "time": "2026-12-08 14:00",
-   "coin": "PNUT-USDT",
-   "side": "SELL",
-   "price": 0.024134801153105758,
-   "qty": 113097.64977553037,
-   "fee": 2.7295892882160215,
-   "why": "stop",
-   "pnl": -57.10282164096361
-  },
-  {
-   "time": "2026-12-08 14:00",
-   "coin": "CRV-USDT",
-   "side": "SELL",
-   "price": 0.12998447736251034,
-   "qty": 21082.024356599497,
-   "fee": 2.740335917736299,
-   "why": "stop",
-   "pnl": -65.8041440623906
-  },
-  {
-   "time": "2026-12-08 16:00",
-   "coin": "CT-USDT",
-   "side": "BUY",
-   "price": 0.14973027805974629,
-   "qty": 18364.59127460457,
-   "fee": 2.749735358000133,
-   "why": "breakout",
-   "panel": "SELL"
-  },
-  {
-   "time": "2026-12-08 19:00",
-   "coin": "SOL-USDT",
-   "side": "BUY",
-   "price": 60.76207842319189,
-   "qty": 45.35799963286316,
-   "fee": 2.7560463308111403,
-   "why": "breakout",
-   "panel": "SELL"
-  },
   {
    "time": "2026-12-08 19:00",
    "coin": "ENA-USDT",
@@ -1055,6 +1027,46 @@
    "fee": 2.6726494538333663,
    "why": "breakout",
    "panel": "SELL"
+  },
+  {
+   "time": "2026-12-11 17:00",
+   "coin": "LTC-USDT",
+   "side": "BUY",
+   "price": 39.033792579896264,
+   "qty": 68.39937486672241,
+   "fee": 2.669887011142212,
+   "why": "breakout",
+   "panel": "HOLD"
+  },
+  {
+   "time": "2026-12-11 17:00",
+   "coin": "ALGO-USDT",
+   "side": "SELL",
+   "price": 0.10124134234486439,
+   "qty": 26035.183280997528,
+   "fee": 2.6358369035627605,
+   "why": "stop",
+   "pnl": -42.121036628002
+  },
+  {
+   "time": "2026-12-11 17:00",
+   "coin": "DATA-USDT",
+   "side": "BUY",
+   "price": 0.054996578164969334,
+   "qty": 48470.44539222101,
+   "fee": 2.6657086387041606,
+   "why": "breakout",
+   "panel": "HOLD"
+  },
+  {
+   "time": "2026-12-11 17:00",
+   "coin": "ETC-USDT",
+   "side": "BUY",
+   "price": 4.5789705,
+   "qty": 491.26582189746154,
+   "fee": 2.2494917061267303,
+   "why": "breakout",
+   "panel": "HOLD"
   }
  ],
  "curve": [
@@ -2227,6 +2239,12 @@
    "equity": 19089.6921,
    "hold": 9053.5704,
    "hold_all": 8811.51
+  },
+  {
+   "time": "2026-12-11 17:00",
+   "equity": 19167.6644,
+   "hold": 9152.5584,
+   "hold_all": 8907.789
   }
  ],
  "coins": 73,
