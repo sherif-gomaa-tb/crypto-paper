@@ -1,6 +1,6 @@
 {
- "date": "2026-12-09",
- "updated": "2026-12-10 23:05",
+ "date": "2026-12-10",
+ "updated": "2026-12-11 00:00",
  "panel": {
   "AAVE": {
    "action": "SELL",
@@ -63,10 +63,10 @@
    "votes": 1
   },
   "BONK": {
-   "action": "SELL",
-   "net": -0.343,
+   "action": "HOLD",
+   "net": -0.315,
    "agree": 1.0,
-   "votes": 2
+   "votes": 1
   },
   "BTC": {
    "action": "SELL",
@@ -93,9 +93,9 @@
    "votes": 1
   },
   "CT": {
-   "action": "SELL",
-   "net": -0.343,
-   "agree": 1.0,
+   "action": "HOLD",
+   "net": 0.106,
+   "agree": 0.5,
    "votes": 2
   },
   "DATA": {
@@ -105,10 +105,10 @@
    "votes": 1
   },
   "DOGE": {
-   "action": "SELL",
-   "net": -0.343,
+   "action": "HOLD",
+   "net": -0.315,
    "agree": 1.0,
-   "votes": 2
+   "votes": 1
   },
   "DOT": {
    "action": "HOLD",
@@ -153,10 +153,10 @@
    "votes": 1
   },
   "GRASS": {
-   "action": "HOLD",
-   "net": -0.315,
+   "action": "SELL",
+   "net": -0.343,
    "agree": 1.0,
-   "votes": 1
+   "votes": 2
   },
   "HBAR": {
    "action": "SELL",
@@ -177,10 +177,10 @@
    "votes": 1
   },
   "INJ": {
-   "action": "SELL",
-   "net": -0.343,
+   "action": "HOLD",
+   "net": -0.315,
    "agree": 1.0,
-   "votes": 2
+   "votes": 1
   },
   "JTO": {
    "action": "HOLD",
@@ -279,10 +279,10 @@
    "votes": 2
   },
   "PI": {
-   "action": "HOLD",
-   "net": -0.315,
+   "action": "SELL",
+   "net": -0.343,
    "agree": 1.0,
-   "votes": 1
+   "votes": 2
   },
   "PNUT": {
    "action": "SELL",
@@ -303,10 +303,10 @@
    "votes": 2
   },
   "RENDER": {
-   "action": "SELL",
-   "net": -0.343,
+   "action": "HOLD",
+   "net": -0.315,
    "agree": 1.0,
-   "votes": 2
+   "votes": 1
   },
   "SHIB": {
    "action": "SELL",
@@ -316,9 +316,9 @@
   },
   "SOL": {
    "action": "SELL",
-   "net": -0.577,
+   "net": -0.634,
    "agree": 1.0,
-   "votes": 3
+   "votes": 2
   },
   "STRK": {
    "action": "SELL",
@@ -357,10 +357,10 @@
    "votes": 1
   },
   "UMA": {
-   "action": "HOLD",
-   "net": -0.315,
+   "action": "SELL",
+   "net": -0.343,
    "agree": 1.0,
-   "votes": 1
+   "votes": 2
   },
   "UNI": {
    "action": "HOLD",
@@ -375,8 +375,8 @@
    "votes": 1
   },
   "VVV": {
-   "action": "BUY",
-   "net": 0.394,
+   "action": "HOLD",
+   "net": 0.106,
    "agree": 0.5,
    "votes": 2
   },
@@ -387,10 +387,10 @@
    "votes": 2
   },
   "WLD": {
-   "action": "SELL",
-   "net": -0.343,
+   "action": "HOLD",
+   "net": -0.315,
    "agree": 1.0,
-   "votes": 2
+   "votes": 1
   },
   "WLFI": {
    "action": "HOLD",
@@ -429,9 +429,9 @@
    "votes": 2
   },
   "ZETA": {
-   "action": "SELL",
-   "net": -0.343,
-   "agree": 1.0,
+   "action": "HOLD",
+   "net": 0.106,
+   "agree": 0.5,
    "votes": 2
   },
   "ZRO": {
