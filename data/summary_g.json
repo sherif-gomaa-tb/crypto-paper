@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-11 09:04",
+ "updated": "2026-12-11 10:04",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 14:00",
- "equity": 18527.5301,
+ "equity": 18522.0586,
  "start_cash": 10000.0,
  "pace_start_cash": 18902.6651,
- "pnl_pct": -1.98,
- "pnl_pct_since_start": -1.73,
- "deployed_pct": 14.6,
+ "pnl_pct": -2.01,
+ "pnl_pct_since_start": -1.76,
+ "deployed_pct": 0.0,
  "sizing": {
   "tier": "under_25_capped",
   "alloc": 0.1,
   "max_pos": 8,
   "deploy_cap": 0.8,
-  "n_closed": 62,
-  "expectancy": -0.001228,
+  "n_closed": 63,
+  "expectancy": -0.001269,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": null,
@@ -35,25 +35,8 @@
  ],
  "halted": false,
  "entry_halt": null,
- "open_positions": {
-  "TRX-USDT": {
-   "qty": 10020.818142086147,
-   "entry": 0.27005023310424375,
-   "t": 1796806800000,
-   "peak": 0.27231
-  }
- },
+ "open_positions": {},
  "trades": [
-  {
-   "time": "2026-12-06 09:00",
-   "coin": "MMT-USDT",
-   "side": "BUY",
-   "price": 0.10029678708825682,
-   "qty": 18719.294631727877,
-   "fee": 1.8774851081207597,
-   "why": "breakout",
-   "panel": "BUY"
-  },
   {
    "time": "2026-12-06 09:00",
    "coin": "ENS-USDT",
@@ -1043,6 +1026,16 @@
    "fee": 1.8560838712331602,
    "why": "stop",
    "pnl": -3.036697147430232
+  },
+  {
+   "time": "2026-12-11 09:00",
+   "coin": "TRX-USDT",
+   "side": "SELL",
+   "price": 0.2695635479953761,
+   "qty": 10020.818142086147,
+   "fee": 2.7012472921971744,
+   "why": "time",
+   "pnl": -10.28435453578686
   }
  ],
  "curve": [
@@ -2161,6 +2154,12 @@
    "equity": 18527.5301,
    "hold": 8700.8829,
    "hold_all": 8532.467
+  },
+  {
+   "time": "2026-12-11 09:00",
+   "equity": 18522.0586,
+   "hold": 8765.5217,
+   "hold_all": 8595.8867
   }
  ],
  "coins": 73,
