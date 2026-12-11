@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-11 02:05",
+ "updated": "2026-12-11 03:02",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 14:00",
- "equity": 18517.1085,
+ "equity": 18507.9895,
  "start_cash": 10000.0,
  "pace_start_cash": 18902.6651,
- "pnl_pct": -2.04,
- "pnl_pct_since_start": -1.78,
+ "pnl_pct": -2.09,
+ "pnl_pct_since_start": -1.83,
  "deployed_pct": 14.5,
  "sizing": {
   "tier": "under_25_capped",
@@ -2119,6 +2119,12 @@
    "equity": 18517.1085,
    "hold": 8877.8889,
    "hold_all": 8706.0189
+  },
+  {
+   "time": "2026-12-11 02:00",
+   "equity": 18507.9895,
+   "hold": 8794.3561,
+   "hold_all": 8624.0576
   }
  ],
  "coins": 73,
