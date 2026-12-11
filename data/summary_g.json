@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-11 13:04",
+ "updated": "2026-12-11 14:01",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 14:00",
- "equity": 18520.6656,
+ "equity": 18483.0948,
  "start_cash": 10000.0,
  "pace_start_cash": 18902.6651,
- "pnl_pct": -2.02,
- "pnl_pct_since_start": -1.76,
- "deployed_pct": 40.0,
+ "pnl_pct": -2.22,
+ "pnl_pct_since_start": -1.96,
+ "deployed_pct": 40.2,
  "sizing": {
   "tier": "under_25_capped",
   "alloc": 0.1,
   "max_pos": 8,
   "deploy_cap": 0.8,
-  "n_closed": 63,
-  "expectancy": -0.001269,
+  "n_closed": 64,
+  "expectancy": -0.001781,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": null,
@@ -40,48 +40,28 @@
    "qty": 4722.666925553783,
    "entry": 0.3918030917805827,
    "t": 1796986800000,
-   "peak": 0.3945
+   "peak": 0.3949
   },
   "GRAM-USDT": {
    "qty": 2442.413390474758,
    "entry": 0.757478173732428,
    "t": 1796986800000,
-   "peak": 0.7593
+   "peak": 0.767
   },
   "DOT-USDT": {
    "qty": 3395.529833642316,
    "entry": 0.54473128810096,
    "t": 1796986800000,
-   "peak": 0.5531
+   "peak": 0.5553
   },
-  "CT-USDT": {
-   "qty": 12842.6242866602,
-   "entry": 0.1440623344951015,
-   "t": 1796990400000,
-   "peak": 0.1440623344951015
+  "CHIP-USDT": {
+   "qty": 95888.53459316146,
+   "entry": 0.019295490898626207,
+   "t": 1796994000000,
+   "peak": 0.01939
   }
  },
  "trades": [
-  {
-   "time": "2026-12-06 13:00",
-   "coin": "ENS-USDT",
-   "side": "SELL",
-   "price": 2.823867334152691,
-   "qty": 676.1100737650181,
-   "fee": 1.9092451515966011,
-   "why": "stop",
-   "pnl": 28.15504738278173
-  },
-  {
-   "time": "2026-12-06 14:00",
-   "coin": "RAY-USDT",
-   "side": "SELL",
-   "price": 1.2694907468667829,
-   "qty": 1708.8268961250658,
-   "fee": 2.169339932627856,
-   "why": "stop",
-   "pnl": 291.28760306331833
-  },
   {
    "time": "2026-12-06 14:00",
    "coin": "STX-USDT",
@@ -1061,6 +1041,26 @@
    "fee": 1.8501384357797561,
    "why": "breakout",
    "panel": "HOLD"
+  },
+  {
+   "time": "2026-12-11 13:00",
+   "coin": "CHIP-USDT",
+   "side": "BUY",
+   "price": 0.019295490898626207,
+   "qty": 95888.53459316146,
+   "fee": 1.850216346524951,
+   "why": "breakout",
+   "panel": "HOLD"
+  },
+  {
+   "time": "2026-12-11 13:00",
+   "coin": "CT-USDT",
+   "side": "SELL",
+   "price": 0.13944134442169245,
+   "qty": 12842.6242866602,
+   "fee": 1.7907927964345776,
+   "why": "stop",
+   "pnl": -62.98657057739274
   }
  ],
  "curve": [
@@ -2203,6 +2203,12 @@
    "equity": 18520.6656,
    "hold": 8874.4012,
    "hold_all": 8703.2132
+  },
+  {
+   "time": "2026-12-11 13:00",
+   "equity": 18483.0948,
+   "hold": 8799.0603,
+   "hold_all": 8629.1548
   }
  ],
  "coins": 73,
