@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-11 14:01",
+ "updated": "2026-12-11 15:04",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 13:00",
- "equity": 19118.8395,
+ "equity": 18923.8816,
  "start_cash": 10000.0,
  "pace_start_cash": 19133.5941,
- "pnl_pct": -0.08,
- "pnl_pct_since_start": 0.83,
- "deployed_pct": 42.2,
+ "pnl_pct": -1.1,
+ "pnl_pct_since_start": -0.2,
+ "deployed_pct": 55.9,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
   "max_pos": 6,
   "deploy_cap": 0.84,
-  "n_closed": 108,
-  "expectancy": 0.001603,
+  "n_closed": 109,
+  "expectancy": 0.001352,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": null,
@@ -40,52 +40,28 @@
    "qty": 32.85814939750022,
    "entry": 81.9439630505241,
    "t": 1796986800000,
-   "peak": 82.44
-  },
-  "FIL-USDT": {
-   "qty": 6869.188815919009,
-   "entry": 0.39185392389238166,
-   "t": 1796986800000,
-   "peak": 0.3949
+   "peak": 82.6
   },
   "GRAM-USDT": {
    "qty": 3503.072453173887,
    "entry": 0.757574479699126,
    "t": 1796986800000,
-   "peak": 0.767
+   "peak": 0.7728
+  },
+  "LTC-USDT": {
+   "qty": 71.56569302754124,
+   "entry": 37.363762695641206,
+   "t": 1796997600000,
+   "peak": 37.56
+  },
+  "GRASS-USDT": {
+   "qty": 8208.809353151046,
+   "entry": 0.32446553368726927,
+   "t": 1796997600000,
+   "peak": 0.3296
   }
  },
  "trades": [
-  {
-   "time": "2026-12-08 08:00",
-   "coin": "ZETA-USDT",
-   "side": "SELL",
-   "price": 0.08324544463908452,
-   "qty": 32523.06004985,
-   "fee": 2.7073965948734093,
-   "why": "stop",
-   "pnl": -92.17828173282942
-  },
-  {
-   "time": "2026-12-08 08:00",
-   "coin": "PNUT-USDT",
-   "side": "BUY",
-   "price": 0.024590973771333593,
-   "qty": 113097.64977553037,
-   "fee": 2.7811813392295397,
-   "why": "breakout",
-   "panel": "SELL"
-  },
-  {
-   "time": "2026-12-08 09:00",
-   "coin": "BCH-USDT",
-   "side": "BUY",
-   "price": 190.62572739837685,
-   "qty": 14.664303798175263,
-   "fee": 2.79539357831794,
-   "why": "breakout",
-   "panel": "SELL"
-  },
   {
    "time": "2026-12-08 12:00",
    "coin": "BCH-USDT",
@@ -1055,6 +1031,36 @@
    "fee": 2.5377199507423067,
    "why": "stop",
    "pnl": -90.51161194278984
+  },
+  {
+   "time": "2026-12-11 14:00",
+   "coin": "LTC-USDT",
+   "side": "BUY",
+   "price": 37.363762695641206,
+   "qty": 71.56569302754124,
+   "fee": 2.6739635714301553,
+   "why": "breakout",
+   "panel": "HOLD"
+  },
+  {
+   "time": "2026-12-11 14:00",
+   "coin": "FIL-USDT",
+   "side": "SELL",
+   "price": 0.38250692240889816,
+   "qty": 6869.188815919009,
+   "fee": 2.6275122734228034,
+   "why": "stop",
+   "pnl": -69.52554891762156
+  },
+  {
+   "time": "2026-12-11 14:00",
+   "coin": "GRASS-USDT",
+   "side": "BUY",
+   "price": 0.32446553368726927,
+   "qty": 8208.809353151046,
+   "fee": 2.6634757077072018,
+   "why": "breakout",
+   "panel": "SELL"
   }
  ],
  "curve": [
@@ -2209,6 +2215,12 @@
    "equity": 19118.8395,
    "hold": 9041.4281,
    "hold_all": 8799.0603
+  },
+  {
+   "time": "2026-12-11 14:00",
+   "equity": 18923.8816,
+   "hold": 8905.0897,
+   "hold_all": 8666.7387
   }
  ],
  "coins": 73,

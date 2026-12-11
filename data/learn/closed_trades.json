@@ -1404,6 +1404,19 @@
   "btc24": -2.68
  },
  {
+  "book": "state",
+  "rule": "breakout",
+  "gated": false,
+  "coin": "FIL-USDT",
+  "entry": "2026-12-11 11:00",
+  "exit": "2026-12-11 14:00",
+  "panel": "HOLD",
+  "why_exit": "stop",
+  "pnl": -69.5255,
+  "pnl_pct": -2.583,
+  "btc24": -2.24
+ },
+ {
   "book": "dip_state",
   "rule": "dip",
   "gated": false,
@@ -2988,6 +3001,32 @@
   "pnl": -62.9866,
   "pnl_pct": -3.404,
   "btc24": -2.68
+ },
+ {
+  "book": "state_g",
+  "rule": "breakout",
+  "gated": true,
+  "coin": "FIL-USDT",
+  "entry": "2026-12-11 11:00",
+  "exit": "2026-12-11 14:00",
+  "panel": "HOLD",
+  "why_exit": "stop",
+  "pnl": -47.3192,
+  "pnl_pct": -2.557,
+  "btc24": -2.24
+ },
+ {
+  "book": "state_g",
+  "rule": "breakout",
+  "gated": true,
+  "coin": "CHIP-USDT",
+  "entry": "2026-12-11 13:00",
+  "exit": "2026-12-11 14:00",
+  "panel": "HOLD",
+  "why_exit": "stop",
+  "pnl": -53.6362,
+  "pnl_pct": -2.899,
+  "btc24": -3.06
  },
  {
   "book": "dip_g_state",
