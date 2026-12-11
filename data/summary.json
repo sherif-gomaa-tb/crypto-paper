@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-11 11:03",
+ "updated": "2026-12-11 12:03",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 13:00",
- "equity": 19251.5679,
+ "equity": 19209.8295,
  "start_cash": 10000.0,
  "pace_start_cash": 19133.5941,
- "pnl_pct": 0.62,
- "pnl_pct_since_start": 1.53,
- "deployed_pct": 42.2,
+ "pnl_pct": 0.4,
+ "pnl_pct_since_start": 1.31,
+ "deployed_pct": 70.3,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
   "max_pos": 6,
   "deploy_cap": 0.84,
-  "n_closed": 104,
-  "expectancy": 0.001943,
+  "n_closed": 105,
+  "expectancy": 0.001703,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": null,
@@ -40,7 +40,7 @@
    "qty": 3.728866584576289,
    "entry": 719.2550721130989,
    "t": 1796983200000,
-   "peak": 730.04
+   "peak": 736.79
   },
   "PI-USDT": {
    "qty": 53803.58873692705,
@@ -48,54 +48,26 @@
    "t": 1796983200000,
    "peak": 0.05188
   },
-  "NMR-USDT": {
-   "qty": 324.8610194935888,
-   "entry": 8.250519213514412,
-   "t": 1796983200000,
-   "peak": 8.348
+  "OKB-USDT": {
+   "qty": 32.85814939750022,
+   "entry": 81.9439630505241,
+   "t": 1796986800000,
+   "peak": 82.44
+  },
+  "FIL-USDT": {
+   "qty": 6869.188815919009,
+   "entry": 0.39185392389238166,
+   "t": 1796986800000,
+   "peak": 0.3927
+  },
+  "GRAM-USDT": {
+   "qty": 3503.072453173887,
+   "entry": 0.757574479699126,
+   "t": 1796986800000,
+   "peak": 0.758
   }
  },
  "trades": [
-  {
-   "time": "2026-12-08 04:00",
-   "coin": "APE-USDT",
-   "side": "BUY",
-   "price": 0.041206039766066176,
-   "qty": 65842.72739968992,
-   "fee": 2.713118043537878,
-   "why": "breakout",
-   "panel": "HOLD"
-  },
-  {
-   "time": "2026-12-08 05:00",
-   "coin": "ZK-USDT",
-   "side": "SELL",
-   "price": 0.007355468252356013,
-   "qty": 411017.54002758855,
-   "fee": 3.023226466834395,
-   "why": "stop",
-   "pnl": 318.9261210330419
-  },
-  {
-   "time": "2026-12-08 06:00",
-   "coin": "ZETA-USDT",
-   "side": "BUY",
-   "price": 0.07333830318171504,
-   "qty": 37910.423020197166,
-   "fee": 2.780286097202289,
-   "why": "breakout",
-   "panel": "SELL"
-  },
-  {
-   "time": "2026-12-08 07:00",
-   "coin": "OKB-USDT",
-   "side": "BUY",
-   "price": 77.8102323858932,
-   "qty": 36.025185896922515,
-   "fee": 2.803128086384543,
-   "why": "breakout",
-   "panel": "SELL"
-  },
   {
    "time": "2026-12-08 07:00",
    "coin": "ZETA-USDT",
@@ -1055,6 +1027,46 @@
    "fee": 2.680272083053734,
    "why": "breakout",
    "panel": "SELL"
+  },
+  {
+   "time": "2026-12-11 11:00",
+   "coin": "OKB-USDT",
+   "side": "BUY",
+   "price": 81.9439630505241,
+   "qty": 32.85814939750022,
+   "fee": 2.692526980137359,
+   "why": "breakout",
+   "panel": "SELL"
+  },
+  {
+   "time": "2026-12-11 11:00",
+   "coin": "FIL-USDT",
+   "side": "BUY",
+   "price": 0.39185392389238166,
+   "qty": 6869.188815919009,
+   "fee": 2.691718591475527,
+   "why": "breakout",
+   "panel": "HOLD"
+  },
+  {
+   "time": "2026-12-11 11:00",
+   "coin": "GRAM-USDT",
+   "side": "BUY",
+   "price": 0.757574479699126,
+   "qty": 3503.072453173887,
+   "fee": 2.653838291061548,
+   "why": "breakout",
+   "panel": "HOLD"
+  },
+  {
+   "time": "2026-12-11 11:00",
+   "coin": "NMR-USDT",
+   "side": "SELL",
+   "price": 8.075064006620602,
+   "qty": 324.8610194935888,
+   "fee": 2.623273525666753,
+   "why": "stop",
+   "pnl": -62.30210299570126
   }
  ],
  "curve": [
@@ -2191,6 +2203,12 @@
    "equity": 19251.5679,
    "hold": 9086.0744,
    "hold_all": 8842.3482
+  },
+  {
+   "time": "2026-12-11 11:00",
+   "equity": 19209.8295,
+   "hold": 9091.1145,
+   "hold_all": 8847.6566
   }
  ],
  "coins": 73,
