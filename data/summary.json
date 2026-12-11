@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-11 05:05",
+ "updated": "2026-12-11 06:03",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 13:00",
- "equity": 19255.3958,
+ "equity": 19278.6058,
  "start_cash": 10000.0,
  "pace_start_cash": 19133.5941,
- "pnl_pct": 0.64,
- "pnl_pct_since_start": 1.55,
- "deployed_pct": 0.0,
+ "pnl_pct": 0.76,
+ "pnl_pct_since_start": 1.67,
+ "deployed_pct": 14.1,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
@@ -35,18 +35,15 @@
  ],
  "halted": false,
  "entry_halt": null,
- "open_positions": {},
+ "open_positions": {
+  "XLM-USDT": {
+   "qty": 22136.004290459205,
+   "entry": 0.121659822094104,
+   "t": 1796965200000,
+   "peak": 0.12283
+  }
+ },
  "trades": [
-  {
-   "time": "2026-12-07 22:00",
-   "coin": "PONS-USDT",
-   "side": "BUY",
-   "price": 0.11451218358873466,
-   "qty": 23795.73855046575,
-   "fee": 2.724901981520465,
-   "why": "breakout",
-   "panel": "SELL"
-  },
   {
    "time": "2026-12-07 22:00",
    "coin": "DOT-USDT",
@@ -1036,6 +1033,16 @@
    "fee": 2.650787284016266,
    "why": "stop",
    "pnl": -81.82782433291004
+  },
+  {
+   "time": "2026-12-11 05:00",
+   "coin": "XLM-USDT",
+   "side": "BUY",
+   "price": 0.121659822094104,
+   "qty": 22136.004290459205,
+   "fee": 2.69306234385159,
+   "why": "breakout",
+   "panel": "SELL"
   }
  ],
  "curve": [
@@ -2136,6 +2143,12 @@
    "equity": 19255.3958,
    "hold": 9073.1316,
    "hold_all": 8829.1316
+  },
+  {
+   "time": "2026-12-11 05:00",
+   "equity": 19278.6058,
+   "hold": 9020.0574,
+   "hold_all": 8777.8591
   }
  ],
  "coins": 73,
