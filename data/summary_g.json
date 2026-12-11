@@ -1,23 +1,32 @@
 {
- "updated": "2026-12-11 21:04",
+ "updated": "2026-12-11 22:04",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 14:00",
- "equity": 18480.5474,
+ "equity": 18473.6047,
  "start_cash": 10000.0,
  "pace_start_cash": 18902.6651,
- "pnl_pct": -2.23,
- "pnl_pct_since_start": -1.98,
+ "pnl_pct": -2.27,
+ "pnl_pct_since_start": -2.01,
  "deployed_pct": 30.3,
  "sizing": {
-  "tier": "under_25_capped",
-  "alloc": 0.1,
-  "max_pos": 8,
-  "deploy_cap": 0.8,
+  "tier": "stopped_edge_gate",
+  "alloc": 0.0,
+  "max_pos": 0,
+  "deploy_cap": 0.0,
   "n_closed": 71,
   "expectancy": -0.001774,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
- "edge_halt": null,
+ "edge_halt": {
+  "latched": true,
+  "evaluated": "2026-12-11 22:04",
+  "equity": 18473.6,
+  "n_closed": 71,
+  "expectancy": -0.001774,
+  "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted",
+  "extra_0p2_not_used": -0.003774,
+  "note": "Edge gate 11 Dec: expectancy at or below zero in this book. No new entries. Open positions run to their own exits. Resume only on explicit instruction."
+ },
  "capital_events": [
   {
    "date": "2026-12-06 01:48",
@@ -2245,8 +2254,14 @@
    "equity": 18480.5474,
    "hold": 8846.195,
    "hold_all": 8675.8189
+  },
+  {
+   "time": "2026-12-11 21:00",
+   "equity": 18473.6047,
+   "hold": 8864.4843,
+   "hold_all": 8693.6242
   }
  ],
- "coins": 73,
+ "coins": 75,
  "bars_processed": 1
 }

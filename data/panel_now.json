@@ -1,6 +1,6 @@
 {
  "date": "2026-12-10",
- "updated": "2026-12-11 21:03",
+ "updated": "2026-12-11 22:03",
  "panel": {
   "AAVE": {
    "action": "SELL",
@@ -50,11 +50,29 @@
    "agree": 1.0,
    "votes": 1
   },
+  "BABY": {
+   "action": "HOLD",
+   "net": -0.315,
+   "agree": 1.0,
+   "votes": 1
+  },
+  "BARD": {
+   "action": "HOLD",
+   "net": -0.315,
+   "agree": 1.0,
+   "votes": 1
+  },
   "BCH": {
    "action": "SELL",
    "net": -0.343,
    "agree": 1.0,
    "votes": 2
+  },
+  "BLUR": {
+   "action": "HOLD",
+   "net": -0.315,
+   "agree": 1.0,
+   "votes": 1
   },
   "BNB": {
    "action": "HOLD",
@@ -81,12 +99,6 @@
    "votes": 2
   },
   "CHIP": {
-   "action": "HOLD",
-   "net": -0.315,
-   "agree": 1.0,
-   "votes": 1
-  },
-  "CRV": {
    "action": "HOLD",
    "net": -0.315,
    "agree": 1.0,
@@ -182,16 +194,22 @@
    "agree": 1.0,
    "votes": 1
   },
+  "IRYS": {
+   "action": "HOLD",
+   "net": -0.315,
+   "agree": 1.0,
+   "votes": 1
+  },
   "JTO": {
    "action": "HOLD",
    "net": -0.315,
    "agree": 1.0,
    "votes": 1
   },
-  "KAT": {
-   "action": "SELL",
-   "net": -0.343,
-   "agree": 1.0,
+  "KITE": {
+   "action": "HOLD",
+   "net": 0.104,
+   "agree": 0.5,
    "votes": 2
   },
   "LINK": {
@@ -212,13 +230,13 @@
    "agree": 1.0,
    "votes": 1
   },
-  "MON": {
-   "action": "HOLD",
-   "net": -0.315,
-   "agree": 1.0,
-   "votes": 1
+  "MMT": {
+   "action": "BUY",
+   "net": 0.392,
+   "agree": 0.5,
+   "votes": 2
   },
-  "MORPHO": {
+  "MON": {
    "action": "HOLD",
    "net": -0.315,
    "agree": 1.0,
@@ -266,12 +284,6 @@
    "agree": 1.0,
    "votes": 2
   },
-  "PENGU": {
-   "action": "HOLD",
-   "net": -0.315,
-   "agree": 1.0,
-   "votes": 1
-  },
   "PEPE": {
    "action": "SELL",
    "net": -0.343,
@@ -294,6 +306,12 @@
    "action": "SELL",
    "net": -0.343,
    "agree": 1.0,
+   "votes": 2
+  },
+  "PROS": {
+   "action": "HOLD",
+   "net": 0.104,
+   "agree": 0.5,
    "votes": 2
   },
   "PUMP": {
@@ -356,19 +374,7 @@
    "agree": 1.0,
    "votes": 1
   },
-  "UMA": {
-   "action": "SELL",
-   "net": -0.343,
-   "agree": 1.0,
-   "votes": 2
-  },
   "UNI": {
-   "action": "HOLD",
-   "net": -0.315,
-   "agree": 1.0,
-   "votes": 1
-  },
-  "VIRTUAL": {
    "action": "HOLD",
    "net": -0.315,
    "agree": 1.0,
@@ -397,6 +403,12 @@
    "net": -0.315,
    "agree": 1.0,
    "votes": 1
+  },
+  "WOO": {
+   "action": "SELL",
+   "net": -0.526,
+   "agree": 1.0,
+   "votes": 2
   },
   "XLM": {
    "action": "SELL",

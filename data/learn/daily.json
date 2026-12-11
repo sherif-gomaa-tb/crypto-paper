@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11 21:04",
+ "updated": "2026-12-11 22:04",
  "start_ms": 1796302800000,
  "end_ms": 1798894800000,
  "day": 9,
@@ -211,6 +211,25 @@
   },
   {
    "date": "2026-12-11",
+   "day": 9,
+   "days_left": 22,
+   "closed_by_rule": {
+    "breakout": 115,
+    "dip": 58
+   },
+   "rules_fingerprint": "b275c4711962",
+   "rules_changed_since_start": true,
+   "reviewed": {
+    "rules": 22,
+    "lessons": 7,
+    "reference_notes": 24,
+    "mistakes": 145,
+    "closed_trades": 286,
+    "proposals": 6
+   }
+  },
+  {
+   "date": "2026-12-12",
    "day": 9,
    "days_left": 22,
    "closed_by_rule": {

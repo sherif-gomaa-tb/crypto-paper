@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-11 21:04",
+ "updated": "2026-12-11 22:04",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 13:00",
- "equity": 19064.9492,
+ "equity": 19061.7033,
  "start_cash": 10000.0,
  "pace_start_cash": 19133.5941,
- "pnl_pct": -0.36,
- "pnl_pct_since_start": 0.55,
+ "pnl_pct": -0.38,
+ "pnl_pct_since_start": 0.53,
  "deployed_pct": 54.2,
  "sizing": {
   "tier": "main_14_6",
@@ -17,7 +17,16 @@
   "expectancy": 0.001278,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
- "edge_halt": null,
+ "edge_halt": {
+  "latched": false,
+  "evaluated": "2026-12-11 22:04",
+  "equity": 19061.7,
+  "n_closed": 115,
+  "expectancy": 0.001278,
+  "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted",
+  "extra_0p2_not_used": -0.000722,
+  "note": "Edge gate 11 Dec passed: 14% per position, max 6 concurrent."
+ },
  "capital_events": [
   {
    "date": "2026-12-06 01:48",
@@ -40,7 +49,7 @@
    "qty": 32.85814939750022,
    "entry": 81.9439630505241,
    "t": 1796986800000,
-   "peak": 84.33
+   "peak": 84.7
   },
   "FIL-USDT": {
    "qty": 6747.027702856963,
@@ -2257,8 +2266,14 @@
    "equity": 19064.9492,
    "hold": 9089.1672,
    "hold_all": 8846.195
+  },
+  {
+   "time": "2026-12-11 21:00",
+   "equity": 19061.7033,
+   "hold": 9108.2296,
+   "hold_all": 8864.4843
   }
  ],
- "coins": 73,
+ "coins": 75,
  "bars_processed": 1
 }
