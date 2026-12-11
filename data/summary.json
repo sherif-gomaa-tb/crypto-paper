@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-11 06:03",
+ "updated": "2026-12-11 07:03",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 13:00",
- "equity": 19278.6058,
+ "equity": 19207.7027,
  "start_cash": 10000.0,
  "pace_start_cash": 19133.5941,
- "pnl_pct": 0.76,
- "pnl_pct_since_start": 1.67,
- "deployed_pct": 14.1,
+ "pnl_pct": 0.39,
+ "pnl_pct_since_start": 1.3,
+ "deployed_pct": 14.3,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
   "max_pos": 6,
   "deploy_cap": 0.84,
-  "n_closed": 102,
-  "expectancy": 0.002269,
+  "n_closed": 103,
+  "expectancy": 0.001912,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": null,
@@ -40,30 +40,10 @@
    "qty": 22136.004290459205,
    "entry": 0.121659822094104,
    "t": 1796965200000,
-   "peak": 0.12283
+   "peak": 0.12648
   }
  },
  "trades": [
-  {
-   "time": "2026-12-07 22:00",
-   "coin": "DOT-USDT",
-   "side": "BUY",
-   "price": 0.5333133762540181,
-   "qty": 5107.967739435688,
-   "fee": 2.7241475209150514,
-   "why": "breakout",
-   "panel": "HOLD"
-  },
-  {
-   "time": "2026-12-07 23:00",
-   "coin": "PONS-USDT",
-   "side": "SELL",
-   "price": 0.11110297722531488,
-   "qty": 23795.73855046575,
-   "fee": 2.6437773982319435,
-   "why": "stop",
-   "pnl": -86.49326266827347
-  },
   {
    "time": "2026-12-08 02:00",
    "coin": "MMT-USDT",
@@ -1043,6 +1023,26 @@
    "fee": 2.69306234385159,
    "why": "breakout",
    "panel": "SELL"
+  },
+  {
+   "time": "2026-12-11 06:00",
+   "coin": "NMR-USDT",
+   "side": "BUY",
+   "price": 8.08350265800181,
+   "qty": 333.5569507286306,
+   "fee": 2.6963084978098646,
+   "why": "breakout",
+   "panel": "SELL"
+  },
+  {
+   "time": "2026-12-11 06:00",
+   "coin": "NMR-USDT",
+   "side": "SELL",
+   "price": 7.820476535801681,
+   "qty": 333.5569507286306,
+   "fee": 2.608574306526813,
+   "why": "stop",
+   "pnl": -93.03907408738814
   }
  ],
  "curve": [
@@ -2149,6 +2149,12 @@
    "equity": 19278.6058,
    "hold": 9020.0574,
    "hold_all": 8777.8591
+  },
+  {
+   "time": "2026-12-11 06:00",
+   "equity": 19207.7027,
+   "hold": 9010.1718,
+   "hold_all": 8768.397
   }
  ],
  "coins": 73,
