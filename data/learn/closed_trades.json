@@ -3159,6 +3159,19 @@
   "btc24": -1.1
  },
  {
+  "book": "state_g",
+  "rule": "breakout",
+  "gated": true,
+  "coin": "DOT-USDT",
+  "entry": "2026-12-11 11:00",
+  "exit": "2026-12-11 20:00",
+  "panel": "HOLD",
+  "why_exit": "stop",
+  "pnl": -19.225,
+  "pnl_pct": -1.039,
+  "btc24": -2.24
+ },
+ {
   "book": "dip_g_state",
   "rule": "dip",
   "gated": true,
