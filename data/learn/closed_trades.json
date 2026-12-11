@@ -1339,6 +1339,19 @@
   "btc24": -4.2
  },
  {
+  "book": "state",
+  "rule": "breakout",
+  "gated": false,
+  "coin": "XLM-USDT",
+  "entry": "2026-12-11 05:00",
+  "exit": "2026-12-11 07:00",
+  "panel": "SELL",
+  "why_exit": "stop",
+  "pnl": 13.9877,
+  "pnl_pct": 0.519,
+  "btc24": -4.34
+ },
+ {
   "book": "dip_state",
   "rule": "dip",
   "gated": false,
