@@ -1547,6 +1547,32 @@
   "btc24": -0.4
  },
  {
+  "book": "state",
+  "rule": "breakout",
+  "gated": false,
+  "coin": "WLFI-USDT",
+  "entry": "2026-12-12 04:00",
+  "exit": "2026-12-12 07:00",
+  "panel": "HOLD",
+  "why_exit": "stop",
+  "pnl": -56.32,
+  "pnl_pct": -2.1,
+  "btc24": 1.77
+ },
+ {
+  "book": "state",
+  "rule": "breakout",
+  "gated": false,
+  "coin": "FIL-USDT",
+  "entry": "2026-12-11 16:00",
+  "exit": "2026-12-12 07:00",
+  "panel": "HOLD",
+  "why_exit": "stop",
+  "pnl": -41.0559,
+  "pnl_pct": -1.536,
+  "btc24": -1.12
+ },
+ {
   "book": "dip_state",
   "rule": "dip",
   "gated": false,
@@ -3235,6 +3261,19 @@
   "pnl": 5.7622,
   "pnl_pct": 0.311,
   "btc24": -2.24
+ },
+ {
+  "book": "state_g",
+  "rule": "breakout",
+  "gated": true,
+  "coin": "FIL-USDT",
+  "entry": "2026-12-11 16:00",
+  "exit": "2026-12-12 07:00",
+  "panel": "HOLD",
+  "why_exit": "stop",
+  "pnl": -27.7725,
+  "pnl_pct": -1.505,
+  "btc24": -1.12
  },
  {
   "book": "dip_g_state",
