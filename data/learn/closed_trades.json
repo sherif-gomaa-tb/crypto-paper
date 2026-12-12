@@ -1664,6 +1664,19 @@
   "btc24": 1.58
  },
  {
+  "book": "state",
+  "rule": "breakout",
+  "gated": false,
+  "coin": "LIT-USDT",
+  "entry": "2026-12-12 17:00",
+  "exit": "2026-12-12 18:00",
+  "panel": "HOLD",
+  "why_exit": "stop",
+  "pnl": -83.1469,
+  "pnl_pct": -3.154,
+  "btc24": 2.67
+ },
+ {
   "book": "dip_state",
   "rule": "dip",
   "gated": false,
