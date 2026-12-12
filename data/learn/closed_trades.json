@@ -1612,6 +1612,19 @@
   "btc24": 2.56
  },
  {
+  "book": "state",
+  "rule": "breakout",
+  "gated": false,
+  "coin": "STRN-USDT",
+  "entry": "2026-12-12 11:00",
+  "exit": "2026-12-12 12:00",
+  "panel": "HOLD",
+  "why_exit": "stop",
+  "pnl": 1.7272,
+  "pnl_pct": 0.065,
+  "btc24": 1.87
+ },
+ {
   "book": "dip_state",
   "rule": "dip",
   "gated": false,

@@ -1,30 +1,30 @@
 {
- "updated": "2026-12-12 12:03",
+ "updated": "2026-12-12 13:02",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 13:00",
- "equity": 18959.308,
+ "equity": 18963.299,
  "start_cash": 10000.0,
  "pace_start_cash": 19133.5941,
- "pnl_pct": -0.91,
- "pnl_pct_since_start": -0.01,
- "deployed_pct": 72.4,
+ "pnl_pct": -0.89,
+ "pnl_pct_since_start": 0.01,
+ "deployed_pct": 58.4,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
   "max_pos": 6,
   "deploy_cap": 0.84,
-  "n_closed": 124,
-  "expectancy": 0.000975,
+  "n_closed": 125,
+  "expectancy": 0.000972,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": {
   "latched": false,
-  "evaluated": "2026-12-12 12:03",
-  "equity": 18959.31,
-  "n_closed": 124,
-  "expectancy": 0.000975,
+  "evaluated": "2026-12-12 13:02",
+  "equity": 18963.3,
+  "n_closed": 125,
+  "expectancy": 0.000972,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted",
-  "extra_0p2_not_used": -0.001025,
+  "extra_0p2_not_used": -0.001028,
   "note": "Edge gate 11 Dec passed: 14% per position, max 6 concurrent."
  },
  "capital_events": [
@@ -67,13 +67,7 @@
    "qty": 9786.89778622725,
    "entry": 0.270720100675415,
    "t": 1797069600000,
-   "peak": 0.27172
-  },
-  "STRN-USDT": {
-   "qty": 32595.131858040648,
-   "entry": 0.08121211160712538,
-   "t": 1797073200000,
-   "peak": 0.0857
+   "peak": 0.27229
   },
   "IRYS-USDT": {
    "qty": 69235.62112354657,
@@ -83,16 +77,6 @@
   }
  },
  "trades": [
-  {
-   "time": "2026-12-09 19:00",
-   "coin": "SOL-USDT",
-   "side": "SELL",
-   "price": 61.2992818919797,
-   "qty": 45.51707987231349,
-   "fee": 2.7901643099927003,
-   "why": "stop",
-   "pnl": -31.292167473328846
-  },
   {
    "time": "2026-12-09 19:00",
    "coin": "HYPE-USDT",
@@ -1082,6 +1066,16 @@
    "fee": 0.8267875549900001,
    "why": "breakout",
    "panel": "HOLD"
+  },
+  {
+   "time": "2026-12-12 12:00",
+   "coin": "STRN-USDT",
+   "side": "SELL",
+   "price": 0.08142774078464042,
+   "qty": 32595.131858040648,
+   "fee": 2.654147947777709,
+   "why": "stop",
+   "pnl": 1.7271940394621197
   }
  ],
  "curve": [
@@ -2368,6 +2362,12 @@
    "equity": 18959.308,
    "hold": 9171.3488,
    "hold_all": 8925.8967
+  },
+  {
+   "time": "2026-12-12 12:00",
+   "equity": 18963.299,
+   "hold": 9162.1528,
+   "hold_all": 8917.164
   }
  ],
  "coins": 75,
