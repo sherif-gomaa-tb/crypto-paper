@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-12 04:04",
+ "updated": "2026-12-12 05:02",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 13:00",
- "equity": 19174.6451,
+ "equity": 19163.8193,
  "start_cash": 10000.0,
  "pace_start_cash": 19133.5941,
- "pnl_pct": 0.21,
- "pnl_pct_since_start": 1.12,
- "deployed_pct": 54.6,
+ "pnl_pct": 0.16,
+ "pnl_pct_since_start": 1.07,
+ "deployed_pct": 82.6,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
@@ -19,8 +19,8 @@
  },
  "edge_halt": {
   "latched": false,
-  "evaluated": "2026-12-12 04:04",
-  "equity": 19174.65,
+  "evaluated": "2026-12-12 05:02",
+  "equity": 19163.82,
   "n_closed": 117,
   "expectancy": 0.001182,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted",
@@ -49,7 +49,7 @@
    "qty": 32.85814939750022,
    "entry": 81.9439630505241,
    "t": 1796986800000,
-   "peak": 84.86
+   "peak": 86.94
   },
   "FIL-USDT": {
    "qty": 6747.027702856963,
@@ -67,30 +67,22 @@
    "qty": 104616.82249181574,
    "entry": 0.025520830275223266,
    "t": 1797030000000,
-   "peak": 0.0264
+   "peak": 0.02659
+  },
+  "WLFI-USDT": {
+   "qty": 394643.41714009544,
+   "entry": 0.006795421980556375,
+   "t": 1797048000000,
+   "peak": 0.006882
+  },
+  "ENA-USDT": {
+   "qty": 25730.620923080613,
+   "entry": 0.10419643685774231,
+   "t": 1797048000000,
+   "peak": 0.10595
   }
  },
  "trades": [
-  {
-   "time": "2026-12-09 05:00",
-   "coin": "CP-USDT",
-   "side": "SELL",
-   "price": 0.004769947660938731,
-   "qty": 603245.0486128946,
-   "fee": 2.8774473086039474,
-   "why": "stop",
-   "pnl": 114.0913570773755
-  },
-  {
-   "time": "2026-12-09 05:00",
-   "coin": "ETHFI-USDT",
-   "side": "SELL",
-   "price": 0.3568143583766359,
-   "qty": 7526.333577993166,
-   "fee": 2.685503886560162,
-   "why": "stop",
-   "pnl": -82.95152832301028
-  },
   {
    "time": "2026-12-09 06:00",
    "coin": "PONS-USDT",
@@ -1070,6 +1062,26 @@
    "fee": 2.718207989625073,
    "why": "stop",
    "pnl": 44.17643167653887
+  },
+  {
+   "time": "2026-12-12 04:00",
+   "coin": "WLFI-USDT",
+   "side": "BUY",
+   "price": 0.006795421980556375,
+   "qty": 394643.41714009544,
+   "fee": 2.6817685513156833,
+   "why": "breakout",
+   "panel": "HOLD"
+  },
+  {
+   "time": "2026-12-12 04:00",
+   "coin": "ENA-USDT",
+   "side": "BUY",
+   "price": 0.10419643685774231,
+   "qty": 25730.620923080613,
+   "fee": 2.6810390183222723,
+   "why": "breakout",
+   "panel": "SELL"
   }
  ],
  "curve": [
@@ -2308,6 +2320,12 @@
    "equity": 19174.6451,
    "hold": 9213.1561,
    "hold_all": 8965.6957
+  },
+  {
+   "time": "2026-12-12 04:00",
+   "equity": 19163.8193,
+   "hold": 9238.2248,
+   "hold_all": 8990.4061
   }
  ],
  "coins": 75,

@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-12 04:04",
- "combined_equity": 37618.86,
+ "updated": "2026-12-12 05:02",
+ "combined_equity": 37606.92,
  "baseline": 38036.26,
  "floor": 32330.82,
  "target": 45643.51,
- "gap_to_target": 8024.65,
- "room_above_floor": 5288.04,
+ "gap_to_target": 8036.59,
+ "room_above_floor": 5276.1,
  "paused": false,
  "entry_halt": null
 }
