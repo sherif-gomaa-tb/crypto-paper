@@ -1,30 +1,30 @@
 {
- "updated": "2026-12-12 13:02",
+ "updated": "2026-12-12 14:04",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 13:00",
- "equity": 18963.299,
+ "equity": 18954.0062,
  "start_cash": 10000.0,
  "pace_start_cash": 19133.5941,
- "pnl_pct": -0.89,
- "pnl_pct_since_start": 0.01,
- "deployed_pct": 58.4,
+ "pnl_pct": -0.94,
+ "pnl_pct_since_start": -0.04,
+ "deployed_pct": 46.4,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
   "max_pos": 6,
   "deploy_cap": 0.84,
-  "n_closed": 125,
-  "expectancy": 0.000972,
+  "n_closed": 126,
+  "expectancy": 0.000997,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": {
   "latched": false,
-  "evaluated": "2026-12-12 13:02",
-  "equity": 18963.3,
-  "n_closed": 125,
-  "expectancy": 0.000972,
+  "evaluated": "2026-12-12 14:04",
+  "equity": 18954.01,
+  "n_closed": 126,
+  "expectancy": 0.000997,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted",
-  "extra_0p2_not_used": -0.001028,
+  "extra_0p2_not_used": -0.001003,
   "note": "Edge gate 11 Dec passed: 14% per position, max 6 concurrent."
  },
  "capital_events": [
@@ -45,12 +45,6 @@
  "halted": false,
  "entry_halt": null,
  "open_positions": {
-  "ETC-USDT": {
-   "qty": 491.26582189746154,
-   "entry": 4.5789705,
-   "t": 1797008400000,
-   "peak": 4.639
-  },
   "ZEC-USDT": {
    "qty": 3.582695377014752,
    "entry": 745.7767239281668,
@@ -61,7 +55,7 @@
    "qty": 18403.138617944987,
    "entry": 0.14475463304134925,
    "t": 1797058800000,
-   "peak": 0.14543
+   "peak": 0.14819
   },
   "TRX-USDT": {
    "qty": 9786.89778622725,
@@ -77,16 +71,6 @@
   }
  },
  "trades": [
-  {
-   "time": "2026-12-09 19:00",
-   "coin": "HYPE-USDT",
-   "side": "SELL",
-   "price": 62.963752572478654,
-   "qty": 45.680521147028074,
-   "fee": 2.876217030883354,
-   "why": "stop",
-   "pnl": 98.90059316766565
-  },
   {
    "time": "2026-12-09 19:00",
    "coin": "LTC-USDT",
@@ -1076,6 +1060,16 @@
    "fee": 2.654147947777709,
    "why": "stop",
    "pnl": 1.7271940394621197
+  },
+  {
+   "time": "2026-12-12 12:00",
+   "coin": "ETC-USDT",
+   "side": "SELL",
+   "price": 4.606987230732987,
+   "qty": 491.26582189746154,
+   "fee": 2.263255368377151,
+   "why": "manual",
+   "pnl": 9.250915175917726
   }
  ],
  "curve": [
@@ -2368,6 +2362,12 @@
    "equity": 18963.299,
    "hold": 9162.1528,
    "hold_all": 8917.164
+  },
+  {
+   "time": "2026-12-12 13:00",
+   "equity": 18954.0062,
+   "hold": 9148.2879,
+   "hold_all": 8903.7483
   }
  ],
  "coins": 75,
