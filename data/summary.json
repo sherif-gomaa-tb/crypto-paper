@@ -1,30 +1,30 @@
 {
- "updated": "2026-12-12 15:04",
+ "updated": "2026-12-12 16:04",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 13:00",
- "equity": 18894.2093,
+ "equity": 18887.6611,
  "start_cash": 10000.0,
  "pace_start_cash": 19133.5941,
- "pnl_pct": -1.25,
- "pnl_pct_since_start": -0.36,
+ "pnl_pct": -1.29,
+ "pnl_pct_since_start": -0.39,
  "deployed_pct": 55.0,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
   "max_pos": 6,
   "deploy_cap": 0.84,
-  "n_closed": 126,
-  "expectancy": 0.000997,
+  "n_closed": 127,
+  "expectancy": 0.000896,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": {
   "latched": false,
-  "evaluated": "2026-12-12 15:04",
-  "equity": 18894.21,
-  "n_closed": 126,
-  "expectancy": 0.000997,
+  "evaluated": "2026-12-12 16:04",
+  "equity": 18887.66,
+  "n_closed": 127,
+  "expectancy": 0.000896,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted",
-  "extra_0p2_not_used": -0.001003,
+  "extra_0p2_not_used": -0.001104,
   "note": "Edge gate 11 Dec passed: 14% per position, max 6 concurrent."
  },
  "capital_events": [
@@ -51,17 +51,11 @@
    "t": 1797058800000,
    "peak": 749.5
   },
-  "CT-USDT": {
-   "qty": 18403.138617944987,
-   "entry": 0.14475463304134925,
-   "t": 1797058800000,
-   "peak": 0.14819
-  },
   "TRX-USDT": {
    "qty": 9786.89778622725,
    "entry": 0.270720100675415,
    "t": 1797069600000,
-   "peak": 0.27251
+   "peak": 0.27265
   },
   "IRYS-USDT": {
    "qty": 69235.62112354657,
@@ -74,29 +68,15 @@
    "entry": 8.1735075,
    "t": 1797084000000,
    "peak": 8.221
+  },
+  "BTC-USDT": {
+   "qty": 0.054973653500173546,
+   "entry": 48069.331090076295,
+   "t": 1797087600000,
+   "peak": 48300.0
   }
  },
  "trades": [
-  {
-   "time": "2026-12-09 21:00",
-   "coin": "APE-USDT",
-   "side": "BUY",
-   "price": 0.050165908943183776,
-   "qty": 56091.920381266915,
-   "fee": 2.8139021702949503,
-   "why": "breakout",
-   "panel": "HOLD"
-  },
-  {
-   "time": "2026-12-09 21:00",
-   "coin": "APE-USDT",
-   "side": "SELL",
-   "price": 0.04858794088465322,
-   "qty": 56091.920381266915,
-   "fee": 2.7253909115916723,
-   "why": "stop",
-   "pnl": -94.05055178516432
-  },
   {
    "time": "2026-12-09 22:00",
    "coin": "CP-USDT",
@@ -1076,6 +1056,26 @@
    "fee": 1.64366913172509,
    "why": "breakout",
    "panel": "SELL"
+  },
+  {
+   "time": "2026-12-12 15:00",
+   "coin": "BTC-USDT",
+   "side": "BUY",
+   "price": 48069.331090076295,
+   "qty": 0.054973653500173546,
+   "fee": 2.6425467513309737,
+   "why": "breakout",
+   "panel": "SELL"
+  },
+  {
+   "time": "2026-12-12 15:00",
+   "coin": "CT-USDT",
+   "side": "SELL",
+   "price": 0.14332216149147808,
+   "qty": 18403.138617944987,
+   "fee": 2.637577604951168,
+   "why": "stop",
+   "pnl": -31.663489680942348
   }
  ],
  "curve": [
@@ -2380,6 +2380,12 @@
    "equity": 18894.2093,
    "hold": 9169.8815,
    "hold_all": 8924.9405
+  },
+  {
+   "time": "2026-12-12 15:00",
+   "equity": 18887.6611,
+   "hold": 9205.2901,
+   "hold_all": 8959.3086
   }
  ],
  "coins": 75,
