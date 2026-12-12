@@ -1,30 +1,30 @@
 {
- "updated": "2026-12-12 08:04",
+ "updated": "2026-12-12 09:04",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 13:00",
- "equity": 18997.1009,
+ "equity": 19011.4037,
  "start_cash": 10000.0,
  "pace_start_cash": 19133.5941,
- "pnl_pct": -0.71,
- "pnl_pct_since_start": 0.19,
- "deployed_pct": 54.8,
+ "pnl_pct": -0.64,
+ "pnl_pct_since_start": 0.26,
+ "deployed_pct": 54.4,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
   "max_pos": 6,
   "deploy_cap": 0.84,
-  "n_closed": 121,
-  "expectancy": 0.000709,
+  "n_closed": 123,
+  "expectancy": 0.000877,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": {
   "latched": false,
-  "evaluated": "2026-12-12 08:04",
-  "equity": 18997.1,
-  "n_closed": 121,
-  "expectancy": 0.000709,
+  "evaluated": "2026-12-12 09:04",
+  "equity": 19011.4,
+  "n_closed": 123,
+  "expectancy": 0.000877,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted",
-  "extra_0p2_not_used": -0.001291,
+  "extra_0p2_not_used": -0.001123,
   "note": "Edge gate 11 Dec passed: 14% per position, max 6 concurrent."
  },
  "capital_events": [
@@ -45,12 +45,6 @@
  "halted": false,
  "entry_halt": null,
  "open_positions": {
-  "OKB-USDT": {
-   "qty": 32.85814939750022,
-   "entry": 81.9439630505241,
-   "t": 1796986800000,
-   "peak": 88.76
-  },
   "ETC-USDT": {
    "qty": 491.26582189746154,
    "entry": 4.5789705,
@@ -68,49 +62,15 @@
    "entry": 0.14475463304134925,
    "t": 1797058800000,
    "peak": 0.14534
+  },
+  "ALLO-USDT": {
+   "qty": 20158.090832598686,
+   "entry": 0.1317633550435127,
+   "t": 1797062400000,
+   "peak": 0.13814
   }
  },
  "trades": [
-  {
-   "time": "2026-12-09 09:00",
-   "coin": "TRX-USDT",
-   "side": "BUY",
-   "price": 0.27005268948861255,
-   "qty": 10326.37468165843,
-   "fee": 2.7886652554489744,
-   "why": "breakout",
-   "panel": "HOLD"
-  },
-  {
-   "time": "2026-12-09 09:00",
-   "coin": "ONDO-USDT",
-   "side": "SELL",
-   "price": 0.2311242138184094,
-   "qty": 12142.75730555858,
-   "fee": 2.806485235834974,
-   "why": "stop",
-   "pnl": 35.763342567699965
-  },
-  {
-   "time": "2026-12-09 11:00",
-   "coin": "ETH-USDT",
-   "side": "BUY",
-   "price": 1449.20055290482,
-   "qty": 1.9314811551536668,
-   "fee": 2.7991035579739343,
-   "why": "breakout",
-   "panel": "SELL"
-  },
-  {
-   "time": "2026-12-09 11:00",
-   "coin": "LTC-USDT",
-   "side": "BUY",
-   "price": 35.4653858053622,
-   "qty": 72.6304108763715,
-   "fee": 2.5758655429324904,
-   "why": "breakout",
-   "panel": "SELL"
-  },
   {
    "time": "2026-12-09 11:00",
    "coin": "PONS-USDT",
@@ -1070,6 +1030,46 @@
    "fee": 2.66393957744971,
    "why": "breakout",
    "panel": "HOLD"
+  },
+  {
+   "time": "2026-12-12 07:00",
+   "coin": "OKB-USDT",
+   "side": "SELL",
+   "price": 86.67399509617591,
+   "qty": 32.85814939750022,
+   "fee": 2.8479470797483497,
+   "why": "manual",
+   "pnl": 149.87962555110516
+  },
+  {
+   "time": "2026-12-12 08:00",
+   "coin": "ALLO-USDT",
+   "side": "BUY",
+   "price": 0.1317633550435127,
+   "qty": 20158.090832598686,
+   "fee": 2.656097679375079,
+   "why": "breakout",
+   "panel": "SELL"
+  },
+  {
+   "time": "2026-12-12 08:00",
+   "coin": "BARD-USDT",
+   "side": "BUY",
+   "price": 0.09587366429569107,
+   "qty": 27717.51922378869,
+   "fee": 2.6573801331708804,
+   "why": "breakout",
+   "panel": "SELL"
+  },
+  {
+   "time": "2026-12-12 08:00",
+   "coin": "BARD-USDT",
+   "side": "SELL",
+   "price": 0.09284040938119051,
+   "qty": 27717.51922378869,
+   "fee": 2.57330583176756,
+   "why": "stop",
+   "pnl": -89.30498736825848
   }
  ],
  "curve": [
@@ -2332,6 +2332,12 @@
    "equity": 18997.1009,
    "hold": 9176.6497,
    "hold_all": 8930.6005
+  },
+  {
+   "time": "2026-12-12 08:00",
+   "equity": 19011.4037,
+   "hold": 9175.2837,
+   "hold_all": 8929.2839
   }
  ],
  "coins": 75,
