@@ -22,7 +22,7 @@ main{display:grid;gap:13px}.panel{background:linear-gradient(145deg,#131f33,#0e1
 .hero-foot{flex-wrap:wrap}
 .hero-foot b{color:var(--text);font-variant-numeric:tabular-nums;font-weight:800}
 
-.books .row2{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #25334b;font-size:12px}.books .row2:last-child{border:0}.books .row2 b{display:block;font-size:13px}.books .row2 small{display:block;font-size:10px;margin-top:3px;line-height:1.55}.books .eq{text-align:left;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}.pos{color:#4cd18a}.neg{color:#ff7b8f}details{margin:6px 0}summary{cursor:pointer;font-size:12px}p.txt{white-space:pre-wrap;line-height:1.6;font-size:12px;margin:8px 0}.specialist b{font-size:12px}.specialist span{font-size:10px;line-height:1.55}
+.books .row2{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #25334b;font-size:12px}.books .row2:last-child{border:0}.books .row2 b{display:block;font-size:13px}.books .row2 small{display:block;font-size:10px;margin-top:3px;line-height:1.55}.books .eq{text-align:left;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}.gate{margin-top:7px;padding:8px 10px;border-radius:9px;font-size:11px;line-height:1.7;background:#2b141d;border:1px solid #8a2a3f;color:#ffc2cd}.gate b{color:#ff8a9c}.gateok{margin-top:7px;padding:7px 10px;border-radius:9px;font-size:10.5px;line-height:1.6;background:#12241f;border:1px solid #235c4d;color:#8fe0c8}.gatebig{margin:0 0 10px;padding:11px 13px;border-radius:11px;font-size:12px;line-height:1.8;background:#2b141d;border:1px solid #8a2a3f;color:#ffc2cd}.gatebig b{color:#ff8a9c}.pos{color:#4cd18a}.neg{color:#ff7b8f}details{margin:6px 0}summary{cursor:pointer;font-size:12px}p.txt{white-space:pre-wrap;line-height:1.6;font-size:12px;margin:8px 0}.specialist b{font-size:12px}.specialist span{font-size:10px;line-height:1.55}
 </style></head>
 <body>
 <header class="top"><div><div class="eyebrow">gpt 1 • تداول آلي على أسعار السوق</div><h1>gpt <span>1</span></h1></div><div class="status"><i id="dot"></i><span id="connection">جارٍ التحميل</span></div></header>
@@ -60,12 +60,13 @@ const NM={crypto_majors:'البيتكوين والكبار',altcoins:'البدا
 function wil(w,n){if(!n)return 0;const z=1.96,p=w/n,a=p+z*z/(2*n),b=z*Math.sqrt(p*(1-p)/n+z*z/(4*n*n));return(a-b)/(1+z*z/n)}
 function curve(pts){const el=$('equityCurve');if(pts.length<2){el.hidden=true;return}el.hidden=false;const W=320,H=44,pad=3,mn=Math.min(...pts),mx=Math.max(...pts),sp=(mx-mn)||1;const xy=pts.map((v,i)=>(i*(W/(pts.length-1))).toFixed(1)+','+(H-pad-((v-mn)/sp)*(H-2*pad)).toFixed(1));el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" height="'+H+'"><polyline fill="none" stroke="#53e0d0" stroke-width="1.6" points="'+xy.join(' ')+'"/></svg>'}
 function setText(id,t){const e=$(id);if(e)e.textContent=t}
+function gateLine(g){const ev=g.evaluated?DF(g.evaluated):'—';const ex=(g.expectancy!=null)?(g.expectancy*100).toFixed(2)+'%':'—';const n=(g.n_closed!=null)?g.n_closed:'—';if(g.latched)return '<div class="gate"><b>البوابة اتقفلت · '+ev+'</b><br>مفيش دخول جديد في الكتاب ده. سبب الإقفال إن توقع الصفقة '+ex+' على '+n+' صفقة مقفولة، يعني تحت الصفر. الصفقات المفتوحة هتقفل بقواعدها، والرجوع بكلام صريح بس.</div>';return '<div class="gateok">البوابة عدّت · '+ev+' · توقع '+ex+' على '+n+' صفقة مقفولة</div>'}
 async function main(){
 const [s1,s2,st1,st2,uni,rev,aw,lst,ct,mt,av,cl,pr,dy,nt]=await Promise.all([J('data/summary.json'),J('data/summary_g.json'),J('data/state.json'),J('data/state_g.json'),J('data/universe.json'),J('data/review.json'),J('data/advisor_weights.json'),J('data/learn/status.json'),J('data/learn/closed_trades.json'),TX('data/learn/mistakes.jsonl'),J('data/learn/avoid.json'),J('data/learn/changelog.json'),J('data/learn/proposals.json'),J('data/learn/daily.json'),J('data/notes.json')]);
 if(!s1||!s2){setText('connection','البيانات مش متاحة دلوقتي');return}
 const B=[{n:'الاختراق',s:s1,st:st1},{n:'الاختراق بموافقة المستشارين',s:s2,st:st2}];
 const last={};B.forEach(b=>Object.assign(last,(b.st&&b.st.last)||{}));
-B.forEach(b=>{b.pos=Object.entries(b.s.open_positions||{}).map(([c,p])=>({c,p,px:last[c]||p.entry}));b.val=b.pos.reduce((q,x)=>q+x.p.qty*x.px,0);b.unr=b.pos.reduce((q,x)=>q+x.p.qty*(x.px-x.p.entry),0);b.sells=(b.s.trades||[]).filter(x=>x.side==='SELL');b.wins=b.sells.filter(x=>(x.pnl||0)>0).length;b.eq=Number(b.s.equity);b.ref=Number(b.s.pace_start_cash||b.s.start_cash)});
+B.forEach(b=>{b.pos=Object.entries(b.s.open_positions||{}).map(([c,p])=>({c,p,px:last[c]||p.entry}));b.val=b.pos.reduce((q,x)=>q+x.p.qty*x.px,0);b.unr=b.pos.reduce((q,x)=>q+x.p.qty*(x.px-x.p.entry),0);b.sells=(b.s.trades||[]).filter(x=>x.side==='SELL');b.wins=b.sells.filter(x=>(x.pnl||0)>0).length;b.g=(b.st&&b.st.edge_halt)||null;b.eq=Number(b.s.equity);b.ref=Number(b.s.pace_start_cash||b.s.start_cash)});
 const eq=B.reduce((q,b)=>q+b.eq,0),ref=B.reduce((q,b)=>q+b.ref,0),unr=B.reduce((q,b)=>q+b.unr,0),val=B.reduce((q,b)=>q+b.val,0),diff=eq-ref;
 $('equity').innerHTML='<span dir="ltr">'+money(eq)+'</span>';
 const upd=[s1.updated,s2.updated].sort().pop();
@@ -73,15 +74,15 @@ $('equityMeta').textContent='أسعار '+C(upd)+' بتوقيت القاهرة �
 $('refCapital').textContent=money(ref);$('eqRealized').textContent=sm(diff-unr);$('eqOpen').textContent=sm(unr);
 $('eqOpen').className=cls(unr);$('eqRealized').className=cls(diff-unr);
 $('meterBar').style.width=Math.min(100,eq?val/eq*100:0).toFixed(1)+'%';
-const halted=B.filter(b=>b.s.halted),age=(Date.now()-ms(upd))/60000;
-const warns=[];if(halted.length)warns.push('كتاب واقف تلقائيا: '+halted.map(b=>b.n).join('، '));if(age>150)warns.push('آخر تحديث من '+Math.round(age/60)+' ساعة، الأرقام ممكن تكون قديمة');
+const halted=B.filter(b=>b.s.halted),latched=B.filter(b=>b.g&&b.g.latched),age=(Date.now()-ms(upd))/60000;
+const warns=[];if(halted.length)warns.push('كتاب واقف تلقائيا: '+halted.map(b=>b.n).join('، '));if(latched.length)warns.push('مفيش دخول جديد في: '+latched.map(b=>b.n).join('، ')+' (البوابة اتقفلت، الصفقات المفتوحة هتقفل لوحدها)');if(age>150)warns.push('آخر تحديث من '+Math.round(age/60)+' ساعة، الأرقام ممكن تكون قديمة');
 if(warns.length){$('equityWarn').hidden=false;$('equityWarn').textContent=warns.join(' · ')}
 const A=(s1.curve||[]),Bc=Object.fromEntries((s2.curve||[]).map(x=>[x.time,x.equity]));
 (function(){const all=A.filter(x=>Bc[x.time]!=null).map(x=>x.equity+Bc[x.time]);let k=0;for(let i=1;i<all.length;i++)if(Math.abs(all[i]/all[i-1]-1)>0.2)k=i;const seg=all.slice(k);if(seg.length>=8){curve(seg);$('equityMeta').textContent+=' · المنحنى محسوب من بعد نقل رأس المال بين الكتب'}else curve([])})();
 const run=B.length-halted.length;
 $('connection').textContent=run===B.length?'شغال':'شغال جزئيا';$('dot').style.background=run===B.length?'#4cd18a':'#f4bd62';
-$('modeTag').textContent=run===B.length?'كتابين شغالين':'شغال جزئيا';
-$('books').innerHTML=B.map(b=>{const pp=Number(b.s.pnl_pct_since_start);const dep=b.eq?b.val/b.eq*100:0;return '<div class="row2"><div><b>'+esc(b.n)+'</b><small>صفقات مقفولة '+b.sells.length+' منها '+b.wins+' ربحانة · مفتوحة '+b.pos.length+' · مستثمر '+dep.toFixed(1)+'%<br>بدأ '+T(b.s.started)+(b.s.halted?' · <span class="warnline">واقف تلقائيا (حد الخسارة)</span>':'')+'</small></div><div class="eq" dir="ltr">'+money(b.eq)+'<small class="'+cls(b.eq-b.ref)+'" style="display:block">'+sm(b.eq-b.ref)+' عن المرجع</small></div></div>'}).join('');
+$('modeTag').textContent=latched.length?(run===B.length?'كتاب مقفول للدخول الجديد':'شغال جزئيا'):(run===B.length?'كتابين شغالين':'شغال جزئيا');
+$('books').innerHTML=B.map(b=>{const pp=Number(b.s.pnl_pct_since_start);const dep=b.eq?b.val/b.eq*100:0;return '<div class="row2"><div><b>'+esc(b.n)+'</b><small>صفقات مقفولة '+b.sells.length+' منها '+b.wins+' ربحانة · مفتوحة '+b.pos.length+' · مستثمر '+dep.toFixed(1)+'%<br>بدأ '+T(b.s.started)+(b.s.halted?' · <span class="warnline">واقف تلقائيا (حد الخسارة)</span>':'')+'</small>'+(b.g?gateLine(b.g):'')+'</div><div class="eq" dir="ltr">'+money(b.eq)+'<small class="'+cls(b.eq-b.ref)+'" style="display:block">'+sm(b.eq-b.ref)+' عن المرجع</small></div></div>'}).join('');
 // prices
 const held=[...new Set(B.flatMap(b=>b.pos.map(x=>x.c)))];const base=['BTC-USDT','ETH-USDT','SOL-USDT'];const list=(held.length?held:base).slice(0,10);const total=Object.keys(last).length||((uni&&uni.coins)||[]).length;
 $('prices').innerHTML=list.map(c=>'<div class="row"><span>'+esc(c.replace('-USDT',''))+'</span><span dir="ltr">'+fmtPrice(last[c])+'</span></div>').join('')||'بانتظار أول تحديث.';
@@ -112,7 +113,7 @@ ch+='<div class="hint">رأي المستشارين استشاري على مست�
 $('council').innerHTML=ch;
 // positions
 setText('posTag',npos+' صفقة');
-$('positions').innerHTML=B.flatMap(b=>b.pos.map(x=>{const chg=(x.px/x.p.entry-1)*100;return '<div class="specialist"><b>'+esc(x.c.replace('-USDT',''))+' · '+esc(b.n)+'</b><span>دخول '+fmtPrice(x.p.entry)+' · حالي '+fmtPrice(x.px)+' · الكمية '+Number(x.p.qty).toPrecision(5)+'<br>القيمة '+money(x.p.qty*x.px)+' · <span dir="ltr" class="'+cls(chg)+'">'+(chg>0?'+':'')+chg.toFixed(2)+'%</span> · دخل '+T(x.p.t)+'</span></div>'})).join('')||'مفيش صفقات مفتوحة دلوقتي.';
+$('positions').innerHTML=B.map(b=>{const head=(b.g&&b.g.latched)?'<div class="gatebig"><b>'+esc(b.n)+': مفيش دخول جديد.</b> البوابة اتقفلت '+DF(b.g.evaluated)+' لأن توقع الصفقة '+((b.g.expectancy*100).toFixed(2))+'% على '+b.g.n_closed+' صفقة مقفولة. الصفقات '+b.pos.length+' اللي تحت دي قديمة وهتقفل بقواعدها لوحدها، ومفيش صفقة جديدة هتتفتح.</div>':'';const rows=b.pos.map(x=>{const chg=(x.px/x.p.entry-1)*100;return '<div class="specialist"><b>'+esc(x.c.replace('-USDT',''))+' · '+esc(b.n)+'</b><span>دخول '+fmtPrice(x.p.entry)+' · حالي '+fmtPrice(x.px)+' · الكمية '+Number(x.p.qty).toPrecision(5)+'<br>القيمة '+money(x.p.qty*x.px)+' · <span dir="ltr" class="'+cls(chg)+'">'+(chg>0?'+':'')+chg.toFixed(2)+'%</span> · دخل '+T(x.p.t)+'</span></div>'}).join('');return head+rows}).join('')||'مفيش صفقات مفتوحة دلوقتي.';
 // journal
 const jr=B.flatMap(b=>(b.s.trades||[]).map(x=>Object.assign({bk:b.n},x))).sort((a,b)=>ms(b.time)-ms(a.time)).slice(0,30);
 $('journal').innerHTML=jr.map(x=>'<div class="specialist"><b>'+(x.side==='BUY'?'دخول':'خروج')+' · '+esc((x.coin||'').replace('-USDT',''))+' · '+esc(WHY[x.why]||x.why||'')+'</b><span>'+esc(T(x.time))+' · سعر '+fmtPrice(x.price)+(x.side==='SELL'?' · <span dir="ltr" class="'+cls(x.pnl)+'">'+sm(x.pnl)+'</span>':'')+'<br>'+esc(x.bk)+'</span></div>').join('')||'مفيش بيانات.';
