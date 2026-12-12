@@ -4,8 +4,8 @@
  "state": "price_only",
  "version": "0.8.5",
  "source": "tb-advisors 0.8.5 (rule-based, deterministic)",
- "generated_at": "2026-12-11T23:50:56Z",
- "observed_at": "2026-12-11T00:00:00Z",
+ "generated_at": "2026-12-12T00:12:13Z",
+ "observed_at": "2026-12-12T00:00:00Z",
  "note": "آراء على بيانات سعرية يومية فقط: بلا مراكز ولا محفظة ولا أوامر، تحليل فقط. Price-data opinions only: no position state, no book, no orders, analysis only.",
  "advisors": [
   "crypto_majors",
@@ -14,793 +14,793 @@
   "macro"
  ],
  "counts": {
-  "BUY": 1,
-  "SELL": 35,
-  "HOLD": 51
+  "BUY": 2,
+  "SELL": 27,
+  "HOLD": 58
  },
  "symbols": {
   "BTCUSDT": {
    "symbol": "BTCUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
+   "observed_at": "2026-12-12T00:00:00Z",
    "action": "SELL",
    "net": -0.729,
    "agreement": 1.0,
    "votes": 2,
-   "rationale": "crypto_majors: السعر أقل من المتوسط خمسين يوماً، وعائد عشرين يوماً -20.4%.؛ macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
+   "rationale": "crypto_majors: السعر أقل من المتوسط خمسين يوماً، وعائد عشرين يوماً -22.0%.؛ macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
   },
   "ETHUSDT": {
    "symbol": "ETHUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
+   "observed_at": "2026-12-12T00:00:00Z",
    "action": "SELL",
    "net": -0.729,
    "agreement": 1.0,
    "votes": 2,
-   "rationale": "crypto_majors: السعر أقل من المتوسط خمسين يوماً، وعائد عشرين يوماً -10.7%.؛ macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
+   "rationale": "crypto_majors: السعر أقل من المتوسط خمسين يوماً، وعائد عشرين يوماً -14.0%.؛ macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
   },
   "ZECUSDT": {
    "symbol": "ZECUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
+   "observed_at": "2026-12-12T00:00:00Z",
    "action": "SELL",
    "net": -0.342,
    "agreement": 1.0,
    "votes": 2,
-   "rationale": "technical: المتوسط العشرين أقل من الخمسين.؛ macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
+   "rationale": "technical: المتوسط العشرين أقل من الخمسين.؛ macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
   },
   "SOLUSDT": {
    "symbol": "SOLUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
+   "observed_at": "2026-12-12T00:00:00Z",
    "action": "SELL",
-   "net": -0.638,
+   "net": -0.684,
    "agreement": 1.0,
    "votes": 2,
-   "rationale": "altcoins: عائد أربعة عشر يوماً -18.4% بمخاطر أعلى من العملات الكبيرة.؛ macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
+   "rationale": "altcoins: عائد أربعة عشر يوماً -20.0% بمخاطر أعلى من العملات الكبيرة.؛ macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
   },
   "STRKUSDT": {
    "symbol": "STRKUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
+   "observed_at": "2026-12-12T00:00:00Z",
    "action": "SELL",
    "net": -0.342,
    "agreement": 1.0,
    "votes": 2,
-   "rationale": "technical: المتوسط العشرين أقل من الخمسين.؛ macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
+   "rationale": "technical: المتوسط العشرين أقل من الخمسين.؛ macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
   },
   "XRPUSDT": {
    "symbol": "XRPUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
+   "observed_at": "2026-12-12T00:00:00Z",
    "action": "HOLD",
    "net": -0.315,
    "agreement": 1.0,
    "votes": 1,
-   "rationale": "macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
+   "rationale": "macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
   },
   "HYPEUSDT": {
    "symbol": "HYPEUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
+   "observed_at": "2026-12-12T00:00:00Z",
    "action": "SELL",
    "net": -0.342,
    "agreement": 1.0,
    "votes": 2,
-   "rationale": "technical: المتوسط العشرين أقل من الخمسين.؛ macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
+   "rationale": "technical: المتوسط العشرين أقل من الخمسين.؛ macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
   },
   "DOGEUSDT": {
    "symbol": "DOGEUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
+   "observed_at": "2026-12-12T00:00:00Z",
    "action": "HOLD",
    "net": -0.315,
    "agreement": 1.0,
    "votes": 1,
-   "rationale": "macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
+   "rationale": "macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
   },
   "NEARUSDT": {
    "symbol": "NEARUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
+   "observed_at": "2026-12-12T00:00:00Z",
    "action": "SELL",
    "net": -0.342,
    "agreement": 1.0,
    "votes": 2,
-   "rationale": "technical: المتوسط العشرين أقل من الخمسين.؛ macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
+   "rationale": "technical: المتوسط العشرين أقل من الخمسين.؛ macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
   },
   "PEPEUSDT": {
    "symbol": "PEPEUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
+   "observed_at": "2026-12-12T00:00:00Z",
    "action": "SELL",
    "net": -0.342,
    "agreement": 1.0,
    "votes": 2,
-   "rationale": "technical: المتوسط العشرين أقل من الخمسين.؛ macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
+   "rationale": "technical: المتوسط العشرين أقل من الخمسين.؛ macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
   },
   "OKBUSDT": {
    "symbol": "OKBUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
+   "observed_at": "2026-12-12T00:00:00Z",
    "action": "SELL",
    "net": -0.342,
    "agreement": 1.0,
    "votes": 2,
-   "rationale": "technical: المتوسط العشرين أقل من الخمسين.؛ macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
+   "rationale": "technical: المتوسط العشرين أقل من الخمسين.؛ macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
   },
   "BCHUSDT": {
    "symbol": "BCHUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
+   "observed_at": "2026-12-12T00:00:00Z",
    "action": "SELL",
    "net": -0.342,
    "agreement": 1.0,
    "votes": 2,
-   "rationale": "technical: المتوسط العشرين أقل من الخمسين.؛ macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
+   "rationale": "technical: المتوسط العشرين أقل من الخمسين.؛ macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
   },
   "ALGOUSDT": {
    "symbol": "ALGOUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
-   "action": "SELL",
-   "net": -0.342,
-   "agreement": 1.0,
+   "observed_at": "2026-12-12T00:00:00Z",
+   "action": "HOLD",
+   "net": 0.085,
+   "agreement": 0.5,
    "votes": 2,
-   "rationale": "technical: المتوسط العشرين أقل من الخمسين.؛ macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
+   "rationale": "technical: المتوسط العشرين أعلى من الخمسين.؛ macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
   },
   "SUIUSDT": {
    "symbol": "SUIUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
+   "observed_at": "2026-12-12T00:00:00Z",
    "action": "HOLD",
    "net": -0.315,
    "agreement": 1.0,
    "votes": 1,
-   "rationale": "macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
+   "rationale": "macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
   },
   "BNBUSDT": {
    "symbol": "BNBUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
+   "observed_at": "2026-12-12T00:00:00Z",
    "action": "HOLD",
    "net": -0.315,
    "agreement": 1.0,
    "votes": 1,
-   "rationale": "macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
+   "rationale": "macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
   },
   "HBARUSDT": {
    "symbol": "HBARUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
+   "observed_at": "2026-12-12T00:00:00Z",
    "action": "SELL",
    "net": -0.342,
    "agreement": 1.0,
    "votes": 2,
-   "rationale": "technical: المتوسط العشرين أقل من الخمسين.؛ macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
+   "rationale": "technical: المتوسط العشرين أقل من الخمسين.؛ macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
   },
   "TRXUSDT": {
    "symbol": "TRXUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
+   "observed_at": "2026-12-12T00:00:00Z",
    "action": "HOLD",
    "net": -0.315,
    "agreement": 1.0,
    "votes": 1,
-   "rationale": "macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
+   "rationale": "macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
   },
   "UNIUSDT": {
    "symbol": "UNIUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
+   "observed_at": "2026-12-12T00:00:00Z",
    "action": "HOLD",
    "net": -0.315,
    "agreement": 1.0,
    "votes": 1,
-   "rationale": "macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
+   "rationale": "macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
   },
   "LITUSDT": {
    "symbol": "LITUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
-   "action": "SELL",
-   "net": -0.342,
+   "observed_at": "2026-12-12T00:00:00Z",
+   "action": "HOLD",
+   "net": -0.315,
    "agreement": 1.0,
-   "votes": 2,
-   "rationale": "technical: المتوسط العشرين أقل من الخمسين.؛ macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
+   "votes": 1,
+   "rationale": "macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
   },
   "LTCUSDT": {
    "symbol": "LTCUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
+   "observed_at": "2026-12-12T00:00:00Z",
    "action": "HOLD",
    "net": -0.315,
    "agreement": 1.0,
    "votes": 1,
-   "rationale": "macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
+   "rationale": "macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
   },
   "ARBUSDT": {
    "symbol": "ARBUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
-   "action": "SELL",
-   "net": -0.342,
+   "observed_at": "2026-12-12T00:00:00Z",
+   "action": "HOLD",
+   "net": -0.315,
    "agreement": 1.0,
-   "votes": 2,
-   "rationale": "technical: المتوسط العشرين أقل من الخمسين.؛ macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
+   "votes": 1,
+   "rationale": "macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
   },
   "XPLUSDT": {
    "symbol": "XPLUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
+   "observed_at": "2026-12-12T00:00:00Z",
    "action": "HOLD",
    "net": -0.315,
    "agreement": 1.0,
    "votes": 1,
-   "rationale": "macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
+   "rationale": "macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
   },
   "XLMUSDT": {
    "symbol": "XLMUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
+   "observed_at": "2026-12-12T00:00:00Z",
    "action": "SELL",
    "net": -0.342,
    "agreement": 1.0,
    "votes": 2,
-   "rationale": "technical: المتوسط العشرين أقل من الخمسين.؛ macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
+   "rationale": "technical: المتوسط العشرين أقل من الخمسين.؛ macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
   },
   "ADAUSDT": {
    "symbol": "ADAUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
+   "observed_at": "2026-12-12T00:00:00Z",
    "action": "HOLD",
    "net": -0.315,
    "agreement": 1.0,
    "votes": 1,
-   "rationale": "macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
+   "rationale": "macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
   },
   "WLDUSDT": {
    "symbol": "WLDUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
+   "observed_at": "2026-12-12T00:00:00Z",
    "action": "HOLD",
    "net": -0.315,
    "agreement": 1.0,
    "votes": 1,
-   "rationale": "macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
+   "rationale": "macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
   },
   "GRAMUSDT": {
    "symbol": "GRAMUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
+   "observed_at": "2026-12-12T00:00:00Z",
    "action": "HOLD",
    "net": -0.315,
    "agreement": 1.0,
    "votes": 1,
-   "rationale": "macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
+   "rationale": "macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
   },
   "LINKUSDT": {
    "symbol": "LINKUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
+   "observed_at": "2026-12-12T00:00:00Z",
    "action": "HOLD",
    "net": -0.315,
    "agreement": 1.0,
    "votes": 1,
-   "rationale": "macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
+   "rationale": "macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
   },
   "SHIBUSDT": {
    "symbol": "SHIBUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
-   "action": "SELL",
-   "net": -0.342,
+   "observed_at": "2026-12-12T00:00:00Z",
+   "action": "HOLD",
+   "net": -0.315,
    "agreement": 1.0,
-   "votes": 2,
-   "rationale": "technical: المتوسط العشرين أقل من الخمسين.؛ macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
+   "votes": 1,
+   "rationale": "macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
   },
   "TRUMPUSDT": {
    "symbol": "TRUMPUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
+   "observed_at": "2026-12-12T00:00:00Z",
    "action": "SELL",
    "net": -0.342,
    "agreement": 1.0,
    "votes": 2,
-   "rationale": "technical: المتوسط العشرين أقل من الخمسين.؛ macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
+   "rationale": "technical: المتوسط العشرين أقل من الخمسين.؛ macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
   },
   "AAVEUSDT": {
    "symbol": "AAVEUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
+   "observed_at": "2026-12-12T00:00:00Z",
    "action": "SELL",
    "net": -0.342,
    "agreement": 1.0,
    "votes": 2,
-   "rationale": "technical: المتوسط العشرين أقل من الخمسين.؛ macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
+   "rationale": "technical: المتوسط العشرين أقل من الخمسين.؛ macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
   },
   "PUMPUSDT": {
    "symbol": "PUMPUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
+   "observed_at": "2026-12-12T00:00:00Z",
    "action": "SELL",
    "net": -0.342,
    "agreement": 1.0,
    "votes": 2,
-   "rationale": "technical: المتوسط العشرين أقل من الخمسين.؛ macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
+   "rationale": "technical: المتوسط العشرين أقل من الخمسين.؛ macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
   },
   "WLFIUSDT": {
    "symbol": "WLFIUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
+   "observed_at": "2026-12-12T00:00:00Z",
    "action": "HOLD",
    "net": -0.315,
    "agreement": 1.0,
    "votes": 1,
-   "rationale": "macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
+   "rationale": "macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
   },
   "TAOUSDT": {
    "symbol": "TAOUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
+   "observed_at": "2026-12-12T00:00:00Z",
    "action": "HOLD",
    "net": -0.315,
    "agreement": 1.0,
    "votes": 1,
-   "rationale": "macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
+   "rationale": "macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
   },
   "APTUSDT": {
    "symbol": "APTUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
-   "action": "SELL",
-   "net": -0.342,
+   "observed_at": "2026-12-12T00:00:00Z",
+   "action": "HOLD",
+   "net": -0.315,
    "agreement": 1.0,
-   "votes": 2,
-   "rationale": "technical: المتوسط العشرين أقل من الخمسين.؛ macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
+   "votes": 1,
+   "rationale": "macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
   },
   "FILUSDT": {
    "symbol": "FILUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
+   "observed_at": "2026-12-12T00:00:00Z",
    "action": "HOLD",
    "net": -0.315,
    "agreement": 1.0,
    "votes": 1,
-   "rationale": "macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
+   "rationale": "macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
   },
   "PONSUSDT": {
    "symbol": "PONSUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
+   "observed_at": "2026-12-12T00:00:00Z",
    "action": "SELL",
    "net": -0.342,
    "agreement": 1.0,
    "votes": 2,
-   "rationale": "technical: المتوسط العشرين أقل من الخمسين.؛ macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
+   "rationale": "technical: المتوسط العشرين أقل من الخمسين.؛ macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
   },
   "RAYUSDT": {
    "symbol": "RAYUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
+   "observed_at": "2026-12-12T00:00:00Z",
    "action": "SELL",
    "net": -0.342,
    "agreement": 1.0,
    "votes": 2,
-   "rationale": "technical: المتوسط العشرين أقل من الخمسين.؛ macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
+   "rationale": "technical: المتوسط العشرين أقل من الخمسين.؛ macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
   },
   "INJUSDT": {
    "symbol": "INJUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
+   "observed_at": "2026-12-12T00:00:00Z",
    "action": "HOLD",
    "net": -0.315,
    "agreement": 1.0,
    "votes": 1,
-   "rationale": "macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
+   "rationale": "macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
   },
   "METUSDT": {
    "symbol": "METUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
+   "observed_at": "2026-12-12T00:00:00Z",
    "action": "SELL",
    "net": -0.342,
    "agreement": 1.0,
    "votes": 2,
-   "rationale": "technical: المتوسط العشرين أقل من الخمسين.؛ macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
+   "rationale": "technical: المتوسط العشرين أقل من الخمسين.؛ macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
   },
   "DATAUSDT": {
    "symbol": "DATAUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
+   "observed_at": "2026-12-12T00:00:00Z",
    "action": "HOLD",
    "net": -0.315,
    "agreement": 1.0,
    "votes": 1,
-   "rationale": "macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
+   "rationale": "macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
   },
   "ZROUSDT": {
    "symbol": "ZROUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
+   "observed_at": "2026-12-12T00:00:00Z",
    "action": "HOLD",
    "net": -0.315,
    "agreement": 1.0,
    "votes": 1,
-   "rationale": "macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
+   "rationale": "macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
   },
   "JUPUSDT": {
    "symbol": "JUPUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
-   "action": "SELL",
-   "net": -0.342,
+   "observed_at": "2026-12-12T00:00:00Z",
+   "action": "HOLD",
+   "net": -0.315,
    "agreement": 1.0,
-   "votes": 2,
-   "rationale": "technical: المتوسط العشرين أقل من الخمسين.؛ macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
+   "votes": 1,
+   "rationale": "macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
   },
   "ENAUSDT": {
    "symbol": "ENAUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
+   "observed_at": "2026-12-12T00:00:00Z",
    "action": "SELL",
    "net": -0.342,
    "agreement": 1.0,
    "votes": 2,
-   "rationale": "technical: المتوسط العشرين أقل من الخمسين.؛ macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
+   "rationale": "technical: المتوسط العشرين أقل من الخمسين.؛ macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
   },
   "ONDOUSDT": {
    "symbol": "ONDOUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
+   "observed_at": "2026-12-12T00:00:00Z",
    "action": "HOLD",
    "net": -0.315,
    "agreement": 1.0,
    "votes": 1,
-   "rationale": "macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
+   "rationale": "macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
   },
   "OPUSDT": {
    "symbol": "OPUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
-   "action": "SELL",
-   "net": -0.342,
+   "observed_at": "2026-12-12T00:00:00Z",
+   "action": "HOLD",
+   "net": -0.315,
    "agreement": 1.0,
-   "votes": 2,
-   "rationale": "technical: المتوسط العشرين أقل من الخمسين.؛ macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
+   "votes": 1,
+   "rationale": "macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
   },
   "VVVUSDT": {
    "symbol": "VVVUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
+   "observed_at": "2026-12-12T00:00:00Z",
    "action": "HOLD",
    "net": 0.085,
    "agreement": 0.5,
    "votes": 2,
-   "rationale": "technical: المتوسط العشرين أعلى من الخمسين.؛ macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
+   "rationale": "technical: المتوسط العشرين أعلى من الخمسين.؛ macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
   },
   "COMPUSDT": {
    "symbol": "COMPUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
+   "observed_at": "2026-12-12T00:00:00Z",
    "action": "HOLD",
    "net": -0.315,
    "agreement": 1.0,
    "votes": 1,
-   "rationale": "macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
+   "rationale": "macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
   },
   "MONUSDT": {
    "symbol": "MONUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
+   "observed_at": "2026-12-12T00:00:00Z",
    "action": "HOLD",
    "net": -0.315,
    "agreement": 1.0,
    "votes": 1,
-   "rationale": "macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
+   "rationale": "macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
   },
   "APEUSDT": {
    "symbol": "APEUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
+   "observed_at": "2026-12-12T00:00:00Z",
    "action": "HOLD",
    "net": -0.315,
    "agreement": 1.0,
    "votes": 1,
-   "rationale": "macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
+   "rationale": "macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
   },
   "WIFUSDT": {
    "symbol": "WIFUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
-   "action": "SELL",
-   "net": -0.342,
+   "observed_at": "2026-12-12T00:00:00Z",
+   "action": "HOLD",
+   "net": -0.315,
    "agreement": 1.0,
-   "votes": 2,
-   "rationale": "technical: المتوسط العشرين أقل من الخمسين.؛ macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
+   "votes": 1,
+   "rationale": "macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
   },
   "DOTUSDT": {
    "symbol": "DOTUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
+   "observed_at": "2026-12-12T00:00:00Z",
    "action": "HOLD",
    "net": -0.315,
    "agreement": 1.0,
    "votes": 1,
-   "rationale": "macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
+   "rationale": "macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
   },
   "ICPUSDT": {
    "symbol": "ICPUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
+   "observed_at": "2026-12-12T00:00:00Z",
    "action": "HOLD",
    "net": -0.315,
    "agreement": 1.0,
    "votes": 1,
-   "rationale": "macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
+   "rationale": "macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
   },
   "AVAXUSDT": {
    "symbol": "AVAXUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
+   "observed_at": "2026-12-12T00:00:00Z",
    "action": "HOLD",
    "net": -0.315,
    "agreement": 1.0,
    "votes": 1,
-   "rationale": "macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
+   "rationale": "macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
   },
   "MORPHOUSDT": {
    "symbol": "MORPHOUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
+   "observed_at": "2026-12-12T00:00:00Z",
    "action": "HOLD",
    "net": -0.315,
    "agreement": 1.0,
    "votes": 1,
-   "rationale": "macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
+   "rationale": "macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
   },
   "PIUSDT": {
    "symbol": "PIUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
+   "observed_at": "2026-12-12T00:00:00Z",
    "action": "SELL",
    "net": -0.342,
    "agreement": 1.0,
    "votes": 2,
-   "rationale": "technical: المتوسط العشرين أقل من الخمسين.؛ macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
+   "rationale": "technical: المتوسط العشرين أقل من الخمسين.؛ macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
   },
   "ZKUSDT": {
    "symbol": "ZKUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
+   "observed_at": "2026-12-12T00:00:00Z",
    "action": "SELL",
    "net": -0.342,
    "agreement": 1.0,
    "votes": 2,
-   "rationale": "technical: المتوسط العشرين أقل من الخمسين.؛ macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
+   "rationale": "technical: المتوسط العشرين أقل من الخمسين.؛ macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
   },
   "NIGHTUSDT": {
    "symbol": "NIGHTUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
-   "action": "HOLD",
-   "net": 0.085,
-   "agreement": 0.5,
-   "votes": 2,
-   "rationale": "technical: المتوسط العشرين أعلى من الخمسين.؛ macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
-  },
-  "PNUTUSDT": {
-   "symbol": "PNUTUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
-   "action": "SELL",
-   "net": -0.342,
-   "agreement": 1.0,
-   "votes": 2,
-   "rationale": "technical: المتوسط العشرين أقل من الخمسين.؛ macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
-  },
-  "ZETAUSDT": {
-   "symbol": "ZETAUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
-   "action": "HOLD",
-   "net": 0.085,
-   "agreement": 0.5,
-   "votes": 2,
-   "rationale": "technical: المتوسط العشرين أعلى من الخمسين.؛ macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
-  },
-  "CTUSDT": {
-   "symbol": "CTUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
-   "action": "HOLD",
-   "net": 0.085,
-   "agreement": 0.5,
-   "votes": 2,
-   "rationale": "technical: المتوسط العشرين أعلى من الخمسين.؛ macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
-  },
-  "ETCUSDT": {
-   "symbol": "ETCUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
-   "action": "HOLD",
-   "net": -0.315,
-   "agreement": 1.0,
-   "votes": 1,
-   "rationale": "macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
-  },
-  "RENDERUSDT": {
-   "symbol": "RENDERUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
-   "action": "HOLD",
-   "net": -0.315,
-   "agreement": 1.0,
-   "votes": 1,
-   "rationale": "macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
-  },
-  "ASTERUSDT": {
-   "symbol": "ASTERUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
-   "action": "HOLD",
-   "net": -0.315,
-   "agreement": 1.0,
-   "votes": 1,
-   "rationale": "macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
-  },
-  "PENGUUSDT": {
-   "symbol": "PENGUUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
-   "action": "HOLD",
-   "net": -0.315,
-   "agreement": 1.0,
-   "votes": 1,
-   "rationale": "macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
-  },
-  "ORDIUSDT": {
-   "symbol": "ORDIUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
-   "action": "HOLD",
-   "net": -0.315,
-   "agreement": 1.0,
-   "votes": 1,
-   "rationale": "macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
-  },
-  "CRVUSDT": {
-   "symbol": "CRVUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
-   "action": "HOLD",
-   "net": -0.315,
-   "agreement": 1.0,
-   "votes": 1,
-   "rationale": "macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
-  },
-  "CCUSDT": {
-   "symbol": "CCUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
-   "action": "SELL",
-   "net": -0.342,
-   "agreement": 1.0,
-   "votes": 2,
-   "rationale": "technical: المتوسط العشرين أقل من الخمسين.؛ macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
-  },
-  "VIRTUALUSDT": {
-   "symbol": "VIRTUALUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
-   "action": "HOLD",
-   "net": -0.315,
-   "agreement": 1.0,
-   "votes": 1,
-   "rationale": "macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
-  },
-  "FETUSDT": {
-   "symbol": "FETUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
-   "action": "HOLD",
-   "net": -0.315,
-   "agreement": 1.0,
-   "votes": 1,
-   "rationale": "macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
-  },
-  "ETHFIUSDT": {
-   "symbol": "ETHFIUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
-   "action": "HOLD",
-   "net": -0.315,
-   "agreement": 1.0,
-   "votes": 1,
-   "rationale": "macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
-  },
-  "MEMEUSDT": {
-   "symbol": "MEMEUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
-   "action": "SELL",
-   "net": -0.342,
-   "agreement": 1.0,
-   "votes": 2,
-   "rationale": "technical: المتوسط العشرين أقل من الخمسين.؛ macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
-  },
-  "GRASSUSDT": {
-   "symbol": "GRASSUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
-   "action": "SELL",
-   "net": -0.342,
-   "agreement": 1.0,
-   "votes": 2,
-   "rationale": "technical: المتوسط العشرين أقل من الخمسين.؛ macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
-  },
-  "TIAUSDT": {
-   "symbol": "TIAUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
-   "action": "HOLD",
-   "net": -0.315,
-   "agreement": 1.0,
-   "votes": 1,
-   "rationale": "macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
-  },
-  "MMTUSDT": {
-   "symbol": "MMTUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
+   "observed_at": "2026-12-12T00:00:00Z",
    "action": "BUY",
    "net": 0.365,
    "agreement": 0.5,
    "votes": 2,
-   "rationale": "technical: المتوسط العشرين أعلى من الخمسين، مؤشر القوة 16 في منطقة تشبع بيعي.؛ macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
+   "rationale": "technical: المتوسط العشرين أعلى من الخمسين، مؤشر القوة 33 في منطقة تشبع بيعي.؛ macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
   },
-  "CFXUSDT": {
-   "symbol": "CFXUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
-   "action": "HOLD",
-   "net": -0.315,
-   "agreement": 1.0,
-   "votes": 1,
-   "rationale": "macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
-  },
-  "POLUSDT": {
-   "symbol": "POLUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
-   "action": "HOLD",
-   "net": -0.315,
-   "agreement": 1.0,
-   "votes": 1,
-   "rationale": "macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
-  },
-  "BONKUSDT": {
-   "symbol": "BONKUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
-   "action": "HOLD",
-   "net": -0.315,
-   "agreement": 1.0,
-   "votes": 1,
-   "rationale": "macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
-  },
-  "EIGENUSDT": {
-   "symbol": "EIGENUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
-   "action": "HOLD",
-   "net": -0.315,
-   "agreement": 1.0,
-   "votes": 1,
-   "rationale": "macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
-  },
-  "JTOUSDT": {
-   "symbol": "JTOUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
-   "action": "HOLD",
-   "net": -0.315,
-   "agreement": 1.0,
-   "votes": 1,
-   "rationale": "macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
-  },
-  "CROUSDT": {
-   "symbol": "CROUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
-   "action": "HOLD",
-   "net": -0.315,
-   "agreement": 1.0,
-   "votes": 1,
-   "rationale": "macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
-  },
-  "IOTAUSDT": {
-   "symbol": "IOTAUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
-   "action": "HOLD",
-   "net": -0.315,
-   "agreement": 1.0,
-   "votes": 1,
-   "rationale": "macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
-  },
-  "ENSUSDT": {
-   "symbol": "ENSUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
-   "action": "HOLD",
-   "net": -0.315,
-   "agreement": 1.0,
-   "votes": 1,
-   "rationale": "macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
-  },
-  "SEIUSDT": {
-   "symbol": "SEIUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
-   "action": "HOLD",
-   "net": -0.315,
-   "agreement": 1.0,
-   "votes": 1,
-   "rationale": "macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
-  },
-  "STXUSDT": {
-   "symbol": "STXUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
-   "action": "HOLD",
-   "net": -0.315,
-   "agreement": 1.0,
-   "votes": 1,
-   "rationale": "macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
-  },
-  "MERLUSDT": {
-   "symbol": "MERLUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
+  "PNUTUSDT": {
+   "symbol": "PNUTUSDT",
+   "observed_at": "2026-12-12T00:00:00Z",
    "action": "SELL",
    "net": -0.342,
    "agreement": 1.0,
    "votes": 2,
-   "rationale": "technical: المتوسط العشرين أقل من الخمسين.؛ macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
+   "rationale": "technical: المتوسط العشرين أقل من الخمسين.؛ macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
   },
-  "PROSUSDT": {
-   "symbol": "PROSUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
+  "ZETAUSDT": {
+   "symbol": "ZETAUSDT",
+   "observed_at": "2026-12-12T00:00:00Z",
    "action": "HOLD",
    "net": 0.085,
    "agreement": 0.5,
    "votes": 2,
-   "rationale": "technical: المتوسط العشرين أعلى من الخمسين.؛ macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
+   "rationale": "technical: المتوسط العشرين أعلى من الخمسين.؛ macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
   },
-  "SKYUSDT": {
-   "symbol": "SKYUSDT",
-   "observed_at": "2026-12-11T00:00:00Z",
+  "CTUSDT": {
+   "symbol": "CTUSDT",
+   "observed_at": "2026-12-12T00:00:00Z",
+   "action": "HOLD",
+   "net": 0.085,
+   "agreement": 0.5,
+   "votes": 2,
+   "rationale": "technical: المتوسط العشرين أعلى من الخمسين.؛ macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
+  },
+  "ETCUSDT": {
+   "symbol": "ETCUSDT",
+   "observed_at": "2026-12-12T00:00:00Z",
+   "action": "HOLD",
+   "net": -0.315,
+   "agreement": 1.0,
+   "votes": 1,
+   "rationale": "macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
+  },
+  "RENDERUSDT": {
+   "symbol": "RENDERUSDT",
+   "observed_at": "2026-12-12T00:00:00Z",
+   "action": "HOLD",
+   "net": -0.315,
+   "agreement": 1.0,
+   "votes": 1,
+   "rationale": "macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
+  },
+  "ASTERUSDT": {
+   "symbol": "ASTERUSDT",
+   "observed_at": "2026-12-12T00:00:00Z",
+   "action": "HOLD",
+   "net": -0.315,
+   "agreement": 1.0,
+   "votes": 1,
+   "rationale": "macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
+  },
+  "PENGUUSDT": {
+   "symbol": "PENGUUSDT",
+   "observed_at": "2026-12-12T00:00:00Z",
+   "action": "HOLD",
+   "net": -0.315,
+   "agreement": 1.0,
+   "votes": 1,
+   "rationale": "macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
+  },
+  "ORDIUSDT": {
+   "symbol": "ORDIUSDT",
+   "observed_at": "2026-12-12T00:00:00Z",
+   "action": "HOLD",
+   "net": -0.315,
+   "agreement": 1.0,
+   "votes": 1,
+   "rationale": "macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
+  },
+  "CRVUSDT": {
+   "symbol": "CRVUSDT",
+   "observed_at": "2026-12-12T00:00:00Z",
+   "action": "HOLD",
+   "net": -0.315,
+   "agreement": 1.0,
+   "votes": 1,
+   "rationale": "macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
+  },
+  "CCUSDT": {
+   "symbol": "CCUSDT",
+   "observed_at": "2026-12-12T00:00:00Z",
    "action": "SELL",
    "net": -0.342,
    "agreement": 1.0,
    "votes": 2,
-   "rationale": "technical: المتوسط العشرين أقل من الخمسين.؛ macro: ميل المخاطرة من اتساع السوق: 5 من 87 رموز أعلى من متوسطها الخمسين (6%)."
+   "rationale": "technical: المتوسط العشرين أقل من الخمسين.؛ macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
+  },
+  "VIRTUALUSDT": {
+   "symbol": "VIRTUALUSDT",
+   "observed_at": "2026-12-12T00:00:00Z",
+   "action": "HOLD",
+   "net": -0.315,
+   "agreement": 1.0,
+   "votes": 1,
+   "rationale": "macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
+  },
+  "FETUSDT": {
+   "symbol": "FETUSDT",
+   "observed_at": "2026-12-12T00:00:00Z",
+   "action": "HOLD",
+   "net": -0.315,
+   "agreement": 1.0,
+   "votes": 1,
+   "rationale": "macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
+  },
+  "ETHFIUSDT": {
+   "symbol": "ETHFIUSDT",
+   "observed_at": "2026-12-12T00:00:00Z",
+   "action": "HOLD",
+   "net": -0.315,
+   "agreement": 1.0,
+   "votes": 1,
+   "rationale": "macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
+  },
+  "MEMEUSDT": {
+   "symbol": "MEMEUSDT",
+   "observed_at": "2026-12-12T00:00:00Z",
+   "action": "SELL",
+   "net": -0.342,
+   "agreement": 1.0,
+   "votes": 2,
+   "rationale": "technical: المتوسط العشرين أقل من الخمسين.؛ macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
+  },
+  "GRASSUSDT": {
+   "symbol": "GRASSUSDT",
+   "observed_at": "2026-12-12T00:00:00Z",
+   "action": "SELL",
+   "net": -0.342,
+   "agreement": 1.0,
+   "votes": 2,
+   "rationale": "technical: المتوسط العشرين أقل من الخمسين.؛ macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
+  },
+  "TIAUSDT": {
+   "symbol": "TIAUSDT",
+   "observed_at": "2026-12-12T00:00:00Z",
+   "action": "HOLD",
+   "net": -0.315,
+   "agreement": 1.0,
+   "votes": 1,
+   "rationale": "macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
+  },
+  "MMTUSDT": {
+   "symbol": "MMTUSDT",
+   "observed_at": "2026-12-12T00:00:00Z",
+   "action": "BUY",
+   "net": 0.365,
+   "agreement": 0.5,
+   "votes": 2,
+   "rationale": "technical: المتوسط العشرين أعلى من الخمسين، مؤشر القوة 28 في منطقة تشبع بيعي.؛ macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
+  },
+  "CFXUSDT": {
+   "symbol": "CFXUSDT",
+   "observed_at": "2026-12-12T00:00:00Z",
+   "action": "HOLD",
+   "net": -0.315,
+   "agreement": 1.0,
+   "votes": 1,
+   "rationale": "macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
+  },
+  "POLUSDT": {
+   "symbol": "POLUSDT",
+   "observed_at": "2026-12-12T00:00:00Z",
+   "action": "HOLD",
+   "net": -0.315,
+   "agreement": 1.0,
+   "votes": 1,
+   "rationale": "macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
+  },
+  "BONKUSDT": {
+   "symbol": "BONKUSDT",
+   "observed_at": "2026-12-12T00:00:00Z",
+   "action": "SELL",
+   "net": -0.342,
+   "agreement": 1.0,
+   "votes": 2,
+   "rationale": "technical: المتوسط العشرين أقل من الخمسين.؛ macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
+  },
+  "EIGENUSDT": {
+   "symbol": "EIGENUSDT",
+   "observed_at": "2026-12-12T00:00:00Z",
+   "action": "HOLD",
+   "net": -0.315,
+   "agreement": 1.0,
+   "votes": 1,
+   "rationale": "macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
+  },
+  "JTOUSDT": {
+   "symbol": "JTOUSDT",
+   "observed_at": "2026-12-12T00:00:00Z",
+   "action": "HOLD",
+   "net": -0.315,
+   "agreement": 1.0,
+   "votes": 1,
+   "rationale": "macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
+  },
+  "CROUSDT": {
+   "symbol": "CROUSDT",
+   "observed_at": "2026-12-12T00:00:00Z",
+   "action": "HOLD",
+   "net": -0.315,
+   "agreement": 1.0,
+   "votes": 1,
+   "rationale": "macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
+  },
+  "IOTAUSDT": {
+   "symbol": "IOTAUSDT",
+   "observed_at": "2026-12-12T00:00:00Z",
+   "action": "HOLD",
+   "net": -0.315,
+   "agreement": 1.0,
+   "votes": 1,
+   "rationale": "macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
+  },
+  "ENSUSDT": {
+   "symbol": "ENSUSDT",
+   "observed_at": "2026-12-12T00:00:00Z",
+   "action": "HOLD",
+   "net": -0.315,
+   "agreement": 1.0,
+   "votes": 1,
+   "rationale": "macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
+  },
+  "SEIUSDT": {
+   "symbol": "SEIUSDT",
+   "observed_at": "2026-12-12T00:00:00Z",
+   "action": "HOLD",
+   "net": -0.315,
+   "agreement": 1.0,
+   "votes": 1,
+   "rationale": "macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
+  },
+  "STXUSDT": {
+   "symbol": "STXUSDT",
+   "observed_at": "2026-12-12T00:00:00Z",
+   "action": "HOLD",
+   "net": -0.315,
+   "agreement": 1.0,
+   "votes": 1,
+   "rationale": "macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
+  },
+  "MERLUSDT": {
+   "symbol": "MERLUSDT",
+   "observed_at": "2026-12-12T00:00:00Z",
+   "action": "SELL",
+   "net": -0.342,
+   "agreement": 1.0,
+   "votes": 2,
+   "rationale": "technical: المتوسط العشرين أقل من الخمسين.؛ macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
+  },
+  "PROSUSDT": {
+   "symbol": "PROSUSDT",
+   "observed_at": "2026-12-12T00:00:00Z",
+   "action": "HOLD",
+   "net": 0.085,
+   "agreement": 0.5,
+   "votes": 2,
+   "rationale": "technical: المتوسط العشرين أعلى من الخمسين.؛ macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
+  },
+  "SKYUSDT": {
+   "symbol": "SKYUSDT",
+   "observed_at": "2026-12-12T00:00:00Z",
+   "action": "HOLD",
+   "net": -0.315,
+   "agreement": 1.0,
+   "votes": 1,
+   "rationale": "macro: ميل المخاطرة من اتساع السوق: 4 من 87 رموز أعلى من متوسطها الخمسين (5%)."
   }
  }
 }
