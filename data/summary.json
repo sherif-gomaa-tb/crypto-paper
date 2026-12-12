@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-12 11:04",
+ "updated": "2026-12-12 12:03",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 13:00",
- "equity": 18926.9043,
+ "equity": 18959.308,
  "start_cash": 10000.0,
  "pace_start_cash": 19133.5941,
- "pnl_pct": -1.08,
- "pnl_pct_since_start": -0.18,
- "deployed_pct": 53.9,
+ "pnl_pct": -0.91,
+ "pnl_pct_since_start": -0.01,
+ "deployed_pct": 72.4,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
@@ -19,8 +19,8 @@
  },
  "edge_halt": {
   "latched": false,
-  "evaluated": "2026-12-12 11:04",
-  "equity": 18926.9,
+  "evaluated": "2026-12-12 12:03",
+  "equity": 18959.31,
   "n_closed": 124,
   "expectancy": 0.000975,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted",
@@ -61,36 +61,28 @@
    "qty": 18403.138617944987,
    "entry": 0.14475463304134925,
    "t": 1797058800000,
-   "peak": 0.14534
+   "peak": 0.14543
   },
   "TRX-USDT": {
    "qty": 9786.89778622725,
    "entry": 0.270720100675415,
    "t": 1797069600000,
-   "peak": 0.270720100675415
+   "peak": 0.27172
+  },
+  "STRN-USDT": {
+   "qty": 32595.131858040648,
+   "entry": 0.08121211160712538,
+   "t": 1797073200000,
+   "peak": 0.0857
+  },
+  "IRYS-USDT": {
+   "qty": 69235.62112354657,
+   "entry": 0.011941650000000002,
+   "t": 1797073200000,
+   "peak": 0.011941650000000002
   }
  },
  "trades": [
-  {
-   "time": "2026-12-09 17:00",
-   "coin": "ETH-USDT",
-   "side": "SELL",
-   "price": 1494.2132778488804,
-   "qty": 1.9314811551536668,
-   "fee": 2.8860447879455022,
-   "why": "stop",
-   "pnl": 81.25608162564913
-  },
-  {
-   "time": "2026-12-09 19:00",
-   "coin": "BTC-USDT",
-   "side": "SELL",
-   "price": 49517.42558842378,
-   "qty": 0.057377309495823904,
-   "fee": 2.841176653423421,
-   "why": "stop",
-   "pnl": 63.10869154721422
-  },
   {
    "time": "2026-12-09 19:00",
    "coin": "SOL-USDT",
@@ -1068,6 +1060,26 @@
    "price": 0.270720100675415,
    "qty": 9786.89778622725,
    "fee": 2.649509953987437,
+   "why": "breakout",
+   "panel": "HOLD"
+  },
+  {
+   "time": "2026-12-12 11:00",
+   "coin": "STRN-USDT",
+   "side": "BUY",
+   "price": 0.08121211160712538,
+   "qty": 32595.131858040648,
+   "fee": 2.647119486304165,
+   "why": "breakout",
+   "panel": "HOLD"
+  },
+  {
+   "time": "2026-12-12 11:00",
+   "coin": "IRYS-USDT",
+   "side": "BUY",
+   "price": 0.011941650000000002,
+   "qty": 69235.62112354657,
+   "fee": 0.8267875549900001,
    "why": "breakout",
    "panel": "HOLD"
   }
@@ -2350,6 +2362,12 @@
    "equity": 18926.9043,
    "hold": 9152.303,
    "hold_all": 8907.3162
+  },
+  {
+   "time": "2026-12-12 11:00",
+   "equity": 18959.308,
+   "hold": 9171.3488,
+   "hold_all": 8925.8967
   }
  ],
  "coins": 75,
