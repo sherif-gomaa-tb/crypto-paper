@@ -1,6 +1,6 @@
 {
  "date": "2026-12-11",
- "updated": "2026-12-12 00:01",
+ "updated": "2026-12-12 01:03",
  "panel": {
   "AAVE": {
    "action": "SELL",
@@ -88,7 +88,7 @@
   },
   "BTC": {
    "action": "SELL",
-   "net": -0.713,
+   "net": -0.717,
    "agree": 1.0,
    "votes": 2
   },
@@ -142,7 +142,7 @@
   },
   "ETH": {
    "action": "SELL",
-   "net": -0.713,
+   "net": -0.717,
    "agree": 1.0,
    "votes": 2
   },
@@ -232,7 +232,7 @@
   },
   "MMT": {
    "action": "BUY",
-   "net": 0.392,
+   "net": 0.391,
    "agree": 0.5,
    "votes": 2
   },
@@ -250,13 +250,13 @@
   },
   "NES": {
    "action": "BUY",
-   "net": 0.392,
+   "net": 0.391,
    "agree": 0.5,
    "votes": 2
   },
   "NIGHT": {
    "action": "BUY",
-   "net": 0.392,
+   "net": 0.391,
    "agree": 0.5,
    "votes": 2
   },
@@ -334,7 +334,7 @@
   },
   "SOL": {
    "action": "SELL",
-   "net": -0.667,
+   "net": -0.67,
    "agree": 1.0,
    "votes": 2
   },
