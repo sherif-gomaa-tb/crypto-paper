@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-12 21:04",
+ "updated": "2026-12-12 22:02",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 13:00",
- "equity": 18625.1232,
+ "equity": 18648.6867,
  "start_cash": 10000.0,
  "pace_start_cash": 19133.5941,
- "pnl_pct": -2.66,
- "pnl_pct_since_start": -1.77,
+ "pnl_pct": -2.53,
+ "pnl_pct_since_start": -1.65,
  "deployed_pct": 55.5,
  "sizing": {
   "tier": "main_14_6",
@@ -19,8 +19,8 @@
  },
  "edge_halt": {
   "latched": false,
-  "evaluated": "2026-12-12 21:04",
-  "equity": 18625.12,
+  "evaluated": "2026-12-12 22:02",
+  "equity": 18648.69,
   "n_closed": 130,
   "expectancy": 0.00016,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted",
@@ -49,7 +49,7 @@
    "qty": 9786.89778622725,
    "entry": 0.270720100675415,
    "t": 1797069600000,
-   "peak": 0.27288
+   "peak": 0.27331
   },
   "IRYS-USDT": {
    "qty": 69235.62112354657,
@@ -2416,6 +2416,12 @@
    "equity": 18625.1232,
    "hold": 9194.5408,
    "hold_all": 8949.2463
+  },
+  {
+   "time": "2026-12-12 21:00",
+   "equity": 18648.6867,
+   "hold": 9224.2696,
+   "hold_all": 8978.2051
   }
  ],
  "coins": 75,
