@@ -1,30 +1,30 @@
 {
- "updated": "2026-12-12 01:04",
+ "updated": "2026-12-12 02:04",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 13:00",
- "equity": 19036.6069,
+ "equity": 19087.2321,
  "start_cash": 10000.0,
  "pace_start_cash": 19133.5941,
- "pnl_pct": -0.51,
- "pnl_pct_since_start": 0.4,
- "deployed_pct": 82.2,
+ "pnl_pct": -0.24,
+ "pnl_pct_since_start": 0.66,
+ "deployed_pct": 68.6,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
   "max_pos": 6,
   "deploy_cap": 0.84,
-  "n_closed": 115,
-  "expectancy": 0.001278,
+  "n_closed": 116,
+  "expectancy": 0.00105,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": {
   "latched": false,
-  "evaluated": "2026-12-12 01:04",
-  "equity": 19036.61,
-  "n_closed": 115,
-  "expectancy": 0.001278,
+  "evaluated": "2026-12-12 02:04",
+  "equity": 19087.23,
+  "n_closed": 116,
+  "expectancy": 0.00105,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted",
-  "extra_0p2_not_used": -0.000722,
+  "extra_0p2_not_used": -0.00095,
   "note": "Edge gate 11 Dec passed: 14% per position, max 6 concurrent."
  },
  "capital_events": [
@@ -63,12 +63,6 @@
    "t": 1797008400000,
    "peak": 4.639
   },
-  "BCH-USDT": {
-   "qty": 14.045086163650113,
-   "entry": 190.87047182168382,
-   "t": 1797012000000,
-   "peak": 192.48
-  },
   "XPL-USDT": {
    "qty": 104616.82249181574,
    "entry": 0.025520830275223266,
@@ -79,20 +73,10 @@
    "qty": 50533.51787241907,
    "entry": 0.052809398941730666,
    "t": 1797030000000,
-   "peak": 0.05378
+   "peak": 0.05554
   }
  },
  "trades": [
-  {
-   "time": "2026-12-09 03:00",
-   "coin": "CT-USDT",
-   "side": "SELL",
-   "price": 0.14603532216500983,
-   "qty": 18364.59127460457,
-   "fee": 2.681879003215607,
-   "why": "stop",
-   "pnl": -73.2879691457415
-  },
   {
    "time": "2026-12-09 05:00",
    "coin": "OKB-USDT",
@@ -1082,6 +1066,16 @@
    "fee": 2.6686447052536555,
    "why": "breakout",
    "panel": "SELL"
+  },
+  {
+   "time": "2026-12-12 01:00",
+   "coin": "BCH-USDT",
+   "side": "SELL",
+   "price": 186.43202723978774,
+   "qty": 14.045086163650113,
+   "fee": 2.618453886246784,
+   "why": "stop",
+   "pnl": -67.63758269439495
   }
  ],
  "curve": [
@@ -2302,6 +2296,12 @@
    "equity": 19036.6069,
    "hold": 9128.9035,
    "hold_all": 8884.4737
+  },
+  {
+   "time": "2026-12-12 01:00",
+   "equity": 19087.2321,
+   "hold": 9159.2661,
+   "hold_all": 8913.7403
   }
  ],
  "coins": 75,
