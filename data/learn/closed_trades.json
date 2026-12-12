@@ -1677,6 +1677,19 @@
   "btc24": 2.67
  },
  {
+  "book": "state",
+  "rule": "breakout",
+  "gated": false,
+  "coin": "MON-USDT",
+  "entry": "2026-12-12 20:00",
+  "exit": "2026-12-12 20:00",
+  "panel": "HOLD",
+  "why_exit": "stop",
+  "pnl": -86.9543,
+  "pnl_pct": -3.321,
+  "btc24": 2.42
+ },
+ {
   "book": "dip_state",
   "rule": "dip",
   "gated": false,
