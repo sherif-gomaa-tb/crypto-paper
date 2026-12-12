@@ -1,6 +1,6 @@
 {
  "date": "2026-12-11",
- "updated": "2026-12-12 22:01",
+ "updated": "2026-12-12 23:05",
  "panel": {
   "AAVE": {
    "action": "SELL",
@@ -25,18 +25,6 @@
    "net": -0.343,
    "agree": 1.0,
    "votes": 2
-  },
-  "APE": {
-   "action": "HOLD",
-   "net": -0.315,
-   "agree": 1.0,
-   "votes": 1
-  },
-  "APT": {
-   "action": "HOLD",
-   "net": -0.315,
-   "agree": 1.0,
-   "votes": 1
   },
   "ARB": {
    "action": "HOLD",
@@ -67,12 +55,6 @@
    "net": -0.343,
    "agree": 1.0,
    "votes": 2
-  },
-  "BLUR": {
-   "action": "HOLD",
-   "net": -0.315,
-   "agree": 1.0,
-   "votes": 1
   },
   "BNB": {
    "action": "HOLD",
@@ -117,6 +99,12 @@
    "votes": 1
   },
   "DOGE": {
+   "action": "HOLD",
+   "net": -0.315,
+   "agree": 1.0,
+   "votes": 1
+  },
+  "DOOD": {
    "action": "HOLD",
    "net": -0.315,
    "agree": 1.0,
@@ -188,19 +176,7 @@
    "agree": 1.0,
    "votes": 1
   },
-  "INJ": {
-   "action": "HOLD",
-   "net": -0.315,
-   "agree": 1.0,
-   "votes": 1
-  },
   "IRYS": {
-   "action": "HOLD",
-   "net": -0.315,
-   "agree": 1.0,
-   "votes": 1
-  },
-  "JTO": {
    "action": "HOLD",
    "net": -0.315,
    "agree": 1.0,
@@ -230,12 +206,6 @@
    "agree": 1.0,
    "votes": 1
   },
-  "MMT": {
-   "action": "BUY",
-   "net": 0.391,
-   "agree": 0.5,
-   "votes": 2
-  },
   "MON": {
    "action": "HOLD",
    "net": -0.315,
@@ -246,12 +216,6 @@
    "action": "SELL",
    "net": -0.343,
    "agree": 1.0,
-   "votes": 2
-  },
-  "NES": {
-   "action": "BUY",
-   "net": 0.391,
-   "agree": 0.5,
    "votes": 2
   },
   "NIGHT": {
@@ -273,12 +237,6 @@
    "votes": 2
   },
   "ONDO": {
-   "action": "HOLD",
-   "net": -0.315,
-   "agree": 1.0,
-   "votes": 1
-  },
-  "OP": {
    "action": "HOLD",
    "net": -0.315,
    "agree": 1.0,
@@ -319,12 +277,6 @@
    "net": -0.343,
    "agree": 1.0,
    "votes": 2
-  },
-  "RENDER": {
-   "action": "HOLD",
-   "net": -0.315,
-   "agree": 1.0,
-   "votes": 1
   },
   "SHIB": {
    "action": "HOLD",
@@ -404,19 +356,7 @@
    "agree": 1.0,
    "votes": 1
   },
-  "WOO": {
-   "action": "SELL",
-   "net": -0.343,
-   "agree": 1.0,
-   "votes": 2
-  },
   "XLM": {
-   "action": "SELL",
-   "net": -0.343,
-   "agree": 1.0,
-   "votes": 2
-  },
-  "XMU": {
    "action": "SELL",
    "net": -0.343,
    "agree": 1.0,
