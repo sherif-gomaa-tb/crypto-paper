@@ -1,30 +1,30 @@
 {
- "updated": "2026-12-12 05:02",
+ "updated": "2026-12-12 06:04",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 13:00",
- "equity": 19163.8193,
+ "equity": 19130.6084,
  "start_cash": 10000.0,
  "pace_start_cash": 19133.5941,
- "pnl_pct": 0.16,
- "pnl_pct_since_start": 1.07,
- "deployed_pct": 82.6,
+ "pnl_pct": -0.02,
+ "pnl_pct_since_start": 0.89,
+ "deployed_pct": 54.8,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
   "max_pos": 6,
   "deploy_cap": 0.84,
-  "n_closed": 117,
-  "expectancy": 0.001182,
+  "n_closed": 119,
+  "expectancy": 0.001027,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": {
   "latched": false,
-  "evaluated": "2026-12-12 05:02",
-  "equity": 19163.82,
-  "n_closed": 117,
-  "expectancy": 0.001182,
+  "evaluated": "2026-12-12 06:04",
+  "equity": 19130.61,
+  "n_closed": 119,
+  "expectancy": 0.001027,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted",
-  "extra_0p2_not_used": -0.000818,
+  "extra_0p2_not_used": -0.000973,
   "note": "Edge gate 11 Dec passed: 14% per position, max 6 concurrent."
  },
  "capital_events": [
@@ -49,7 +49,7 @@
    "qty": 32.85814939750022,
    "entry": 81.9439630505241,
    "t": 1796986800000,
-   "peak": 86.94
+   "peak": 88.3
   },
   "FIL-USDT": {
    "qty": 6747.027702856963,
@@ -63,46 +63,14 @@
    "t": 1797008400000,
    "peak": 4.639
   },
-  "XPL-USDT": {
-   "qty": 104616.82249181574,
-   "entry": 0.025520830275223266,
-   "t": 1797030000000,
-   "peak": 0.02659
-  },
   "WLFI-USDT": {
    "qty": 394643.41714009544,
    "entry": 0.006795421980556375,
    "t": 1797048000000,
    "peak": 0.006882
-  },
-  "ENA-USDT": {
-   "qty": 25730.620923080613,
-   "entry": 0.10419643685774231,
-   "t": 1797048000000,
-   "peak": 0.10595
   }
  },
  "trades": [
-  {
-   "time": "2026-12-09 06:00",
-   "coin": "PONS-USDT",
-   "side": "BUY",
-   "price": 0.11364500467078092,
-   "qty": 24224.00652743366,
-   "fee": 2.7529373349552255,
-   "why": "breakout",
-   "panel": "SELL"
-  },
-  {
-   "time": "2026-12-09 07:00",
-   "coin": "SLX-USDT",
-   "side": "BUY",
-   "price": 0.024961756606123434,
-   "qty": 110620.27271652406,
-   "fee": 2.7612763232528708,
-   "why": "breakout",
-   "panel": "SELL"
-  },
   {
    "time": "2026-12-09 08:00",
    "coin": "BTC-USDT",
@@ -1082,6 +1050,26 @@
    "fee": 2.6810390183222723,
    "why": "breakout",
    "panel": "SELL"
+  },
+  {
+   "time": "2026-12-12 05:00",
+   "coin": "ENA-USDT",
+   "side": "SELL",
+   "price": 0.10197841834336782,
+   "qty": 25730.620923080613,
+   "fee": 2.6239680247285277,
+   "why": "stop",
+   "pnl": -62.37600063679474
+  },
+  {
+   "time": "2026-12-12 05:00",
+   "coin": "XPL-USDT",
+   "side": "SELL",
+   "price": 0.025753572718926178,
+   "qty": 104616.82249181574,
+   "fee": 2.6942569456659684,
+   "why": "stop",
+   "pnl": 18.9846098027665
   }
  ],
  "curve": [
@@ -2326,6 +2314,12 @@
    "equity": 19163.8193,
    "hold": 9238.2248,
    "hold_all": 8990.4061
+  },
+  {
+   "time": "2026-12-12 05:00",
+   "equity": 19130.6084,
+   "hold": 9215.3524,
+   "hold_all": 8968.0535
   }
  ],
  "coins": 75,
