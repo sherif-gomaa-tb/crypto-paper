@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-13 06:08",
+ "updated": "2026-12-13 07:06",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 13:00",
- "equity": 18745.7406,
+ "equity": 18693.6208,
  "start_cash": 10000.0,
  "pace_start_cash": 19133.5941,
- "pnl_pct": -2.03,
- "pnl_pct_since_start": -1.14,
- "deployed_pct": 56.9,
+ "pnl_pct": -2.3,
+ "pnl_pct_since_start": -1.41,
+ "deployed_pct": 42.8,
  "sizing": {
   "tier": "stopped_edge_gate",
   "alloc": 0.0,
   "max_pos": 0,
   "deploy_cap": 0.0,
-  "n_closed": 132,
-  "expectancy": -0.000255,
+  "n_closed": 133,
+  "expectancy": -0.000231,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": {
@@ -61,26 +61,10 @@
    "qty": 65.72187804572985,
    "entry": 40.03863076528021,
    "t": 1797098400000,
-   "peak": 40.61
-  },
-  "AAVE-USDT": {
-   "qty": 28.543510923938683,
-   "entry": 91.37656336632887,
-   "t": 1797112800000,
-   "peak": 94.84
+   "peak": 40.65
   }
  },
  "trades": [
-  {
-   "time": "2026-12-10 05:00",
-   "coin": "WIF-USDT",
-   "side": "BUY",
-   "price": 0.11801907927019858,
-   "qty": 23425.88348674396,
-   "fee": 2.7647012001964715,
-   "why": "breakout",
-   "panel": "SELL"
-  },
   {
    "time": "2026-12-10 07:00",
    "coin": "LTC-USDT",
@@ -1070,6 +1054,16 @@
    "fee": 1.5971138141228578,
    "why": "stop",
    "pnl": -49.79610054807995
+  },
+  {
+   "time": "2026-12-13 06:00",
+   "coin": "AAVE-USDT",
+   "side": "SELL",
+   "price": 91.83376577721938,
+   "qty": 28.543510923938683,
+   "fee": 2.621258096648488,
+   "why": "stop",
+   "pnl": 7.820695978417916
   }
  ],
  "curve": [
@@ -2464,6 +2458,12 @@
    "equity": 18745.7406,
    "hold": 9339.4405,
    "hold_all": 9090.3237
+  },
+  {
+   "time": "2026-12-13 06:00",
+   "equity": 18693.6208,
+   "hold": 9345.225,
+   "hold_all": 9095.7867
   }
  ],
  "coins": 65,
