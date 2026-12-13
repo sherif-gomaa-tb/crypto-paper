@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-13 01:03",
+ "updated": "2026-12-13 02:07",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 13:00",
- "equity": 18595.6854,
+ "equity": 18573.4591,
  "start_cash": 10000.0,
  "pace_start_cash": 19133.5941,
- "pnl_pct": -2.81,
- "pnl_pct_since_start": -1.93,
+ "pnl_pct": -2.93,
+ "pnl_pct_since_start": -2.05,
  "deployed_pct": 56.5,
  "sizing": {
   "tier": "stopped_edge_gate",
@@ -49,7 +49,7 @@
    "qty": 9786.89778622725,
    "entry": 0.270720100675415,
    "t": 1797069600000,
-   "peak": 0.27331
+   "peak": 0.27332
   },
   "BTC-USDT": {
    "qty": 0.054973653500173546,
@@ -2434,6 +2434,12 @@
    "equity": 18595.6854,
    "hold": 9242.2895,
    "hold_all": 8995.8765
+  },
+  {
+   "time": "2026-12-13 01:00",
+   "equity": 18573.4591,
+   "hold": 9234.0561,
+   "hold_all": 8987.9069
   }
  ],
  "coins": 65,
