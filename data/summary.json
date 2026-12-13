@@ -1,31 +1,31 @@
 {
- "updated": "2026-12-12 23:05",
+ "updated": "2026-12-13 00:10",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 13:00",
- "equity": 18645.2701,
+ "equity": 18564.9364,
  "start_cash": 10000.0,
  "pace_start_cash": 19133.5941,
- "pnl_pct": -2.55,
- "pnl_pct_since_start": -1.67,
- "deployed_pct": 69.5,
+ "pnl_pct": -2.97,
+ "pnl_pct_since_start": -2.09,
+ "deployed_pct": 65.1,
  "sizing": {
-  "tier": "main_14_6",
-  "alloc": 0.14,
-  "max_pos": 6,
-  "deploy_cap": 0.84,
-  "n_closed": 130,
-  "expectancy": 0.00016,
+  "tier": "stopped_edge_gate",
+  "alloc": 0.0,
+  "max_pos": 0,
+  "deploy_cap": 0.0,
+  "n_closed": 131,
+  "expectancy": -2.6e-05,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": {
-  "latched": false,
-  "evaluated": "2026-12-12 23:05",
-  "equity": 18645.27,
-  "n_closed": 130,
-  "expectancy": 0.00016,
+  "latched": true,
+  "evaluated": "2026-12-13 00:10",
+  "equity": 18564.94,
+  "n_closed": 131,
+  "expectancy": -2.6e-05,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted",
-  "extra_0p2_not_used": -0.00184,
-  "note": "Edge gate 11 Dec passed: 14% per position, max 6 concurrent."
+  "extra_0p2_not_used": -0.002026,
+  "note": "Edge gate 11 Dec: expectancy at or below zero in this book. No new entries. Open positions run to their own exits. Resume only on explicit instruction."
  },
  "capital_events": [
   {
@@ -50,12 +50,6 @@
    "entry": 0.270720100675415,
    "t": 1797069600000,
    "peak": 0.27331
-  },
-  "IRYS-USDT": {
-   "qty": 69235.62112354657,
-   "entry": 0.011941650000000002,
-   "t": 1797073200000,
-   "peak": 0.01209
   },
   "NMR-USDT": {
    "qty": 201.09715831607056,
@@ -83,16 +77,6 @@
   }
  },
  "trades": [
-  {
-   "time": "2026-12-10 04:00",
-   "coin": "VVV-USDT",
-   "side": "BUY",
-   "price": 25.510618959313213,
-   "qty": 108.47072394234601,
-   "fee": 2.767155306734042,
-   "why": "breakout",
-   "panel": "BUY"
-  },
   {
    "time": "2026-12-10 05:00",
    "coin": "FET-USDT",
@@ -1082,6 +1066,16 @@
    "fee": 2.6082079346387834,
    "why": "breakout",
    "panel": "SELL"
+  },
+  {
+   "time": "2026-12-12 23:00",
+   "coin": "IRYS-USDT",
+   "side": "SELL",
+   "price": 0.011675805867142126,
+   "qty": 69235.62112354657,
+   "fee": 0.8083816713295345,
+   "why": "stop",
+   "pnl": -20.04105288678511
   }
  ],
  "curve": [
@@ -2434,6 +2428,12 @@
    "equity": 18645.2701,
    "hold": 9221.0182,
    "hold_all": 8975.1832
+  },
+  {
+   "time": "2026-12-12 23:00",
+   "equity": 18564.9364,
+   "hold": 9189.6044,
+   "hold_all": 8944.8492
   }
  ],
  "coins": 65,
