@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-13 13:06",
+ "updated": "2026-12-13 14:00",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 13:00",
- "equity": 18666.5827,
+ "equity": 18622.1945,
  "start_cash": 10000.0,
  "pace_start_cash": 19133.5941,
- "pnl_pct": -2.44,
- "pnl_pct_since_start": -1.56,
- "deployed_pct": 42.7,
+ "pnl_pct": -2.67,
+ "pnl_pct_since_start": -1.79,
+ "deployed_pct": 28.6,
  "sizing": {
   "tier": "stopped_edge_gate",
   "alloc": 0.0,
   "max_pos": 0,
   "deploy_cap": 0.0,
-  "n_closed": 133,
-  "expectancy": -0.000231,
+  "n_closed": 134,
+  "expectancy": -0.000343,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": {
@@ -56,25 +56,9 @@
    "entry": 48069.331090076295,
    "t": 1797087600000,
    "peak": 48747.6
-  },
-  "LTC-USDT": {
-   "qty": 65.72187804572985,
-   "entry": 40.03863076528021,
-   "t": 1797098400000,
-   "peak": 40.78
   }
  },
  "trades": [
-  {
-   "time": "2026-12-10 07:00",
-   "coin": "LTC-USDT",
-   "side": "BUY",
-   "price": 36.36784889845643,
-   "qty": 75.92929377091689,
-   "fee": 2.761385082827214,
-   "why": "breakout",
-   "panel": "HOLD"
-  },
   {
    "time": "2026-12-10 07:00",
    "coin": "FIL-USDT",
@@ -1064,6 +1048,16 @@
    "fee": 2.621258096648488,
    "why": "stop",
    "pnl": 7.820695978417916
+  },
+  {
+   "time": "2026-12-13 13:00",
+   "coin": "LTC-USDT",
+   "side": "SELL",
+   "price": 39.50651449566079,
+   "qty": 65.72187804572985,
+   "fee": 2.596442327695677,
+   "why": "stop",
+   "pnl": -40.19953691404544
   }
  ],
  "curve": [
@@ -2500,6 +2494,12 @@
    "equity": 18666.5827,
    "hold": 9263.1517,
    "hold_all": 9015.8753
+  },
+  {
+   "time": "2026-12-13 13:00",
+   "equity": 18622.1945,
+   "hold": 9293.0548,
+   "hold_all": 9044.6624
   }
  ],
  "coins": 65,
