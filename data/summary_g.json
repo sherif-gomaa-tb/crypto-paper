@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-13 08:05",
+ "updated": "2026-12-13 09:02",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 14:00",
- "equity": 18611.519,
+ "equity": 18549.6765,
  "start_cash": 10000.0,
  "pace_start_cash": 18902.6651,
- "pnl_pct": -1.54,
- "pnl_pct_since_start": -1.28,
- "deployed_pct": 11.0,
+ "pnl_pct": -1.87,
+ "pnl_pct_since_start": -1.61,
+ "deployed_pct": 0.0,
  "sizing": {
   "tier": "stopped_edge_gate",
   "alloc": 0.0,
   "max_pos": 0,
   "deploy_cap": 0.0,
-  "n_closed": 73,
-  "expectancy": -0.001889,
+  "n_closed": 74,
+  "expectancy": -0.000858,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": {
@@ -44,25 +44,8 @@
  ],
  "halted": false,
  "entry_halt": null,
- "open_positions": {
-  "ETC-USDT": {
-   "qty": 404.56648636097646,
-   "entry": 4.576953148310264,
-   "t": 1797008400000,
-   "peak": 5.087
-  }
- },
+ "open_positions": {},
  "trades": [
-  {
-   "time": "2026-12-07 06:00",
-   "coin": "VVV-USDT",
-   "side": "BUY",
-   "price": 24.686491522234594,
-   "qty": 75.31066505990758,
-   "fee": 1.8591560945352577,
-   "why": "breakout",
-   "panel": "HOLD"
-  },
   {
    "time": "2026-12-07 08:00",
    "coin": "VVV-USDT",
@@ -1052,6 +1035,16 @@
    "fee": 1.8217661700816805,
    "why": "stop",
    "pnl": -27.77247695555434
+  },
+  {
+   "time": "2026-12-13 08:00",
+   "coin": "ETC-USDT",
+   "side": "SELL",
+   "price": 4.927066025421556,
+   "qty": 404.56648636097646,
+   "fee": 1.9933257899733405,
+   "why": "stop",
+   "pnl": 137.79892887922392
   }
  ],
  "curve": [
@@ -2452,6 +2445,12 @@
    "equity": 18611.519,
    "hold": 9105.4709,
    "hold_all": 8931.1406
+  },
+  {
+   "time": "2026-12-13 08:00",
+   "equity": 18549.6765,
+   "hold": 9065.8184,
+   "hold_all": 8892.2861
   }
  ],
  "coins": 65,
