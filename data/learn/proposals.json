@@ -301,5 +301,44 @@
   "caution": "small samples can be luck; the pattern is only a suggestion until approved",
   "qualifies_now": false,
   "stale_since": "2026-12-10 22:02"
+ },
+ {
+  "id": "breakout|coin|NMR-USDT",
+  "rule": "breakout",
+  "dimension": "coin",
+  "value": "NMR-USDT",
+  "group": {
+   "n": 5,
+   "avg": -3.164,
+   "win": 0.0
+  },
+  "rest": {
+   "n": 127,
+   "avg": 0.098,
+   "win": 0.394
+  },
+  "status": "pending",
+  "first_seen": "2026-12-13 01:03",
+  "proposed_action": "skip entries matching this pattern (needs the user's yes, then add to data/learn/avoid.json)",
+  "evidence_notes": [
+   {
+    "id": "small-samples",
+    "title": "فخ العينات الصغيرة"
+   },
+   {
+    "id": "variance-streaks",
+    "title": "التباين والسلاسل: لماذا يخدع الحظ القصير"
+   },
+   {
+    "id": "backtest-pitfalls",
+    "title": "فخاخ اختبار الاستراتيجيات على الماضي"
+   },
+   {
+    "id": "risk-management",
+    "title": "إدارة المخاطر ووقف الخسارة"
+   }
+  ],
+  "caution": "small samples can be luck; the pattern is only a suggestion until approved",
+  "qualifies_now": true
  }
 ]
