@@ -1,6 +1,6 @@
 {
  "date": "2026-12-12",
- "updated": "2026-12-13 22:04",
+ "updated": "2026-12-13 23:08",
  "panel": {
   "AAVE": {
    "action": "SELL",
@@ -20,12 +20,6 @@
    "agree": 0.5,
    "votes": 2
   },
-  "ALLO": {
-   "action": "SELL",
-   "net": -0.343,
-   "agree": 1.0,
-   "votes": 2
-  },
   "ARB": {
    "action": "SELL",
    "net": -0.343,
@@ -33,12 +27,6 @@
    "votes": 2
   },
   "AVAX": {
-   "action": "HOLD",
-   "net": -0.315,
-   "agree": 1.0,
-   "votes": 1
-  },
-  "BABY": {
    "action": "HOLD",
    "net": -0.315,
    "agree": 1.0,
@@ -80,17 +68,11 @@
    "agree": 1.0,
    "votes": 2
   },
-  "CHIP": {
+  "CFX": {
    "action": "HOLD",
    "net": -0.315,
    "agree": 1.0,
    "votes": 1
-  },
-  "CT": {
-   "action": "HOLD",
-   "net": 0.104,
-   "agree": 0.5,
-   "votes": 2
   },
   "DATA": {
    "action": "HOLD",
@@ -104,12 +86,6 @@
    "agree": 1.0,
    "votes": 1
   },
-  "DOOD": {
-   "action": "SELL",
-   "net": -0.343,
-   "agree": 1.0,
-   "votes": 2
-  },
   "DOT": {
    "action": "HOLD",
    "net": -0.315,
@@ -121,6 +97,12 @@
    "net": -0.343,
    "agree": 1.0,
    "votes": 2
+  },
+  "ENS": {
+   "action": "HOLD",
+   "net": -0.315,
+   "agree": 1.0,
+   "votes": 1
   },
   "ETC": {
    "action": "HOLD",
@@ -152,12 +134,6 @@
    "agree": 1.0,
    "votes": 2
   },
-  "GRASS": {
-   "action": "SELL",
-   "net": -0.343,
-   "agree": 1.0,
-   "votes": 2
-  },
   "HBAR": {
    "action": "SELL",
    "net": -0.343,
@@ -171,18 +147,6 @@
    "votes": 2
   },
   "ICP": {
-   "action": "HOLD",
-   "net": -0.315,
-   "agree": 1.0,
-   "votes": 1
-  },
-  "IRYS": {
-   "action": "HOLD",
-   "net": -0.315,
-   "agree": 1.0,
-   "votes": 1
-  },
-  "KITE": {
    "action": "HOLD",
    "net": -0.315,
    "agree": 1.0,
@@ -222,12 +186,6 @@
    "action": "BUY",
    "net": 0.391,
    "agree": 0.5,
-   "votes": 2
-  },
-  "NMR": {
-   "action": "SELL",
-   "net": -0.343,
-   "agree": 1.0,
    "votes": 2
   },
   "OKB": {
@@ -337,12 +295,6 @@
    "net": 0.104,
    "agree": 0.5,
    "votes": 2
-  },
-  "WIF": {
-   "action": "HOLD",
-   "net": -0.315,
-   "agree": 1.0,
-   "votes": 1
   },
   "WLD": {
    "action": "HOLD",
