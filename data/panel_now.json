@@ -1,6 +1,6 @@
 {
  "date": "2026-12-13",
- "updated": "2026-12-14 00:01",
+ "updated": "2026-12-14 01:05",
  "panel": {
   "AAVE": {
    "action": "SELL",
@@ -16,7 +16,7 @@
   },
   "ALGO": {
    "action": "HOLD",
-   "net": 0.104,
+   "net": 0.101,
    "agree": 0.5,
    "votes": 2
   },
@@ -58,7 +58,7 @@
   },
   "BTC": {
    "action": "SELL",
-   "net": -0.718,
+   "net": -0.73,
    "agree": 1.0,
    "votes": 2
   },
@@ -112,7 +112,7 @@
   },
   "ETH": {
    "action": "SELL",
-   "net": -0.862,
+   "net": -0.885,
    "agree": 1.0,
    "votes": 3
   },
@@ -184,7 +184,7 @@
   },
   "NIGHT": {
    "action": "BUY",
-   "net": 0.391,
+   "net": 0.387,
    "agree": 0.5,
    "votes": 2
   },
@@ -208,7 +208,7 @@
   },
   "PI": {
    "action": "SELL",
-   "net": -0.526,
+   "net": -0.524,
    "agree": 1.0,
    "votes": 2
   },
@@ -226,7 +226,7 @@
   },
   "PROS": {
    "action": "HOLD",
-   "net": 0.104,
+   "net": 0.101,
    "agree": 0.5,
    "votes": 2
   },
@@ -244,7 +244,7 @@
   },
   "SOL": {
    "action": "SELL",
-   "net": -0.658,
+   "net": -0.665,
    "agree": 1.0,
    "votes": 2
   },
@@ -292,7 +292,7 @@
   },
   "VVV": {
    "action": "HOLD",
-   "net": 0.104,
+   "net": 0.101,
    "agree": 0.5,
    "votes": 2
   },
@@ -334,7 +334,7 @@
   },
   "ZETA": {
    "action": "HOLD",
-   "net": 0.104,
+   "net": 0.101,
    "agree": 0.5,
    "votes": 2
   },
