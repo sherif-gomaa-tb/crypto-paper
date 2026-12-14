@@ -1,6 +1,6 @@
 {
- "date": "2026-12-12",
- "updated": "2026-12-13 23:08",
+ "date": "2026-12-13",
+ "updated": "2026-12-14 00:01",
  "panel": {
   "AAVE": {
    "action": "SELL",
@@ -27,10 +27,10 @@
    "votes": 2
   },
   "AVAX": {
-   "action": "HOLD",
-   "net": -0.315,
+   "action": "SELL",
+   "net": -0.343,
    "agree": 1.0,
-   "votes": 1
+   "votes": 2
   },
   "BARD": {
    "action": "SELL",
@@ -75,10 +75,10 @@
    "votes": 1
   },
   "DATA": {
-   "action": "HOLD",
-   "net": -0.315,
+   "action": "SELL",
+   "net": -0.343,
    "agree": 1.0,
-   "votes": 1
+   "votes": 2
   },
   "DOGE": {
    "action": "HOLD",
@@ -87,10 +87,10 @@
    "votes": 1
   },
   "DOT": {
-   "action": "HOLD",
-   "net": -0.315,
+   "action": "SELL",
+   "net": -0.343,
    "agree": 1.0,
-   "votes": 1
+   "votes": 2
   },
   "ENA": {
    "action": "SELL",
@@ -129,10 +129,10 @@
    "votes": 1
   },
   "GRAM": {
-   "action": "SELL",
-   "net": -0.343,
+   "action": "HOLD",
+   "net": -0.315,
    "agree": 1.0,
-   "votes": 2
+   "votes": 1
   },
   "HBAR": {
    "action": "SELL",
@@ -208,7 +208,7 @@
   },
   "PI": {
    "action": "SELL",
-   "net": -0.343,
+   "net": -0.526,
    "agree": 1.0,
    "votes": 2
   },
@@ -244,7 +244,7 @@
   },
   "SOL": {
    "action": "SELL",
-   "net": -0.645,
+   "net": -0.658,
    "agree": 1.0,
    "votes": 2
   },
@@ -279,10 +279,10 @@
    "votes": 2
   },
   "TRX": {
-   "action": "HOLD",
-   "net": -0.315,
+   "action": "SELL",
+   "net": -0.343,
    "agree": 1.0,
-   "votes": 1
+   "votes": 2
   },
   "UNI": {
    "action": "HOLD",
