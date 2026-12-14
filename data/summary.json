@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-14 10:01",
+ "updated": "2026-12-14 11:06",
  "mode": "PAPER ONLY",
  "started": "2026-12-03 13:00",
- "equity": 18607.7023,
+ "equity": 18600.7434,
  "start_cash": 10000.0,
  "pace_start_cash": 19133.5941,
- "pnl_pct": -2.75,
- "pnl_pct_since_start": -1.87,
- "deployed_pct": 14.6,
+ "pnl_pct": -2.78,
+ "pnl_pct_since_start": -1.9,
+ "deployed_pct": 0.0,
  "sizing": {
   "tier": "stopped_edge_gate",
   "alloc": 0.0,
   "max_pos": 0,
   "deploy_cap": 0.0,
-  "n_closed": 135,
-  "expectancy": -0.000483,
+  "n_closed": 136,
+  "expectancy": -0.000317,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": {
@@ -44,25 +44,8 @@
  ],
  "halted": false,
  "entry_halt": null,
- "open_positions": {
-  "TRX-USDT": {
-   "qty": 9786.89778622725,
-   "entry": 0.270720100675415,
-   "t": 1797069600000,
-   "peak": 0.27842
-  }
- },
+ "open_positions": {},
  "trades": [
-  {
-   "time": "2026-12-10 07:00",
-   "coin": "AAVE-USDT",
-   "side": "BUY",
-   "price": 94.593760836871,
-   "qty": 29.172005910053553,
-   "fee": 2.759489750187393,
-   "why": "breakout",
-   "panel": "SELL"
-  },
   {
    "time": "2026-12-10 07:00",
    "coin": "VVV-USDT",
@@ -1052,6 +1035,16 @@
    "fee": 2.59682593377764,
    "why": "stop",
    "pnl": -50.960190238442465
+  },
+  {
+   "time": "2026-12-14 10:00",
+   "coin": "TRX-USDT",
+   "side": "SELL",
+   "price": 0.2772762354233335,
+   "qty": 9786.89778622725,
+   "fee": 2.7136741746380486,
+   "why": "time",
+   "pnl": 58.801036521986134
   }
  ],
  "curve": [
@@ -2614,6 +2607,12 @@
    "equity": 18607.7023,
    "hold": 9293.6875,
    "hold_all": 9044.4593
+  },
+  {
+   "time": "2026-12-14 10:00",
+   "equity": 18600.7434,
+   "hold": 9299.8863,
+   "hold_all": 9049.9704
   }
  ],
  "coins": 57,
