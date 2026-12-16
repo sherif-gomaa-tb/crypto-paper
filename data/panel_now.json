@@ -1,6 +1,6 @@
 {
  "date": "2026-12-15",
- "updated": "2026-12-16 00:08",
+ "updated": "2026-12-16 01:01",
  "panel": {
   "AAVE": {
    "action": "SELL",
@@ -10,7 +10,7 @@
   },
   "ACT": {
    "action": "HOLD",
-   "net": 0.097,
+   "net": 0.092,
    "agree": 0.5,
    "votes": 2
   },
@@ -22,7 +22,7 @@
   },
   "ALGO": {
    "action": "HOLD",
-   "net": 0.097,
+   "net": 0.092,
    "agree": 0.5,
    "votes": 2
   },
@@ -32,11 +32,23 @@
    "agree": 1.0,
    "votes": 1
   },
+  "ASP": {
+   "action": "SELL",
+   "net": -0.342,
+   "agree": 1.0,
+   "votes": 2
+  },
   "AVAX": {
    "action": "HOLD",
    "net": -0.315,
    "agree": 1.0,
    "votes": 1
+  },
+  "BASED": {
+   "action": "SELL",
+   "net": -0.342,
+   "agree": 1.0,
+   "votes": 2
   },
   "BCH": {
    "action": "HOLD",
@@ -58,11 +70,17 @@
   },
   "BTC": {
    "action": "SELL",
-   "net": -0.729,
+   "net": -0.732,
    "agree": 1.0,
    "votes": 2
   },
   "CC": {
+   "action": "SELL",
+   "net": -0.342,
+   "agree": 1.0,
+   "votes": 2
+  },
+  "CFG": {
    "action": "SELL",
    "net": -0.342,
    "agree": 1.0,
@@ -74,11 +92,23 @@
    "agree": 1.0,
    "votes": 2
   },
+  "CHIP": {
+   "action": "HOLD",
+   "net": -0.315,
+   "agree": 1.0,
+   "votes": 1
+  },
   "CRO": {
    "action": "SELL",
    "net": -0.342,
    "agree": 1.0,
    "votes": 2
+  },
+  "CRV": {
+   "action": "HOLD",
+   "net": -0.315,
+   "agree": 1.0,
+   "votes": 1
   },
   "DATA": {
    "action": "SELL",
@@ -112,7 +142,7 @@
   },
   "ETH": {
    "action": "SELL",
-   "net": -0.729,
+   "net": -0.732,
    "agree": 1.0,
    "votes": 2
   },
@@ -152,6 +182,18 @@
    "agree": 1.0,
    "votes": 1
   },
+  "INJ": {
+   "action": "HOLD",
+   "net": -0.315,
+   "agree": 1.0,
+   "votes": 1
+  },
+  "KAIA": {
+   "action": "SELL",
+   "net": -0.342,
+   "agree": 1.0,
+   "votes": 2
+  },
   "LINK": {
    "action": "HOLD",
    "net": -0.315,
@@ -165,6 +207,12 @@
    "votes": 1
   },
   "LTC": {
+   "action": "SELL",
+   "net": -0.342,
+   "agree": 1.0,
+   "votes": 2
+  },
+  "MEME": {
    "action": "SELL",
    "net": -0.342,
    "agree": 1.0,
@@ -184,7 +232,7 @@
   },
   "NIGHT": {
    "action": "BUY",
-   "net": 0.381,
+   "net": 0.375,
    "agree": 0.5,
    "votes": 2
   },
@@ -195,6 +243,12 @@
    "votes": 2
   },
   "ONDO": {
+   "action": "HOLD",
+   "net": -0.315,
+   "agree": 1.0,
+   "votes": 1
+  },
+  "OP": {
    "action": "HOLD",
    "net": -0.315,
    "agree": 1.0,
@@ -226,7 +280,7 @@
   },
   "PROS": {
    "action": "HOLD",
-   "net": 0.097,
+   "net": 0.092,
    "agree": 0.5,
    "votes": 2
   },
@@ -236,6 +290,18 @@
    "agree": 1.0,
    "votes": 1
   },
+  "RENDER": {
+   "action": "HOLD",
+   "net": -0.315,
+   "agree": 1.0,
+   "votes": 1
+  },
+  "S": {
+   "action": "SELL",
+   "net": -0.342,
+   "agree": 1.0,
+   "votes": 2
+  },
   "SHIB": {
    "action": "HOLD",
    "net": -0.315,
@@ -244,13 +310,13 @@
   },
   "SOL": {
    "action": "SELL",
-   "net": -0.666,
+   "net": -0.66,
    "agree": 1.0,
    "votes": 2
   },
   "STRK": {
    "action": "HOLD",
-   "net": 0.097,
+   "net": 0.092,
    "agree": 0.5,
    "votes": 2
   },
@@ -292,9 +358,15 @@
   },
   "VVV": {
    "action": "HOLD",
-   "net": 0.097,
+   "net": 0.092,
    "agree": 0.5,
    "votes": 2
+  },
+  "WIF": {
+   "action": "HOLD",
+   "net": -0.315,
+   "agree": 1.0,
+   "votes": 1
   },
   "WLD": {
    "action": "HOLD",
@@ -340,7 +412,7 @@
   },
   "ZETA": {
    "action": "HOLD",
-   "net": 0.097,
+   "net": 0.092,
    "agree": 0.5,
    "votes": 2
   },
