@@ -169,3 +169,4 @@
 {"excess": 0.120093, "exit": 0.00036028, "exit_bar_t": 1797390000000, "hold": 25, "id": "MEME-USDT@1797300000000", "kind": "resolve", "mkt": 0.018089, "net": 0.102004, "pnl_usd": 43.3516, "reason": "time", "resolved_at": "2026-12-16T04:12:30Z", "sym": "MEME-USDT"}
 {"errors": [], "kind": "run", "n_resolved": 3, "n_setups": 3, "new_setups": 0, "open_setups": [], "resolved": 1, "symbols_err": 0, "symbols_ok": 100, "ts": "2026-12-16T04:12:30Z"}
 {"errors": [], "kind": "run", "n_resolved": 3, "n_setups": 3, "new_setups": 0, "open_setups": [], "resolved": 0, "symbols_err": 0, "symbols_ok": 100, "ts": "2026-12-16T05:11:02Z"}
+{"errors": [], "kind": "run", "n_resolved": 3, "n_setups": 3, "new_setups": 0, "open_setups": [], "resolved": 0, "symbols_err": 0, "symbols_ok": 100, "ts": "2026-12-16T05:11:41Z"}
