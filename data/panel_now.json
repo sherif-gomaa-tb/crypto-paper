@@ -1,6 +1,6 @@
 {
- "date": "2026-12-14",
- "updated": "2026-12-15 23:02",
+ "date": "2026-12-15",
+ "updated": "2026-12-16 00:08",
  "panel": {
   "AAVE": {
    "action": "SELL",
@@ -39,10 +39,10 @@
    "votes": 1
   },
   "BCH": {
-   "action": "SELL",
-   "net": -0.342,
+   "action": "HOLD",
+   "net": -0.315,
    "agree": 1.0,
-   "votes": 2
+   "votes": 1
   },
   "BNB": {
    "action": "HOLD",
@@ -69,10 +69,10 @@
    "votes": 2
   },
   "CFX": {
-   "action": "HOLD",
-   "net": -0.315,
+   "action": "SELL",
+   "net": -0.342,
    "agree": 1.0,
-   "votes": 1
+   "votes": 2
   },
   "CRO": {
    "action": "SELL",
@@ -171,10 +171,10 @@
    "votes": 2
   },
   "MON": {
-   "action": "HOLD",
-   "net": -0.315,
+   "action": "SELL",
+   "net": -0.342,
    "agree": 1.0,
-   "votes": 1
+   "votes": 2
   },
   "NEAR": {
    "action": "HOLD",
