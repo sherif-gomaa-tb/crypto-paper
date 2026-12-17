@@ -1,6 +1,6 @@
 {
- "date": "2026-12-15",
- "updated": "2026-12-16 23:03",
+ "date": "2026-12-16",
+ "updated": "2026-12-17 00:02",
  "panel": {
   "AAVE": {
    "action": "SELL",
@@ -27,10 +27,10 @@
    "votes": 2
   },
   "ARB": {
-   "action": "HOLD",
-   "net": -0.315,
+   "action": "SELL",
+   "net": -0.342,
    "agree": 1.0,
-   "votes": 1
+   "votes": 2
   },
   "ASP": {
    "action": "SELL",
@@ -39,14 +39,14 @@
    "votes": 2
   },
   "AVAX": {
-   "action": "HOLD",
-   "net": -0.315,
+   "action": "SELL",
+   "net": -0.342,
    "agree": 1.0,
-   "votes": 1
+   "votes": 2
   },
   "BASED": {
    "action": "SELL",
-   "net": -0.342,
+   "net": -0.521,
    "agree": 1.0,
    "votes": 2
   },
@@ -201,10 +201,10 @@
    "votes": 1
   },
   "LIT": {
-   "action": "HOLD",
-   "net": -0.315,
+   "action": "SELL",
+   "net": -0.342,
    "agree": 1.0,
-   "votes": 1
+   "votes": 2
   },
   "LTC": {
    "action": "SELL",
@@ -213,16 +213,16 @@
    "votes": 2
   },
   "MEME": {
-   "action": "SELL",
-   "net": -0.342,
+   "action": "HOLD",
+   "net": -0.315,
    "agree": 1.0,
-   "votes": 2
+   "votes": 1
   },
   "MON": {
-   "action": "SELL",
-   "net": -0.342,
+   "action": "HOLD",
+   "net": -0.315,
    "agree": 1.0,
-   "votes": 2
+   "votes": 1
   },
   "NEAR": {
    "action": "HOLD",
@@ -249,10 +249,10 @@
    "votes": 1
   },
   "OP": {
-   "action": "HOLD",
-   "net": -0.315,
+   "action": "SELL",
+   "net": -0.342,
    "agree": 1.0,
-   "votes": 1
+   "votes": 2
   },
   "PEPE": {
    "action": "SELL",
@@ -285,10 +285,10 @@
    "votes": 2
   },
   "PUMP": {
-   "action": "HOLD",
-   "net": -0.315,
+   "action": "SELL",
+   "net": -0.342,
    "agree": 1.0,
-   "votes": 1
+   "votes": 2
   },
   "RENDER": {
    "action": "HOLD",
@@ -405,10 +405,10 @@
    "votes": 1
   },
   "ZEC": {
-   "action": "HOLD",
-   "net": -0.315,
+   "action": "SELL",
+   "net": -0.342,
    "agree": 1.0,
-   "votes": 1
+   "votes": 2
   },
   "ZETA": {
    "action": "HOLD",
