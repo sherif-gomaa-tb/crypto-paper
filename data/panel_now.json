@@ -1,17 +1,11 @@
 {
  "date": "2026-12-16",
- "updated": "2026-12-17 01:00",
+ "updated": "2026-12-17 02:05",
  "panel": {
   "AAVE": {
    "action": "SELL",
    "net": -0.342,
    "agree": 1.0,
-   "votes": 2
-  },
-  "ACT": {
-   "action": "HOLD",
-   "net": 0.092,
-   "agree": 0.5,
    "votes": 2
   },
   "ADA": {
@@ -26,19 +20,25 @@
    "agree": 0.5,
    "votes": 2
   },
+  "APT": {
+   "action": "HOLD",
+   "net": -0.315,
+   "agree": 1.0,
+   "votes": 1
+  },
   "ARB": {
    "action": "SELL",
    "net": -0.342,
    "agree": 1.0,
    "votes": 2
   },
-  "ASP": {
+  "AVAX": {
    "action": "SELL",
    "net": -0.342,
    "agree": 1.0,
    "votes": 2
   },
-  "AVAX": {
+  "BARD": {
    "action": "SELL",
    "net": -0.342,
    "agree": 1.0,
@@ -80,12 +80,6 @@
    "agree": 1.0,
    "votes": 2
   },
-  "CFG": {
-   "action": "SELL",
-   "net": -0.342,
-   "agree": 1.0,
-   "votes": 2
-  },
   "CFX": {
    "action": "SELL",
    "net": -0.342,
@@ -97,12 +91,6 @@
    "net": -0.315,
    "agree": 1.0,
    "votes": 1
-  },
-  "CRO": {
-   "action": "SELL",
-   "net": -0.342,
-   "agree": 1.0,
-   "votes": 2
   },
   "CRV": {
    "action": "HOLD",
@@ -164,6 +152,12 @@
    "agree": 1.0,
    "votes": 1
   },
+  "GRVT": {
+   "action": "SELL",
+   "net": -0.342,
+   "agree": 1.0,
+   "votes": 2
+  },
   "HBAR": {
    "action": "SELL",
    "net": -0.342,
@@ -212,17 +206,17 @@
    "agree": 1.0,
    "votes": 2
   },
-  "MEME": {
-   "action": "HOLD",
-   "net": -0.315,
-   "agree": 1.0,
-   "votes": 1
-  },
   "MON": {
    "action": "HOLD",
    "net": -0.315,
    "agree": 1.0,
    "votes": 1
+  },
+  "MORPHO": {
+   "action": "SELL",
+   "net": -0.342,
+   "agree": 1.0,
+   "votes": 2
   },
   "NEAR": {
    "action": "HOLD",
@@ -290,6 +284,12 @@
    "agree": 1.0,
    "votes": 2
   },
+  "RE": {
+   "action": "HOLD",
+   "net": -0.315,
+   "agree": 1.0,
+   "votes": 1
+  },
   "RENDER": {
    "action": "HOLD",
    "net": -0.315,
@@ -300,6 +300,12 @@
    "action": "SELL",
    "net": -0.342,
    "agree": 1.0,
+   "votes": 2
+  },
+  "SENT": {
+   "action": "HOLD",
+   "net": 0.092,
+   "agree": 0.5,
    "votes": 2
   },
   "SHIB": {
@@ -326,6 +332,12 @@
    "agree": 1.0,
    "votes": 1
   },
+  "STX": {
+   "action": "HOLD",
+   "net": -0.315,
+   "agree": 1.0,
+   "votes": 1
+  },
   "SUI": {
    "action": "HOLD",
    "net": -0.315,
@@ -333,6 +345,12 @@
    "votes": 1
   },
   "TAO": {
+   "action": "HOLD",
+   "net": -0.315,
+   "agree": 1.0,
+   "votes": 1
+  },
+  "TIA": {
    "action": "HOLD",
    "net": -0.315,
    "agree": 1.0,
