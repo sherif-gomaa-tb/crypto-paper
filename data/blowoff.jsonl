@@ -235,3 +235,4 @@
 {"excess": 0.05321, "exit": 0.42690812, "exit_bar_t": 1797573600000, "hold": 13, "id": "FIL-USDT@1797526800000", "kind": "resolve", "mkt": -0.022679, "net": 0.075889, "pnl_usd": 32.253, "reason": "tgt", "resolved_at": "2026-12-18T07:58:31Z", "sym": "FIL-USDT"}
 {"errors": [], "kind": "run", "n_resolved": 5, "n_setups": 5, "new_setups": 0, "open_setups": [], "resolved": 1, "symbols_err": 0, "symbols_ok": 100, "ts": "2026-12-18T07:58:31Z"}
 {"errors": [], "kind": "run", "n_resolved": 5, "n_setups": 5, "new_setups": 0, "open_setups": [], "resolved": 0, "symbols_err": 0, "symbols_ok": 100, "ts": "2026-12-18T08:56:58Z"}
+{"errors": [], "kind": "run", "n_resolved": 5, "n_setups": 5, "new_setups": 0, "open_setups": [], "resolved": 0, "symbols_err": 0, "symbols_ok": 100, "ts": "2026-12-18T09:55:25Z"}
