@@ -1,6 +1,6 @@
 {
  "date": "2026-12-17",
- "updated": "2026-12-18 02:04",
+ "updated": "2026-12-18 03:07",
  "panel": {
   "AAVE": {
    "action": "SELL",
@@ -9,6 +9,12 @@
    "votes": 2
   },
   "ADA": {
+   "action": "SELL",
+   "net": -0.343,
+   "agree": 1.0,
+   "votes": 2
+  },
+  "AEON": {
    "action": "SELL",
    "net": -0.343,
    "agree": 1.0,
@@ -33,12 +39,6 @@
    "votes": 2
   },
   "AVAX": {
-   "action": "SELL",
-   "net": -0.343,
-   "agree": 1.0,
-   "votes": 2
-  },
-  "BARD": {
    "action": "SELL",
    "net": -0.343,
    "agree": 1.0,
@@ -98,6 +98,12 @@
    "agree": 1.0,
    "votes": 1
   },
+  "CT": {
+   "action": "HOLD",
+   "net": 0.102,
+   "agree": 0.5,
+   "votes": 2
+  },
   "DATA": {
    "action": "SELL",
    "net": -0.343,
@@ -146,6 +152,12 @@
    "agree": 1.0,
    "votes": 2
   },
+  "FLOKI": {
+   "action": "SELL",
+   "net": -0.343,
+   "agree": 1.0,
+   "votes": 2
+  },
   "GRAM": {
    "action": "SELL",
    "net": -0.343,
@@ -188,6 +200,12 @@
    "agree": 1.0,
    "votes": 2
   },
+  "LAT": {
+   "action": "HOLD",
+   "net": -0.315,
+   "agree": 1.0,
+   "votes": 1
+  },
   "LINK": {
    "action": "HOLD",
    "net": -0.315,
@@ -203,6 +221,12 @@
   "LTC": {
    "action": "SELL",
    "net": -0.343,
+   "agree": 1.0,
+   "votes": 2
+  },
+  "MMT": {
+   "action": "SELL",
+   "net": -0.525,
    "agree": 1.0,
    "votes": 2
   },
@@ -229,6 +253,12 @@
    "net": -0.315,
    "agree": 1.0,
    "votes": 1
+  },
+  "NOT": {
+   "action": "SELL",
+   "net": -0.343,
+   "agree": 1.0,
+   "votes": 2
   },
   "OKB": {
    "action": "SELL",
@@ -260,12 +290,6 @@
    "agree": 1.0,
    "votes": 2
   },
-  "PNUT": {
-   "action": "HOLD",
-   "net": -0.315,
-   "agree": 1.0,
-   "votes": 1
-  },
   "PONS": {
    "action": "SELL",
    "net": -0.343,
@@ -296,12 +320,6 @@
    "agree": 1.0,
    "votes": 1
   },
-  "S": {
-   "action": "SELL",
-   "net": -0.343,
-   "agree": 1.0,
-   "votes": 2
-  },
   "SENT": {
    "action": "HOLD",
    "net": 0.102,
@@ -309,6 +327,12 @@
    "votes": 2
   },
   "SHIB": {
+   "action": "SELL",
+   "net": -0.343,
+   "agree": 1.0,
+   "votes": 2
+  },
+  "SKY": {
    "action": "SELL",
    "net": -0.343,
    "agree": 1.0,
@@ -427,12 +451,6 @@
    "net": -0.315,
    "agree": 1.0,
    "votes": 1
-  },
-  "ZETA": {
-   "action": "HOLD",
-   "net": 0.102,
-   "agree": 0.5,
-   "votes": 2
   },
   "ZRO": {
    "action": "HOLD",
