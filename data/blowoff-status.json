@@ -1,7 +1,7 @@
 {
  "average_excess_vs_market_pct": -4.36,
  "average_net_pct": -4.459,
- "generated_at": "2026-12-18T04:04:52Z",
+ "generated_at": "2026-12-18T05:03:12Z",
  "losses": 3,
  "newest_setup_at": "2026-12-17T19:16:27Z",
  "next_deadline_utc": "2026-12-18T18:00:00Z",
@@ -11,15 +11,15 @@
    "closes_at_latest": "on stop, on target, or at the deadline, whichever comes first",
    "deadline_utc": "2026-12-18T18:00:00Z",
    "entry_bar_t": 1797530400000,
-   "held_bars": 10,
+   "held_bars": 11,
    "id": "FIL-USDT@1797526800000",
-   "last": 0.4335,
+   "last": 0.4313,
    "max_hold_bars": 24,
    "stop": 0.48770349,
    "sym": "FIL-USDT",
    "target": 0.42669477,
-   "to_stop_pct": 12.5,
-   "to_target_pct": 1.59
+   "to_stop_pct": 13.08,
+   "to_target_pct": 1.08
   }
  ],
  "open_setups": 1,
