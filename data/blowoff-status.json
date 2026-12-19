@@ -1,7 +1,7 @@
 {
  "average_excess_vs_market_pct": -2.424,
  "average_net_pct": -2.05,
- "generated_at": "2026-12-19T04:30:32Z",
+ "generated_at": "2026-12-19T05:28:59Z",
  "losses": 3,
  "newest_setup_at": "2026-12-18T21:39:07Z",
  "next_deadline_utc": "2026-12-19T20:00:00Z",
@@ -11,15 +11,15 @@
    "closes_at_latest": "on stop, on target, or at the deadline, whichever comes first",
    "deadline_utc": "2026-12-19T20:00:00Z",
    "entry_bar_t": 1797624000000,
-   "held_bars": 8,
+   "held_bars": 9,
    "id": "MMT-USDT@1797620400000",
-   "last": 0.1594,
+   "last": 0.1719,
    "max_hold_bars": 24,
    "stop": 0.19159892,
    "sym": "MMT-USDT",
    "target": 0.11460161,
-   "to_stop_pct": 20.2,
-   "to_target_pct": 39.09
+   "to_stop_pct": 11.46,
+   "to_target_pct": 50.0
   }
  ],
  "open_setups": 1,
