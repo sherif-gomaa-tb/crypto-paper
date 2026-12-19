@@ -270,3 +270,4 @@
 {"excess": -0.164888, "exit": 0.19169472, "exit_bar_t": 1797674400000, "hold": 15, "id": "MMT-USDT@1797620400000", "kind": "resolve", "mkt": 0.029098, "net": -0.193986, "pnl_usd": -82.4442, "reason": "stop", "resolved_at": "2026-12-19T11:20:21Z", "sym": "MMT-USDT"}
 {"errors": [], "kind": "run", "n_resolved": 6, "n_setups": 6, "new_setups": 0, "open_setups": [], "resolved": 1, "symbols_err": 0, "symbols_ok": 100, "ts": "2026-12-19T11:20:21Z"}
 {"errors": [], "kind": "run", "n_resolved": 6, "n_setups": 6, "new_setups": 0, "open_setups": [], "resolved": 0, "symbols_err": 0, "symbols_ok": 100, "ts": "2026-12-19T12:18:48Z"}
+{"errors": [], "kind": "run", "n_resolved": 6, "n_setups": 6, "new_setups": 0, "open_setups": [], "resolved": 0, "symbols_err": 0, "symbols_ok": 100, "ts": "2026-12-19T13:17:14Z"}
