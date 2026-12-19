@@ -1,6 +1,6 @@
 {
  "date": "2026-12-18",
- "updated": "2026-12-19 03:05",
+ "updated": "2026-12-19 04:09",
  "panel": {
   "AAVE": {
    "action": "SELL",
@@ -11,12 +11,6 @@
   "ADA": {
    "action": "SELL",
    "net": -0.343,
-   "agree": 1.0,
-   "votes": 2
-  },
-  "AEON": {
-   "action": "SELL",
-   "net": -0.525,
    "agree": 1.0,
    "votes": 2
   },
@@ -86,7 +80,7 @@
    "agree": 1.0,
    "votes": 2
   },
-  "CHIP": {
+  "CP": {
    "action": "SELL",
    "net": -0.343,
    "agree": 1.0,
@@ -158,6 +152,12 @@
    "agree": 1.0,
    "votes": 2
   },
+  "GALA": {
+   "action": "SELL",
+   "net": -0.343,
+   "agree": 1.0,
+   "votes": 2
+  },
   "GRAM": {
    "action": "SELL",
    "net": -0.343,
@@ -194,17 +194,11 @@
    "agree": 1.0,
    "votes": 2
   },
-  "KAIA": {
+  "IOTA": {
    "action": "SELL",
    "net": -0.343,
    "agree": 1.0,
    "votes": 2
-  },
-  "LAT": {
-   "action": "HOLD",
-   "net": -0.315,
-   "agree": 1.0,
-   "votes": 1
   },
   "LINK": {
    "action": "SELL",
@@ -320,12 +314,6 @@
    "agree": 1.0,
    "votes": 2
   },
-  "SENT": {
-   "action": "HOLD",
-   "net": 0.103,
-   "agree": 0.5,
-   "votes": 2
-  },
   "SHIB": {
    "action": "SELL",
    "net": -0.343,
@@ -374,12 +362,6 @@
    "agree": 1.0,
    "votes": 2
   },
-  "TIA": {
-   "action": "SELL",
-   "net": -0.343,
-   "agree": 1.0,
-   "votes": 2
-  },
   "TRUMP": {
    "action": "SELL",
    "net": -0.343,
@@ -393,6 +375,12 @@
    "votes": 2
   },
   "UNI": {
+   "action": "SELL",
+   "net": -0.343,
+   "agree": 1.0,
+   "votes": 2
+  },
+  "VIRTUAL": {
    "action": "SELL",
    "net": -0.343,
    "agree": 1.0,
