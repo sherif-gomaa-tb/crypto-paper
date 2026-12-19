@@ -174,7 +174,9 @@ def run(series=None, name="dip_state.json", write=True, summary_name="dip_summar
                open_positions=st["pos"], trades=st["log"][-100:], curve=st["curve"], bars_processed=len(new),
                # real counters over the whole log; "trades" above is only a display window
                closed_trades_total=sum(1 for x in st["log"] if x["side"] == "SELL"),
-               closed_wins_total=sum(1 for x in st["log"] if x["side"] == "SELL" and (x.get("pnl") or 0) > 0)))
+               closed_wins_total=sum(1 for x in st["log"] if x["side"] == "SELL" and (x.get("pnl") or 0) > 0),
+               closed_trades_epoch=sum(1 for x in st["log"] if x["side"] == "SELL"),
+               closed_wins_epoch=sum(1 for x in st["log"] if x["side"] == "SELL" and (x.get("pnl") or 0) > 0)))
     return st
 
 if __name__ == "__main__":

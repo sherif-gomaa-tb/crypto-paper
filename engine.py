@@ -646,6 +646,10 @@ def run(series=None, state_name="state.json", write=True, summary_name="summary.
              # real counters over the whole log; "trades" above is only a display window (last 100 log lines)
              closed_trades_total=len(closed_trades(st)),
              closed_wins_total=sum(1 for x in closed_trades(st) if (x.get("pnl") or 0) > 0),
+             # the epoch is what the measurement judges; the totals above are the full record
+             closed_trades_epoch=len(epoch_closed_trades(st)),
+             closed_wins_epoch=sum(1 for x in epoch_closed_trades(st) if (x.get("pnl") or 0) > 0),
+             epoch_start=epoch_start(st),
              bars_processed=len(new)))
     return st
 
