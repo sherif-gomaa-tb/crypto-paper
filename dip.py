@@ -171,7 +171,10 @@ def run(series=None, name="dip_state.json", write=True, summary_name="dip_summar
                status=status, status_label=label, capital_moved_on=moved_on,
                deployed_pct=round(sum(p["qty"] * st["last"].get(c, p["entry"]) for c, p in st["pos"].items()) / eq * 100, 1) if eq else 0.0,
                capital_events=st.get("capital_events", []), halted=st["halted"],
-               open_positions=st["pos"], trades=st["log"][-100:], curve=st["curve"], bars_processed=len(new)))
+               open_positions=st["pos"], trades=st["log"][-100:], curve=st["curve"], bars_processed=len(new),
+               # real counters over the whole log; "trades" above is only a display window
+               closed_trades_total=sum(1 for x in st["log"] if x["side"] == "SELL"),
+               closed_wins_total=sum(1 for x in st["log"] if x["side"] == "SELL" and (x.get("pnl") or 0) > 0)))
     return st
 
 if __name__ == "__main__":

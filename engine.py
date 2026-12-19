@@ -643,6 +643,9 @@ def run(series=None, state_name="state.json", write=True, summary_name="summary.
                          n_closed=rule["n"], expectancy=rule["expectancy"], formula=rule["formula"]),
              edge_halt=st.get("edge_halt"), capital_events=st.get("capital_events", []),
              halted=st["halted"], entry_halt=(load(HALT_FILE, None)), open_positions=st["pos"], trades=st["log"][-100:], curve=st["curve"], coins=len(COINS),
+             # real counters over the whole log; "trades" above is only a display window (last 100 log lines)
+             closed_trades_total=len(closed_trades(st)),
+             closed_wins_total=sum(1 for x in closed_trades(st) if (x.get("pnl") or 0) > 0),
              bars_processed=len(new)))
     return st
 
