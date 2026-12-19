@@ -42,23 +42,27 @@ def entries_blocked():
 def portfolio_guard():
     try:
         tot = 0.0
+        alltot = 0.0
         counted = []
         for f in BOOK_FILES:
             st = json.load(open(os.path.join(D, f)))
+            eq = st["cash"] + sum(p["qty"] * st["last"].get(c, p["entry"]) for c, p in st["pos"].items())
+            alltot += eq
             # A book on its own epoch (19 Dec 2026) carries its own floor (EPOCH_FLOOR) instead of the combined guard.
             if (st.get("epoch") or {}).get("started_at"): continue
             counted.append(f)
-            tot += st["cash"] + sum(p["qty"] * st["last"].get(c, p["entry"]) for c, p in st["pos"].items())
+            tot += eq
         now = iso(int(time.time() * 1000))
         if not counted or tot <= 0:
             # No money left in a book that still uses the combined guard: it has nothing to protect and must not latch
-            # a system-wide halt over the epoch books.
+            # a system-wide halt over the epoch books. combined_equity stays the truth across every book; guard_equity is
+            # the part this guard actually covers.
             write_json(os.path.join(D, "portfolio_guard.json"),
-                       dict(updated=now, combined_equity=round(tot, 2), baseline=GUARD_BASELINE, floor=GUARD_FLOOR, target=GUARD_TARGET,
-                            gap_to_target=round(GUARD_TARGET - tot, 2), room_above_floor=round(tot - GUARD_FLOOR, 2),
+                       dict(updated=now, combined_equity=round(alltot, 2), guard_equity=round(tot, 2),
+                            baseline=GUARD_BASELINE, floor=GUARD_FLOOR, target=GUARD_TARGET,
                             paused=entries_blocked(), entry_halt=(json.load(open(os.path.join(D, HALT_FILE))) if entries_blocked() else None),
                             books=counted,
-                            note="The combined guard covers only books without their own epoch. No money is held in those, so it is dormant; the epoch books use their own per-book floor."), indent=1)
+                            note="The combined guard covers only books without their own epoch. No money is held in those, so it is dormant; the epoch books use their own per-book floor. combined_equity is every book; guard_equity is the part this guard covers."), indent=1)
             return tot
         if tot <= GUARD_FLOOR and not entries_blocked():
             write_json(os.path.join(D, HALT_FILE),
@@ -68,9 +72,10 @@ def portfolio_guard():
             print("PORTFOLIO GUARD TRIGGERED: combined equity", round(tot, 2), "<=", GUARD_FLOOR)
         halt = json.load(open(os.path.join(D, HALT_FILE))) if entries_blocked() else None
         write_json(os.path.join(D, "portfolio_guard.json"),
-                   dict(updated=now, combined_equity=round(tot, 2), baseline=GUARD_BASELINE, floor=GUARD_FLOOR, target=GUARD_TARGET,
+                   dict(updated=now, combined_equity=round(alltot, 2), guard_equity=round(tot, 2),
+                        baseline=GUARD_BASELINE, floor=GUARD_FLOOR, target=GUARD_TARGET,
                         gap_to_target=round(GUARD_TARGET - tot, 2), room_above_floor=round(tot - GUARD_FLOOR, 2),
-                        paused=halt is not None, entry_halt=halt), indent=1)
+                        paused=halt is not None, entry_halt=halt, books=counted), indent=1)
         return tot
     except Exception as ex:
         print("portfolio_guard skipped:", ex)
