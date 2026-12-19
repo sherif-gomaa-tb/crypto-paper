@@ -42,10 +42,24 @@ def entries_blocked():
 def portfolio_guard():
     try:
         tot = 0.0
+        counted = []
         for f in BOOK_FILES:
             st = json.load(open(os.path.join(D, f)))
+            # A book on its own epoch (19 Dec 2026) carries its own floor (EPOCH_FLOOR) instead of the combined guard.
+            if (st.get("epoch") or {}).get("started_at"): continue
+            counted.append(f)
             tot += st["cash"] + sum(p["qty"] * st["last"].get(c, p["entry"]) for c, p in st["pos"].items())
         now = iso(int(time.time() * 1000))
+        if not counted or tot <= 0:
+            # No money left in a book that still uses the combined guard: it has nothing to protect and must not latch
+            # a system-wide halt over the epoch books.
+            write_json(os.path.join(D, "portfolio_guard.json"),
+                       dict(updated=now, combined_equity=round(tot, 2), baseline=GUARD_BASELINE, floor=GUARD_FLOOR, target=GUARD_TARGET,
+                            gap_to_target=round(GUARD_TARGET - tot, 2), room_above_floor=round(tot - GUARD_FLOOR, 2),
+                            paused=entries_blocked(), entry_halt=(json.load(open(os.path.join(D, HALT_FILE))) if entries_blocked() else None),
+                            books=counted,
+                            note="The combined guard covers only books without their own epoch. No money is held in those, so it is dormant; the epoch books use their own per-book floor."), indent=1)
+            return tot
         if tot <= GUARD_FLOOR and not entries_blocked():
             write_json(os.path.join(D, HALT_FILE),
                        dict(latched=True, triggered=now, equity_at_trigger=round(tot, 2), floor=GUARD_FLOOR, baseline=GUARD_BASELINE,
@@ -75,9 +89,57 @@ GATE_MIN_TRADES = 25
 GATE_COST = 0.002
 GATE_AT_MS = int(dt.datetime(2026, 12, 11, 21, 59, tzinfo=dt.timezone.utc).timestamp() * 1000)   # 23:59 Cairo (UTC+2)
 CAPITAL_FILE = "capital_transfer.json"
+# ---- epoch (19 Dec 2026, the owner's instruction relayed by main) --------------------------------------------
+# Both live books start a new epoch at a 50 USD reference, so the page shows 100 across the two of them. The envelope
+# keeps V16's exact ratios: max order 14% of the reference, floor 85%, daily realized loss cap 6.67%. The balance counts
+# this epoch only; the full trade log stays in the book for the learner and is never deleted or archived away.
+EPOCH_REFERENCE = 50.0
+EPOCH_FLOOR = 42.50                 # 85% of the reference
+DAILY_LOSS_CAP = 3.33               # 6.67% of the reference, Cairo day, realized after fees and slippage
+EPOCH_FILE = "epoch_50.json"
+EPOCH_BOOKS = ("state.json", "state_g.json")
+CAIRO = dt.timezone(dt.timedelta(hours=2))
 
 def closed_trades(st):
     return [x for x in st["log"] if x["side"] == "SELL"]
+
+def epoch_of(st):
+    return st.get("epoch") or {}
+
+def epoch_start(st):
+    """The epoch's timeline marker, in the same "YYYY-MM-DD HH:MM" UTC form the trade log uses. None = no epoch."""
+    return epoch_of(st).get("started_at")
+
+def epoch_reference(st):
+    return float(epoch_of(st).get("reference") or st.get("start_cash") or START_CASH)
+
+def epoch_closed_trades(st):
+    """Closed trades booked at or after the epoch marker. Without an epoch this is the whole log, as before.
+    Only the balance and the gate are filtered by this; the learner reads closed_trades() and sees everything."""
+    rows = closed_trades(st)
+    start = epoch_start(st)
+    if not start: return rows
+    return [x for x in rows if (x.get("time") or "") >= start]
+
+def cairo_day(ms=None):
+    ms = int(time.time() * 1000) if ms is None else ms
+    return dt.datetime.fromtimestamp(ms / 1000, CAIRO).strftime("%Y-%m-%d")
+
+def trade_ms(x):
+    try:
+        return int(dt.datetime.strptime(x.get("time") or "", "%Y-%m-%d %H:%M").replace(tzinfo=dt.timezone.utc).timestamp() * 1000)
+    except Exception:
+        return None
+
+def daily_realized(st, now_ms=None):
+    """Realized pnl of this epoch's trades that closed today (Cairo day). pnl is already net of fees and slippage."""
+    day = cairo_day(now_ms)
+    tot = 0.0
+    for x in epoch_closed_trades(st):
+        ms = trade_ms(x)
+        if ms is None or cairo_day(ms) != day: continue
+        tot += float(x.get("pnl") or 0)
+    return round(tot, 6)
 
 def edge_stats(st):
     """Expectancy per closed trade = mean(realized pnl / entry notional).
@@ -85,12 +147,12 @@ def edge_stats(st):
     inside this number and the gate uses it unchanged. extra_0p2_not_used exists only so nobody re-adds the 0.2% later:
     it is the number you would get by subtracting it a second time, and it is NOT the gate."""
     vals = []
-    for x in closed_trades(st):
+    for x in epoch_closed_trades(st):
         gross = x.get("qty", 0) * x.get("price", 0)          # exit notional actually booked
         if x.get("pnl") is None or gross <= 0: continue
         notional = (gross * (1 - FEE) - x["pnl"]) / (1 + FEE)   # exact entry notional, rebuilt from the booked pnl
         if notional > 0: vals.append(x["pnl"] / notional)
-    n = len(closed_trades(st))
+    n = len(epoch_closed_trades(st))
     m = (sum(vals) / len(vals)) if vals else None
     return dict(n=n, expectancy=(round(m, 6) if m is not None else None),
                 formula="mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted",
@@ -100,6 +162,11 @@ def book_rule(st, now_ms=None):
     """Sizing in force for this book right now, from the book's own equity and its own closed trades. Pure: no writes."""
     now_ms = int(time.time() * 1000) if now_ms is None else now_ms
     e = edge_stats(st)
+    if (st.get("floor_halt") or {}).get("latched"):
+        return dict(tier="stopped_floor", alloc=0.0, max_pos=0, deploy=0.0, **e)
+    daily = st.get("daily_loss_halt") or {}
+    if daily.get("latched") and daily.get("date") == cairo_day(now_ms):
+        return dict(tier="stopped_daily_loss", alloc=0.0, max_pos=0, deploy=0.0, **e)
     if (st.get("edge_halt") or {}).get("latched"):
         return dict(tier="stopped_edge_gate", alloc=0.0, max_pos=0, deploy=0.0, **e)
     if e["n"] < GATE_MIN_TRADES:
@@ -129,6 +196,91 @@ def apply_edge_gate(st, now_ms=None):
                                expectancy=e["expectancy"], formula=e["formula"], extra_0p2_not_used=e["extra_0p2_not_used"],
                                note="Edge gate 11 Dec passed: 14% per position, max 6 concurrent.")
     return st["edge_halt"]
+
+def apply_daily_loss_cap(st, now_ms=None):
+    """Daily realized loss cap, per book. Latches for the rest of the Cairo day when the epoch's realized pnl for today
+    reaches -DAILY_LOSS_CAP; unlatches by itself when the Cairo date turns over. Open positions keep their own exits."""
+    now_ms = int(time.time() * 1000) if now_ms is None else now_ms
+    day = cairo_day(now_ms)
+    cur = st.get("daily_loss_halt") or {}
+    if cur.get("latched") and cur.get("date") == day:
+        cur["realized"] = daily_realized(st, now_ms)
+        return cur
+    realized = daily_realized(st, now_ms)
+    if realized <= -DAILY_LOSS_CAP:
+        st["daily_loss_halt"] = dict(latched=True, date=day, realized=realized, cap=DAILY_LOSS_CAP,
+                                     latched_at=iso(now_ms),
+                                     note="Daily realized loss cap reached in this book: no new entries for the rest of the Cairo day. It unlatches by itself when the Cairo date turns over. Open positions keep their own exits.")
+        print("DAILY LOSS CAP:", st["daily_loss_halt"])
+        return st["daily_loss_halt"]
+    st["daily_loss_halt"] = dict(latched=False, date=day, realized=realized, cap=DAILY_LOSS_CAP,
+                                 note="Under the daily realized loss cap for this Cairo day.")
+    return st["daily_loss_halt"]
+
+def apply_floor(st, now_ms=None):
+    """Per-book floor, replacing the old system-wide guard for a book that has an epoch marker. Latched: a bounce back
+    above the floor does not resume; resume only on explicit instruction."""
+    now_ms = int(time.time() * 1000) if now_ms is None else now_ms
+    if not epoch_of(st): return st.get("floor_halt")
+    eq = equity(st, st["last"]) if st.get("last") else epoch_reference(st)
+    cur = st.get("floor_halt") or {}
+    if cur.get("latched"): return cur
+    if eq <= EPOCH_FLOOR:
+        st["floor_halt"] = dict(latched=True, evaluated=iso(now_ms), equity=round(eq, 4), floor=EPOCH_FLOOR,
+                                reference=epoch_reference(st),
+                                note="Floor reached in this book: no new entries. Open positions run to their own exits. Resume only on explicit instruction.")
+        print("FLOOR:", st["floor_halt"])
+        return st["floor_halt"]
+    st["floor_halt"] = dict(latched=False, evaluated=iso(now_ms), equity=round(eq, 4), floor=EPOCH_FLOOR,
+                            reference=epoch_reference(st), note="Above the floor.")
+    return st["floor_halt"]
+
+def apply_epoch_50():
+    """One-time and idempotent (marker: data/epoch_50.json). Starts both live books on a fresh 50 USD epoch: the balance
+    becomes the reference, the gate and the daily cap start from zero, and the whole trade log is kept untouched so the
+    learner still sees every historical trade. Refuses to run if a book holds an open position."""
+    path = os.path.join(D, EPOCH_FILE)
+    if os.path.exists(path): return None
+    started = iso(int(time.time() * 1000))
+    done = {}
+    for name in EPOCH_BOOKS:
+        st = load(name, None)
+        if st is None or st.get("epoch"): continue
+        if st.get("pos"):
+            raise SystemExit("epoch restart refused: %s holds open positions %s" % (name, list(st["pos"])))
+        before = dict(cash=round(float(st.get("cash") or 0), 4),
+                      equity=round(equity(st, st["last"]), 4) if st.get("last") else round(float(st.get("cash") or 0), 4),
+                      start_cash=st.get("start_cash"), closed_trades=len(closed_trades(st)),
+                      edge_halt_latched=bool((st.get("edge_halt") or {}).get("latched")))
+        st["epoch"] = dict(started_at=started, reference=EPOCH_REFERENCE, floor=EPOCH_FLOOR, daily_loss_cap=DAILY_LOSS_CAP,
+                           note="Epoch 19 Dec 2026 (owner's instruction via main): a fresh book at a 50 USD reference. The balance counts this epoch only. The full log stays for the learner.")
+        st["cash"] = EPOCH_REFERENCE
+        st["start_cash"] = EPOCH_REFERENCE
+        st["pace_start_cash"] = EPOCH_REFERENCE
+        st["peak_equity"] = EPOCH_REFERENCE
+        st["curve"] = []
+        st["pending"] = {}
+        st["halted"] = False
+        st["bench_start"] = dict(st.get("last") or {})
+        st["bench_all"] = dict(st.get("last") or {})
+        st["edge_halt"] = dict(latched=False, evaluated=started, equity=EPOCH_REFERENCE, n_closed=0, expectancy=None,
+                               formula="mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted",
+                               note="Epoch reset 19 Dec 2026: the gate measures this epoch only (0 closed trades so far).")
+        st["daily_loss_halt"] = dict(latched=False, date=cairo_day(), realized=0.0, cap=DAILY_LOSS_CAP,
+                                      note="Under the daily realized loss cap for this Cairo day.")
+        st["floor_halt"] = dict(latched=False, evaluated=started, equity=EPOCH_REFERENCE, floor=EPOCH_FLOOR,
+                                reference=EPOCH_REFERENCE, note="Above the floor.")
+        st.setdefault("capital_events", []).append(dict(date=started, action="epoch_start", amount=EPOCH_REFERENCE,
+                                                       cash_before=before["cash"], equity_before=before["equity"],
+                                                       note="New epoch at a 50 USD reference. The old balance and its realized pnl stay in the log for the learner and are not counted in this book's balance."))
+        save(name, st)
+        done[name] = before
+    write_json(path, dict(started=started, reference=EPOCH_REFERENCE, floor=EPOCH_FLOOR, daily_loss_cap=DAILY_LOSS_CAP,
+                          books=done,
+                          note="One-time epoch marker for the two live books (19 Dec 2026). Balance and gate count this epoch only; the log keeps everything for the learner."),
+               indent=1)
+    print("EPOCH START:", done)
+    return done
 
 def apply_capital_transfer():
     """One-time, idempotent. Moves the idle cash of the two stopped dip books into the two live books, split in
@@ -277,7 +429,7 @@ def maybe_restart(state_names, summary_names, start):
     so old and new results are never mixed. Safe to run any number of times."""
     import shutil
     st = load(state_names[0], None)
-    if st is None or st.get("start_cash") == start: return False
+    if st is None or st.get("epoch") or st.get("start_cash") == start: return False
     arch = os.path.join(D, "archive_15usd"); os.makedirs(arch, exist_ok=True)
     for n in list(state_names) + list(summary_names):
         p = os.path.join(D, n)
@@ -287,7 +439,9 @@ def maybe_restart(state_names, summary_names, start):
 
 def entries_today(st, t):
     d = iso(t)[:10]
-    return sum(1 for x in st["log"] if x["side"] == "BUY" and x["time"][:10] == d) + len(st["pending"])
+    start = epoch_start(st)
+    rows = [x for x in st["log"] if x["side"] == "BUY" and x["time"][:10] == d and (not start or x["time"] >= start)]
+    return sum(1 for x in rows) + len(st["pending"])
 
 def equity(st, px):
     return st["cash"] + sum(p["qty"] * px[c] for c, p in st["pos"].items())
@@ -384,7 +538,9 @@ def contributed_capital(st):
     """Money actually put into this book: the starting paper cash plus every transfer in, minus every transfer out.
     A transfer moves capital between books, it is not profit, so it must not show up as return."""
     total = float(st.get("start_cash", START_CASH) or START_CASH)
+    start = epoch_start(st)
     for e in st.get("capital_events", []) or []:
+        if start and (e.get("date") or "") < start: continue     # pre-epoch transfers belong to the old book
         amount = float(e.get("amount") or 0)
         if e.get("action") == "transfer_in":
             total += amount
@@ -395,7 +551,9 @@ def contributed_capital(st):
 
 def run(series=None, state_name="state.json", write=True, summary_name="summary.json"):
     series = series or fetch_all(COINS)
-    if write: maybe_restart([state_name], [summary_name], START_CASH)
+    if write:
+        apply_epoch_50()
+        maybe_restart([state_name], [summary_name], START_CASH)
     st = load(state_name, None)
     first = st is None
     ts = sorted({b["t"] for bars in series.values() for b in bars})
@@ -409,6 +567,7 @@ def run(series=None, state_name="state.json", write=True, summary_name="summary.
         new = [t for t in ts if t > st["done_t"]]
     latest = ts[-1]
     prev = st["done_t"]
+    base_cash = epoch_reference(st)      # a book on an epoch benchmarks from its own reference, not the 10,000 default
     if len(new) > 1:
         print("BACKFILL", len(new), "bars", iso(new[0]), "to", iso(new[-1]), "- new entries only on the newest closed bar", iso(latest))
     for t in new:
@@ -418,15 +577,17 @@ def run(series=None, state_name="state.json", write=True, summary_name="summary.
             print("WARN gap of", (t - prev) // 3600000, "hours before", iso(t))
         prev = t
         eq = step(st, {c: [x for x in bars if x["t"] <= t] for c, bars in series.items()}, t, allow_new=(t == latest))
-        bench = START_CASH * sum(st["last"][c] / st["bench_start"][c] for c in st["bench_start"] if c in st["last"]) / len(st["bench_start"])
+        bench = base_cash * sum(st["last"][c] / st["bench_start"][c] for c in st["bench_start"] if c in st["last"]) / len(st["bench_start"])
         if "bench_all" not in st: st["bench_all"] = dict(st["last"])   # all coins at the moment the universe was widened
-        ba = START_CASH * sum(st["last"][c] / st["bench_all"][c] for c in st["bench_all"] if c in st["last"]) / len(st["bench_all"])
+        ba = base_cash * sum(st["last"][c] / st["bench_all"][c] for c in st["bench_all"] if c in st["last"]) / len(st["bench_all"])
         st["curve"].append(dict(time=iso(t), equity=round(eq, 4), hold=round(bench, 4), hold_all=round(ba, 4)))
         st["done_t"] = t
     if first or not st["curve"]:
         pass
     if write:
         apply_edge_gate(st)
+        apply_daily_loss_cap(st)
+        apply_floor(st)
         st["curve"] = st["curve"][-2000:]
         save(state_name, st)
         eq = equity(st, st["last"]) if st["last"] else START_CASH
@@ -434,7 +595,7 @@ def run(series=None, state_name="state.json", write=True, summary_name="summary.
         held = sum(p["qty"] * st["last"].get(c, p["entry"]) for c, p in st["pos"].items())
         rule = book_rule(st)
         save(summary_name, dict(updated=iso(int(time.time() * 1000)), mode="PAPER ONLY", started=st["started"],
-             equity=round(eq, 4), start_cash=START_CASH, pace_start_cash=base,
+             equity=round(eq, 4), start_cash=base_cash, pace_start_cash=base,
              pnl_pct=round((eq / base - 1) * 100, 2), pnl_pct_since_start=round((eq / contributed_capital(st) - 1) * 100, 2),
              deployed_pct=round(held / eq * 100, 1) if eq else 0.0,
              sizing=dict(tier=rule["tier"], alloc=rule["alloc"], max_pos=rule["max_pos"], deploy_cap=rule["deploy"],
