@@ -1,0 +1,23 @@
+{
+ "started": "2026-12-19 19:03",
+ "reference": 50.0,
+ "floor": 42.5,
+ "daily_loss_cap": 3.33,
+ "books": {
+  "state.json": {
+   "cash": 18600.7434,
+   "equity": 18600.7434,
+   "start_cash": 10000.0,
+   "closed_trades": 136,
+   "edge_halt_latched": true
+  },
+  "state_g.json": {
+   "cash": 18549.6765,
+   "equity": 18549.6765,
+   "start_cash": 10000.0,
+   "closed_trades": 74,
+   "edge_halt_latched": true
+  }
+ },
+ "note": "One-time epoch marker for the two live books (19 Dec 2026). Balance and gate count this epoch only; the log keeps everything for the learner."
+}
