@@ -1,7 +1,16 @@
 {
- "updated": "2026-12-19 19:03",
+ "updated": "2026-12-19 20:08",
  "mode": "PAPER ONLY",
- "started": "2026-12-03 13:00",
+ "started": "2026-12-19 19:03",
+ "started_first": "2026-12-03 13:00",
+ "epoch": {
+  "started_at": "2026-12-19 19:03",
+  "reference": 50.0,
+  "floor": 42.5,
+  "daily_loss_cap": 3.33,
+  "note": "Epoch 19 Dec 2026 (owner's instruction via main): a fresh book at a 50 USD reference. The balance counts this epoch only. The full log stays for the learner.",
+  "previous_started": "2026-12-03 13:00"
+ },
  "equity": 50.0,
  "start_cash": 50.0,
  "pace_start_cash": 50.0,
@@ -1060,6 +1069,12 @@
    "equity": 50.0,
    "hold": 49.9933,
    "hold_all": 49.9933
+  },
+  {
+   "time": "2026-12-19 19:00",
+   "equity": 50.0,
+   "hold": 50.0068,
+   "hold_all": 50.0068
   }
  ],
  "coins": 74,

@@ -1,16 +1,15 @@
 {
- "updated": "2026-12-19 19:03",
- "combined_equity": 0.0,
+ "updated": "2026-12-19 20:08",
+ "combined_equity": 100.0,
+ "guard_equity": 0.0,
  "baseline": 38036.26,
  "floor": 32330.82,
  "target": 45643.51,
- "gap_to_target": 45643.51,
- "room_above_floor": -32330.82,
  "paused": false,
  "entry_halt": null,
  "books": [
   "dip_state.json",
   "dip_g_state.json"
  ],
- "note": "The combined guard covers only books without their own epoch. No money is held in those, so it is dormant; the epoch books use their own per-book floor."
+ "note": "The combined guard covers only books without their own epoch. No money is held in those, so it is dormant; the epoch books use their own per-book floor. combined_equity is every book; guard_equity is the part this guard covers."
 }

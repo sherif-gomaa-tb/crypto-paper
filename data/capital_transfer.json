@@ -21,5 +21,12 @@
  "total_after": 38036.2592,
  "baseline": 38036.26,
  "target": 45643.51,
- "reverse": "To undo: move the two amounts back to the dip books, set halted to false in BOTH dip state files (the zero-equity halt is latched and nothing in the code ever clears it, so restoring the cash alone leaves both books halted for good), then delete this file. Each state file keeps its capital_events row."
+ "reverse": "To undo: move the two amounts back to the dip books, set halted to false in BOTH dip state files (the zero-equity halt is latched and nothing in the code ever clears it, so restoring the cash alone leaves both books halted for good), then delete this file. Each state file keeps its capital_events row.",
+ "epoch_status": "historical",
+ "epoch_note": "This file describes the capital move of 2026-12-06 01:48, which belongs to the previous epoch. Since 19 Dec 2026 both live books run a new epoch at a 50 USD reference each (see data/epoch_50.json and each book's epoch block); the baseline and target below are kept only as history and are not current state.",
+ "current_reference": {
+  "per_book": 50.0,
+  "total": 100.0,
+  "epoch_file": "epoch_50.json"
+ }
 }
