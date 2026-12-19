@@ -148,7 +148,10 @@ def daily_review(trades, per):
     fp = hashlib.sha256(json.dumps(rules, sort_keys=True).encode()).hexdigest()[:12]
     old = lj("daily.json", {})
     try:
-        t0 = ms(json.load(open(os.path.join(E.D, "summary.json")))["started"])
+        _sum = json.load(open(os.path.join(E.D, "summary.json")))
+        # the epoch restart (19 Dec 2026) moved "started" to the epoch marker; the 30-day window keeps counting from
+        # the book's first start so the learning window is not silently restarted
+        t0 = ms(_sum.get("started_first") or _sum["started"])
     except Exception:
         t0 = old.get("start_ms")
     if not t0:

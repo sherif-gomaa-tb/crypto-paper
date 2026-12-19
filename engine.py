@@ -235,6 +235,37 @@ def apply_floor(st, now_ms=None):
                             reference=epoch_reference(st), note="Above the floor.")
     return st["floor_halt"]
 
+def normalize_epoch_metadata(st, now_ms=None):
+    """Bookkeeping honesty after the epoch restart: the start marker a reader sees is the epoch start, and the old
+    start stays on the record as history (started_first, and epoch.previous_started). Runs every write cycle and is
+    idempotent: once started == epoch.started_at it does nothing. No trading value is touched."""
+    e = st.get("epoch") or {}
+    start = e.get("started_at")
+    if not start: return st
+    if st.get("started") != start:
+        if not st.get("started_first"): st["started_first"] = st.get("started")
+        if not e.get("previous_started"): e["previous_started"] = st.get("started")
+        st["epoch"] = e
+        st["started"] = start
+    return st
+
+def annotate_capital_transfer():
+    """The 6 Dec capital move stays on the record with all of its numbers, but it is marked as describing the epoch
+    before 19 Dec so no reader mistakes its 38,036.26 baseline for the current one. One-time and idempotent."""
+    path = os.path.join(D, CAPITAL_FILE)
+    if not os.path.exists(path): return None
+    rec = load(CAPITAL_FILE, None) or {}
+    if rec.get("epoch_status"): return rec
+    rec["epoch_status"] = "historical"
+    rec["epoch_note"] = ("This file describes the capital move of %s, which belongs to the previous epoch. "
+                         "Since 19 Dec 2026 both live books run a new epoch at a 50 USD reference each "
+                         "(see data/epoch_50.json and each book's epoch block); the baseline and target below are "
+                         "kept only as history and are not current state." % rec.get("date"))
+    rec["current_reference"] = dict(per_book=EPOCH_REFERENCE, total=EPOCH_REFERENCE * len(EPOCH_BOOKS), epoch_file=EPOCH_FILE)
+    save(CAPITAL_FILE, rec)
+    print("capital_transfer.json marked as previous epoch")
+    return rec
+
 def apply_epoch_50():
     """One-time and idempotent (marker: data/epoch_50.json). Starts both live books on a fresh 50 USD epoch: the balance
     becomes the reference, the gate and the daily cap start from zero, and the whole trade log is kept untouched so the
@@ -261,6 +292,8 @@ def apply_epoch_50():
         st["curve"] = []
         st["pending"] = {}
         st["halted"] = False
+        st["started_first"] = st.get("started_first") or st.get("started")
+        st["started"] = started
         st["bench_start"] = dict(st.get("last") or {})
         st["bench_all"] = dict(st.get("last") or {})
         st["edge_halt"] = dict(latched=False, evaluated=started, equity=EPOCH_REFERENCE, n_closed=0, expectancy=None,
@@ -553,6 +586,7 @@ def run(series=None, state_name="state.json", write=True, summary_name="summary.
     series = series or fetch_all(COINS)
     if write:
         apply_epoch_50()
+        annotate_capital_transfer()
         maybe_restart([state_name], [summary_name], START_CASH)
     st = load(state_name, None)
     first = st is None
@@ -588,6 +622,7 @@ def run(series=None, state_name="state.json", write=True, summary_name="summary.
         apply_edge_gate(st)
         apply_daily_loss_cap(st)
         apply_floor(st)
+        normalize_epoch_metadata(st)
         st["curve"] = st["curve"][-2000:]
         save(state_name, st)
         eq = equity(st, st["last"]) if st["last"] else START_CASH
@@ -595,6 +630,7 @@ def run(series=None, state_name="state.json", write=True, summary_name="summary.
         held = sum(p["qty"] * st["last"].get(c, p["entry"]) for c, p in st["pos"].items())
         rule = book_rule(st)
         save(summary_name, dict(updated=iso(int(time.time() * 1000)), mode="PAPER ONLY", started=st["started"],
+             started_first=st.get("started_first") or st["started"], epoch=st.get("epoch"),
              equity=round(eq, 4), start_cash=base_cash, pace_start_cash=base,
              pnl_pct=round((eq / base - 1) * 100, 2), pnl_pct_since_start=round((eq / contributed_capital(st) - 1) * 100, 2),
              deployed_pct=round(held / eq * 100, 1) if eq else 0.0,
