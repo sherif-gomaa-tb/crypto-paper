@@ -39,6 +39,27 @@ HALT_FILE = "entry_halt.json"
 BOOK_FILES = ("state.json", "dip_state.json", "state_g.json", "dip_g_state.json")
 def entries_blocked():
     return os.path.exists(os.path.join(D, HALT_FILE))
+def epoch_envelope():
+    """The epoch books' own envelope, summed from their state files: the reference and the floor those books
+    actually run on. This exists so the guard report can state the current numbers instead of the previous
+    epoch's; the combined guard itself never applies to a book that carries its own epoch."""
+    ref = fl = 0.0
+    books = []
+    for f in EPOCH_BOOKS:
+        try:
+            st = json.load(open(os.path.join(D, f)))
+        except Exception:  # noqa: BLE001
+            continue
+        e = st.get("epoch") or {}
+        if not e.get("started_at"): continue
+        r = float(e.get("reference") or 0); f2 = float(e.get("floor") or 0)
+        ref += r; fl += f2
+        books.append(dict(book=f, reference=r, floor=f2))
+    return dict(reference_total=round(ref, 2), floor_total=round(fl, 2), books=books,
+                note="The epoch books' own envelope, summed from their state files: 50 USD reference and a 42.50 floor "
+                     "per book, 100 and 85 across the two. The combined guard does not apply to these books; each one "
+                     "stops itself at its own floor.")
+
 def portfolio_guard():
     try:
         tot = 0.0
@@ -59,10 +80,16 @@ def portfolio_guard():
             # the part this guard actually covers.
             write_json(os.path.join(D, "portfolio_guard.json"),
                        dict(updated=now, combined_equity=round(alltot, 2), guard_equity=round(tot, 2),
-                            baseline=GUARD_BASELINE, floor=GUARD_FLOOR, target=GUARD_TARGET,
+                            epoch=epoch_envelope(),
+                            previous_epoch=dict(baseline=GUARD_BASELINE, floor=GUARD_FLOOR, target=GUARD_TARGET,
+                                                note="The four-book guard envelope from before the 19 Dec 2026 epoch: baseline 38,036.26, "
+                                                     "floor 32,330.82 (-15%), target 45,643.51 (+20%). Kept for the record only. It describes "
+                                                     "the previous epoch and must not be read as progress on the current books."),
                             paused=entries_blocked(), entry_halt=(json.load(open(os.path.join(D, HALT_FILE))) if entries_blocked() else None),
                             books=counted,
-                            note="The combined guard covers only books without their own epoch. No money is held in those, so it is dormant; the epoch books use their own per-book floor. combined_equity is every book; guard_equity is the part this guard covers."), indent=1)
+                            note="The combined guard covers only books without their own epoch. No money is held in those, so it is dormant; "
+                                 "the epoch books use their own per-book floor, stated under epoch. combined_equity is every book; guard_equity "
+                                 "is the part this guard covers."), indent=1)
             return tot
         if tot <= GUARD_FLOOR and not entries_blocked():
             write_json(os.path.join(D, HALT_FILE),

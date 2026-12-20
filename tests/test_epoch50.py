@@ -122,6 +122,38 @@ class EpochAccounting(unittest.TestCase):
             shutil.rmtree(tmp, ignore_errors=True)
 
 
+class GuardReport(unittest.TestCase):
+    """The guard report must state the current books' envelope, not the previous epoch's. A file that says
+    32,330 in a 100 dollar account is a number a future reader will act on."""
+
+    def test_the_dormant_guard_reports_the_epoch_envelope(self):
+        tmp = tempfile.mkdtemp()
+        real = E.D
+        try:
+            E.D = tmp
+            start = E.iso(ms_ago(hours=3))
+            for name in ("state.json", "state_g.json"):
+                E.save(name, book(cash=50.0, epoch_started=start))
+            for name in ("dip_state.json", "dip_g_state.json"):
+                st = book(cash=0.0)
+                st["halted"] = True
+                E.save(name, st)
+            E.portfolio_guard()
+            g = json.load(open(os.path.join(tmp, "portfolio_guard.json")))
+            self.assertAlmostEqual(g["combined_equity"], 100.0, places=2)
+            self.assertAlmostEqual(g["epoch"]["reference_total"], 100.0, places=2)
+            self.assertAlmostEqual(g["epoch"]["floor_total"], 85.0, places=2)
+            self.assertEqual(len(g["epoch"]["books"]), 2)
+            self.assertNotIn("floor", g)                           # the old envelope is not a top-level number any more
+            self.assertNotIn("baseline", g)
+            self.assertEqual(g["previous_epoch"]["floor"], E.GUARD_FLOOR)
+            self.assertEqual(g["previous_epoch"]["baseline"], E.GUARD_BASELINE)
+            self.assertIn("previous epoch", g["previous_epoch"]["note"])
+        finally:
+            E.D = real
+            shutil.rmtree(tmp, ignore_errors=True)
+
+
 class DustFloor(unittest.TestCase):
     """The smallest order a book will book. 0.1% of the book's own epoch reference, not of the 10,000 USD start:
     at 50 USD the old constant was a 10 USD floor against a 5 USD order, so every entry of the new epoch was
