@@ -1,7 +1,7 @@
 {
- "equity": 15.0,
+ "equity": 14.97,
  "reference": 15.0,
- "return_pct": 0.0,
+ "return_pct": -0.2,
  "target_usd": 150.0,
  "target_multiple": 10.0,
  "days": 30,
@@ -15,10 +15,13 @@
  "max_hold_hours": 48,
  "max_gain_per_winning_trade_pct_of_book": 8.0,
  "started": "2026-12-20 09:00",
- "done_bar": "2026-12-20 12:00",
- "cycles": 4,
+ "done_bar": "2026-12-20 13:00",
+ "cycles": 5,
  "model_failures": 0,
- "open_positions": [],
+ "open_positions": [
+  "BCH-USDT",
+  "SOL-USDT"
+ ],
  "closed_trades": 0,
  "runs_beside": "\u0645\u064a\u0632\u0627\u0646, not inside it: \u0645\u064a\u0632\u0627\u0646's repository is not reachable from here, so this book lives in crypto-paper over the same 26 symbols and the same hourly bars",
  "universe": {
