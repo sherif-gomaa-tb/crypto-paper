@@ -1,0 +1,45 @@
+{
+ "equity": 100.0,
+ "reference": 100.0,
+ "return_pct": 0.0,
+ "target_usd": 1000.0,
+ "target_multiple": 10.0,
+ "days": 30,
+ "days_left": 30,
+ "required_daily_pct": 7.978,
+ "envelope": "bet",
+ "slots": 2,
+ "slot_fraction": 0.5,
+ "stop_pct": 8.0,
+ "target_pct": 16.0,
+ "max_hold_hours": 48,
+ "max_gain_per_winning_trade_pct_of_book": 8.0,
+ "started": "2026-12-20 09:00",
+ "done_bar": "2026-12-20 09:00",
+ "cycles": 1,
+ "model_failures": 0,
+ "open_positions": [],
+ "closed_trades": 0,
+ "compared_to": {
+  "state.json": {
+   "equity": 50.1337,
+   "reference": 50.0,
+   "return_pct": 0.267,
+   "open_positions": 6,
+   "closed_trades": 138
+  },
+  "state_g.json": {
+   "equity": 50.2512,
+   "reference": 50.0,
+   "return_pct": 0.502,
+   "open_positions": 4,
+   "closed_trades": 75
+  }
+ },
+ "comparison_note": "the two rule books are read only, never written, and their returns are the baseline",
+ "label": "\u0648\u0643\u064a\u0644 gpt 1 \u2014 \u0647\u062f\u0641\u0647 10\u00d7 \u0641\u064a 30 \u064a\u0648\u0645",
+ "honest_note": "\u0647\u0630\u0627 \u0627\u0644\u0643\u062a\u0627\u0628 gamble \u0645\u0642\u0635\u0648\u062f: \u0627\u0644\u0645\u062a\u0648\u0642\u0639 \u0623\u0646 \u064a\u0635\u0644 \u0644\u0644\u0635\u0641\u0631 \u0623\u0643\u062a\u0631 \u0628\u0643\u062a\u064a\u0631 \u0645\u0646 \u0648\u0635\u0648\u0644\u0647 \u0644\u0644\u0647\u062f\u0641.",
+ "decided_by": "the model",
+ "limits_enforced_by": "code",
+ "isolated": "not in combined_equity, BOOK_FILES, the guard or the learner"
+}
