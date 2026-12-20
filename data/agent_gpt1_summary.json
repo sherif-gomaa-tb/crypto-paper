@@ -1,7 +1,7 @@
 {
- "equity": 99.7981,
+ "equity": 99.0143,
  "reference": 100.0,
- "return_pct": -0.202,
+ "return_pct": -0.986,
  "target_usd": 1000.0,
  "target_multiple": 10.0,
  "days": 30,
@@ -15,8 +15,8 @@
  "max_hold_hours": 48,
  "max_gain_per_winning_trade_pct_of_book": 8.0,
  "started": "2026-12-20 09:00",
- "done_bar": "2026-12-20 10:00",
- "cycles": 2,
+ "done_bar": "2026-12-20 12:00",
+ "cycles": 3,
  "model_failures": 0,
  "open_positions": [
   "ALGO-USDT",
@@ -25,18 +25,18 @@
  "closed_trades": 0,
  "compared_to": {
   "state.json": {
-   "equity": 50.1332,
+   "equity": 49.9318,
    "reference": 50.0,
-   "return_pct": 0.266,
-   "open_positions": 6,
-   "closed_trades": 139
+   "return_pct": -0.136,
+   "open_positions": 4,
+   "closed_trades": 142
   },
   "state_g.json": {
-   "equity": 50.2867,
+   "equity": 50.0521,
    "reference": 50.0,
-   "return_pct": 0.573,
-   "open_positions": 3,
-   "closed_trades": 76
+   "return_pct": 0.104,
+   "open_positions": 1,
+   "closed_trades": 79
   }
  },
  "comparison_note": "the two rule books are read only, never written, and their returns are the baseline",
