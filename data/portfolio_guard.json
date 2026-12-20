@@ -1,15 +1,35 @@
 {
- "updated": "2026-12-20 06:05",
- "combined_equity": 100.21,
+ "updated": "2026-12-20 07:02",
+ "combined_equity": 100.24,
  "guard_equity": 0.0,
- "baseline": 38036.26,
- "floor": 32330.82,
- "target": 45643.51,
+ "epoch": {
+  "reference_total": 100.0,
+  "floor_total": 85.0,
+  "books": [
+   {
+    "book": "state.json",
+    "reference": 50.0,
+    "floor": 42.5
+   },
+   {
+    "book": "state_g.json",
+    "reference": 50.0,
+    "floor": 42.5
+   }
+  ],
+  "note": "The epoch books' own envelope, summed from their state files: 50 USD reference and a 42.50 floor per book, 100 and 85 across the two. The combined guard does not apply to these books; each one stops itself at its own floor."
+ },
+ "previous_epoch": {
+  "baseline": 38036.26,
+  "floor": 32330.82,
+  "target": 45643.51,
+  "note": "The four-book guard envelope from before the 19 Dec 2026 epoch: baseline 38,036.26, floor 32,330.82 (-15%), target 45,643.51 (+20%). Kept for the record only. It describes the previous epoch and must not be read as progress on the current books."
+ },
  "paused": false,
  "entry_halt": null,
  "books": [
   "dip_state.json",
   "dip_g_state.json"
  ],
- "note": "The combined guard covers only books without their own epoch. No money is held in those, so it is dormant; the epoch books use their own per-book floor. combined_equity is every book; guard_equity is the part this guard covers."
+ "note": "The combined guard covers only books without their own epoch. No money is held in those, so it is dormant; the epoch books use their own per-book floor, stated under epoch. combined_equity is every book; guard_equity is the part this guard covers."
 }
