@@ -3744,6 +3744,19 @@
   "btc24": -0.47
  },
  {
+  "book": "state_g",
+  "rule": "breakout",
+  "gated": true,
+  "coin": "VVV-USDT",
+  "entry": "2026-12-20 14:00",
+  "exit": "2026-12-20 16:00",
+  "panel": "HOLD",
+  "why_exit": "stop",
+  "pnl": 0.0163,
+  "pnl_pct": 0.329,
+  "btc24": -0.47
+ },
+ {
   "book": "dip_g_state",
   "rule": "dip",
   "gated": true,
