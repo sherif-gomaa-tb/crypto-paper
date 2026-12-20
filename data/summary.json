@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20 09:01",
+ "updated": "2026-12-20 10:07",
  "mode": "PAPER ONLY",
  "started": "2026-12-19 19:03",
  "started_first": "2026-12-03 13:00",
@@ -11,12 +11,12 @@
   "note": "Epoch 19 Dec 2026 (owner's instruction via main): a fresh book at a 50 USD reference. The balance counts this epoch only. The full log stays for the learner.",
   "previous_started": "2026-12-03 13:00"
  },
- "equity": 50.1075,
+ "equity": 50.1337,
  "start_cash": 50.0,
  "pace_start_cash": 50.0,
- "pnl_pct": 0.22,
- "pnl_pct_since_start": 0.22,
- "deployed_pct": 30.2,
+ "pnl_pct": 0.27,
+ "pnl_pct_since_start": 0.27,
+ "deployed_pct": 60.2,
  "sizing": {
   "tier": "under_25_capped",
   "alloc": 0.1,
@@ -77,40 +77,28 @@
    "qty": 46.32549943652559,
    "entry": 0.10786800176155556,
    "t": 1797753600000,
-   "peak": 0.10944
+   "peak": 0.11047
+  },
+  "NIGHT-USDT": {
+   "qty": 127.37802711760872,
+   "entry": 0.039298357731581836,
+   "t": 1797757200000,
+   "peak": 0.039452
+  },
+  "PROS-USDT": {
+   "qty": 8.034175060770787,
+   "entry": 0.6229242839151798,
+   "t": 1797757200000,
+   "peak": 0.628
+  },
+  "BASED-USDT": {
+   "qty": 84.2743169697896,
+   "entry": 0.059359458210303015,
+   "t": 1797757200000,
+   "peak": 0.05978
   }
  },
  "trades": [
-  {
-   "time": "2026-12-10 09:00",
-   "coin": "NMR-USDT",
-   "side": "SELL",
-   "price": 7.497602412904126,
-   "qty": 309.6449524525069,
-   "fee": 2.321594742651499,
-   "why": "stop",
-   "pnl": -84.750672225784
-  },
-  {
-   "time": "2026-12-10 11:00",
-   "coin": "NMR-USDT",
-   "side": "BUY",
-   "price": 7.883806159252785,
-   "qty": 348.9624314380217,
-   "fee": 2.7511521663189034,
-   "why": "breakout",
-   "panel": "SELL"
-  },
-  {
-   "time": "2026-12-10 11:00",
-   "coin": "NMR-USDT",
-   "side": "SELL",
-   "price": 7.624595498326782,
-   "qty": 348.9624314380217,
-   "fee": 2.6606973838275083,
-   "why": "stop",
-   "pnl": -95.86663204154092
-  },
   {
    "time": "2026-12-10 12:00",
    "coin": "VVV-USDT",
@@ -1080,6 +1068,36 @@
    "fee": 0.004997039054824083,
    "why": "breakout",
    "panel": "BUY"
+  },
+  {
+   "time": "2026-12-20 09:00",
+   "coin": "NIGHT-USDT",
+   "side": "BUY",
+   "price": 0.039298357731581836,
+   "qty": 127.37802711760872,
+   "fee": 0.005005747276810919,
+   "why": "breakout",
+   "panel": "SELL"
+  },
+  {
+   "time": "2026-12-20 09:00",
+   "coin": "PROS-USDT",
+   "side": "BUY",
+   "price": 0.6229242839151798,
+   "qty": 8.034175060770787,
+   "fee": 0.005004682746579839,
+   "why": "breakout",
+   "panel": "HOLD"
+  },
+  {
+   "time": "2026-12-20 09:00",
+   "coin": "BASED-USDT",
+   "side": "BUY",
+   "price": 0.059359458210303015,
+   "qty": 84.2743169697896,
+   "fee": 0.005002477796370056,
+   "why": "breakout",
+   "panel": "HOLD"
   }
  ],
  "curve": [
@@ -1172,6 +1190,12 @@
    "equity": 50.1075,
    "hold": 49.9849,
    "hold_all": 49.9849
+  },
+  {
+   "time": "2026-12-20 09:00",
+   "equity": 50.1337,
+   "hold": 49.9701,
+   "hold_all": 49.9701
   }
  ],
  "coins": 67,

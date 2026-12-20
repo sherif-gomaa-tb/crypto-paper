@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20 09:01",
+ "updated": "2026-12-20 10:07",
  "mode": "PAPER ONLY",
  "started": "2026-12-19 19:03",
  "started_first": "2026-12-03 14:00",
@@ -11,12 +11,12 @@
   "note": "Epoch 19 Dec 2026 (owner's instruction via main): a fresh book at a 50 USD reference. The balance counts this epoch only. The full log stays for the learner.",
   "previous_started": "2026-12-03 14:00"
  },
- "equity": 50.2547,
+ "equity": 50.2512,
  "start_cash": 50.0,
  "pace_start_cash": 50.0,
- "pnl_pct": 0.51,
- "pnl_pct_since_start": 0.51,
- "deployed_pct": 20.2,
+ "pnl_pct": 0.5,
+ "pnl_pct_since_start": 0.5,
+ "deployed_pct": 40.2,
  "sizing": {
   "tier": "under_25_capped",
   "alloc": 0.1,
@@ -71,30 +71,22 @@
    "qty": 46.4244269690036,
    "entry": 0.10786800227783555,
    "t": 1797753600000,
-   "peak": 0.10944
+   "peak": 0.11047
+  },
+  "PROS-USDT": {
+   "qty": 8.059488302491097,
+   "entry": 0.622924290165913,
+   "t": 1797757200000,
+   "peak": 0.628
+  },
+  "BASED-USDT": {
+   "qty": 84.53983976125434,
+   "entry": 0.05935945870877699,
+   "t": 1797757200000,
+   "peak": 0.05978
   }
  },
  "trades": [
-  {
-   "time": "2026-12-07 11:00",
-   "coin": "FIL-USDT",
-   "side": "SELL",
-   "price": 0.41260932963634966,
-   "qty": 4642.683569974894,
-   "fee": 1.915614555521036,
-   "why": "stop",
-   "pnl": -39.252748794830495
-  },
-  {
-   "time": "2026-12-07 11:00",
-   "coin": "MET-USDT",
-   "side": "BUY",
-   "price": 0.1665513074392188,
-   "qty": 11626.273674281962,
-   "fee": 1.9363710810978312,
-   "why": "breakout",
-   "panel": "HOLD"
-  },
   {
    "time": "2026-12-07 12:00",
    "coin": "MET-USDT",
@@ -1074,6 +1066,26 @@
    "fee": 0.005007710194039691,
    "why": "breakout",
    "panel": "BUY"
+  },
+  {
+   "time": "2026-12-20 09:00",
+   "coin": "PROS-USDT",
+   "side": "BUY",
+   "price": 0.622924290165913,
+   "qty": 8.059488302491097,
+   "fee": 0.005020451029929747,
+   "why": "breakout",
+   "panel": "HOLD"
+  },
+  {
+   "time": "2026-12-20 09:00",
+   "coin": "BASED-USDT",
+   "side": "BUY",
+   "price": 0.05935945870877699,
+   "qty": 84.53983976125434,
+   "fee": 0.005018239127554801,
+   "why": "breakout",
+   "panel": "HOLD"
   }
  ],
  "curve": [
@@ -1166,6 +1178,12 @@
    "equity": 50.2547,
    "hold": 49.9849,
    "hold_all": 49.9849
+  },
+  {
+   "time": "2026-12-20 09:00",
+   "equity": 50.2512,
+   "hold": 49.9701,
+   "hold_all": 49.9701
   }
  ],
  "coins": 67,
