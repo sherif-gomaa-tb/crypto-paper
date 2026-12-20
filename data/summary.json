@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20 21:01",
+ "updated": "2026-12-20 22:04",
  "mode": "PAPER ONLY",
  "started": "2026-12-19 19:03",
  "started_first": "2026-12-03 13:00",
@@ -11,19 +11,19 @@
   "note": "Epoch 19 Dec 2026 (owner's instruction via main): a fresh book at a 50 USD reference. The balance counts this epoch only. The full log stays for the learner.",
   "previous_started": "2026-12-03 13:00"
  },
- "equity": 49.2095,
+ "equity": 48.9991,
  "start_cash": 50.0,
  "pace_start_cash": 50.0,
- "pnl_pct": -1.58,
- "pnl_pct_since_start": -1.58,
- "deployed_pct": 60.0,
+ "pnl_pct": -2.0,
+ "pnl_pct_since_start": -2.0,
+ "deployed_pct": 40.2,
  "sizing": {
   "tier": "under_25_capped",
   "alloc": 0.1,
   "max_pos": 8,
   "deploy_cap": 0.8,
-  "n_closed": 14,
-  "expectancy": -0.006998,
+  "n_closed": 16,
+  "expectancy": -0.009935,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": {
@@ -67,12 +67,6 @@
    "t": 1797775200000,
    "peak": 47130.083487632226
   },
-  "SOL-USDT": {
-   "qty": 0.08133510299028207,
-   "entry": 61.38132327810678,
-   "t": 1797775200000,
-   "peak": 61.38132327810678
-  },
   "XRP-USDT": {
    "qty": 6.272189707163311,
    "entry": 0.7957951222103435,
@@ -85,40 +79,14 @@
    "t": 1797775200000,
    "peak": 0.13453452572827848
   },
-  "ETC-USDT": {
-   "qty": 0.9681294266962469,
-   "entry": 5.116132747760409,
-   "t": 1797775200000,
-   "peak": 5.142
-  },
   "CT-USDT": {
    "qty": 32.025891808652844,
    "entry": 0.1532735911331561,
    "t": 1797778800000,
-   "peak": 0.15625
+   "peak": 0.1567
   }
  },
  "trades": [
-  {
-   "time": "2026-12-11 06:00",
-   "coin": "NMR-USDT",
-   "side": "SELL",
-   "price": 7.820476535801681,
-   "qty": 333.5569507286306,
-   "fee": 2.608574306526813,
-   "why": "stop",
-   "pnl": -93.03907408738814
-  },
-  {
-   "time": "2026-12-11 07:00",
-   "coin": "XLM-USDT",
-   "side": "SELL",
-   "price": 0.12253591486723392,
-   "qty": 22136.004290459205,
-   "fee": 2.712455537236434,
-   "why": "stop",
-   "pnl": 13.987675503756236
-  },
   {
    "time": "2026-12-11 10:00",
    "coin": "XMU-USDT",
@@ -1098,6 +1066,26 @@
    "fee": 0.004942936753298139,
    "why": "stop",
    "pnl": 0.010899328736662994
+  },
+  {
+   "time": "2026-12-20 21:00",
+   "coin": "SOL-USDT",
+   "side": "SELL",
+   "price": 59.48034044036929,
+   "qty": 0.08133510299028207,
+   "fee": 0.004837839615614476,
+   "why": "stop",
+   "pnl": -0.16444693075625594
+  },
+  {
+   "time": "2026-12-20 21:00",
+   "coin": "ETC-USDT",
+   "side": "SELL",
+   "price": 4.982734572582949,
+   "qty": 0.9681294266962469,
+   "fee": 0.0048239319651343,
+   "why": "stop",
+   "pnl": -0.1389237094860043
   }
  ],
  "curve": [
@@ -1262,12 +1250,18 @@
    "equity": 49.2095,
    "hold": 49.7195,
    "hold_all": 49.7195
+  },
+  {
+   "time": "2026-12-20 21:00",
+   "equity": 48.9991,
+   "hold": 49.5919,
+   "hold_all": 49.5919
   }
  ],
  "coins": 67,
- "closed_trades_total": 150,
+ "closed_trades_total": 152,
  "closed_wins_total": 58,
- "closed_trades_epoch": 14,
+ "closed_trades_epoch": 16,
  "closed_wins_epoch": 6,
  "epoch_start": "2026-12-19 19:03",
  "bars_processed": 1
