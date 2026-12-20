@@ -1,12 +1,12 @@
 {
- "equity": 101.5495,
+ "equity": 103.6249,
  "reference": 100.0,
  "target": 1000.0,
- "multiple": 1.0155,
+ "multiple": 1.0362,
  "started": "2026-12-20 07:00",
- "done_t": 1797789600000,
+ "done_t": 1797793200000,
  "days_left": 30,
- "cycles": 12,
+ "cycles": 13,
  "model_failures": 0,
  "open_positions": [
   "STRK-USDT",
