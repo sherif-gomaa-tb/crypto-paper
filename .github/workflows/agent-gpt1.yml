@@ -1,0 +1,49 @@
+name: agent-gpt1
+
+# The gpt 1 agent book: the model decides over gpt 1's own universe (agent_gpt1.py).
+# gpt 1's two rule books (breakout and gated) stay untouched as the baseline; this book is
+# measured against both. Isolated: own state, own summary, own log, own workflow.
+
+on:
+  schedule:
+    - cron: "23 * * * *"    # hourly, clear of the other books' minutes
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: agent-gpt1-book
+  cancel-in-progress: false
+
+jobs:
+  cycle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: git identity
+        run: |
+          git config --global user.name "agent-gpt1-book"
+          git config --global user.email "agent-gpt1-book@users.noreply.github.com"
+      - name: one cycle
+        env:
+          BET_MODEL_API_KEY: ${{ secrets.BET_MODEL_API_KEY }}
+          BET_MODEL_BASE_URL: https://generativelanguage.googleapis.com/v1beta/openai
+          BET_MODEL_NAME: gemini-3.5-flash-lite
+        run: python agent_gpt1.py --once
+      - name: commit this book's own files
+        run: |
+          git add data/agent_gpt1_state.json data/agent_gpt1_summary.json data/agent_gpt1_log.jsonl || true
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "agent-gpt1 $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          for i in 1 2 3; do
+            git fetch origin main
+            if git rebase origin/main && git push origin HEAD:main; then exit 0; fi
+            git rebase --abort || true
+            sleep 5
+          done
+          echo "push failed"; exit 1
