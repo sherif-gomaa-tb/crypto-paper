@@ -1,6 +1,6 @@
 {
  "date": "2026-12-19",
- "updated": "2026-12-20 04:02",
+ "updated": "2026-12-20 05:01",
  "panel": {
   "AAVE": {
    "action": "SELL",
@@ -38,6 +38,12 @@
    "agree": 1.0,
    "votes": 2
   },
+  "BARD": {
+   "action": "SELL",
+   "net": -0.526,
+   "agree": 1.0,
+   "votes": 2
+  },
   "BASED": {
    "action": "HOLD",
    "net": -0.089,
@@ -67,18 +73,6 @@
    "net": -0.913,
    "agree": 1.0,
    "votes": 3
-  },
-  "CC": {
-   "action": "SELL",
-   "net": -0.343,
-   "agree": 1.0,
-   "votes": 2
-  },
-  "CFX": {
-   "action": "SELL",
-   "net": -0.526,
-   "agree": 1.0,
-   "votes": 2
   },
   "CP": {
    "action": "SELL",
@@ -146,25 +140,7 @@
    "agree": 1.0,
    "votes": 2
   },
-  "FLOKI": {
-   "action": "SELL",
-   "net": -0.343,
-   "agree": 1.0,
-   "votes": 2
-  },
-  "GALA": {
-   "action": "SELL",
-   "net": -0.343,
-   "agree": 1.0,
-   "votes": 2
-  },
   "GRAM": {
-   "action": "SELL",
-   "net": -0.343,
-   "agree": 1.0,
-   "votes": 2
-  },
-  "GRVT": {
    "action": "SELL",
    "net": -0.343,
    "agree": 1.0,
@@ -188,13 +164,13 @@
    "agree": 1.0,
    "votes": 2
   },
-  "INJ": {
+  "IOTA": {
    "action": "SELL",
    "net": -0.343,
    "agree": 1.0,
    "votes": 2
   },
-  "IOTA": {
+  "IRYS": {
    "action": "SELL",
    "net": -0.343,
    "agree": 1.0,
@@ -248,12 +224,6 @@
    "agree": 1.0,
    "votes": 2
   },
-  "NOT": {
-   "action": "SELL",
-   "net": -0.526,
-   "agree": 1.0,
-   "votes": 2
-  },
   "OKB": {
    "action": "SELL",
    "net": -0.343,
@@ -302,13 +272,7 @@
    "agree": 1.0,
    "votes": 2
   },
-  "RE": {
-   "action": "SELL",
-   "net": -0.343,
-   "agree": 1.0,
-   "votes": 2
-  },
-  "RENDER": {
+  "RESOLV": {
    "action": "SELL",
    "net": -0.343,
    "agree": 1.0,
@@ -343,12 +307,6 @@
    "net": -0.315,
    "agree": 1.0,
    "votes": 1
-  },
-  "STX": {
-   "action": "SELL",
-   "net": -0.343,
-   "agree": 1.0,
-   "votes": 2
   },
   "SUI": {
    "action": "SELL",
@@ -410,16 +368,16 @@
    "agree": 1.0,
    "votes": 2
   },
+  "WOO": {
+   "action": "HOLD",
+   "net": 0.105,
+   "agree": 0.5,
+   "votes": 2
+  },
   "XLM": {
    "action": "SELL",
    "net": -0.343,
    "agree": 1.0,
-   "votes": 2
-  },
-  "XMU": {
-   "action": "HOLD",
-   "net": 0.105,
-   "agree": 0.5,
    "votes": 2
   },
   "XPL": {
