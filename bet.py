@@ -228,6 +228,11 @@ def run_once(dry=False):
         return 1
     newest = max(b["t"] for bars in candles_by_coin.values() for b in bars)
     state = load_state(newest)
+    if state.get("done_t") == newest and not dry:
+        # One cycle per closed bar. A manual run, a retry or a second scheduler in the same hour
+        # must never trade the same bar twice.
+        print("bar %s already processed" % E.iso(newest))
+        return 0
     days_left = max(0, DAYS - int((newest - int(dt.datetime.strptime(state["started"], "%Y-%m-%d %H:%M")
                                                         .replace(tzinfo=dt.timezone.utc).timestamp() * 1000)) / 86400000))
     px = {c: bars[-1]["c"] for c, bars in candles_by_coin.items() if bars}
