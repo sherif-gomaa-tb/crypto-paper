@@ -1,0 +1,52 @@
+name: bet-sanad
+
+# The second bet book: the same model-driven gamble, run on Sanad's crypto equity (bet_sanad.py).
+# Seeded once, from Sanad's live state at its first bar, then it runs on its own.
+# Isolated from every measured book and from Sanad's own books: own state, own summary, own log,
+# own workflow. Its return must never be quoted as evidence that anything works.
+
+# A cycle with no model key, or with an unreadable seed, exits without writing anything, so the
+# 30-day clock only starts on the first cycle that actually seeded and asked the model.
+on:
+  schedule:
+    - cron: "37 * * * *"    # hourly, half an hour after the bar closes, clear of the first book
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bet-sanad-book
+  cancel-in-progress: false
+
+jobs:
+  cycle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: git identity
+        run: |
+          git config --global user.name "bet-sanad-book"
+          git config --global user.email "bet-sanad-book@users.noreply.github.com"
+      - name: one cycle
+        env:
+          BET_MODEL_API_KEY: ${{ secrets.BET_MODEL_API_KEY }}
+          BET_MODEL_BASE_URL: https://generativelanguage.googleapis.com/v1beta/openai
+          BET_MODEL_NAME: gemini-3.5-flash-lite
+        run: python bet_sanad.py --once
+      - name: commit this book's own files
+        run: |
+          git add data/bet_sanad_state.json data/bet_sanad_summary.json data/bet_sanad_log.jsonl || true
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "bet-sanad $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          for i in 1 2 3; do
+            git fetch origin main
+            if git rebase origin/main && git push origin HEAD:main; then exit 0; fi
+            git rebase --abort || true
+            sleep 5
+          done
+          echo "push failed"; exit 1
