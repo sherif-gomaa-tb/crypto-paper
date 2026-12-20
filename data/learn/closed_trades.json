@@ -3770,6 +3770,19 @@
   "btc24": -0.47
  },
  {
+  "book": "state_g",
+  "rule": "breakout",
+  "gated": true,
+  "coin": "ALGO-USDT",
+  "entry": "2026-12-20 18:00",
+  "exit": "2026-12-20 19:00",
+  "panel": "BUY",
+  "why_exit": "stop",
+  "pnl": -0.0272,
+  "pnl_pct": -0.549,
+  "btc24": -0.26
+ },
+ {
   "book": "dip_g_state",
   "rule": "dip",
   "gated": true,

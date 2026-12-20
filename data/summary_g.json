@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20 19:03",
+ "updated": "2026-12-20 20:06",
  "mode": "PAPER ONLY",
  "started": "2026-12-19 19:03",
  "started_first": "2026-12-03 14:00",
@@ -11,19 +11,19 @@
   "note": "Epoch 19 Dec 2026 (owner's instruction via main): a fresh book at a 50 USD reference. The balance counts this epoch only. The full log stays for the learner.",
   "previous_started": "2026-12-03 14:00"
  },
- "equity": 49.7016,
+ "equity": 49.8044,
  "start_cash": 50.0,
  "pace_start_cash": 50.0,
- "pnl_pct": -0.6,
- "pnl_pct_since_start": -0.6,
- "deployed_pct": 40.0,
+ "pnl_pct": -0.39,
+ "pnl_pct_since_start": -0.39,
+ "deployed_pct": 30.2,
  "sizing": {
   "tier": "under_25_capped",
   "alloc": 0.1,
   "max_pos": 8,
   "deploy_cap": 0.8,
-  "n_closed": 9,
-  "expectancy": -0.00633,
+  "n_closed": 10,
+  "expectancy": -0.006246,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": {
@@ -71,32 +71,16 @@
    "qty": 32.317355148929174,
    "entry": 0.153273595420889,
    "t": 1797778800000,
-   "peak": 0.15565
+   "peak": 0.15601
   },
   "STRK-USDT": {
    "qty": 92.99262557522655,
    "entry": 0.05333328988343135,
    "t": 1797789600000,
-   "peak": 0.05373
-  },
-  "ALGO-USDT": {
-   "qty": 43.835759306972605,
-   "entry": 0.11310313567668413,
-   "t": 1797789600000,
-   "peak": 0.11631
+   "peak": 0.05527
   }
  },
  "trades": [
-  {
-   "time": "2026-12-08 09:00",
-   "coin": "RENDER-USDT",
-   "side": "BUY",
-   "price": 1.1029824855451253,
-   "qty": 2473.499673651096,
-   "fee": 2.7282268180387423,
-   "why": "breakout",
-   "panel": "HOLD"
-  },
   {
    "time": "2026-12-08 09:00",
    "coin": "ORDI-USDT",
@@ -1086,6 +1070,16 @@
    "fee": 0.004957961832386991,
    "why": "breakout",
    "panel": "BUY"
+  },
+  {
+   "time": "2026-12-20 19:00",
+   "coin": "ALGO-USDT",
+   "side": "SELL",
+   "price": 0.11270774057460366,
+   "qty": 43.835759306972605,
+   "fee": 0.004940629387861036,
+   "why": "stop",
+   "pnl": -0.027231035746202892
   }
  ],
  "curve": [
@@ -1238,12 +1232,18 @@
    "equity": 49.7016,
    "hold": 49.8895,
    "hold_all": 49.8895
+  },
+  {
+   "time": "2026-12-20 19:00",
+   "equity": 49.8044,
+   "hold": 49.8783,
+   "hold_all": 49.8783
   }
  ],
  "coins": 67,
- "closed_trades_total": 83,
+ "closed_trades_total": 84,
  "closed_wins_total": 30,
- "closed_trades_epoch": 9,
+ "closed_trades_epoch": 10,
  "closed_wins_epoch": 4,
  "epoch_start": "2026-12-19 19:03",
  "bars_processed": 1
