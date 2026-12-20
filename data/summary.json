@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20 22:04",
+ "updated": "2026-12-20 23:07",
  "mode": "PAPER ONLY",
  "started": "2026-12-19 19:03",
  "started_first": "2026-12-03 13:00",
@@ -11,19 +11,19 @@
   "note": "Epoch 19 Dec 2026 (owner's instruction via main): a fresh book at a 50 USD reference. The balance counts this epoch only. The full log stays for the learner.",
   "previous_started": "2026-12-03 13:00"
  },
- "equity": 48.9991,
+ "equity": 48.8,
  "start_cash": 50.0,
  "pace_start_cash": 50.0,
- "pnl_pct": -2.0,
- "pnl_pct_since_start": -2.0,
- "deployed_pct": 40.2,
+ "pnl_pct": -2.4,
+ "pnl_pct_since_start": -2.4,
+ "deployed_pct": 20.1,
  "sizing": {
   "tier": "under_25_capped",
   "alloc": 0.1,
   "max_pos": 8,
   "deploy_cap": 0.8,
-  "n_closed": 16,
-  "expectancy": -0.009935,
+  "n_closed": 18,
+  "expectancy": -0.012491,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": {
@@ -61,18 +61,6 @@
  "halted": false,
  "entry_halt": null,
  "open_positions": {
-  "BTC-USDT": {
-   "qty": 0.00010595085212456378,
-   "entry": 47130.083487632226,
-   "t": 1797775200000,
-   "peak": 47130.083487632226
-  },
-  "XRP-USDT": {
-   "qty": 6.272189707163311,
-   "entry": 0.7957951222103435,
-   "t": 1797775200000,
-   "peak": 0.7957951222103435
-  },
   "ADA-USDT": {
    "qty": 37.001605037026934,
    "entry": 0.13453452572827848,
@@ -87,26 +75,6 @@
   }
  },
  "trades": [
-  {
-   "time": "2026-12-11 10:00",
-   "coin": "XMU-USDT",
-   "side": "BUY",
-   "price": 719.2550721130989,
-   "qty": 3.728866584576289,
-   "fee": 2.6820062041895434,
-   "why": "breakout",
-   "panel": "SELL"
-  },
-  {
-   "time": "2026-12-11 10:00",
-   "coin": "PI-USDT",
-   "side": "BUY",
-   "price": 0.04983467298547891,
-   "qty": 53803.58873692705,
-   "fee": 2.681284250149956,
-   "why": "breakout",
-   "panel": "SELL"
-  },
   {
    "time": "2026-12-11 10:00",
    "coin": "NMR-USDT",
@@ -1086,6 +1054,26 @@
    "fee": 0.0048239319651343,
    "why": "stop",
    "pnl": -0.1389237094860043
+  },
+  {
+   "time": "2026-12-20 22:00",
+   "coin": "BTC-USDT",
+   "side": "SELL",
+   "price": 45670.464335291916,
+   "qty": 0.00010595085212456378,
+   "fee": 0.004838824613248679,
+   "why": "stop",
+   "pnl": -0.16448019008725367
+  },
+  {
+   "time": "2026-12-20 22:00",
+   "coin": "XRP-USDT",
+   "side": "SELL",
+   "price": 0.7711492270919134,
+   "qty": 6.272189707163311,
+   "fee": 0.004836794244852841,
+   "why": "stop",
+   "pnl": -0.1644119019050363
   }
  ],
  "curve": [
@@ -1256,12 +1244,18 @@
    "equity": 48.9991,
    "hold": 49.5919,
    "hold_all": 49.5919
+  },
+  {
+   "time": "2026-12-20 22:00",
+   "equity": 48.8,
+   "hold": 49.3574,
+   "hold_all": 49.3574
   }
  ],
  "coins": 67,
- "closed_trades_total": 152,
+ "closed_trades_total": 154,
  "closed_wins_total": 58,
- "closed_trades_epoch": 16,
+ "closed_trades_epoch": 18,
  "closed_wins_epoch": 6,
  "epoch_start": "2026-12-19 19:03",
  "bars_processed": 1
