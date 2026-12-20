@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20 13:00",
+ "updated": "2026-12-20 14:04",
  "mode": "PAPER ONLY",
  "started": "2026-12-19 19:03",
  "started_first": "2026-12-03 13:00",
@@ -11,19 +11,19 @@
   "note": "Epoch 19 Dec 2026 (owner's instruction via main): a fresh book at a 50 USD reference. The balance counts this epoch only. The full log stays for the learner.",
   "previous_started": "2026-12-03 13:00"
  },
- "equity": 49.9318,
+ "equity": 49.9847,
  "start_cash": 50.0,
  "pace_start_cash": 50.0,
- "pnl_pct": -0.14,
- "pnl_pct_since_start": -0.14,
- "deployed_pct": 40.5,
+ "pnl_pct": -0.03,
+ "pnl_pct_since_start": -0.03,
+ "deployed_pct": 20.8,
  "sizing": {
   "tier": "under_25_capped",
   "alloc": 0.1,
   "max_pos": 8,
   "deploy_cap": 0.8,
-  "n_closed": 6,
-  "expectancy": -0.007977,
+  "n_closed": 9,
+  "expectancy": -0.009321,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": {
@@ -65,68 +65,16 @@
    "qty": 44.54968684792848,
    "entry": 0.1121221123743378,
    "t": 1797732000000,
-   "peak": 0.11533
+   "peak": 0.11783
   },
   "NIGHT-USDT": {
    "qty": 127.37802711760872,
    "entry": 0.039298357731581836,
    "t": 1797757200000,
-   "peak": 0.039811
-  },
-  "BASED-USDT": {
-   "qty": 84.2743169697896,
-   "entry": 0.059359458210303015,
-   "t": 1797757200000,
-   "peak": 0.06337
-  },
-  "MORPHO-USDT": {
-   "qty": 2.827722777497581,
-   "entry": 1.770070353119993,
-   "t": 1797760800000,
-   "peak": 1.7871
+   "peak": 0.041597
   }
  },
  "trades": [
-  {
-   "time": "2026-12-10 14:00",
-   "coin": "MORPHO-USDT",
-   "side": "BUY",
-   "price": 1.31342340235642,
-   "qty": 2076.434057051388,
-   "fee": 2.727237083981179,
-   "why": "breakout",
-   "panel": "HOLD"
-  },
-  {
-   "time": "2026-12-10 14:00",
-   "coin": "JTO-USDT",
-   "side": "BUY",
-   "price": 0.1635845246076026,
-   "qty": 16661.723338040036,
-   "fee": 2.725600091396677,
-   "why": "breakout",
-   "panel": "HOLD"
-  },
-  {
-   "time": "2026-12-10 14:00",
-   "coin": "JTO-USDT",
-   "side": "SELL",
-   "price": 0.1667014163977532,
-   "qty": 16661.723338040036,
-   "fee": 2.7775328800787746,
-   "why": "manual",
-   "pnl": 46.42965571062314
-  },
-  {
-   "time": "2026-12-10 15:00",
-   "coin": "APE-USDT",
-   "side": "BUY",
-   "price": 0.05480731575685047,
-   "qty": 49836.081832664124,
-   "fee": 2.731381873087062,
-   "why": "breakout",
-   "panel": "HOLD"
-  },
   {
    "time": "2026-12-10 15:00",
    "coin": "APE-USDT",
@@ -1086,6 +1034,46 @@
    "fee": 0.005013395319779066,
    "why": "stop",
    "pnl": 0.006345830580380074
+  },
+  {
+   "time": "2026-12-20 13:00",
+   "coin": "MORPHO-USDT",
+   "side": "SELL",
+   "price": 1.7317514549984367,
+   "qty": 2.827722777497581,
+   "fee": 0.004896913034263656,
+   "why": "stop",
+   "pnl": -0.11825740231648751
+  },
+  {
+   "time": "2026-12-20 13:00",
+   "coin": "PROS-USDT",
+   "side": "BUY",
+   "price": 0.6897898431839062,
+   "qty": 7.22151968538082,
+   "fee": 0.004981330931328328,
+   "why": "breakout",
+   "panel": "HOLD"
+  },
+  {
+   "time": "2026-12-20 13:00",
+   "coin": "PROS-USDT",
+   "side": "SELL",
+   "price": 0.6684263517787474,
+   "qty": 7.22151968538082,
+   "fee": 0.004827054057597509,
+   "why": "stop",
+   "pnl": -0.16408525871974344
+  },
+  {
+   "time": "2026-12-20 13:00",
+   "coin": "BASED-USDT",
+   "side": "SELL",
+   "price": 0.0606991050753866,
+   "qty": 84.2743169697896,
+   "fee": 0.005115375620905695,
+   "why": "stop",
+   "pnl": 0.10277997111836346
   }
  ],
  "curve": [
@@ -1202,13 +1190,19 @@
    "equity": 49.9318,
    "hold": 49.9373,
    "hold_all": 49.9373
+  },
+  {
+   "time": "2026-12-20 13:00",
+   "equity": 49.9847,
+   "hold": 50.3026,
+   "hold_all": 50.3026
   }
  ],
  "coins": 67,
- "closed_trades_total": 142,
- "closed_wins_total": 54,
- "closed_trades_epoch": 6,
- "closed_wins_epoch": 2,
+ "closed_trades_total": 145,
+ "closed_wins_total": 55,
+ "closed_trades_epoch": 9,
+ "closed_wins_epoch": 3,
  "epoch_start": "2026-12-19 19:03",
  "bars_processed": 1
 }
