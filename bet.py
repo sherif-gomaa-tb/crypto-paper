@@ -217,6 +217,11 @@ def enter_position(state, coin, price, t, bars, px):
 
 
 def run_once(dry=False):
+    if not MODEL_KEY:
+        # No key means no cycle at all, not a flat cycle: the 30-day clock must not start, and
+        # an empty answer must never be recorded as the model choosing to stay out.
+        print("BET_MODEL_API_KEY is not set: no cycle, nothing written")
+        return 1
     candles_by_coin = E.fetch_all(E.COINS)
     if not candles_by_coin:
         print("no candles")

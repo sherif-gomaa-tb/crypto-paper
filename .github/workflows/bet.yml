@@ -4,15 +4,11 @@ name: bet
 # It is isolated from every measured book: own state, own summary, own log, own workflow.
 # Its return must never be quoted as evidence that anything works.
 
-# The hourly schedule is deliberately not armed yet. main requires the first model decision to
-# be seen and approved before the book places anything, and the Gemini key still needs the
-# owner's approval in the vault before it can be stored as a secret. Arming it is one line:
-#
-# on:
-#   schedule:
-#     - cron: "7 * * * *"    # hourly, a few minutes after the bar closes
-#   workflow_dispatch:
+# Armed: the book trades on its own. A cycle with no model key exits without writing anything,
+# so the 30-day clock only starts on the first cycle that actually asked the model.
 on:
+  schedule:
+    - cron: "7 * * * *"    # hourly, a few minutes after the bar closes
   workflow_dispatch:
 
 permissions:
