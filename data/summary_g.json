@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20 12:01",
+ "updated": "2026-12-20 13:00",
  "mode": "PAPER ONLY",
  "started": "2026-12-19 19:03",
  "started_first": "2026-12-03 14:00",
@@ -11,19 +11,19 @@
   "note": "Epoch 19 Dec 2026 (owner's instruction via main): a fresh book at a 50 USD reference. The balance counts this epoch only. The full log stays for the learner.",
   "previous_started": "2026-12-03 14:00"
  },
- "equity": 50.2671,
+ "equity": 50.0521,
  "start_cash": 50.0,
  "pace_start_cash": 50.0,
- "pnl_pct": 0.53,
- "pnl_pct_since_start": 0.53,
- "deployed_pct": 20.3,
+ "pnl_pct": 0.1,
+ "pnl_pct_since_start": 0.1,
+ "deployed_pct": 10.3,
  "sizing": {
   "tier": "under_25_capped",
   "alloc": 0.1,
   "max_pos": 8,
   "deploy_cap": 0.8,
-  "n_closed": 3,
-  "expectancy": 0.005582,
+  "n_closed": 5,
+  "expectancy": -0.002985,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": {
@@ -61,50 +61,14 @@
  "halted": false,
  "entry_halt": null,
  "open_positions": {
-  "ALGO-USDT": {
-   "qty": 46.4244269690036,
-   "entry": 0.10786800227783555,
-   "t": 1797753600000,
-   "peak": 0.11168
-  },
   "BASED-USDT": {
    "qty": 84.53983976125434,
    "entry": 0.05935945870877699,
    "t": 1797757200000,
-   "peak": 0.0608
+   "peak": 0.06337
   }
  },
  "trades": [
-  {
-   "time": "2026-12-07 13:00",
-   "coin": "SHIB-USDT",
-   "side": "SELL",
-   "price": 3.254105191628041e-06,
-   "qty": 611509997.9183551,
-   "fee": 1.9899178589585718,
-   "why": "stop",
-   "pnl": 107.66168806914993
-  },
-  {
-   "time": "2026-12-07 13:00",
-   "coin": "CRO-USDT",
-   "side": "SELL",
-   "price": 0.03421479863231008,
-   "qty": 56943.854140149124,
-   "fee": 1.9483225027528388,
-   "why": "stop",
-   "pnl": -5.685559841695294
-  },
-  {
-   "time": "2026-12-07 14:00",
-   "coin": "ETC-USDT",
-   "side": "SELL",
-   "price": 4.682238467500528,
-   "qty": 426.2259323686939,
-   "fee": 1.995691456382977,
-   "why": "stop",
-   "pnl": 113.84486983782563
-  },
   {
    "time": "2026-12-07 16:00",
    "coin": "XPL-USDT",
@@ -1074,6 +1038,36 @@
    "fee": 0.004991877307531692,
    "why": "stop",
    "pnl": -0.03858605073551402
+  },
+  {
+   "time": "2026-12-20 12:00",
+   "coin": "PROS-USDT",
+   "side": "BUY",
+   "price": 0.6716718338408215,
+   "qty": 7.476405835028547,
+   "fee": 0.005021691217751843,
+   "why": "breakout",
+   "panel": "HOLD"
+  },
+  {
+   "time": "2026-12-20 12:00",
+   "coin": "PROS-USDT",
+   "side": "SELL",
+   "price": 0.6508693718004066,
+   "qty": 7.476405835028547,
+   "fee": 0.0048661635691699245,
+   "why": "stop",
+   "pnl": -0.16541550336883937
+  },
+  {
+   "time": "2026-12-20 12:00",
+   "coin": "ALGO-USDT",
+   "side": "SELL",
+   "price": 0.10822107395206043,
+   "qty": 46.4244269690036,
+   "fee": 0.005024101344194567,
+   "why": "stop",
+   "pnl": 0.006359338616642063
   }
  ],
  "curve": [
@@ -1184,13 +1178,19 @@
    "equity": 50.2671,
    "hold": 49.9145,
    "hold_all": 49.9145
+  },
+  {
+   "time": "2026-12-20 12:00",
+   "equity": 50.0521,
+   "hold": 49.9373,
+   "hold_all": 49.9373
   }
  ],
  "coins": 67,
- "closed_trades_total": 77,
- "closed_wins_total": 27,
- "closed_trades_epoch": 3,
- "closed_wins_epoch": 1,
+ "closed_trades_total": 79,
+ "closed_wins_total": 28,
+ "closed_trades_epoch": 5,
+ "closed_wins_epoch": 2,
  "epoch_start": "2026-12-19 19:03",
  "bars_processed": 1
 }

@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-20 12:01",
+ "updated": "2026-12-20 13:01",
  "start_ms": 1796302800000,
  "end_ms": 1798894800000,
- "day": 17,
- "days_left": 14,
+ "day": 18,
+ "days_left": 13,
  "goal": "enough closed trades to judge each rule honestly (50 per rule), no rule or risk change because of the deadline, no profit promise",
  "rules": {
   "breakout": {
@@ -50,10 +50,10 @@
  "rules_changed_since_start": true,
  "reviewed": {
   "rules": 22,
-  "lessons": 6,
+  "lessons": 7,
   "reference_notes": 24,
-  "mistakes": 155,
-  "closed_trades": 317,
+  "mistakes": 157,
+  "closed_trades": 321,
   "proposals": 8
  },
  "history": [
@@ -382,20 +382,20 @@
   },
   {
    "date": "2026-12-20",
-   "day": 17,
-   "days_left": 14,
+   "day": 18,
+   "days_left": 13,
    "closed_by_rule": {
-    "breakout": 140,
+    "breakout": 142,
     "dip": 58
    },
    "rules_fingerprint": "b275c4711962",
    "rules_changed_since_start": true,
    "reviewed": {
     "rules": 22,
-    "lessons": 6,
+    "lessons": 7,
     "reference_notes": 24,
-    "mistakes": 155,
-    "closed_trades": 317,
+    "mistakes": 157,
+    "closed_trades": 321,
     "proposals": 8
    }
   }
