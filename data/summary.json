@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20 08:02",
+ "updated": "2026-12-20 09:01",
  "mode": "PAPER ONLY",
  "started": "2026-12-19 19:03",
  "started_first": "2026-12-03 13:00",
@@ -11,12 +11,12 @@
   "note": "Epoch 19 Dec 2026 (owner's instruction via main): a fresh book at a 50 USD reference. The balance counts this epoch only. The full log stays for the learner.",
   "previous_started": "2026-12-03 13:00"
  },
- "equity": 50.0274,
+ "equity": 50.1075,
  "start_cash": 50.0,
  "pace_start_cash": 50.0,
- "pnl_pct": 0.05,
- "pnl_pct_since_start": 0.05,
- "deployed_pct": 10.1,
+ "pnl_pct": 0.22,
+ "pnl_pct_since_start": 0.22,
+ "deployed_pct": 30.2,
  "sizing": {
   "tier": "under_25_capped",
   "alloc": 0.1,
@@ -66,29 +66,21 @@
    "entry": 0.1121221123743378,
    "t": 1797732000000,
    "peak": 0.11533
+  },
+  "STRK-USDT": {
+   "qty": 99.06242632818706,
+   "entry": 0.05045041325415025,
+   "t": 1797753600000,
+   "peak": 0.05204
+  },
+  "ALGO-USDT": {
+   "qty": 46.32549943652559,
+   "entry": 0.10786800176155556,
+   "t": 1797753600000,
+   "peak": 0.10944
   }
  },
  "trades": [
-  {
-   "time": "2026-12-10 09:00",
-   "coin": "FIL-USDT",
-   "side": "SELL",
-   "price": 0.3996064175255877,
-   "qty": 6709.046281506543,
-   "fee": 2.680977949566195,
-   "why": "stop",
-   "pnl": -84.84796274108612
-  },
-  {
-   "time": "2026-12-10 09:00",
-   "coin": "NMR-USDT",
-   "side": "BUY",
-   "price": 7.756051500000001,
-   "qty": 309.6449524525069,
-   "fee": 2.401622197936695,
-   "why": "breakout",
-   "panel": "SELL"
-  },
   {
    "time": "2026-12-10 09:00",
    "coin": "NMR-USDT",
@@ -1068,6 +1060,26 @@
    "fee": 0.005149224843684427,
    "why": "stop",
    "pnl": 0.13447175098728792
+  },
+  {
+   "time": "2026-12-20 08:00",
+   "coin": "STRK-USDT",
+   "side": "BUY",
+   "price": 0.05045041325415025,
+   "qty": 99.06242632818706,
+   "fee": 0.004997740346215851,
+   "why": "breakout",
+   "panel": "BUY"
+  },
+  {
+   "time": "2026-12-20 08:00",
+   "coin": "ALGO-USDT",
+   "side": "BUY",
+   "price": 0.10786800176155556,
+   "qty": 46.32549943652559,
+   "fee": 0.004997039054824083,
+   "why": "breakout",
+   "panel": "BUY"
   }
  ],
  "curve": [
@@ -1154,6 +1166,12 @@
    "equity": 50.0274,
    "hold": 49.9503,
    "hold_all": 49.9503
+  },
+  {
+   "time": "2026-12-20 08:00",
+   "equity": 50.1075,
+   "hold": 49.9849,
+   "hold_all": 49.9849
   }
  ],
  "coins": 67,
