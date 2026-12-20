@@ -1,15 +1,16 @@
 {
- "equity": 99.3855,
+ "equity": 99.147,
  "reference": 100.0,
  "target": 1000.0,
- "multiple": 0.9939,
+ "multiple": 0.9915,
  "started": "2026-12-20 07:00",
- "done_t": 1797760800000,
+ "done_t": 1797764400000,
  "days_left": 30,
- "cycles": 4,
+ "cycles": 5,
  "model_failures": 0,
  "open_positions": [
-  "STRK-USDT"
+  "STRK-USDT",
+  "PROS-USDT"
  ],
  "closed_trades": 0,
  "label": "\u0631\u0647\u0627\u0646 \u2014 \u0647\u062f\u0641\u0647 10\u00d7 \u0641\u064a 30 \u064a\u0648\u0645",
