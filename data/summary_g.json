@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20 14:04",
+ "updated": "2026-12-20 15:04",
  "mode": "PAPER ONLY",
  "started": "2026-12-19 19:03",
  "started_first": "2026-12-03 14:00",
@@ -11,19 +11,19 @@
   "note": "Epoch 19 Dec 2026 (owner's instruction via main): a fresh book at a 50 USD reference. The balance counts this epoch only. The full log stays for the learner.",
   "previous_started": "2026-12-03 14:00"
  },
- "equity": 49.8628,
+ "equity": 49.5835,
  "start_cash": 50.0,
  "pace_start_cash": 50.0,
- "pnl_pct": -0.27,
- "pnl_pct_since_start": -0.27,
- "deployed_pct": 0.0,
+ "pnl_pct": -0.83,
+ "pnl_pct_since_start": -0.83,
+ "deployed_pct": 19.8,
  "sizing": {
   "tier": "under_25_capped",
   "alloc": 0.1,
   "max_pos": 8,
   "deploy_cap": 0.8,
-  "n_closed": 7,
-  "expectancy": -0.003903,
+  "n_closed": 8,
+  "expectancy": -0.007532,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": {
@@ -60,48 +60,21 @@
  ],
  "halted": false,
  "entry_halt": null,
- "open_positions": {},
+ "open_positions": {
+  "SOL-USDT": {
+   "qty": 0.08115326232883494,
+   "entry": 61.381323270777926,
+   "t": 1797775200000,
+   "peak": 61.381323270777926
+  },
+  "VVV-USDT": {
+   "qty": 0.15762452002869828,
+   "entry": 31.4914883474676,
+   "t": 1797775200000,
+   "peak": 32.09
+  }
+ },
  "trades": [
-  {
-   "time": "2026-12-07 18:00",
-   "coin": "XPL-USDT",
-   "side": "SELL",
-   "price": 0.025411216076122362,
-   "qty": 106195.90539161942,
-   "fee": 2.698567098305889,
-   "why": "stop",
-   "pnl": 9.380496525419403
-  },
-  {
-   "time": "2026-12-07 21:00",
-   "coin": "MMT-USDT",
-   "side": "BUY",
-   "price": 0.10471694001217108,
-   "qty": 25541.350382984907,
-   "fee": 2.6746120558848734,
-   "why": "breakout",
-   "panel": "BUY"
-  },
-  {
-   "time": "2026-12-07 22:00",
-   "coin": "DOT-USDT",
-   "side": "BUY",
-   "price": 0.5333056472794854,
-   "qty": 5004.413458703277,
-   "fee": 2.668881958847919,
-   "why": "breakout",
-   "panel": "HOLD"
-  },
-  {
-   "time": "2026-12-08 02:00",
-   "coin": "MMT-USDT",
-   "side": "SELL",
-   "price": 0.1012657589922347,
-   "qty": 25541.350382984907,
-   "fee": 2.586464232219571,
-   "why": "stop",
-   "pnl": -93.40889995340649
-  },
   {
    "time": "2026-12-08 04:00",
    "coin": "APE-USDT",
@@ -1061,6 +1034,46 @@
    "fee": 0.0051314925807862885,
    "why": "stop",
    "pnl": 0.10310372152314695
+  },
+  {
+   "time": "2026-12-20 14:00",
+   "coin": "SOL-USDT",
+   "side": "BUY",
+   "price": 61.381323270777926,
+   "qty": 0.08115326232883494,
+   "fee": 0.004981294629484461,
+   "why": "breakout",
+   "panel": "HOLD"
+  },
+  {
+   "time": "2026-12-20 14:00",
+   "coin": "ZEC-USDT",
+   "side": "BUY",
+   "price": 702.7120985050012,
+   "qty": 0.007087139633530755,
+   "fee": 0.0049802187642763625,
+   "why": "breakout",
+   "panel": "HOLD"
+  },
+  {
+   "time": "2026-12-20 14:00",
+   "coin": "ZEC-USDT",
+   "side": "SELL",
+   "price": 680.9490214566607,
+   "qty": 0.007087139633530755,
+   "fee": 0.004825980798379485,
+   "why": "stop",
+   "pnl": -0.16404416545953282
+  },
+  {
+   "time": "2026-12-20 14:00",
+   "coin": "VVV-USDT",
+   "side": "BUY",
+   "price": 31.4914883474676,
+   "qty": 0.15762452002869828,
+   "fee": 0.004963830735758926,
+   "why": "breakout",
+   "panel": "HOLD"
   }
  ],
  "curve": [
@@ -1183,12 +1196,18 @@
    "equity": 49.8628,
    "hold": 50.3026,
    "hold_all": 50.3026
+  },
+  {
+   "time": "2026-12-20 14:00",
+   "equity": 49.5835,
+   "hold": 49.9072,
+   "hold_all": 49.9072
   }
  ],
  "coins": 67,
- "closed_trades_total": 81,
+ "closed_trades_total": 82,
  "closed_wins_total": 29,
- "closed_trades_epoch": 7,
+ "closed_trades_epoch": 8,
  "closed_wins_epoch": 3,
  "epoch_start": "2026-12-19 19:03",
  "bars_processed": 1

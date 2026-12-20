@@ -313,9 +313,9 @@
    "win": 0.0
   },
   "rest": {
-   "n": 140,
-   "avg": 0.022,
-   "win": 0.393
+   "n": 143,
+   "avg": 0.027,
+   "win": 0.399
   },
   "status": "pending",
   "first_seen": "2026-12-13 01:03",
@@ -347,14 +347,14 @@
   "dimension": "coin",
   "value": "AAVE-USDT",
   "group": {
-   "n": 5,
-   "avg": -1.868,
-   "win": 0.2
+   "n": 6,
+   "avg": -2.106,
+   "win": 0.167
   },
   "rest": {
-   "n": 140,
-   "avg": -0.024,
-   "win": 0.386
+   "n": 142,
+   "avg": 0.005,
+   "win": 0.394
   },
   "status": "pending",
   "first_seen": "2026-12-13 07:06",
