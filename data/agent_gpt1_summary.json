@@ -1,7 +1,7 @@
 {
- "equity": 95.7415,
+ "equity": 96.8514,
  "reference": 100.0,
- "return_pct": -4.258,
+ "return_pct": -3.149,
  "target_usd": 1000.0,
  "target_multiple": 10.0,
  "days": 30,
@@ -15,8 +15,8 @@
  "max_hold_hours": 48,
  "max_gain_per_winning_trade_pct_of_book": 8.0,
  "started": "2026-12-20 09:00",
- "done_bar": "2026-12-20 16:00",
- "cycles": 6,
+ "done_bar": "2026-12-20 17:00",
+ "cycles": 7,
  "model_failures": 0,
  "open_positions": [
   "ALGO-USDT",
@@ -25,16 +25,16 @@
  "closed_trades": 0,
  "compared_to": {
   "state.json": {
-   "equity": 49.1641,
+   "equity": 49.2709,
    "reference": 50.0,
-   "return_pct": -1.672,
-   "open_positions": 7,
-   "closed_trades": 148
+   "return_pct": -1.458,
+   "open_positions": 6,
+   "closed_trades": 149
   },
   "state_g.json": {
-   "equity": 49.5962,
+   "equity": 49.6456,
    "reference": 50.0,
-   "return_pct": -0.808,
+   "return_pct": -0.709,
    "open_positions": 2,
    "closed_trades": 83
   }
