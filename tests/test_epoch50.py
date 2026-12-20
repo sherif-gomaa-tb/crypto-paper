@@ -122,5 +122,61 @@ class EpochAccounting(unittest.TestCase):
             shutil.rmtree(tmp, ignore_errors=True)
 
 
+class DustFloor(unittest.TestCase):
+    """The smallest order a book will book. 0.1% of the book's own epoch reference, not of the 10,000 USD start:
+    at 50 USD the old constant was a 10 USD floor against a 5 USD order, so every entry of the new epoch was
+    dropped without a single row to show it."""
+
+    def series(self, t):
+        bar = dict(t=t, o=100.0, h=101.0, l=99.0, c=100.0, v=1000.0)
+        prev = dict(t=t - 3600000, o=100.0, h=100.5, l=99.5, c=100.0, v=1000.0)
+        return {"BTC-USDT": [prev, bar]}
+
+    def test_the_floor_scales_with_the_book(self):
+        self.assertAlmostEqual(E.dust_floor(book(epoch_started=E.iso(ms_ago(hours=2)))), 0.05, places=9)
+        self.assertAlmostEqual(E.dust_floor(book()), E.START_CASH * 0.001, places=9)
+
+    def test_a_five_dollar_entry_books_at_the_50_reference(self):
+        tmp = tempfile.mkdtemp()
+        real = E.D
+        try:
+            E.D = tmp
+            t = ms_ago(minutes=1)
+            st = book(epoch_started=E.iso(ms_ago(hours=2)))
+            st["pending"] = {"BTC-USDT": t - 3600000}
+            E.step(st, self.series(t), t)
+            buys = [x for x in st["log"] if x["side"] == "BUY"]
+            self.assertEqual(len(buys), 1)                        # it books, instead of vanishing
+            self.assertAlmostEqual(buys[0]["qty"] * buys[0]["price"], 5.0, delta=0.05)
+            self.assertIn("BTC-USDT", st["pos"])
+            self.assertNotIn("BTC-USDT", st["pending"])
+        finally:
+            E.D = real
+            shutil.rmtree(tmp, ignore_errors=True)
+
+    def test_an_entry_under_the_floor_is_logged(self):
+        tmp = tempfile.mkdtemp()
+        real = E.D
+        try:
+            E.D = tmp
+            t = ms_ago(minutes=1)
+            st = book(epoch_started=E.iso(ms_ago(hours=2)))
+            st["epoch"]["reference"] = 10000.0                    # floor back at 10 USD: a 5 USD order is dropped
+            st["pending"] = {"BTC-USDT": t - 3600000}
+            E.step(st, self.series(t), t)
+            self.assertEqual([x for x in st["log"] if x["side"] == "BUY"], [])
+            self.assertNotIn("BTC-USDT", st["pos"])
+            rows = [json.loads(l) for l in open(os.path.join(tmp, "learn", "skipped.jsonl"))]
+            drop = [r for r in rows if r.get("reason") == "under_size_floor"]
+            self.assertEqual(len(drop), 1)
+            self.assertEqual(drop[0]["coin"], "BTC-USDT")
+            self.assertAlmostEqual(drop[0]["spend"], 4.995, places=3)
+            self.assertAlmostEqual(drop[0]["floor"], 10.0, places=6)
+            self.assertTrue(drop[0]["bar"])
+        finally:
+            E.D = real
+            shutil.rmtree(tmp, ignore_errors=True)
+
+
 if __name__ == "__main__":
     unittest.main()

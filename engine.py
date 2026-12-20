@@ -118,6 +118,20 @@ def epoch_start(st):
 def epoch_reference(st):
     return float(epoch_of(st).get("reference") or st.get("start_cash") or START_CASH)
 
+DUST_FRACTION = 0.001   # the dust floor was written as 0.1% of the book it was protecting
+
+def dust_floor(st):
+    """Smallest order this book will book: 0.1% of its own epoch reference, so it can never again be a
+    constant from a previous scale. It was 0.1% of the 10,000 USD start (= 10 USD) and that floor silently
+    swallowed every entry of a 50 USD book, where 10% sizing is a 5 USD order. At the 50 USD epoch reference
+    the floor is 0.05 USD. A book with no epoch keeps the old 0.1% of START_CASH."""
+    try:
+        ref = epoch_of(st).get("reference")
+    except Exception:  # noqa: BLE001
+        ref = None
+    base = float(ref) if ref else START_CASH
+    return base * DUST_FRACTION
+
 def epoch_closed_trades(st):
     """Closed trades booked at or after the epoch marker. Without an epoch this is the whole log, as before.
     Only the balance and the gate are filtered by this; the learner reads closed_trades() and sees everything."""
@@ -433,6 +447,19 @@ def avoid(rule, c):
         return False
     return False
 
+def log_size_skip(coin, bar_t, spend, floor):
+    """Record an entry dropped for being under the book's dust floor, next to the other skip reasons.
+    A rejection that leaves no row is indistinguishable from no signal at all, which is exactly how a 10 USD
+    floor swallowed every entry of a 50 USD book without a trace."""
+    try:
+        os.makedirs(os.path.join(D, "learn"), exist_ok=True)
+        open(os.path.join(D, "learn", "skipped.jsonl"), "a").write(json.dumps(dict(
+            logged=iso(int(time.time() * 1000)), rule="breakout", coin=coin, reason="under_size_floor",
+            bar=iso(bar_t), spend=round(spend, 6), floor=round(floor, 6),
+            book=("gated" if GATED else "main"))) + "\n")
+    except Exception as ex:  # noqa: BLE001
+        print("size skip log skipped:", ex)
+
 def load(name, default):
     p = os.path.join(D, name)
     return json.load(open(p)) if os.path.exists(p) else default
@@ -529,11 +556,14 @@ def step(st, series, t, allow_new=True):
             spend = min(st["cash"], rule["alloc"] * eq, room) / (1 + FEE)
             spend = min(spend, MAX_PART * liq(bars, b["t"]))      # realism guard for thin coins
             fill = b["o"] * (1 + slip_for(spend, bars, b["t"]))
-            if spend > START_CASH * 0.001:
+            floor = dust_floor(st)
+            if spend > floor:
                 qty = spend / fill
                 st["cash"] -= spend * (1 + FEE)
                 st["pos"][c] = dict(qty=qty, entry=fill, t=b["t"], peak=fill)
                 st["log"].append(dict(time=iso(b["t"]), coin=c, side="BUY", price=fill, qty=qty, fee=spend * FEE, why="breakout", panel=panel_for(c)))
+            else:
+                log_size_skip(c, b["t"], spend, floor)
             del st["pending"][c]
         # 2) manage open position on this bar
         p = st["pos"].get(c)

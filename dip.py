@@ -94,7 +94,7 @@ def step(st, series, t, allow_new=True):
                 spend = min(st["cash"], ALLOC * equity(st, st["last"])) / (1 + FEE)
                 spend = min(spend, E.MAX_PART * E.liq(bars, b["t"]))      # realism guard for thin coins
                 fill = b["o"] * (1 + E.slip_for(spend, bars, b["t"]))
-                if spend > START_CASH * 0.001:
+                if spend > E.dust_floor(st):
                     qty = spend / fill
                     st["cash"] -= spend * (1 + FEE)
                     st["pos"][c] = dict(qty=qty, entry=fill, t=b["t"])
