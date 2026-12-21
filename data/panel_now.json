@@ -1,6 +1,6 @@
 {
  "date": "2026-12-20",
- "updated": "2026-12-21 04:03",
+ "updated": "2026-12-21 05:10",
  "panel": {
   "AAVE": {
    "action": "SELL",
@@ -32,15 +32,15 @@
    "agree": 1.0,
    "votes": 2
   },
-  "AVAX": {
+  "ASTER": {
    "action": "SELL",
    "net": -0.343,
    "agree": 1.0,
    "votes": 2
   },
-  "BARD": {
+  "AVAX": {
    "action": "SELL",
-   "net": -0.527,
+   "net": -0.343,
    "agree": 1.0,
    "votes": 2
   },
@@ -74,12 +74,6 @@
    "agree": 1.0,
    "votes": 3
   },
-  "CP": {
-   "action": "SELL",
-   "net": -0.343,
-   "agree": 1.0,
-   "votes": 2
-  },
   "CRV": {
    "action": "SELL",
    "net": -0.343,
@@ -105,6 +99,12 @@
    "votes": 2
   },
   "DOT": {
+   "action": "SELL",
+   "net": -0.343,
+   "agree": 1.0,
+   "votes": 2
+  },
+  "EIGEN": {
    "action": "SELL",
    "net": -0.343,
    "agree": 1.0,
@@ -170,12 +170,6 @@
    "agree": 1.0,
    "votes": 1
   },
-  "IRYS": {
-   "action": "SELL",
-   "net": -0.343,
-   "agree": 1.0,
-   "votes": 2
-  },
   "LINK": {
    "action": "SELL",
    "net": -0.343,
@@ -191,6 +185,12 @@
   "LTC": {
    "action": "SELL",
    "net": -0.527,
+   "agree": 1.0,
+   "votes": 2
+  },
+  "LUNA": {
+   "action": "SELL",
+   "net": -0.343,
    "agree": 1.0,
    "votes": 2
   },
@@ -366,12 +366,6 @@
    "action": "SELL",
    "net": -0.343,
    "agree": 1.0,
-   "votes": 2
-  },
-  "WOO": {
-   "action": "HOLD",
-   "net": 0.107,
-   "agree": 0.5,
    "votes": 2
   },
   "XLM": {
