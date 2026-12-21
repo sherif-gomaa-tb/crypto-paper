@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21 08:00",
+ "updated": "2026-12-21 09:05",
  "mode": "PAPER ONLY",
  "started": "2026-12-19 19:03",
  "started_first": "2026-12-03 13:00",
@@ -11,19 +11,19 @@
   "note": "Epoch 19 Dec 2026 (owner's instruction via main): a fresh book at a 50 USD reference. The balance counts this epoch only. The full log stays for the learner.",
   "previous_started": "2026-12-03 13:00"
  },
- "equity": 48.6847,
+ "equity": 48.591,
  "start_cash": 50.0,
  "pace_start_cash": 50.0,
- "pnl_pct": -2.63,
- "pnl_pct_since_start": -2.63,
- "deployed_pct": 10.3,
+ "pnl_pct": -2.82,
+ "pnl_pct_since_start": -2.82,
+ "deployed_pct": 10.5,
  "sizing": {
   "tier": "under_25_capped",
   "alloc": 0.1,
   "max_pos": 8,
   "deploy_cap": 0.8,
-  "n_closed": 21,
-  "expectancy": -0.014382,
+  "n_closed": 22,
+  "expectancy": -0.015225,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": {
@@ -65,30 +65,10 @@
    "qty": 34.9999868791886,
    "entry": 0.13843851897337345,
    "t": 1797836400000,
-   "peak": 0.1449
+   "peak": 0.1475
   }
  },
  "trades": [
-  {
-   "time": "2026-12-11 12:00",
-   "coin": "CT-USDT",
-   "side": "BUY",
-   "price": 0.14413276403979014,
-   "qty": 18198.990281198323,
-   "fee": 2.623070771962392,
-   "why": "breakout",
-   "panel": "HOLD"
-  },
-  {
-   "time": "2026-12-11 12:00",
-   "coin": "PI-USDT",
-   "side": "SELL",
-   "price": 0.05095102063777156,
-   "qty": 53803.58873692705,
-   "fee": 2.7413477601213434,
-   "why": "manual",
-   "pnl": 54.640877961116985
-  },
   {
    "time": "2026-12-11 12:00",
    "coin": "XMU-USDT",
@@ -1068,6 +1048,26 @@
    "fee": 0.004845346347642373,
    "why": "breakout",
    "panel": "SELL"
+  },
+  {
+   "time": "2026-12-21 08:00",
+   "coin": "PROS-USDT",
+   "side": "BUY",
+   "price": 0.6737736649934907,
+   "qty": 7.218460708513365,
+   "fee": 0.004863608727186559,
+   "why": "breakout",
+   "panel": "HOLD"
+  },
+  {
+   "time": "2026-12-21 08:00",
+   "coin": "PROS-USDT",
+   "side": "SELL",
+   "price": 0.6529063624542183,
+   "qty": 7.218460708513365,
+   "fee": 0.00471297892371416,
+   "why": "stop",
+   "pnl": -0.1602063911232996
   }
  ],
  "curve": [
@@ -1298,12 +1298,18 @@
    "equity": 48.6847,
    "hold": 49.2976,
    "hold_all": 49.2976
+  },
+  {
+   "time": "2026-12-21 08:00",
+   "equity": 48.591,
+   "hold": 49.0008,
+   "hold_all": 49.0008
   }
  ],
  "coins": 66,
- "closed_trades_total": 157,
+ "closed_trades_total": 158,
  "closed_wins_total": 58,
- "closed_trades_epoch": 21,
+ "closed_trades_epoch": 22,
  "closed_wins_epoch": 6,
  "epoch_start": "2026-12-19 19:03",
  "bars_processed": 1
