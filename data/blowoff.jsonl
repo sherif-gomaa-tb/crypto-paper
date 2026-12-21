@@ -325,3 +325,4 @@
 {"excess": 0.066229, "exit": 0.0776388, "exit_bar_t": 1797836400000, "hold": 25, "id": "EIGEN-USDT@1797746400000", "kind": "resolve", "mkt": -0.030115, "net": 0.096344, "pnl_usd": 40.9463, "reason": "time", "resolved_at": "2026-12-21T08:17:47Z", "sym": "EIGEN-USDT"}
 {"errors": [], "kind": "run", "n_resolved": 7, "n_setups": 7, "new_setups": 0, "open_setups": [], "resolved": 1, "symbols_err": 0, "symbols_ok": 100, "ts": "2026-12-21T08:17:47Z"}
 {"errors": [], "kind": "run", "n_resolved": 7, "n_setups": 7, "new_setups": 0, "open_setups": [], "resolved": 0, "symbols_err": 0, "symbols_ok": 100, "ts": "2026-12-21T08:18:38Z"}
+{"errors": [], "kind": "run", "n_resolved": 7, "n_setups": 7, "new_setups": 0, "open_setups": [], "resolved": 0, "symbols_err": 0, "symbols_ok": 100, "ts": "2026-12-21T09:17:00Z"}
