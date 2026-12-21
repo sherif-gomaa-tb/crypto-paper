@@ -156,9 +156,9 @@
   "dimension": "btc_down_5pct",
   "value": false,
   "group": {
-   "n": 133,
-   "avg": -0.337,
-   "win": 0.353
+   "n": 135,
+   "avg": -0.3,
+   "win": 0.356
   },
   "rest": {
    "n": 25,
@@ -313,9 +313,9 @@
    "win": 0.0
   },
   "rest": {
-   "n": 153,
-   "avg": -0.144,
-   "win": 0.379
+   "n": 155,
+   "avg": -0.114,
+   "win": 0.381
   },
   "status": "pending",
   "first_seen": "2026-12-13 01:03",
@@ -352,9 +352,9 @@
    "win": 0.167
   },
   "rest": {
-   "n": 152,
-   "avg": -0.166,
-   "win": 0.375
+   "n": 154,
+   "avg": -0.136,
+   "win": 0.377
   },
   "status": "pending",
   "first_seen": "2026-12-13 07:06",
@@ -391,12 +391,51 @@
    "win": 0.0
   },
   "rest": {
-   "n": 153,
-   "avg": -0.17,
-   "win": 0.379
+   "n": 155,
+   "avg": -0.14,
+   "win": 0.381
   },
   "status": "pending",
   "first_seen": "2026-12-21 03:02",
+  "proposed_action": "skip entries matching this pattern (needs the user's yes, then add to data/learn/avoid.json)",
+  "evidence_notes": [
+   {
+    "id": "small-samples",
+    "title": "فخ العينات الصغيرة"
+   },
+   {
+    "id": "variance-streaks",
+    "title": "التباين والسلاسل: لماذا يخدع الحظ القصير"
+   },
+   {
+    "id": "backtest-pitfalls",
+    "title": "فخاخ اختبار الاستراتيجيات على الماضي"
+   },
+   {
+    "id": "risk-management",
+    "title": "إدارة المخاطر ووقف الخسارة"
+   }
+  ],
+  "caution": "small samples can be luck; the pattern is only a suggestion until approved",
+  "qualifies_now": true
+ },
+ {
+  "id": "breakout|coin|PROS-USDT",
+  "rule": "breakout",
+  "dimension": "coin",
+  "value": "PROS-USDT",
+  "group": {
+   "n": 5,
+   "avg": -2.789,
+   "win": 0.0
+  },
+  "rest": {
+   "n": 155,
+   "avg": -0.126,
+   "win": 0.381
+  },
+  "status": "pending",
+  "first_seen": "2026-12-21 11:02",
   "proposed_action": "skip entries matching this pattern (needs the user's yes, then add to data/learn/avoid.json)",
   "evidence_notes": [
    {
