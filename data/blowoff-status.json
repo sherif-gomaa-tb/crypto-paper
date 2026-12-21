@@ -1,7 +1,7 @@
 {
  "average_excess_vs_market_pct": -4.768,
  "average_net_pct": -4.941,
- "generated_at": "2026-12-21T06:20:44Z",
+ "generated_at": "2026-12-21T07:19:16Z",
  "losses": 4,
  "newest_setup_at": "2026-12-20T08:48:49Z",
  "next_deadline_utc": "2026-12-21T07:00:00Z",
@@ -11,15 +11,15 @@
    "closes_at_latest": "on stop, on target, or at the deadline, whichever comes first",
    "deadline_utc": "2026-12-21T07:00:00Z",
    "entry_bar_t": 1797750000000,
-   "held_bars": 23,
+   "held_bars": 24,
    "id": "EIGEN-USDT@1797746400000",
-   "last": 0.07857,
+   "last": 0.0778,
    "max_hold_bars": 24,
    "stop": 0.09189601,
    "sym": "EIGEN-USDT",
    "target": 0.07738099,
-   "to_stop_pct": 16.96,
-   "to_target_pct": 1.54
+   "to_stop_pct": 18.12,
+   "to_target_pct": 0.54
   }
  ],
  "open_setups": 1,
