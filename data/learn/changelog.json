@@ -238,5 +238,31 @@
   "commits": [
    "76d9152"
   ]
+ },
+ {
+  "date": "2026-12-21",
+  "time": "2026-12-21 07:25",
+  "change": "per-coin avoid proposals: hold, no avoid rules added for NMR-USDT, AAVE-USDT or CT-USDT",
+  "kind": "learning-layer decision (no trading rule, no entry, no exit, no size, no cap, no halt touched)",
+  "before": "three pending per-coin breakout proposals waiting for review: NMR-USDT 5 trades avg -3.16% win 0%, AAVE-USDT 6 trades avg -2.11% win 16.7%, CT-USDT 5 trades avg -2.35% win 0%",
+  "after": "the three stay pending; each is revisited only when that coin reaches 10+ closed breakout trades. avoid.json unchanged, no coin banned",
+  "reason": "breakout trades are spread over 81 coins with a median of 2 per coin, so 5-7 trades on one coin does not separate a bad coin from noise, and a permanent ban across 81 coins is where data mining starts. Noted for the record: 5 of the 16 coins with 5+ breakout trades have zero wins, against about 0.9 expected by chance at the 36.6% breakout win rate",
+  "evidence": "closed_trades.json: 343 closed trades, breakout 243 (156 ungated + 87 gated), dip 100 (58 + 42); proposals first seen 2026-12-13 01:03, 2026-12-13 07:06, 2026-12-21 03:02; outside sources on sample size and multiple comparisons cited in the 2026-12-21 weekly review",
+  "approved_by": "user via main 2026-12-21 07:25 Cairo: \"Go with (a): no per-coin avoid rules now\"",
+  "what_did_not_change": [
+   "no trading rule",
+   "no entry condition",
+   "no exit",
+   "no hold time",
+   "no position size",
+   "no daily cap",
+   "no loss halt",
+   "no advisor weight",
+   "no threshold",
+   "avoid.json and the rules fingerprint unchanged"
+  ],
+  "files": [
+   "data/learn/changelog.json"
+  ]
  }
 ]
