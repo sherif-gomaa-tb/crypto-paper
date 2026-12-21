@@ -1,7 +1,7 @@
 {
- "equity": 95.9395,
+ "equity": 95.7024,
  "reference": 100.0,
- "return_pct": -4.061,
+ "return_pct": -4.298,
  "target_usd": 1000.0,
  "target_multiple": 10.0,
  "days": 30,
@@ -15,8 +15,8 @@
  "max_hold_hours": 48,
  "max_gain_per_winning_trade_pct_of_book": 8.0,
  "started": "2026-12-20 09:00",
- "done_bar": "2026-12-21 02:00",
- "cycles": 13,
+ "done_bar": "2026-12-21 03:00",
+ "cycles": 14,
  "model_failures": 0,
  "open_positions": [
   "ALGO-USDT",
