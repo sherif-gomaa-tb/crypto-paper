@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21 05:10",
+ "updated": "2026-12-21 06:03",
  "mode": "PAPER ONLY",
  "started": "2026-12-19 19:03",
  "started_first": "2026-12-03 14:00",
@@ -11,19 +11,19 @@
   "note": "Epoch 19 Dec 2026 (owner's instruction via main): a fresh book at a 50 USD reference. The balance counts this epoch only. The full log stays for the learner.",
   "previous_started": "2026-12-03 14:00"
  },
- "equity": 49.4787,
+ "equity": 49.3159,
  "start_cash": 50.0,
  "pace_start_cash": 50.0,
- "pnl_pct": -1.04,
- "pnl_pct_since_start": -1.04,
+ "pnl_pct": -1.37,
+ "pnl_pct_since_start": -1.37,
  "deployed_pct": 0.0,
  "sizing": {
   "tier": "under_25_capped",
   "alloc": 0.1,
   "max_pos": 8,
   "deploy_cap": 0.8,
-  "n_closed": 13,
-  "expectancy": -0.008038,
+  "n_closed": 14,
+  "expectancy": -0.009816,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": {
@@ -62,26 +62,6 @@
  "entry_halt": null,
  "open_positions": {},
  "trades": [
-  {
-   "time": "2026-12-08 14:00",
-   "coin": "CRV-USDT",
-   "side": "SELL",
-   "price": 0.12999243777825545,
-   "qty": 20419.10275148279,
-   "fee": 2.654328943909931,
-   "why": "stop",
-   "pnl": -63.43706606670003
-  },
-  {
-   "time": "2026-12-08 14:00",
-   "coin": "CFX-USDT",
-   "side": "SELL",
-   "price": 0.02889711117316348,
-   "qty": 96570.46438501387,
-   "fee": 2.7906074453777703,
-   "why": "stop",
-   "pnl": 74.33230364276687
-  },
   {
    "time": "2026-12-08 21:00",
    "coin": "ETHFI-USDT",
@@ -1061,6 +1041,26 @@
    "fee": 0.004907278426652236,
    "why": "stop",
    "pnl": -0.05597946716274116
+  },
+  {
+   "time": "2026-12-21 05:00",
+   "coin": "STRK-USDT",
+   "side": "BUY",
+   "price": 0.05563558776288668,
+   "qty": 88.84475316636653,
+   "fee": 0.00494293006205939,
+   "why": "breakout",
+   "panel": "HOLD"
+  },
+  {
+   "time": "2026-12-21 05:00",
+   "coin": "STRK-USDT",
+   "side": "SELL",
+   "price": 0.053912546298464877,
+   "qty": 88.84475316636653,
+   "fee": 0.00478984686845742,
+   "why": "stop",
+   "pnl": -0.16281597053248653
   }
  ],
  "curve": [
@@ -1273,12 +1273,18 @@
    "equity": 49.4787,
    "hold": 49.4934,
    "hold_all": 49.4934
+  },
+  {
+   "time": "2026-12-21 05:00",
+   "equity": 49.3159,
+   "hold": 49.421,
+   "hold_all": 49.421
   }
  ],
  "coins": 66,
- "closed_trades_total": 87,
+ "closed_trades_total": 88,
  "closed_wins_total": 31,
- "closed_trades_epoch": 13,
+ "closed_trades_epoch": 14,
  "closed_wins_epoch": 5,
  "epoch_start": "2026-12-19 19:03",
  "bars_processed": 1
