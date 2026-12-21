@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21 22:02",
+ "updated": "2026-12-21 23:06",
  "mode": "PAPER ONLY",
  "started": "2026-12-19 19:03",
  "started_first": "2026-12-03 14:00",
@@ -11,12 +11,12 @@
   "note": "Epoch 19 Dec 2026 (owner's instruction via main): a fresh book at a 50 USD reference. The balance counts this epoch only. The full log stays for the learner.",
   "previous_started": "2026-12-03 14:00"
  },
- "equity": 48.9919,
+ "equity": 48.9827,
  "start_cash": 50.0,
  "pace_start_cash": 50.0,
- "pnl_pct": -2.02,
- "pnl_pct_since_start": -2.02,
- "deployed_pct": 0.0,
+ "pnl_pct": -2.03,
+ "pnl_pct_since_start": -2.03,
+ "deployed_pct": 10.0,
  "sizing": {
   "tier": "under_25_capped",
   "alloc": 0.1,
@@ -60,18 +60,15 @@
  ],
  "halted": false,
  "entry_halt": null,
- "open_positions": {},
+ "open_positions": {
+  "CT-USDT": {
+   "qty": 32.37788776933207,
+   "entry": 0.15116161493923838,
+   "t": 1797890400000,
+   "peak": 0.15179
+  }
+ },
  "trades": [
-  {
-   "time": "2026-12-09 05:00",
-   "coin": "ETHFI-USDT",
-   "side": "SELL",
-   "price": 0.35682512044121384,
-   "qty": 7352.8893959923,
-   "fee": 2.6236956443158768,
-   "why": "stop",
-   "pnl": -80.88518183077485
-  },
   {
    "time": "2026-12-09 06:00",
    "coin": "TRX-USDT",
@@ -1061,6 +1058,16 @@
    "fee": 0.004758371935057373,
    "why": "stop",
    "pnl": -0.16174948246096488
+  },
+  {
+   "time": "2026-12-21 22:00",
+   "coin": "CT-USDT",
+   "side": "BUY",
+   "price": 0.15116161493923838,
+   "qty": 32.37788776933207,
+   "fee": 0.00489429380353365,
+   "why": "breakout",
+   "panel": "HOLD"
   }
  ],
  "curve": [
@@ -1375,6 +1382,12 @@
    "equity": 48.9919,
    "hold": 48.4825,
    "hold_all": 48.4825
+  },
+  {
+   "time": "2026-12-21 22:00",
+   "equity": 48.9827,
+   "hold": 48.559,
+   "hold_all": 48.559
   }
  ],
  "coins": 66,

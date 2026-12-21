@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21 22:02",
+ "updated": "2026-12-21 23:06",
  "mode": "PAPER ONLY",
  "started": "2026-12-19 19:03",
  "started_first": "2026-12-03 13:00",
@@ -11,12 +11,12 @@
   "note": "Epoch 19 Dec 2026 (owner's instruction via main): a fresh book at a 50 USD reference. The balance counts this epoch only. The full log stays for the learner.",
   "previous_started": "2026-12-03 13:00"
  },
- "equity": 48.5491,
+ "equity": 48.54,
  "start_cash": 50.0,
  "pace_start_cash": 50.0,
- "pnl_pct": -2.9,
- "pnl_pct_since_start": -2.9,
- "deployed_pct": 0.0,
+ "pnl_pct": -2.92,
+ "pnl_pct_since_start": -2.92,
+ "deployed_pct": 10.0,
  "sizing": {
   "tier": "under_25_capped",
   "alloc": 0.1,
@@ -60,18 +60,15 @@
  ],
  "halted": false,
  "entry_halt": null,
- "open_positions": {},
+ "open_positions": {
+  "CT-USDT": {
+   "qty": 32.085249550368125,
+   "entry": 0.1511616094716475,
+   "t": 1797890400000,
+   "peak": 0.15179
+  }
+ },
  "trades": [
-  {
-   "time": "2026-12-11 14:00",
-   "coin": "FIL-USDT",
-   "side": "SELL",
-   "price": 0.38250692240889816,
-   "qty": 6869.188815919009,
-   "fee": 2.6275122734228034,
-   "why": "stop",
-   "pnl": -69.52554891762156
-  },
   {
    "time": "2026-12-11 14:00",
    "coin": "GRASS-USDT",
@@ -1061,6 +1058,16 @@
    "fee": 0.005223062544465244,
    "why": "stop",
    "pnl": 0.3676477879307649
+  },
+  {
+   "time": "2026-12-21 22:00",
+   "coin": "CT-USDT",
+   "side": "BUY",
+   "price": 0.1511616094716475,
+   "qty": 32.085249550368125,
+   "fee": 0.0048500579623331,
+   "why": "breakout",
+   "panel": "HOLD"
   }
  ],
  "curve": [
@@ -1375,6 +1382,12 @@
    "equity": 48.5491,
    "hold": 48.4825,
    "hold_all": 48.4825
+  },
+  {
+   "time": "2026-12-21 22:00",
+   "equity": 48.54,
+   "hold": 48.559,
+   "hold_all": 48.559
   }
  ],
  "coins": 66,
