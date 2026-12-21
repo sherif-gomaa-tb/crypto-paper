@@ -1,12 +1,12 @@
 {
- "equity": 3912.482,
+ "equity": 3902.7027,
  "reference": 3929.63,
  "target": 39296.3,
- "multiple": 0.9956,
+ "multiple": 0.9931,
  "started": "2026-12-20 08:00",
- "done_t": 1797883200000,
+ "done_t": 1797886800000,
  "days_left": 29,
- "cycles": 33,
+ "cycles": 34,
  "model_failures": 2,
  "open_positions": [
   "PROS-USDT"
