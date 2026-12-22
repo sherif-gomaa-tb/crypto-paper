@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22 02:07",
+ "updated": "2026-12-22 03:02",
  "mode": "PAPER ONLY",
  "started": "2026-12-19 19:03",
  "started_first": "2026-12-03 13:00",
@@ -11,12 +11,12 @@
   "note": "Epoch 19 Dec 2026 (owner's instruction via main): a fresh book at a 50 USD reference. The balance counts this epoch only. The full log stays for the learner.",
   "previous_started": "2026-12-03 13:00"
  },
- "equity": 48.5905,
+ "equity": 48.6522,
  "start_cash": 50.0,
  "pace_start_cash": 50.0,
- "pnl_pct": -2.82,
- "pnl_pct_since_start": -2.82,
- "deployed_pct": 20.1,
+ "pnl_pct": -2.7,
+ "pnl_pct_since_start": -2.7,
+ "deployed_pct": 30.1,
  "sizing": {
   "tier": "under_25_capped",
   "alloc": 0.1,
@@ -65,26 +65,22 @@
    "qty": 32.085249550368125,
    "entry": 0.1511616094716475,
    "t": 1797890400000,
-   "peak": 0.15251
+   "peak": 0.15316
   },
   "BCH-USDT": {
    "qty": 0.02714604416435064,
    "entry": 178.4985521319464,
    "t": 1797901200000,
    "peak": 183.02
+  },
+  "ASTER-USDT": {
+   "qty": 12.424580943787127,
+   "entry": 0.3906931366719818,
+   "t": 1797904800000,
+   "peak": 0.3941
   }
  },
  "trades": [
-  {
-   "time": "2026-12-11 15:00",
-   "coin": "GRASS-USDT",
-   "side": "SELL",
-   "price": 0.3188426441312667,
-   "qty": 8208.809353151046,
-   "fee": 2.6173184793281523,
-   "why": "stop",
-   "pnl": -51.43802256608478
-  },
   {
    "time": "2026-12-11 15:00",
    "coin": "GRAM-USDT",
@@ -1074,6 +1070,16 @@
    "fee": 0.0048455295794464625,
    "why": "breakout",
    "panel": "SELL"
+  },
+  {
+   "time": "2026-12-22 02:00",
+   "coin": "ASTER-USDT",
+   "side": "BUY",
+   "price": 0.3906931366719818,
+   "qty": 12.424580943787127,
+   "fee": 0.004854198500763124,
+   "why": "breakout",
+   "panel": "SELL"
   }
  ],
  "curve": [
@@ -1412,6 +1418,12 @@
    "equity": 48.5905,
    "hold": 48.4641,
    "hold_all": 48.4641
+  },
+  {
+   "time": "2026-12-22 02:00",
+   "equity": 48.6522,
+   "hold": 48.6065,
+   "hold_all": 48.6065
   }
  ],
  "coins": 66,
