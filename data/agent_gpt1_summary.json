@@ -1,7 +1,7 @@
 {
- "equity": 90.28,
+ "equity": 89.8083,
  "reference": 100.0,
- "return_pct": -9.72,
+ "return_pct": -10.192,
  "target_usd": 1000.0,
  "target_multiple": 10.0,
  "days": 30,
@@ -15,8 +15,8 @@
  "max_hold_hours": 48,
  "max_gain_per_winning_trade_pct_of_book": 8.0,
  "started": "2026-12-20 09:00",
- "done_bar": "2026-12-22 16:00",
- "cycles": 42,
+ "done_bar": "2026-12-22 17:00",
+ "cycles": 43,
  "model_failures": 1,
  "open_positions": [
   "CT-USDT",
@@ -25,11 +25,11 @@
  "closed_trades": 2,
  "compared_to": {
   "state.json": {
-   "equity": 48.037,
+   "equity": 47.9923,
    "reference": 50.0,
-   "return_pct": -3.926,
-   "open_positions": 2,
-   "closed_trades": 165
+   "return_pct": -4.015,
+   "open_positions": 1,
+   "closed_trades": 166
   },
   "state_g.json": {
    "equity": 48.5957,
