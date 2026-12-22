@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22 04:09",
+ "updated": "2026-12-22 05:03",
  "mode": "PAPER ONLY",
  "started": "2026-12-19 19:03",
  "started_first": "2026-12-03 13:00",
@@ -11,12 +11,12 @@
   "note": "Epoch 19 Dec 2026 (owner's instruction via main): a fresh book at a 50 USD reference. The balance counts this epoch only. The full log stays for the learner.",
   "previous_started": "2026-12-03 13:00"
  },
- "equity": 48.6687,
+ "equity": 48.4287,
  "start_cash": 50.0,
  "pace_start_cash": 50.0,
- "pnl_pct": -2.66,
- "pnl_pct_since_start": -2.66,
- "deployed_pct": 60.5,
+ "pnl_pct": -3.14,
+ "pnl_pct_since_start": -3.14,
+ "deployed_pct": 60.3,
  "sizing": {
   "tier": "stopped_edge_gate",
   "alloc": 0.0,
@@ -72,13 +72,13 @@
    "qty": 0.02714604416435064,
    "entry": 178.4985521319464,
    "t": 1797901200000,
-   "peak": 184.58
+   "peak": 184.66
   },
   "ASTER-USDT": {
    "qty": 12.424580943787127,
    "entry": 0.3906931366719818,
    "t": 1797904800000,
-   "peak": 0.3951
+   "peak": 0.3958
   },
   "ETH-USDT": {
    "qty": 0.003228499096380608,
@@ -90,7 +90,7 @@
    "qty": 59.47739133850555,
    "entry": 0.08170172583390028,
    "t": 1797908400000,
-   "peak": 0.08249
+   "peak": 0.08274
   },
   "BNB-USDT": {
    "qty": 0.010894539205379599,
@@ -1449,6 +1449,12 @@
    "equity": 48.6687,
    "hold": 48.6749,
    "hold_all": 48.6749
+  },
+  {
+   "time": "2026-12-22 04:00",
+   "equity": 48.4287,
+   "hold": 48.5477,
+   "hold_all": 48.5477
   }
  ],
  "coins": 66,
