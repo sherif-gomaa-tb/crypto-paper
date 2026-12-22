@@ -2145,6 +2145,19 @@
   "btc24": -3.18
  },
  {
+  "book": "state",
+  "rule": "breakout",
+  "gated": false,
+  "coin": "ASTER-USDT",
+  "entry": "2026-12-22 02:00",
+  "exit": "2026-12-22 17:00",
+  "panel": "SELL",
+  "why_exit": "stop",
+  "pnl": -0.0444,
+  "pnl_pct": -0.915,
+  "btc24": -2.19
+ },
+ {
   "book": "dip_state",
   "rule": "dip",
   "gated": false,
