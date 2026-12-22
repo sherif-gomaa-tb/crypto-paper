@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22 16:08",
+ "updated": "2026-12-22 17:02",
  "start_ms": 1796302800000,
  "end_ms": 1798894800000,
  "day": 20,
@@ -52,8 +52,8 @@
   "rules": 22,
   "lessons": 7,
   "reference_notes": 24,
-  "mistakes": 179,
-  "closed_trades": 359,
+  "mistakes": 180,
+  "closed_trades": 360,
   "proposals": 10
  },
  "history": [
@@ -432,8 +432,8 @@
     "rules": 22,
     "lessons": 7,
     "reference_notes": 24,
-    "mistakes": 179,
-    "closed_trades": 359,
+    "mistakes": 180,
+    "closed_trades": 360,
     "proposals": 10
    }
   }
