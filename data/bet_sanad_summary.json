@@ -1,14 +1,17 @@
 {
- "equity": 3895.2161,
+ "equity": 3886.0242,
  "reference": 3929.63,
  "target": 39296.3,
- "multiple": 0.9912,
+ "multiple": 0.9889,
  "started": "2026-12-20 08:00",
- "done_t": 1797926400000,
+ "done_t": 1797930000000,
  "days_left": 28,
- "cycles": 43,
+ "cycles": 44,
  "model_failures": 2,
- "open_positions": [],
+ "open_positions": [
+  "WLD-USDT",
+  "CC-USDT"
+ ],
  "closed_trades": 2,
  "seed": {
   "equity": 3929.63,
