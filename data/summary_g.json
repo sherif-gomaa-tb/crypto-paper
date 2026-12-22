@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22 21:07",
+ "updated": "2026-12-22 22:01",
  "mode": "PAPER ONLY",
  "started": "2026-12-19 19:03",
  "started_first": "2026-12-03 14:00",
@@ -11,12 +11,12 @@
   "note": "Epoch 19 Dec 2026 (owner's instruction via main): a fresh book at a 50 USD reference. The balance counts this epoch only. The full log stays for the learner.",
   "previous_started": "2026-12-03 14:00"
  },
- "equity": 49.1172,
+ "equity": 49.8806,
  "start_cash": 50.0,
  "pace_start_cash": 50.0,
- "pnl_pct": -1.77,
- "pnl_pct_since_start": -1.77,
- "deployed_pct": 11.0,
+ "pnl_pct": -0.24,
+ "pnl_pct_since_start": -0.24,
+ "deployed_pct": 51.7,
  "sizing": {
   "tier": "under_25_capped",
   "alloc": 0.1,
@@ -65,50 +65,34 @@
    "qty": 0.007373191200414102,
    "entry": 658.4278005660053,
    "t": 1797969600000,
-   "peak": 731.93
+   "peak": 793.54
+  },
+  "NEAR-USDT": {
+   "qty": 2.2200691019087015,
+   "entry": 2.21020837685621,
+   "t": 1797973200000,
+   "peak": 2.266
+  },
+  "STRK-USDT": {
+   "qty": 92.12280611950563,
+   "entry": 0.05325321227618347,
+   "t": 1797973200000,
+   "peak": 0.05582
+  },
+  "VVV-USDT": {
+   "qty": 0.16144207537632918,
+   "entry": 30.3803792575819,
+   "t": 1797973200000,
+   "peak": 30.67
+  },
+  "IOTA-USDT": {
+   "qty": 202.2684382352369,
+   "entry": 0.024244280844768474,
+   "t": 1797973200000,
+   "peak": 0.02455
   }
  },
  "trades": [
-  {
-   "time": "2026-12-09 17:00",
-   "coin": "LINK-USDT",
-   "side": "SELL",
-   "price": 7.455748112730104,
-   "qty": 361.25152971738544,
-   "fee": 2.6934004109112597,
-   "why": "stop",
-   "pnl": -12.523871051656897
-  },
-  {
-   "time": "2026-12-09 19:00",
-   "coin": "BNB-USDT",
-   "side": "SELL",
-   "price": 452.4187796109096,
-   "qty": 5.906980798818086,
-   "fee": 2.6724290441863547,
-   "why": "stop",
-   "pnl": -36.1749780210057
-  },
-  {
-   "time": "2026-12-09 19:00",
-   "coin": "ADA-USDT",
-   "side": "SELL",
-   "price": 0.1294261208989038,
-   "qty": 20674.93536750533,
-   "fee": 2.675876684451767,
-   "why": "stop",
-   "pnl": -31.205310235973684
-  },
-  {
-   "time": "2026-12-09 19:00",
-   "coin": "AVAX-USDT",
-   "side": "SELL",
-   "price": 5.761026950269412,
-   "qty": 465.7211162686095,
-   "fee": 2.6830319021330133,
-   "why": "stop",
-   "pnl": -22.125387253965528
-  },
   {
    "time": "2026-12-09 21:00",
    "coin": "APE-USDT",
@@ -1068,6 +1052,46 @@
    "fee": 0.004854714065241282,
    "why": "breakout",
    "panel": "HOLD"
+  },
+  {
+   "time": "2026-12-22 21:00",
+   "coin": "NEAR-USDT",
+   "side": "BUY",
+   "price": 2.21020837685621,
+   "qty": 2.2200691019087015,
+   "fee": 0.004906815326238255,
+   "why": "breakout",
+   "panel": "HOLD"
+  },
+  {
+   "time": "2026-12-22 21:00",
+   "coin": "STRK-USDT",
+   "side": "BUY",
+   "price": 0.05325321227618347,
+   "qty": 92.12280611950563,
+   "fee": 0.004905835349759727,
+   "why": "breakout",
+   "panel": "HOLD"
+  },
+  {
+   "time": "2026-12-22 21:00",
+   "coin": "VVV-USDT",
+   "side": "BUY",
+   "price": 30.3803792575819,
+   "qty": 0.16144207537632918,
+   "fee": 0.004904671478064005,
+   "why": "breakout",
+   "panel": "HOLD"
+  },
+  {
+   "time": "2026-12-22 21:00",
+   "coin": "IOTA-USDT",
+   "side": "BUY",
+   "price": 0.024244280844768474,
+   "qty": 202.2684382352369,
+   "fee": 0.004903852822607789,
+   "why": "breakout",
+   "panel": "HOLD"
   }
  ],
  "curve": [
@@ -1520,6 +1544,12 @@
    "equity": 49.1172,
    "hold": 49.0034,
    "hold_all": 49.0034
+  },
+  {
+   "time": "2026-12-22 21:00",
+   "equity": 49.8806,
+   "hold": 49.4604,
+   "hold_all": 49.4604
   }
  ],
  "coins": 70,
