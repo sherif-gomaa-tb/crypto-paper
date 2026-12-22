@@ -1,12 +1,12 @@
 {
- "equity": 96.9682,
+ "equity": 98.7824,
  "reference": 100.0,
  "target": 1000.0,
- "multiple": 0.9697,
+ "multiple": 0.9878,
  "started": "2026-12-20 07:00",
- "done_t": 1797930000000,
+ "done_t": 1797933600000,
  "days_left": 28,
- "cycles": 48,
+ "cycles": 49,
  "model_failures": 3,
  "open_positions": [
   "WLD-USDT"
