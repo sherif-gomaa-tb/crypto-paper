@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22 20:03",
+ "updated": "2026-12-22 21:07",
  "mode": "PAPER ONLY",
  "started": "2026-12-19 19:03",
  "started_first": "2026-12-03 14:00",
@@ -11,12 +11,12 @@
   "note": "Epoch 19 Dec 2026 (owner's instruction via main): a fresh book at a 50 USD reference. The balance counts this epoch only. The full log stays for the learner.",
   "previous_started": "2026-12-03 14:00"
  },
- "equity": 48.5957,
+ "equity": 49.1172,
  "start_cash": 50.0,
  "pace_start_cash": 50.0,
- "pnl_pct": -2.81,
- "pnl_pct_since_start": -2.81,
- "deployed_pct": 0.0,
+ "pnl_pct": -1.77,
+ "pnl_pct_since_start": -1.77,
+ "deployed_pct": 11.0,
  "sizing": {
   "tier": "under_25_capped",
   "alloc": 0.1,
@@ -60,18 +60,15 @@
  ],
  "halted": false,
  "entry_halt": null,
- "open_positions": {},
+ "open_positions": {
+  "ZEC-USDT": {
+   "qty": 0.007373191200414102,
+   "entry": 658.4278005660053,
+   "t": 1797969600000,
+   "peak": 731.93
+  }
+ },
  "trades": [
-  {
-   "time": "2026-12-09 17:00",
-   "coin": "UNI-USDT",
-   "side": "SELL",
-   "price": 3.898633979996662,
-   "qty": 689.397936801252,
-   "fee": 2.687710222152952,
-   "why": "stop",
-   "pnl": -20.040368790384946
-  },
   {
    "time": "2026-12-09 17:00",
    "coin": "LINK-USDT",
@@ -1061,6 +1058,16 @@
    "fee": 0.00471989353186411,
    "why": "stop",
    "pnl": -0.1604390455269744
+  },
+  {
+   "time": "2026-12-22 20:00",
+   "coin": "ZEC-USDT",
+   "side": "BUY",
+   "price": 658.4278005660053,
+   "qty": 0.007373191200414102,
+   "fee": 0.004854714065241282,
+   "why": "breakout",
+   "panel": "HOLD"
   }
  ],
  "curve": [
@@ -1507,6 +1514,12 @@
    "equity": 48.5957,
    "hold": 48.3143,
    "hold_all": 48.3143
+  },
+  {
+   "time": "2026-12-22 20:00",
+   "equity": 49.1172,
+   "hold": 49.0034,
+   "hold_all": 49.0034
   }
  ],
  "coins": 70,
