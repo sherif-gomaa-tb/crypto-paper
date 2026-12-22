@@ -1,7 +1,7 @@
 {
- "equity": 14.1666,
+ "equity": 14.2621,
  "reference": 15.0,
- "return_pct": -5.556,
+ "return_pct": -4.92,
  "target_usd": 150.0,
  "target_multiple": 10.0,
  "days": 30,
@@ -15,8 +15,8 @@
  "max_hold_hours": 48,
  "max_gain_per_winning_trade_pct_of_book": 8.0,
  "started": "2026-12-20 09:00",
- "done_bar": "2026-12-22 00:00",
- "cycles": 38,
+ "done_bar": "2026-12-22 01:00",
+ "cycles": 39,
  "model_failures": 0,
  "open_positions": [
   "BCH-USDT",
