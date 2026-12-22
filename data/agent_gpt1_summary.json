@@ -1,7 +1,7 @@
 {
- "equity": 90.2745,
+ "equity": 92.0508,
  "reference": 100.0,
- "return_pct": -9.726,
+ "return_pct": -7.949,
  "target_usd": 1000.0,
  "target_multiple": 10.0,
  "days": 30,
@@ -15,8 +15,8 @@
  "max_hold_hours": 48,
  "max_gain_per_winning_trade_pct_of_book": 8.0,
  "started": "2026-12-20 09:00",
- "done_bar": "2026-12-22 19:00",
- "cycles": 45,
+ "done_bar": "2026-12-22 20:00",
+ "cycles": 46,
  "model_failures": 1,
  "open_positions": [
   "CT-USDT",
