@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22 09:08",
+ "updated": "2026-12-22 10:03",
  "mode": "PAPER ONLY",
  "started": "2026-12-19 19:03",
  "started_first": "2026-12-03 13:00",
@@ -11,12 +11,12 @@
   "note": "Epoch 19 Dec 2026 (owner's instruction via main): a fresh book at a 50 USD reference. The balance counts this epoch only. The full log stays for the learner.",
   "previous_started": "2026-12-03 13:00"
  },
- "equity": 48.124,
+ "equity": 48.1017,
  "start_cash": 50.0,
  "pace_start_cash": 50.0,
- "pnl_pct": -3.75,
- "pnl_pct_since_start": -3.75,
- "deployed_pct": 20.3,
+ "pnl_pct": -3.8,
+ "pnl_pct_since_start": -3.8,
+ "deployed_pct": 20.2,
  "sizing": {
   "tier": "stopped_edge_gate",
   "alloc": 0.0,
@@ -66,7 +66,7 @@
    "qty": 12.424580943787127,
    "entry": 0.3906931366719818,
    "t": 1797904800000,
-   "peak": 0.3958
+   "peak": 0.3965
   },
   "BNB-USDT": {
    "qty": 0.010894539205379599,
@@ -1455,6 +1455,12 @@
    "equity": 48.124,
    "hold": 48.4638,
    "hold_all": 48.4638
+  },
+  {
+   "time": "2026-12-22 09:00",
+   "equity": 48.1017,
+   "hold": 48.4604,
+   "hold_all": 48.4604
   }
  ],
  "coins": 70,
