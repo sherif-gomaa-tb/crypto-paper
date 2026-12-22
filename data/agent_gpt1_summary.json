@@ -1,7 +1,7 @@
 {
- "equity": 97.1026,
+ "equity": 94.0051,
  "reference": 100.0,
- "return_pct": -2.897,
+ "return_pct": -5.995,
  "target_usd": 1000.0,
  "target_multiple": 10.0,
  "days": 30,
@@ -15,8 +15,8 @@
  "max_hold_hours": 48,
  "max_gain_per_winning_trade_pct_of_book": 8.0,
  "started": "2026-12-20 09:00",
- "done_bar": "2026-12-22 10:00",
- "cycles": 37,
+ "done_bar": "2026-12-22 11:00",
+ "cycles": 38,
  "model_failures": 1,
  "open_positions": [
   "CT-USDT",
@@ -25,18 +25,18 @@
  "closed_trades": 2,
  "compared_to": {
   "state.json": {
-   "equity": 48.1017,
+   "equity": 48.1926,
    "reference": 50.0,
-   "return_pct": -3.797,
+   "return_pct": -3.615,
    "open_positions": 2,
    "closed_trades": 165
   },
   "state_g.json": {
-   "equity": 48.7657,
+   "equity": 48.7561,
    "reference": 50.0,
-   "return_pct": -2.469,
-   "open_positions": 1,
-   "closed_trades": 93
+   "return_pct": -2.488,
+   "open_positions": 0,
+   "closed_trades": 94
   }
  },
  "comparison_note": "the two rule books are read only, never written, and their returns are the baseline",
