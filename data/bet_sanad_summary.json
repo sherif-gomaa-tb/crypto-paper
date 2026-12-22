@@ -1,15 +1,16 @@
 {
- "equity": 4015.2938,
+ "equity": 4050.1307,
  "reference": 3929.63,
  "target": 39296.3,
- "multiple": 1.0218,
+ "multiple": 1.0307,
  "started": "2026-12-20 08:00",
- "done_t": 1797973200000,
+ "done_t": 1797976800000,
  "days_left": 28,
- "cycles": 55,
+ "cycles": 56,
  "model_failures": 2,
  "open_positions": [
-  "CC-USDT"
+  "CC-USDT",
+  "ZEC-USDT"
  ],
  "closed_trades": 4,
  "seed": {
