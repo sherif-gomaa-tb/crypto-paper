@@ -1,6 +1,6 @@
 {
  "date": "2026-12-21",
- "updated": "2026-12-22 00:10",
+ "updated": "2026-12-22 01:03",
  "panel": {
   "AAVE": {
    "action": "SELL",
@@ -16,7 +16,7 @@
   },
   "ALGO": {
    "action": "HOLD",
-   "net": 0.107,
+   "net": 0.105,
    "agree": 0.5,
    "votes": 2
   },
@@ -46,7 +46,7 @@
   },
   "BASED": {
    "action": "HOLD",
-   "net": -0.088,
+   "net": -0.089,
    "agree": 0.5,
    "votes": 2
   },
@@ -70,7 +70,7 @@
   },
   "BTC": {
    "action": "SELL",
-   "net": -0.909,
+   "net": -0.902,
    "agree": 1.0,
    "votes": 3
   },
@@ -82,7 +82,7 @@
   },
   "CT": {
    "action": "HOLD",
-   "net": 0.107,
+   "net": 0.105,
    "agree": 0.5,
    "votes": 2
   },
@@ -124,7 +124,7 @@
   },
   "ETH": {
    "action": "SELL",
-   "net": -0.909,
+   "net": -0.902,
    "agree": 1.0,
    "votes": 3
   },
@@ -184,7 +184,7 @@
   },
   "LTC": {
    "action": "SELL",
-   "net": -0.527,
+   "net": -0.526,
    "agree": 1.0,
    "votes": 2
   },
@@ -208,7 +208,7 @@
   },
   "MORPHO": {
    "action": "SELL",
-   "net": -0.527,
+   "net": -0.526,
    "agree": 1.0,
    "votes": 2
   },
@@ -262,7 +262,7 @@
   },
   "PROS": {
    "action": "HOLD",
-   "net": 0.107,
+   "net": 0.105,
    "agree": 0.5,
    "votes": 2
   },
@@ -298,7 +298,7 @@
   },
   "STRK": {
    "action": "HOLD",
-   "net": 0.107,
+   "net": 0.105,
    "agree": 0.5,
    "votes": 2
   },
@@ -346,7 +346,7 @@
   },
   "VVV": {
    "action": "HOLD",
-   "net": 0.107,
+   "net": 0.105,
    "agree": 0.5,
    "votes": 2
   },
