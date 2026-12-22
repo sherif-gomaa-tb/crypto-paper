@@ -156,9 +156,9 @@
   "dimension": "btc_down_5pct",
   "value": false,
   "group": {
-   "n": 136,
-   "avg": -0.322,
-   "win": 0.353
+   "n": 140,
+   "avg": -0.355,
+   "win": 0.35
   },
   "rest": {
    "n": 25,
@@ -313,9 +313,9 @@
    "win": 0.0
   },
   "rest": {
-   "n": 156,
-   "avg": -0.135,
-   "win": 0.378
+   "n": 160,
+   "avg": -0.168,
+   "win": 0.375
   },
   "status": "pending",
   "first_seen": "2026-12-13 01:03",
@@ -352,9 +352,9 @@
    "win": 0.167
   },
   "rest": {
-   "n": 155,
-   "avg": -0.156,
-   "win": 0.374
+   "n": 159,
+   "avg": -0.189,
+   "win": 0.371
   },
   "status": "pending",
   "first_seen": "2026-12-13 07:06",
@@ -386,14 +386,14 @@
   "dimension": "coin",
   "value": "CT-USDT",
   "group": {
-   "n": 5,
-   "avg": -2.348,
+   "n": 6,
+   "avg": -2.163,
    "win": 0.0
   },
   "rest": {
-   "n": 156,
-   "avg": -0.161,
-   "win": 0.378
+   "n": 159,
+   "avg": -0.187,
+   "win": 0.377
   },
   "status": "pending",
   "first_seen": "2026-12-21 03:02",
@@ -430,9 +430,9 @@
    "win": 0.0
   },
   "rest": {
-   "n": 156,
-   "avg": -0.147,
-   "win": 0.378
+   "n": 160,
+   "avg": -0.18,
+   "win": 0.375
   },
   "status": "pending",
   "first_seen": "2026-12-21 11:02",

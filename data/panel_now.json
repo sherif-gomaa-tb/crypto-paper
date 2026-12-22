@@ -1,6 +1,6 @@
 {
  "date": "2026-12-21",
- "updated": "2026-12-22 05:03",
+ "updated": "2026-12-22 06:09",
  "panel": {
   "AAVE": {
    "action": "SELL",
@@ -44,12 +44,6 @@
    "agree": 1.0,
    "votes": 2
   },
-  "BASED": {
-   "action": "HOLD",
-   "net": -0.089,
-   "agree": 0.5,
-   "votes": 2
-  },
   "BCH": {
    "action": "SELL",
    "net": -0.343,
@@ -73,6 +67,12 @@
    "net": -0.902,
    "agree": 1.0,
    "votes": 3
+  },
+  "CC": {
+   "action": "SELL",
+   "net": -0.526,
+   "agree": 1.0,
+   "votes": 2
   },
   "CRV": {
    "action": "SELL",
@@ -98,13 +98,13 @@
    "agree": 1.0,
    "votes": 2
   },
-  "DOT": {
+  "DOS": {
    "action": "SELL",
    "net": -0.343,
    "agree": 1.0,
    "votes": 2
   },
-  "EIGEN": {
+  "DOT": {
    "action": "SELL",
    "net": -0.343,
    "agree": 1.0,
@@ -152,6 +152,12 @@
    "agree": 1.0,
    "votes": 2
   },
+  "HUMA": {
+   "action": "SELL",
+   "net": -0.343,
+   "agree": 1.0,
+   "votes": 2
+  },
   "HYPE": {
    "action": "SELL",
    "net": -0.343,
@@ -170,6 +176,12 @@
    "agree": 1.0,
    "votes": 1
   },
+  "KAT": {
+   "action": "SELL",
+   "net": -0.343,
+   "agree": 1.0,
+   "votes": 2
+  },
   "LINK": {
    "action": "SELL",
    "net": -0.343,
@@ -185,12 +197,6 @@
   "LTC": {
    "action": "SELL",
    "net": -0.526,
-   "agree": 1.0,
-   "votes": 2
-  },
-  "LUNA": {
-   "action": "SELL",
-   "net": -0.343,
    "agree": 1.0,
    "votes": 2
   },
@@ -338,16 +344,16 @@
    "agree": 1.0,
    "votes": 2
   },
-  "VIRTUAL": {
-   "action": "SELL",
-   "net": -0.343,
-   "agree": 1.0,
-   "votes": 2
-  },
   "VVV": {
    "action": "HOLD",
    "net": 0.105,
    "agree": 0.5,
+   "votes": 2
+  },
+  "WET": {
+   "action": "SELL",
+   "net": -0.343,
+   "agree": 1.0,
    "votes": 2
   },
   "WIF": {
@@ -368,10 +374,22 @@
    "agree": 1.0,
    "votes": 2
   },
+  "XDP": {
+   "action": "SELL",
+   "net": -0.343,
+   "agree": 1.0,
+   "votes": 2
+  },
   "XLM": {
    "action": "SELL",
    "net": -0.343,
    "agree": 1.0,
+   "votes": 2
+  },
+  "XMU": {
+   "action": "HOLD",
+   "net": -0.089,
+   "agree": 0.5,
    "votes": 2
   },
   "XPL": {
@@ -391,6 +409,12 @@
    "net": -0.315,
    "agree": 1.0,
    "votes": 1
+  },
+  "ZK": {
+   "action": "SELL",
+   "net": -0.343,
+   "agree": 1.0,
+   "votes": 2
   },
   "ZRO": {
    "action": "SELL",
