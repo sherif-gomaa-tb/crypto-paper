@@ -1,15 +1,16 @@
 {
- "equity": 3632.3523,
+ "equity": 3659.6084,
  "reference": 3929.63,
  "target": 39296.3,
- "multiple": 0.9243,
+ "multiple": 0.9313,
  "started": "2026-12-20 08:00",
- "done_t": 1798052400000,
+ "done_t": 1798056000000,
  "days_left": 27,
- "cycles": 74,
+ "cycles": 75,
  "model_failures": 4,
  "open_positions": [
-  "MON-USDT"
+  "MON-USDT",
+  "VVV-USDT"
  ],
  "closed_trades": 6,
  "seed": {
