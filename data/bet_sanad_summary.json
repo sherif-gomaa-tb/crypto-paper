@@ -1,12 +1,12 @@
 {
- "equity": 3832.8048,
+ "equity": 3813.2358,
  "reference": 3929.63,
  "target": 39296.3,
- "multiple": 0.9754,
+ "multiple": 0.9704,
  "started": "2026-12-20 08:00",
- "done_t": 1797994800000,
+ "done_t": 1797998400000,
  "days_left": 28,
- "cycles": 60,
+ "cycles": 61,
  "model_failures": 2,
  "open_positions": [
   "CC-USDT"
