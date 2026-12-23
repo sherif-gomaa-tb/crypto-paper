@@ -1,6 +1,6 @@
 {
  "date": "2026-12-22",
- "updated": "2026-12-23 06:00",
+ "updated": "2026-12-23 07:04",
  "panel": {
   "AAVE": {
    "action": "SELL",
@@ -32,7 +32,7 @@
    "agree": 1.0,
    "votes": 2
   },
-  "ASTER": {
+  "ATOM": {
    "action": "SELL",
    "net": -0.343,
    "agree": 1.0,
@@ -152,12 +152,6 @@
    "agree": 1.0,
    "votes": 2
   },
-  "HUMA": {
-   "action": "SELL",
-   "net": -0.343,
-   "agree": 1.0,
-   "votes": 2
-  },
   "HYPE": {
    "action": "SELL",
    "net": -0.343,
@@ -255,6 +249,12 @@
    "votes": 2
   },
   "PI": {
+   "action": "SELL",
+   "net": -0.343,
+   "agree": 1.0,
+   "votes": 2
+  },
+  "POL": {
    "action": "SELL",
    "net": -0.343,
    "agree": 1.0,
@@ -405,12 +405,6 @@
    "votes": 2
   },
   "ZEC": {
-   "action": "SELL",
-   "net": -0.343,
-   "agree": 1.0,
-   "votes": 2
-  },
-  "ZK": {
    "action": "SELL",
    "net": -0.343,
    "agree": 1.0,
