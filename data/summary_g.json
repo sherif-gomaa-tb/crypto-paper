@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23 00:09",
+ "updated": "2026-12-23 01:03",
  "mode": "PAPER ONLY",
  "started": "2026-12-19 19:03",
  "started_first": "2026-12-03 14:00",
@@ -11,19 +11,19 @@
   "note": "Epoch 19 Dec 2026 (owner's instruction via main): a fresh book at a 50 USD reference. The balance counts this epoch only. The full log stays for the learner.",
   "previous_started": "2026-12-03 14:00"
  },
- "equity": 49.669,
+ "equity": 49.5659,
  "start_cash": 50.0,
  "pace_start_cash": 50.0,
- "pnl_pct": -0.66,
- "pnl_pct_since_start": -0.66,
- "deployed_pct": 20.0,
+ "pnl_pct": -0.87,
+ "pnl_pct_since_start": -0.87,
+ "deployed_pct": 10.0,
  "sizing": {
   "tier": "stopped_edge_gate",
   "alloc": 0.0,
   "max_pos": 0,
   "deploy_cap": 0.0,
-  "n_closed": 27,
-  "expectancy": -0.00226,
+  "n_closed": 28,
+  "expectancy": -0.002913,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": {
@@ -62,12 +62,6 @@
  "halted": false,
  "entry_halt": null,
  "open_positions": {
-  "STRK-USDT": {
-   "qty": 87.13495431971825,
-   "entry": 0.05715711122498539,
-   "t": 1797980400000,
-   "peak": 0.05789
-  },
   "ALGO-USDT": {
    "qty": 45.39174735246824,
    "entry": 0.10952950048484793,
@@ -76,16 +70,6 @@
   }
  },
  "trades": [
-  {
-   "time": "2026-12-10 08:00",
-   "coin": "ZRO-USDT",
-   "side": "SELL",
-   "price": 0.6977445929304563,
-   "qty": 3666.6435446555756,
-   "fee": 2.55838070748679,
-   "why": "stop",
-   "pnl": -84.5563940417619
-  },
   {
    "time": "2026-12-10 08:00",
    "coin": "FET-USDT",
@@ -1075,6 +1059,16 @@
    "fee": 0.004937333173966858,
    "why": "stop",
    "pnl": 0.023639165362494552
+  },
+  {
+   "time": "2026-12-23 00:00",
+   "coin": "STRK-USDT",
+   "side": "SELL",
+   "price": 0.05609713652313676,
+   "qty": 87.13495431971825,
+   "fee": 0.00488802142841052,
+   "why": "stop",
+   "pnl": -0.1022292509296836
   }
  ],
  "curve": [
@@ -1545,12 +1539,18 @@
    "equity": 49.669,
    "hold": 49.3723,
    "hold_all": 49.3723
+  },
+  {
+   "time": "2026-12-23 00:00",
+   "equity": 49.5659,
+   "hold": 49.0851,
+   "hold_all": 49.0851
   }
  ],
  "coins": 70,
- "closed_trades_total": 101,
+ "closed_trades_total": 102,
  "closed_wins_total": 35,
- "closed_trades_epoch": 27,
+ "closed_trades_epoch": 28,
  "closed_wins_epoch": 9,
  "epoch_start": "2026-12-19 19:03",
  "bars_processed": 1
