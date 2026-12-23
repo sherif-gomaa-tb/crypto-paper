@@ -81,7 +81,7 @@ const A=(s1.curve||[]),Bc=Object.fromEntries((s2.curve||[]).map(x=>[x.time,x.equ
 (function(){const all=A.filter(x=>Bc[x.time]!=null).map(x=>x.equity+Bc[x.time]);let k=0;for(let i=1;i<all.length;i++)if(Math.abs(all[i]/all[i-1]-1)>0.2)k=i;const seg=all.slice(k);if(seg.length>=8){curve(seg);$('equityMeta').textContent+=' · المنحنى محسوب من بعد نقل رأس المال بين الكتب'}else curve([])})();
 const run=B.length-halted.length;
 $('connection').textContent=run===B.length?'شغال':'شغال جزئيا';$('dot').style.background=run===B.length?'#4cd18a':'#f4bd62';
-$('modeTag').textContent=latched.length?(run===B.length?'كتاب مقفول للدخول الجديد':'شغال جزئيا'):(run===B.length?'كتابين شغالين':'شغال جزئيا');
+$('modeTag').textContent=latched.length?(latched.length>=B.length?'الكتابين مقفولين للدخول الجديد':'كتاب مقفول للدخول الجديد'):(run===B.length?'كتابين شغالين':'شغال جزئيا');
 $('books').innerHTML=B.map(b=>{const pp=Number(b.s.pnl_pct_since_start);const dep=b.eq?b.val/b.eq*100:0;return '<div class="row2"><div><b>'+esc(b.n)+'</b><small><b>صفقات مقفولة في العصر: '+b.epochN+'</b> · مفتوحة '+b.pos.length+' · مستثمر '+dep.toFixed(1)+'%<br>بدأ '+T(b.s.started)+' · <span style="opacity:.65">السجل الكامل '+b.sellsN+' صفقة، '+b.winsN+' ربحانة</span>'+(b.s.halted?' · <span class="warnline">واقف تلقائيا (حد الخسارة)</span>':'')+'</small>'+(b.g?gateLine(b.g):'')+'</div><div class="eq" dir="ltr">'+money(b.eq)+'<small class="'+cls(b.eq-b.ref)+'" style="display:block">'+sm(b.eq-b.ref)+' عن المرجع</small></div></div>'}).join('');
 // prices
 const held=[...new Set(B.flatMap(b=>b.pos.map(x=>x.c)))];const base=['BTC-USDT','ETH-USDT','SOL-USDT'];const list=(held.length?held:base).slice(0,10);const total=Object.keys(last).length||((uni&&uni.coins)||[]).length;
