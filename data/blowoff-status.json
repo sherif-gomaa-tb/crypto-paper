@@ -1,7 +1,7 @@
 {
  "average_excess_vs_market_pct": -3.141,
  "average_net_pct": -2.859,
- "generated_at": "2026-12-23T07:54:35Z",
+ "generated_at": "2026-12-23T08:53:04Z",
  "losses": 4,
  "newest_setup_at": "2026-12-22T15:16:53Z",
  "next_deadline_utc": "2026-12-23T14:00:00Z",
@@ -11,15 +11,15 @@
    "closes_at_latest": "on stop, on target, or at the deadline, whichever comes first",
    "deadline_utc": "2026-12-23T14:00:00Z",
    "entry_bar_t": 1797948000000,
-   "held_bars": 17,
+   "held_bars": 18,
    "id": "MEME-USDT@1797944400000",
-   "last": 0.0003545,
+   "last": 0.0003555,
    "max_hold_bars": 24,
    "stop": 0.00042773,
    "sym": "MEME-USDT",
    "target": 0.0003234,
-   "to_stop_pct": 20.66,
-   "to_target_pct": 9.62
+   "to_stop_pct": 20.32,
+   "to_target_pct": 9.93
   }
  ],
  "open_setups": 1,
