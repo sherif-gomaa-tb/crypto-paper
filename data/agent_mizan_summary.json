@@ -1,7 +1,7 @@
 {
- "equity": 14.3556,
+ "equity": 14.3191,
  "reference": 15.0,
- "return_pct": -4.296,
+ "return_pct": -4.539,
  "target_usd": 150.0,
  "target_multiple": 10.0,
  "days": 30,
@@ -15,8 +15,8 @@
  "max_hold_hours": 48,
  "max_gain_per_winning_trade_pct_of_book": 8.0,
  "started": "2026-12-20 09:00",
- "done_bar": "2026-12-24 09:00",
- "cycles": 92,
+ "done_bar": "2026-12-24 10:00",
+ "cycles": 93,
  "model_failures": 3,
  "open_positions": [
   "ATOM-USDT",
