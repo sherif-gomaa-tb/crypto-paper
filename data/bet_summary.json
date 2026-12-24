@@ -4,9 +4,9 @@
  "target": 1000.0,
  "multiple": 0.9647,
  "started": "2026-12-20 07:00",
- "done_t": 1798099200000,
+ "done_t": 1798102800000,
  "days_left": 26,
- "cycles": 93,
+ "cycles": 94,
  "model_failures": 4,
  "open_positions": [
   "NEAR-USDT"
