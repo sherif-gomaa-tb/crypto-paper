@@ -1,7 +1,7 @@
 {
- "equity": 14.2503,
+ "equity": 14.1662,
  "reference": 15.0,
- "return_pct": -4.998,
+ "return_pct": -5.558,
  "target_usd": 150.0,
  "target_multiple": 10.0,
  "days": 30,
@@ -15,13 +15,11 @@
  "max_hold_hours": 48,
  "max_gain_per_winning_trade_pct_of_book": 8.0,
  "started": "2026-12-20 09:00",
- "done_bar": "2026-12-24 18:00",
- "cycles": 101,
+ "done_bar": "2026-12-24 19:00",
+ "cycles": 102,
  "model_failures": 3,
- "open_positions": [
-  "FIL-USDT"
- ],
- "closed_trades": 3,
+ "open_positions": [],
+ "closed_trades": 4,
  "runs_beside": "\u0645\u064a\u0632\u0627\u0646, not inside it: \u0645\u064a\u0632\u0627\u0646's repository is not reachable from here, so this book lives in crypto-paper over the same 26 symbols and the same hourly bars",
  "universe": {
   "symbols": [
