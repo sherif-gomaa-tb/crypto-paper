@@ -1,6 +1,6 @@
 {
- "date": "2026-12-22",
- "updated": "2026-12-23 23:05",
+ "date": "2026-12-23",
+ "updated": "2026-12-24 00:08",
  "panel": {
   "AAVE": {
    "action": "SELL",
@@ -70,7 +70,7 @@
   },
   "CC": {
    "action": "SELL",
-   "net": -0.525,
+   "net": -0.343,
    "agree": 1.0,
    "votes": 2
   },
@@ -124,7 +124,7 @@
   },
   "ETH": {
    "action": "SELL",
-   "net": -0.761,
+   "net": -0.724,
    "agree": 1.0,
    "votes": 3
   },
@@ -219,10 +219,10 @@
    "votes": 1
   },
   "NIGHT": {
-   "action": "SELL",
-   "net": -0.343,
+   "action": "HOLD",
+   "net": -0.315,
    "agree": 1.0,
-   "votes": 2
+   "votes": 1
   },
   "OKB": {
    "action": "SELL",
@@ -255,15 +255,15 @@
    "votes": 2
   },
   "POL": {
-   "action": "SELL",
-   "net": -0.343,
+   "action": "HOLD",
+   "net": -0.315,
    "agree": 1.0,
-   "votes": 2
+   "votes": 1
   },
   "PONS": {
-   "action": "SELL",
-   "net": -0.343,
-   "agree": 1.0,
+   "action": "HOLD",
+   "net": 0.103,
+   "agree": 0.5,
    "votes": 2
   },
   "PROS": {
@@ -298,9 +298,9 @@
   },
   "SOL": {
    "action": "SELL",
-   "net": -0.343,
+   "net": -0.465,
    "agree": 1.0,
-   "votes": 2
+   "votes": 3
   },
   "STRK": {
    "action": "HOLD",
@@ -369,10 +369,10 @@
    "votes": 2
   },
   "WLFI": {
-   "action": "SELL",
-   "net": -0.343,
+   "action": "HOLD",
+   "net": -0.315,
    "agree": 1.0,
-   "votes": 2
+   "votes": 1
   },
   "XDP": {
    "action": "SELL",
