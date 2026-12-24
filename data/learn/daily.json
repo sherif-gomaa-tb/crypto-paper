@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-24 12:03",
+ "updated": "2026-12-24 13:07",
  "start_ms": 1796302800000,
  "end_ms": 1798894800000,
- "day": 21,
- "days_left": 10,
+ "day": 22,
+ "days_left": 9,
  "goal": "enough closed trades to judge each rule honestly (50 per rule), no rule or risk change because of the deadline, no profit promise",
  "rules": {
   "breakout": {
@@ -458,8 +458,8 @@
   },
   {
    "date": "2026-12-24",
-   "day": 21,
-   "days_left": 10,
+   "day": 22,
+   "days_left": 9,
    "closed_by_rule": {
     "breakout": 167,
     "dip": 58
