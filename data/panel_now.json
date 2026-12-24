@@ -1,6 +1,6 @@
 {
  "date": "2026-12-23",
- "updated": "2026-12-24 06:00",
+ "updated": "2026-12-24 07:04",
  "panel": {
   "AAVE": {
    "action": "SELL",
@@ -32,7 +32,7 @@
    "agree": 1.0,
    "votes": 2
   },
-  "ATOM": {
+  "ASTER": {
    "action": "SELL",
    "net": -0.343,
    "agree": 1.0,
@@ -74,18 +74,6 @@
    "agree": 1.0,
    "votes": 2
   },
-  "CRV": {
-   "action": "SELL",
-   "net": -0.343,
-   "agree": 1.0,
-   "votes": 2
-  },
-  "CT": {
-   "action": "HOLD",
-   "net": 0.102,
-   "agree": 0.5,
-   "votes": 2
-  },
   "DATA": {
    "action": "SELL",
    "net": -0.343,
@@ -98,12 +86,6 @@
    "agree": 1.0,
    "votes": 2
   },
-  "DOS": {
-   "action": "SELL",
-   "net": -0.343,
-   "agree": 1.0,
-   "votes": 2
-  },
   "DOT": {
    "action": "SELL",
    "net": -0.343,
@@ -111,12 +93,6 @@
    "votes": 2
   },
   "ENA": {
-   "action": "SELL",
-   "net": -0.343,
-   "agree": 1.0,
-   "votes": 2
-  },
-  "ETC": {
    "action": "SELL",
    "net": -0.343,
    "agree": 1.0,
@@ -170,12 +146,6 @@
    "agree": 1.0,
    "votes": 2
   },
-  "KAT": {
-   "action": "SELL",
-   "net": -0.343,
-   "agree": 1.0,
-   "votes": 2
-  },
   "LINK": {
    "action": "SELL",
    "net": -0.343,
@@ -201,12 +171,6 @@
    "votes": 2
   },
   "MON": {
-   "action": "SELL",
-   "net": -0.343,
-   "agree": 1.0,
-   "votes": 2
-  },
-  "MORPHO": {
    "action": "SELL",
    "net": -0.343,
    "agree": 1.0,
@@ -254,12 +218,6 @@
    "agree": 1.0,
    "votes": 2
   },
-  "POL": {
-   "action": "HOLD",
-   "net": -0.315,
-   "agree": 1.0,
-   "votes": 1
-  },
   "PONS": {
    "action": "HOLD",
    "net": 0.102,
@@ -273,12 +231,6 @@
    "votes": 2
   },
   "PUMP": {
-   "action": "SELL",
-   "net": -0.343,
-   "agree": 1.0,
-   "votes": 2
-  },
-  "RESOLV": {
    "action": "SELL",
    "net": -0.343,
    "agree": 1.0,
@@ -350,18 +302,6 @@
    "agree": 0.5,
    "votes": 2
   },
-  "WET": {
-   "action": "SELL",
-   "net": -0.343,
-   "agree": 1.0,
-   "votes": 2
-  },
-  "WIF": {
-   "action": "SELL",
-   "net": -0.343,
-   "agree": 1.0,
-   "votes": 2
-  },
   "WLD": {
    "action": "SELL",
    "net": -0.343,
@@ -373,12 +313,6 @@
    "net": -0.315,
    "agree": 1.0,
    "votes": 1
-  },
-  "XDP": {
-   "action": "SELL",
-   "net": -0.343,
-   "agree": 1.0,
-   "votes": 2
   },
   "XLM": {
    "action": "SELL",
