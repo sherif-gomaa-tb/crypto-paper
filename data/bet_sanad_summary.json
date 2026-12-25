@@ -1,17 +1,15 @@
 {
- "equity": 3810.7346,
+ "equity": 3818.504,
  "reference": 3929.63,
  "target": 39296.3,
- "multiple": 0.9697,
+ "multiple": 0.9717,
  "started": "2026-12-20 08:00",
- "done_t": 1798225200000,
+ "done_t": 1798228800000,
  "days_left": 25,
- "cycles": 117,
+ "cycles": 118,
  "model_failures": 4,
- "open_positions": [
-  "VVV-USDT"
- ],
- "closed_trades": 7,
+ "open_positions": [],
+ "closed_trades": 8,
  "seed": {
   "equity": 3929.63,
   "source": "https://raw.githubusercontent.com/sherif-gomaa-tb/tb-cloud-advisors/main/state/live.json",
