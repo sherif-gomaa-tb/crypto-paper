@@ -1,11 +1,11 @@
 {
- "equity": 14.1521,
+ "equity": 14.1684,
  "reference": 15.0,
- "return_pct": -5.653,
+ "return_pct": -5.544,
  "target_usd": 150.0,
  "target_multiple": 10.0,
  "days": 30,
- "days_left": 26,
+ "days_left": 25,
  "required_daily_pct": 7.978,
  "envelope": "bet",
  "slots": 2,
@@ -15,8 +15,8 @@
  "max_hold_hours": 48,
  "max_gain_per_winning_trade_pct_of_book": 8.0,
  "started": "2026-12-20 09:00",
- "done_bar": "2026-12-25 08:00",
- "cycles": 114,
+ "done_bar": "2026-12-25 09:00",
+ "cycles": 115,
  "model_failures": 3,
  "open_positions": [
   "ETH-USDT"
