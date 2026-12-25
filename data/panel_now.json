@@ -1,6 +1,6 @@
 {
  "date": "2026-12-24",
- "updated": "2026-12-25 00:07",
+ "updated": "2026-12-25 01:00",
  "panel": {
   "AAVE": {
    "action": "SELL",
@@ -16,7 +16,7 @@
   },
   "ALGO": {
    "action": "HOLD",
-   "net": 0.102,
+   "net": 0.1,
    "agree": 0.5,
    "votes": 2
   },
@@ -64,13 +64,13 @@
   },
   "BTC": {
    "action": "HOLD",
-   "net": -0.045,
+   "net": -0.041,
    "agree": 0.67,
    "votes": 3
   },
   "CC": {
    "action": "SELL",
-   "net": -0.525,
+   "net": -0.524,
    "agree": 1.0,
    "votes": 2
   },
@@ -94,13 +94,13 @@
   },
   "ENA": {
    "action": "SELL",
-   "net": -0.525,
+   "net": -0.524,
    "agree": 1.0,
    "votes": 2
   },
   "ETH": {
    "action": "HOLD",
-   "net": 0.054,
+   "net": 0.057,
    "agree": 0.33,
    "votes": 3
   },
@@ -130,7 +130,7 @@
   },
   "HYPE": {
    "action": "SELL",
-   "net": -0.525,
+   "net": -0.524,
    "agree": 1.0,
    "votes": 2
   },
@@ -160,7 +160,7 @@
   },
   "LTC": {
    "action": "SELL",
-   "net": -0.525,
+   "net": -0.524,
    "agree": 1.0,
    "votes": 2
   },
@@ -220,19 +220,19 @@
   },
   "PONS": {
    "action": "HOLD",
-   "net": 0.102,
+   "net": 0.1,
    "agree": 0.5,
    "votes": 2
   },
   "PROS": {
    "action": "HOLD",
-   "net": 0.102,
+   "net": 0.1,
    "agree": 0.5,
    "votes": 2
   },
   "PUMP": {
    "action": "SELL",
-   "net": -0.525,
+   "net": -0.524,
    "agree": 1.0,
    "votes": 2
   },
@@ -250,13 +250,13 @@
   },
   "SOL": {
    "action": "HOLD",
-   "net": -0.286,
+   "net": -0.276,
    "agree": 0.67,
    "votes": 3
   },
   "STRK": {
    "action": "HOLD",
-   "net": -0.091,
+   "net": -0.093,
    "agree": 0.5,
    "votes": 2
   },
@@ -274,7 +274,7 @@
   },
   "TAO": {
    "action": "SELL",
-   "net": -0.525,
+   "net": -0.524,
    "agree": 1.0,
    "votes": 2
   },
@@ -286,25 +286,25 @@
   },
   "TRX": {
    "action": "SELL",
-   "net": -0.525,
+   "net": -0.524,
    "agree": 1.0,
    "votes": 2
   },
   "UNI": {
    "action": "SELL",
-   "net": -0.525,
+   "net": -0.524,
    "agree": 1.0,
    "votes": 2
   },
   "VVV": {
    "action": "HOLD",
-   "net": -0.091,
+   "net": -0.093,
    "agree": 0.5,
    "votes": 2
   },
   "WLD": {
    "action": "SELL",
-   "net": -0.525,
+   "net": -0.524,
    "agree": 1.0,
    "votes": 2
   },
@@ -322,7 +322,7 @@
   },
   "XMU": {
    "action": "HOLD",
-   "net": 0.102,
+   "net": 0.1,
    "agree": 0.5,
    "votes": 2
   },
