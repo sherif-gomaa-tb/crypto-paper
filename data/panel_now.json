@@ -1,6 +1,6 @@
 {
  "date": "2026-12-24",
- "updated": "2026-12-25 07:03",
+ "updated": "2026-12-25 08:06",
  "panel": {
   "AAVE": {
    "action": "SELL",
@@ -20,6 +20,12 @@
    "agree": 0.5,
    "votes": 2
   },
+  "ALLO": {
+   "action": "HOLD",
+   "net": -0.093,
+   "agree": 0.5,
+   "votes": 2
+  },
   "APT": {
    "action": "SELL",
    "net": -0.343,
@@ -32,13 +38,13 @@
    "agree": 1.0,
    "votes": 2
   },
-  "ASTER": {
+  "AVAX": {
    "action": "SELL",
    "net": -0.343,
    "agree": 1.0,
    "votes": 2
   },
-  "AVAX": {
+  "BABY": {
    "action": "SELL",
    "net": -0.343,
    "agree": 1.0,
@@ -71,6 +77,12 @@
   "CC": {
    "action": "SELL",
    "net": -0.524,
+   "agree": 1.0,
+   "votes": 2
+  },
+  "CRV": {
+   "action": "SELL",
+   "net": -0.343,
    "agree": 1.0,
    "votes": 2
   },
@@ -135,6 +147,12 @@
    "votes": 2
   },
   "ICP": {
+   "action": "SELL",
+   "net": -0.343,
+   "agree": 1.0,
+   "votes": 2
+  },
+  "INJ": {
    "action": "SELL",
    "net": -0.343,
    "agree": 1.0,
@@ -224,12 +242,6 @@
    "agree": 0.5,
    "votes": 2
   },
-  "PROS": {
-   "action": "HOLD",
-   "net": 0.1,
-   "agree": 0.5,
-   "votes": 2
-  },
   "PUMP": {
    "action": "SELL",
    "net": -0.524,
@@ -296,6 +308,12 @@
    "agree": 1.0,
    "votes": 2
   },
+  "VIRTUAL": {
+   "action": "SELL",
+   "net": -0.343,
+   "agree": 1.0,
+   "votes": 2
+  },
   "VVV": {
    "action": "HOLD",
    "net": -0.093,
@@ -341,6 +359,12 @@
   "ZEC": {
    "action": "SELL",
    "net": -0.343,
+   "agree": 1.0,
+   "votes": 2
+  },
+  "ZIL": {
+   "action": "SELL",
+   "net": -0.524,
    "agree": 1.0,
    "votes": 2
   },
