@@ -1,12 +1,12 @@
 {
- "equity": 3823.8182,
+ "equity": 3810.7346,
  "reference": 3929.63,
  "target": 39296.3,
- "multiple": 0.9731,
+ "multiple": 0.9697,
  "started": "2026-12-20 08:00",
- "done_t": 1798221600000,
+ "done_t": 1798225200000,
  "days_left": 25,
- "cycles": 116,
+ "cycles": 117,
  "model_failures": 4,
  "open_positions": [
   "VVV-USDT"
