@@ -1,12 +1,12 @@
 {
- "equity": 3868.0456,
+ "equity": 3863.9311,
  "reference": 3929.63,
  "target": 39296.3,
- "multiple": 0.9843,
+ "multiple": 0.9833,
  "started": "2026-12-20 08:00",
- "done_t": 1798153200000,
+ "done_t": 1798156800000,
  "days_left": 26,
- "cycles": 99,
+ "cycles": 100,
  "model_failures": 4,
  "open_positions": [
   "MON-USDT",
