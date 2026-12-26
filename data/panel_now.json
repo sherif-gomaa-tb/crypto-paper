@@ -1,6 +1,6 @@
 {
- "date": "2026-12-24",
- "updated": "2026-12-25 23:01",
+ "date": "2026-12-25",
+ "updated": "2026-12-26 00:05",
  "panel": {
   "AAVE": {
    "action": "SELL",
@@ -70,8 +70,8 @@
   },
   "BTC": {
    "action": "HOLD",
-   "net": -0.041,
-   "agree": 0.67,
+   "net": 0.257,
+   "agree": 0.33,
    "votes": 3
   },
   "CC": {
@@ -112,7 +112,7 @@
   },
   "ETH": {
    "action": "HOLD",
-   "net": 0.057,
+   "net": 0.294,
    "agree": 0.33,
    "votes": 3
   },
@@ -172,13 +172,13 @@
   },
   "LIT": {
    "action": "SELL",
-   "net": -0.343,
+   "net": -0.524,
    "agree": 1.0,
    "votes": 2
   },
   "LTC": {
    "action": "SELL",
-   "net": -0.524,
+   "net": -0.343,
    "agree": 1.0,
    "votes": 2
   },
@@ -195,10 +195,10 @@
    "votes": 2
   },
   "NEAR": {
-   "action": "HOLD",
-   "net": -0.315,
+   "action": "SELL",
+   "net": -0.343,
    "agree": 1.0,
-   "votes": 1
+   "votes": 2
   },
   "NIGHT": {
    "action": "SELL",
@@ -262,13 +262,13 @@
   },
   "SOL": {
    "action": "HOLD",
-   "net": -0.276,
+   "net": -0.225,
    "agree": 0.67,
    "votes": 3
   },
   "STRK": {
    "action": "HOLD",
-   "net": -0.093,
+   "net": 0.1,
    "agree": 0.5,
    "votes": 2
   },
@@ -322,7 +322,7 @@
   },
   "WLD": {
    "action": "SELL",
-   "net": -0.524,
+   "net": -0.343,
    "agree": 1.0,
    "votes": 2
   },
