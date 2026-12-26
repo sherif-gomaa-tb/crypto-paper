@@ -1,12 +1,12 @@
 {
- "equity": 95.6791,
+ "equity": 95.5584,
  "reference": 100.0,
  "target": 1000.0,
- "multiple": 0.9568,
+ "multiple": 0.9556,
  "started": "2026-12-20 07:00",
- "done_t": 1798236000000,
+ "done_t": 1798239600000,
  "days_left": 25,
- "cycles": 130,
+ "cycles": 131,
  "model_failures": 4,
  "open_positions": [
   "ZEC-USDT",
