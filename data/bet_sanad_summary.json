@@ -1,15 +1,16 @@
 {
- "equity": 3814.9148,
+ "equity": 3817.3003,
  "reference": 3929.63,
  "target": 39296.3,
- "multiple": 0.9708,
+ "multiple": 0.9714,
  "started": "2026-12-20 08:00",
- "done_t": 1798239600000,
+ "done_t": 1798243200000,
  "days_left": 25,
- "cycles": 121,
+ "cycles": 122,
  "model_failures": 4,
  "open_positions": [
-  "PUMP-USDT"
+  "PUMP-USDT",
+  "CC-USDT"
  ],
  "closed_trades": 8,
  "seed": {
