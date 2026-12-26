@@ -1,7 +1,7 @@
 {
- "equity": 91.5784,
+ "equity": 90.5654,
  "reference": 100.0,
- "return_pct": -8.422,
+ "return_pct": -9.435,
  "target_usd": 1000.0,
  "target_multiple": 10.0,
  "days": 30,
@@ -15,14 +15,13 @@
  "max_hold_hours": 48,
  "max_gain_per_winning_trade_pct_of_book": 8.0,
  "started": "2026-12-20 09:00",
- "done_bar": "2026-12-26 05:00",
- "cycles": 110,
+ "done_bar": "2026-12-26 06:00",
+ "cycles": 111,
  "model_failures": 3,
  "open_positions": [
-  "MMT-USDT",
   "BABY-USDT"
  ],
- "closed_trades": 5,
+ "closed_trades": 6,
  "compared_to": {
   "state.json": {
    "equity": 48.1735,
