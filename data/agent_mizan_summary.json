@@ -1,7 +1,7 @@
 {
- "equity": 14.1313,
+ "equity": 14.1337,
  "reference": 15.0,
- "return_pct": -5.791,
+ "return_pct": -5.775,
  "target_usd": 150.0,
  "target_multiple": 10.0,
  "days": 30,
@@ -15,8 +15,8 @@
  "max_hold_hours": 48,
  "max_gain_per_winning_trade_pct_of_book": 8.0,
  "started": "2026-12-20 09:00",
- "done_bar": "2026-12-25 22:00",
- "cycles": 128,
+ "done_bar": "2026-12-25 23:00",
+ "cycles": 129,
  "model_failures": 3,
  "open_positions": [
   "ETH-USDT"
