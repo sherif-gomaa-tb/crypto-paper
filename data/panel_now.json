@@ -1,6 +1,6 @@
 {
  "date": "2026-12-25",
- "updated": "2026-12-26 08:05",
+ "updated": "2026-12-26 09:01",
  "panel": {
   "AAVE": {
    "action": "SELL",
@@ -20,12 +20,6 @@
    "agree": 0.5,
    "votes": 2
   },
-  "ALLO": {
-   "action": "HOLD",
-   "net": -0.096,
-   "agree": 0.5,
-   "votes": 2
-  },
   "APT": {
    "action": "SELL",
    "net": -0.342,
@@ -39,12 +33,6 @@
    "votes": 2
   },
   "AVAX": {
-   "action": "SELL",
-   "net": -0.342,
-   "agree": 1.0,
-   "votes": 2
-  },
-  "BABY": {
    "action": "SELL",
    "net": -0.342,
    "agree": 1.0,
@@ -74,19 +62,25 @@
    "agree": 0.33,
    "votes": 3
   },
+  "CATI": {
+   "action": "HOLD",
+   "net": -0.096,
+   "agree": 0.5,
+   "votes": 2
+  },
   "CC": {
    "action": "SELL",
    "net": -0.522,
    "agree": 1.0,
    "votes": 2
   },
-  "CRV": {
+  "CORE": {
    "action": "SELL",
-   "net": -0.342,
+   "net": -0.522,
    "agree": 1.0,
    "votes": 2
   },
-  "DATA": {
+  "CRV": {
    "action": "SELL",
    "net": -0.342,
    "agree": 1.0,
@@ -182,12 +176,6 @@
    "agree": 1.0,
    "votes": 2
   },
-  "MMT": {
-   "action": "SELL",
-   "net": -0.342,
-   "agree": 1.0,
-   "votes": 2
-  },
   "MON": {
    "action": "SELL",
    "net": -0.342,
@@ -218,12 +206,6 @@
    "agree": 1.0,
    "votes": 1
   },
-  "OP": {
-   "action": "SELL",
-   "net": -0.342,
-   "agree": 1.0,
-   "votes": 2
-  },
   "PEPE": {
    "action": "SELL",
    "net": -0.342,
@@ -235,6 +217,12 @@
    "net": -0.342,
    "agree": 1.0,
    "votes": 2
+  },
+  "PNUT": {
+   "action": "HOLD",
+   "net": -0.315,
+   "agree": 1.0,
+   "votes": 1
   },
   "PONS": {
    "action": "HOLD",
@@ -271,12 +259,6 @@
    "net": 0.095,
    "agree": 0.5,
    "votes": 2
-  },
-  "STRN": {
-   "action": "HOLD",
-   "net": -0.315,
-   "agree": 1.0,
-   "votes": 1
   },
   "SUI": {
    "action": "SELL",
@@ -320,6 +302,12 @@
    "agree": 0.5,
    "votes": 2
   },
+  "WET": {
+   "action": "SELL",
+   "net": -0.342,
+   "agree": 1.0,
+   "votes": 2
+  },
   "WLD": {
    "action": "SELL",
    "net": -0.342,
@@ -338,18 +326,6 @@
    "agree": 1.0,
    "votes": 2
   },
-  "XMU": {
-   "action": "HOLD",
-   "net": 0.095,
-   "agree": 0.5,
-   "votes": 2
-  },
-  "XPL": {
-   "action": "SELL",
-   "net": -0.342,
-   "agree": 1.0,
-   "votes": 2
-  },
   "XRP": {
    "action": "SELL",
    "net": -0.342,
@@ -359,12 +335,6 @@
   "ZEC": {
    "action": "SELL",
    "net": -0.342,
-   "agree": 1.0,
-   "votes": 2
-  },
-  "ZIL": {
-   "action": "SELL",
-   "net": -0.522,
    "agree": 1.0,
    "votes": 2
   },
