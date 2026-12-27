@@ -1,6 +1,6 @@
 {
  "date": "2026-12-26",
- "updated": "2026-12-27 00:03",
+ "updated": "2026-12-27 01:00",
  "panel": {
   "AAVE": {
    "action": "SELL",
@@ -16,7 +16,7 @@
   },
   "ALGO": {
    "action": "HOLD",
-   "net": 0.095,
+   "net": 0.096,
    "agree": 0.5,
    "votes": 2
   },
@@ -58,13 +58,13 @@
   },
   "BTC": {
    "action": "HOLD",
-   "net": -0.139,
+   "net": -0.155,
    "agree": 0.67,
    "votes": 3
   },
   "CATI": {
    "action": "HOLD",
-   "net": 0.095,
+   "net": 0.096,
    "agree": 0.5,
    "votes": 2
   },
@@ -106,7 +106,7 @@
   },
   "ETH": {
    "action": "HOLD",
-   "net": 0.069,
+   "net": 0.05,
    "agree": 0.33,
    "votes": 3
   },
@@ -226,7 +226,7 @@
   },
   "PONS": {
    "action": "HOLD",
-   "net": 0.095,
+   "net": 0.096,
    "agree": 0.5,
    "votes": 2
   },
@@ -250,13 +250,13 @@
   },
   "SOL": {
    "action": "HOLD",
-   "net": -0.293,
+   "net": -0.298,
    "agree": 0.67,
    "votes": 3
   },
   "STRK": {
    "action": "HOLD",
-   "net": -0.096,
+   "net": -0.095,
    "agree": 0.5,
    "votes": 2
   },
@@ -298,7 +298,7 @@
   },
   "VVV": {
    "action": "HOLD",
-   "net": -0.096,
+   "net": -0.095,
    "agree": 0.5,
    "votes": 2
   },
