@@ -1,7 +1,7 @@
 {
- "equity": 14.4717,
+ "equity": 14.2784,
  "reference": 15.0,
- "return_pct": -3.522,
+ "return_pct": -4.811,
  "target_usd": 150.0,
  "target_multiple": 10.0,
  "days": 30,
@@ -15,8 +15,8 @@
  "max_hold_hours": 48,
  "max_gain_per_winning_trade_pct_of_book": 8.0,
  "started": "2026-12-20 09:00",
- "done_bar": "2026-12-27 12:00",
- "cycles": 166,
+ "done_bar": "2026-12-27 13:00",
+ "cycles": 167,
  "model_failures": 4,
  "open_positions": [
   "UNI-USDT",
