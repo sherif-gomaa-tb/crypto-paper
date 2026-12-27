@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27 08:03",
+ "updated": "2026-12-27 09:08",
  "mode": "PAPER ONLY",
  "started": "2026-12-19 19:03",
  "started_first": "2026-12-03 13:00",
@@ -2156,9 +2156,15 @@
    "equity": 48.1735,
    "hold": 49.9284,
    "hold_all": 49.9284
+  },
+  {
+   "time": "2026-12-27 08:00",
+   "equity": 48.1735,
+   "hold": 50.0287,
+   "hold_all": 50.0287
   }
  ],
- "coins": 57,
+ "coins": 55,
  "closed_trades_total": 167,
  "closed_wins_total": 61,
  "closed_trades_epoch": 31,
