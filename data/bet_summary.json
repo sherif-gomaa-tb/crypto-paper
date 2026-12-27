@@ -1,12 +1,12 @@
 {
- "equity": 95.4926,
+ "equity": 95.9722,
  "reference": 100.0,
  "target": 1000.0,
- "multiple": 0.9549,
+ "multiple": 0.9597,
  "started": "2026-12-20 07:00",
- "done_t": 1798358400000,
+ "done_t": 1798362000000,
  "days_left": 23,
- "cycles": 164,
+ "cycles": 165,
  "model_failures": 4,
  "open_positions": [
   "NIGHT-USDT"
