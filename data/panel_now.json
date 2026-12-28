@@ -1,6 +1,6 @@
 {
  "date": "2026-12-27",
- "updated": "2026-12-28 09:06",
+ "updated": "2026-12-28 10:09",
  "panel": {
   "ADA": {
    "action": "SELL",
@@ -50,6 +50,12 @@
    "agree": 1.0,
    "votes": 2
   },
+  "CARDS": {
+   "action": "SELL",
+   "net": -0.342,
+   "agree": 1.0,
+   "votes": 2
+  },
   "CATI": {
    "action": "HOLD",
    "net": 0.096,
@@ -69,12 +75,6 @@
    "votes": 2
   },
   "CORE": {
-   "action": "SELL",
-   "net": -0.342,
-   "agree": 1.0,
-   "votes": 2
-  },
-  "CRV": {
    "action": "SELL",
    "net": -0.342,
    "agree": 1.0,
@@ -170,12 +170,6 @@
    "agree": 1.0,
    "votes": 2
   },
-  "MOVE": {
-   "action": "SELL",
-   "net": -0.342,
-   "agree": 1.0,
-   "votes": 2
-  },
   "NEAR": {
    "action": "HOLD",
    "net": -0.315,
@@ -200,6 +194,12 @@
    "agree": 1.0,
    "votes": 1
   },
+  "PENGU": {
+   "action": "SELL",
+   "net": -0.342,
+   "agree": 1.0,
+   "votes": 2
+  },
   "PEPE": {
    "action": "HOLD",
    "net": 0.096,
@@ -211,12 +211,6 @@
    "net": -0.342,
    "agree": 1.0,
    "votes": 2
-  },
-  "PNUT": {
-   "action": "HOLD",
-   "net": -0.315,
-   "agree": 1.0,
-   "votes": 1
   },
   "PONS": {
    "action": "HOLD",
@@ -282,12 +276,6 @@
    "action": "HOLD",
    "net": -0.095,
    "agree": 0.5,
-   "votes": 2
-  },
-  "WET": {
-   "action": "SELL",
-   "net": -0.342,
-   "agree": 1.0,
    "votes": 2
   },
   "WLD": {

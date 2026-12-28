@@ -1,42 +1,42 @@
 {
- "generated": "2026-12-27 09:08",
+ "generated": "2026-12-28 10:10",
  "days": 238,
- "samples": 12179,
- "coins": 55,
- "base_up_rate": 0.468,
+ "samples": 11663,
+ "coins": 53,
+ "base_up_rate": 0.469,
  "advisors": {
   "technical": {
-   "n": 8941,
-   "hits": 4653,
-   "rate": 0.52
+   "n": 8590,
+   "hits": 4500,
+   "rate": 0.524
   },
   "crypto_majors": {
-   "n": 453,
-   "hits": 245,
-   "rate": 0.541
+   "n": 452,
+   "hits": 244,
+   "rate": 0.54
   },
   "macro": {
-   "n": 11326,
-   "hits": 6022,
-   "rate": 0.532
+   "n": 10796,
+   "hits": 5713,
+   "rate": 0.529
   },
   "altcoins": {
-   "n": 164,
+   "n": 165,
    "hits": 87,
-   "rate": 0.53
+   "rate": 0.527
   }
  },
  "panel": {
   "BUY": {
-   "n": 2572,
-   "hits": 1339,
-   "rate": 0.521,
-   "avg_next_day_pct": 0.42
+   "n": 2475,
+   "hits": 1294,
+   "rate": 0.523,
+   "avg_next_day_pct": 0.45
   },
   "SELL": {
-   "n": 3401,
-   "hits": 1963,
-   "rate": 0.577,
+   "n": 3276,
+   "hits": 1899,
+   "rate": 0.58,
    "avg_next_day_pct": 0.45
   }
  },
