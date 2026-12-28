@@ -1,6 +1,6 @@
 {
  "date": "2026-12-27",
- "updated": "2026-12-28 00:02",
+ "updated": "2026-12-28 01:06",
  "panel": {
   "ADA": {
    "action": "SELL",
@@ -100,7 +100,7 @@
   },
   "ETH": {
    "action": "HOLD",
-   "net": 0.02,
+   "net": 0.007,
    "agree": 0.33,
    "votes": 3
   },
