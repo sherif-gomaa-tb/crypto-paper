@@ -317,7 +317,7 @@
    "avg": -0.157,
    "win": 0.377
   },
-  "status": "pending",
+  "status": "deferred",
   "first_seen": "2026-12-13 01:03",
   "proposed_action": "skip entries matching this pattern (needs the user's yes, then add to data/learn/avoid.json)",
   "evidence_notes": [
@@ -339,7 +339,25 @@
    }
   ],
   "caution": "small samples can be luck; the pattern is only a suggestion until approved",
-  "qualifies_now": true
+  "qualifies_now": true,
+  "decided_at": "2026-12-28 05:29",
+  "decided_at_cairo": "2026-12-28 07:29",
+  "decided_by": "main: no approval now (message agentmsg-01MAXHTGFVFJGMXA8ZMBNAB88V relayed to the crypto task agent); keep all four pending items as deferred until the breakout edge gate reopens and the book takes entries again",
+  "decision_reason": "deferred, not judged: the breakout book has been closed to new entries since 22 Dec, so a skip rule would neither execute nor be measured. Numbers at deferral (original book only, ungated): n=5, avg -3.164%, wins 0, 5 of 5 exits by stop, 0 at exactly -3.29%.",
+  "numbers_at_decision": {
+   "group": {
+    "n": 5,
+    "avg": -3.164,
+    "win": 0.0
+   },
+   "rest": {
+    "n": 162,
+    "avg": -0.157,
+    "win": 0.377
+   },
+   "note": "counts are the original (ungated) book, same basis the layer uses; all-books closed_trades.json also counts the gated duplicates"
+  },
+  "numbers_stale_at_decision": false
  },
  {
   "id": "breakout|coin|AAVE-USDT",
@@ -356,7 +374,7 @@
    "avg": -0.178,
    "win": 0.373
   },
-  "status": "pending",
+  "status": "deferred",
   "first_seen": "2026-12-13 07:06",
   "proposed_action": "skip entries matching this pattern (needs the user's yes, then add to data/learn/avoid.json)",
   "evidence_notes": [
@@ -378,7 +396,25 @@
    }
   ],
   "caution": "small samples can be luck; the pattern is only a suggestion until approved",
-  "qualifies_now": true
+  "qualifies_now": true,
+  "decided_at": "2026-12-28 05:29",
+  "decided_at_cairo": "2026-12-28 07:29",
+  "decided_by": "main: no approval now (message agentmsg-01MAXHTGFVFJGMXA8ZMBNAB88V relayed to the crypto task agent); keep all four pending items as deferred until the breakout edge gate reopens and the book takes entries again",
+  "decision_reason": "deferred, not judged: the breakout book has been closed to new entries since 22 Dec, so a skip rule would neither execute nor be measured. Numbers at deferral (original book only, ungated): n=6, avg -2.106%, wins 1, 5 of 6 exits by stop, 1 at exactly -3.29%.",
+  "numbers_at_decision": {
+   "group": {
+    "n": 6,
+    "avg": -2.106,
+    "win": 0.167
+   },
+   "rest": {
+    "n": 161,
+    "avg": -0.178,
+    "win": 0.373
+   },
+   "note": "counts are the original (ungated) book, same basis the layer uses; all-books closed_trades.json also counts the gated duplicates"
+  },
+  "numbers_stale_at_decision": false
  },
  {
   "id": "breakout|coin|CT-USDT",
@@ -395,7 +431,7 @@
    "avg": -0.176,
    "win": 0.379
   },
-  "status": "pending",
+  "status": "deferred",
   "first_seen": "2026-12-21 03:02",
   "proposed_action": "skip entries matching this pattern (needs the user's yes, then add to data/learn/avoid.json)",
   "evidence_notes": [
@@ -417,7 +453,25 @@
    }
   ],
   "caution": "small samples can be luck; the pattern is only a suggestion until approved",
-  "qualifies_now": true
+  "qualifies_now": true,
+  "decided_at": "2026-12-28 05:29",
+  "decided_at_cairo": "2026-12-28 07:29",
+  "decided_by": "main: no approval now (message agentmsg-01MAXHTGFVFJGMXA8ZMBNAB88V relayed to the crypto task agent); keep all four pending items as deferred until the breakout edge gate reopens and the book takes entries again",
+  "decision_reason": "deferred, not judged: the breakout book has been closed to new entries since 22 Dec, so a skip rule would neither execute nor be measured. Numbers at deferral (original book only, ungated): n=6, avg -2.163%, wins 0, 6 of 6 exits by stop, 1 at exactly -3.29%.",
+  "numbers_at_decision": {
+   "group": {
+    "n": 6,
+    "avg": -2.163,
+    "win": 0.0
+   },
+   "rest": {
+    "n": 161,
+    "avg": -0.176,
+    "win": 0.379
+   },
+   "note": "counts are the original (ungated) book, same basis the layer uses; all-books closed_trades.json also counts the gated duplicates"
+  },
+  "numbers_stale_at_decision": false
  },
  {
   "id": "breakout|coin|PROS-USDT",
@@ -434,7 +488,7 @@
    "avg": -0.169,
    "win": 0.377
   },
-  "status": "pending",
+  "status": "deferred",
   "first_seen": "2026-12-21 11:02",
   "proposed_action": "skip entries matching this pattern (needs the user's yes, then add to data/learn/avoid.json)",
   "evidence_notes": [
@@ -456,6 +510,24 @@
    }
   ],
   "caution": "small samples can be luck; the pattern is only a suggestion until approved",
-  "qualifies_now": true
+  "qualifies_now": true,
+  "decided_at": "2026-12-28 05:29",
+  "decided_at_cairo": "2026-12-28 07:29",
+  "decided_by": "main: no approval now (message agentmsg-01MAXHTGFVFJGMXA8ZMBNAB88V relayed to the crypto task agent); keep all four pending items as deferred until the breakout edge gate reopens and the book takes entries again",
+  "decision_reason": "deferred, not judged: the breakout book has been closed to new entries since 22 Dec, so a skip rule would neither execute nor be measured. Numbers at deferral (original book only, ungated): n=5, avg -2.789%, wins 0, 5 of 5 exits by stop, 4 at exactly -3.29%.",
+  "numbers_at_decision": {
+   "group": {
+    "n": 5,
+    "avg": -2.789,
+    "win": 0.0
+   },
+   "rest": {
+    "n": 162,
+    "avg": -0.169,
+    "win": 0.377
+   },
+   "note": "counts are the original (ungated) book, same basis the layer uses; all-books closed_trades.json also counts the gated duplicates"
+  },
+  "numbers_stale_at_decision": false
  }
 ]
