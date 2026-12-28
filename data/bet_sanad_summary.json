@@ -1,14 +1,17 @@
 {
- "equity": 3685.9338,
+ "equity": 3676.2819,
  "reference": 3929.63,
  "target": 39296.3,
- "multiple": 0.938,
+ "multiple": 0.9355,
  "started": "2026-12-20 08:00",
- "done_t": 1798452000000,
+ "done_t": 1798455600000,
  "days_left": 22,
- "cycles": 173,
+ "cycles": 174,
  "model_failures": 5,
- "open_positions": [],
+ "open_positions": [
+  "OKB-USDT",
+  "CATI-USDT"
+ ],
  "closed_trades": 11,
  "seed": {
   "equity": 3929.63,
