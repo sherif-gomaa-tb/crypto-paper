@@ -1,12 +1,12 @@
 {
- "equity": 3873.5447,
+ "equity": 3906.2943,
  "reference": 3929.63,
  "target": 39296.3,
- "multiple": 0.9857,
+ "multiple": 0.9941,
  "started": "2026-12-20 08:00",
- "done_t": 1798423200000,
+ "done_t": 1798426800000,
  "days_left": 23,
- "cycles": 168,
+ "cycles": 169,
  "model_failures": 5,
  "open_positions": [
   "XDP-USDT"
