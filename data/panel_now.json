@@ -1,6 +1,6 @@
 {
- "date": "2026-12-26",
- "updated": "2026-12-27 23:09",
+ "date": "2026-12-27",
+ "updated": "2026-12-28 00:02",
  "panel": {
   "ADA": {
    "action": "SELL",
@@ -45,10 +45,10 @@
    "votes": 2
   },
   "BTC": {
-   "action": "HOLD",
-   "net": -0.155,
-   "agree": 0.67,
-   "votes": 3
+   "action": "SELL",
+   "net": -0.342,
+   "agree": 1.0,
+   "votes": 2
   },
   "CATI": {
    "action": "HOLD",
@@ -93,14 +93,14 @@
    "votes": 2
   },
   "ENA": {
-   "action": "SELL",
-   "net": -0.522,
-   "agree": 1.0,
+   "action": "HOLD",
+   "net": 0.096,
+   "agree": 0.5,
    "votes": 2
   },
   "ETH": {
    "action": "HOLD",
-   "net": 0.05,
+   "net": 0.02,
    "agree": 0.33,
    "votes": 3
   },
@@ -154,7 +154,7 @@
   },
   "LIT": {
    "action": "SELL",
-   "net": -0.522,
+   "net": -0.342,
    "agree": 1.0,
    "votes": 2
   },
@@ -172,15 +172,15 @@
   },
   "MOVE": {
    "action": "SELL",
-   "net": -0.522,
+   "net": -0.342,
    "agree": 1.0,
    "votes": 2
   },
   "NEAR": {
-   "action": "SELL",
-   "net": -0.342,
+   "action": "HOLD",
+   "net": -0.315,
    "agree": 1.0,
-   "votes": 2
+   "votes": 1
   },
   "NIGHT": {
    "action": "SELL",
@@ -201,9 +201,9 @@
    "votes": 1
   },
   "PEPE": {
-   "action": "SELL",
-   "net": -0.342,
-   "agree": 1.0,
+   "action": "HOLD",
+   "net": 0.096,
+   "agree": 0.5,
    "votes": 2
   },
   "PI": {
@@ -231,14 +231,14 @@
    "votes": 2
   },
   "SOL": {
-   "action": "HOLD",
-   "net": -0.298,
-   "agree": 0.67,
-   "votes": 3
+   "action": "SELL",
+   "net": -0.342,
+   "agree": 1.0,
+   "votes": 2
   },
   "STRK": {
    "action": "HOLD",
-   "net": -0.095,
+   "net": 0.096,
    "agree": 0.5,
    "votes": 2
   },
@@ -274,7 +274,7 @@
   },
   "UNI": {
    "action": "SELL",
-   "net": -0.522,
+   "net": -0.342,
    "agree": 1.0,
    "votes": 2
   },
@@ -286,7 +286,7 @@
   },
   "WET": {
    "action": "SELL",
-   "net": -0.522,
+   "net": -0.342,
    "agree": 1.0,
    "votes": 2
   },
