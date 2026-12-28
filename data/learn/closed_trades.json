@@ -2171,6 +2171,19 @@
   "btc24": -0.37
  },
  {
+  "book": "state",
+  "rule": "breakout",
+  "gated": false,
+  "coin": "PUMP-USDT",
+  "entry": "2026-12-28 21:00",
+  "exit": "2026-12-28 22:00",
+  "panel": "SELL",
+  "why_exit": "stop",
+  "pnl": 0.0983,
+  "pnl_pct": 1.46,
+  "btc24": -2.2
+ },
+ {
   "book": "dip_state",
   "rule": "dip",
   "gated": false,

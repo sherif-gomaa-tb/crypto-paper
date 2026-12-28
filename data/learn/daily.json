@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28 22:03",
+ "updated": "2026-12-28 23:07",
  "start_ms": 1796302800000,
  "end_ms": 1798894800000,
  "day": 26,
@@ -53,7 +53,7 @@
   "lessons": 6,
   "reference_notes": 24,
   "mistakes": 182,
-  "closed_trades": 370,
+  "closed_trades": 371,
   "proposals": 10
  },
  "history": [
@@ -556,7 +556,7 @@
    "day": 26,
    "days_left": 5,
    "closed_by_rule": {
-    "breakout": 167,
+    "breakout": 168,
     "dip": 58
    },
    "rules_fingerprint": "b275c4711962",
@@ -566,7 +566,7 @@
     "lessons": 6,
     "reference_notes": 24,
     "mistakes": 182,
-    "closed_trades": 370,
+    "closed_trades": 371,
     "proposals": 10
    }
   }
