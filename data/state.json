@@ -5238,14 +5238,19 @@
   }
  ],
  "edge_halt": {
-  "latched": true,
+  "latched": false,
   "evaluated": "2026-12-22 04:09",
   "equity": 48.67,
   "n_closed": 25,
   "expectancy": -0.012998,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted",
   "extra_0p2_not_used": -0.014998,
-  "note": "Edge gate 11 Dec: expectancy at or below zero in this book. No new entries. Open positions run to their own exits. Resume only on explicit instruction."
+  "note": "Edge gate 11 Dec: expectancy at or below zero in this book. No new entries. Open positions run to their own exits. Resume only on explicit instruction.",
+  "override": {
+   "by": "owner (Sherif), via main",
+   "at": "2026-12-28 20:56",
+   "note": "Owner's explicit instruction, 28 Dec 2026 10:53 PM Cairo, relayed by main: resume entries in both gpt 1 books at main_14_6 (14% per name, max 6, 84% deployed). The edge gate keeps being evaluated and recorded but does not stop entries while this override is present. Sizes, floors (42.5) and exits unchanged."
+  }
  },
  "epoch": {
   "started_at": "2026-12-19 19:03",

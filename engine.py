@@ -208,15 +208,20 @@ def book_rule(st, now_ms=None):
     """Sizing in force for this book right now, from the book's own equity and its own closed trades. Pure: no writes."""
     now_ms = int(time.time() * 1000) if now_ms is None else now_ms
     e = edge_stats(st)
+    edge = st.get("edge_halt") or {}
+    override = edge.get("override") or None   # owner's explicit override, 28 Dec 2026 (relayed by main): the edge gate keeps
+                                              # being evaluated and recorded, but it does not stop entries while this is present
     if (st.get("floor_halt") or {}).get("latched"):
         return dict(tier="stopped_floor", alloc=0.0, max_pos=0, deploy=0.0, **e)
     daily = st.get("daily_loss_halt") or {}
     if daily.get("latched") and daily.get("date") == cairo_day(now_ms):
         return dict(tier="stopped_daily_loss", alloc=0.0, max_pos=0, deploy=0.0, **e)
-    if (st.get("edge_halt") or {}).get("latched"):
+    if edge.get("latched") and not override:
         return dict(tier="stopped_edge_gate", alloc=0.0, max_pos=0, deploy=0.0, **e)
     if e["n"] < GATE_MIN_TRADES:
         return dict(tier="under_25_capped", **SIZE_SMALL, **e)
+    if override:
+        return dict(tier="main_14_6", override=True, **SIZE_MAIN, **e)
     if (e["expectancy"] or 0) > 0:
         return dict(tier="main_14_6", **SIZE_MAIN, **e)
     if now_ms >= GATE_AT_MS:
@@ -230,6 +235,7 @@ def apply_edge_gate(st, now_ms=None):
     e = edge_stats(st)
     if e["n"] < GATE_MIN_TRADES: return st.get("edge_halt")
     cur = st.get("edge_halt") or {}
+    if cur.get("override"): return cur        # owner's override in force: never re-latch
     if cur.get("latched"): return cur
     eq = equity(st, st["last"]) if st["last"] else START_CASH
     if (e["expectancy"] or 0) <= 0:
