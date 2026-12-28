@@ -1,17 +1,15 @@
 {
- "equity": 3927.9299,
+ "equity": 3880.6612,
  "reference": 3929.63,
  "target": 39296.3,
- "multiple": 0.9996,
+ "multiple": 0.9875,
  "started": "2026-12-20 08:00",
- "done_t": 1798408800000,
+ "done_t": 1798416000000,
  "days_left": 23,
- "cycles": 166,
+ "cycles": 167,
  "model_failures": 5,
- "open_positions": [
-  "CC-USDT"
- ],
- "closed_trades": 9,
+ "open_positions": [],
+ "closed_trades": 10,
  "seed": {
   "equity": 3929.63,
   "source": "https://raw.githubusercontent.com/sherif-gomaa-tb/tb-cloud-advisors/main/state/live.json",
