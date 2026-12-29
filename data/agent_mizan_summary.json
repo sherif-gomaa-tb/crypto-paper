@@ -1,7 +1,7 @@
 {
- "equity": 13.844,
+ "equity": 13.6955,
  "reference": 15.0,
- "return_pct": -7.707,
+ "return_pct": -8.697,
  "target_usd": 150.0,
  "target_multiple": 10.0,
  "days": 30,
@@ -15,8 +15,8 @@
  "max_hold_hours": 48,
  "max_gain_per_winning_trade_pct_of_book": 8.0,
  "started": "2026-12-20 09:00",
- "done_bar": "2026-12-29 14:00",
- "cycles": 210,
+ "done_bar": "2026-12-29 15:00",
+ "cycles": 211,
  "model_failures": 8,
  "open_positions": [
   "AAVE-USDT",
