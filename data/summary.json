@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29 00:01",
+ "updated": "2026-12-29 01:04",
  "mode": "PAPER ONLY",
  "started": "2026-12-19 19:03",
  "started_first": "2026-12-03 13:00",
@@ -11,12 +11,12 @@
   "note": "Epoch 19 Dec 2026 (owner's instruction via main): a fresh book at a 50 USD reference. The balance counts this epoch only. The full log stays for the learner.",
   "previous_started": "2026-12-03 13:00"
  },
- "equity": 48.4996,
+ "equity": 48.3408,
  "start_cash": 50.0,
  "pace_start_cash": 50.0,
- "pnl_pct": -3.0,
- "pnl_pct_since_start": -3.0,
- "deployed_pct": 42.2,
+ "pnl_pct": -3.32,
+ "pnl_pct_since_start": -3.32,
+ "deployed_pct": 84.0,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
@@ -77,46 +77,34 @@
    "qty": 8.898015457135273,
    "entry": 0.7573579791866671,
    "t": 1798495200000,
-   "peak": 0.7729
+   "peak": 0.7767
   },
   "ICP-USDT": {
    "qty": 4.868156601679101,
    "entry": 1.3863909342835032,
    "t": 1798498800000,
-   "peak": 1.409
+   "peak": 1.411
+  },
+  "BTC-USDT": {
+   "qty": 0.00013823299575457706,
+   "entry": 49070.52200998027,
+   "t": 1798502400000,
+   "peak": 49150.0
+  },
+  "ETH-USDT": {
+   "qty": 0.0043025307797859074,
+   "entry": 1576.0945569675855,
+   "t": 1798502400000,
+   "peak": 1579.09
+  },
+  "NEAR-USDT": {
+   "qty": 3.022194030578519,
+   "entry": 2.2122106964854447,
+   "t": 1798502400000,
+   "peak": 2.217
   }
  },
  "trades": [
-  {
-   "time": "2026-12-12 04:00",
-   "coin": "ENA-USDT",
-   "side": "BUY",
-   "price": 0.10419643685774231,
-   "qty": 25730.620923080613,
-   "fee": 2.6810390183222723,
-   "why": "breakout",
-   "panel": "SELL"
-  },
-  {
-   "time": "2026-12-12 05:00",
-   "coin": "ENA-USDT",
-   "side": "SELL",
-   "price": 0.10197841834336782,
-   "qty": 25730.620923080613,
-   "fee": 2.6239680247285277,
-   "why": "stop",
-   "pnl": -62.37600063679474
-  },
-  {
-   "time": "2026-12-12 05:00",
-   "coin": "XPL-USDT",
-   "side": "SELL",
-   "price": 0.025753572718926178,
-   "qty": 104616.82249181574,
-   "fee": 2.6942569456659684,
-   "why": "stop",
-   "pnl": 18.9846098027665
-  },
   {
    "time": "2026-12-12 07:00",
    "coin": "ZEC-USDT",
@@ -1084,6 +1072,36 @@
    "price": 1.3863909342835032,
    "qty": 4.868156601679101,
    "fee": 0.0067491681792402934,
+   "why": "breakout",
+   "panel": "SELL"
+  },
+  {
+   "time": "2026-12-29 00:00",
+   "coin": "BTC-USDT",
+   "side": "BUY",
+   "price": 49070.52200998027,
+   "qty": 0.00013823299575457706,
+   "fee": 0.006783165260680482,
+   "why": "breakout",
+   "panel": "SELL"
+  },
+  {
+   "time": "2026-12-29 00:00",
+   "coin": "ETH-USDT",
+   "side": "BUY",
+   "price": 1576.0945569675855,
+   "qty": 0.0043025307797859074,
+   "fee": 0.006781195343206071,
+   "why": "breakout",
+   "panel": "HOLD"
+  },
+  {
+   "time": "2026-12-29 00:00",
+   "coin": "NEAR-USDT",
+   "side": "BUY",
+   "price": 2.2122106964854447,
+   "qty": 3.022194030578519,
+   "fee": 0.0066857299613002595,
    "why": "breakout",
    "panel": "SELL"
   }
@@ -2420,6 +2438,12 @@
    "equity": 48.4996,
    "hold": 49.5067,
    "hold_all": 49.5067
+  },
+  {
+   "time": "2026-12-29 00:00",
+   "equity": 48.3408,
+   "hold": 49.423,
+   "hold_all": 49.423
   }
  ],
  "coins": 53,

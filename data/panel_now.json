@@ -1,6 +1,6 @@
 {
  "date": "2026-12-28",
- "updated": "2026-12-29 00:00",
+ "updated": "2026-12-29 01:04",
  "panel": {
   "ADA": {
    "action": "SELL",
@@ -10,7 +10,7 @@
   },
   "ALGO": {
    "action": "HOLD",
-   "net": 0.096,
+   "net": 0.097,
    "agree": 0.5,
    "votes": 2
   },
@@ -46,7 +46,7 @@
   },
   "BTC": {
    "action": "SELL",
-   "net": -0.342,
+   "net": -0.347,
    "agree": 1.0,
    "votes": 3
   },
@@ -58,13 +58,13 @@
   },
   "CATI": {
    "action": "HOLD",
-   "net": -0.095,
+   "net": -0.094,
    "agree": 0.5,
    "votes": 2
   },
   "CC": {
    "action": "SELL",
-   "net": -0.522,
+   "net": -0.523,
    "agree": 1.0,
    "votes": 2
   },
@@ -76,7 +76,7 @@
   },
   "CORE": {
    "action": "SELL",
-   "net": -0.522,
+   "net": -0.523,
    "agree": 1.0,
    "votes": 2
   },
@@ -94,13 +94,13 @@
   },
   "ENA": {
    "action": "HOLD",
-   "net": 0.096,
+   "net": 0.097,
    "agree": 0.5,
    "votes": 2
   },
   "ETH": {
    "action": "HOLD",
-   "net": -0.112,
+   "net": -0.127,
    "agree": 0.67,
    "votes": 3
   },
@@ -130,7 +130,7 @@
   },
   "HYPE": {
    "action": "SELL",
-   "net": -0.522,
+   "net": -0.523,
    "agree": 1.0,
    "votes": 2
   },
@@ -202,7 +202,7 @@
   },
   "PEPE": {
    "action": "HOLD",
-   "net": 0.096,
+   "net": 0.097,
    "agree": 0.5,
    "votes": 2
   },
@@ -214,25 +214,25 @@
   },
   "PONS": {
    "action": "HOLD",
-   "net": 0.096,
+   "net": 0.097,
    "agree": 0.5,
    "votes": 2
   },
   "PUMP": {
    "action": "SELL",
-   "net": -0.522,
+   "net": -0.523,
    "agree": 1.0,
    "votes": 2
   },
   "SOL": {
    "action": "HOLD",
-   "net": -0.218,
+   "net": -0.222,
    "agree": 0.67,
    "votes": 3
   },
   "STRK": {
    "action": "HOLD",
-   "net": 0.096,
+   "net": 0.097,
    "agree": 0.5,
    "votes": 2
   },
@@ -250,7 +250,7 @@
   },
   "TAO": {
    "action": "SELL",
-   "net": -0.522,
+   "net": -0.523,
    "agree": 1.0,
    "votes": 2
   },
@@ -268,13 +268,13 @@
   },
   "UNI": {
    "action": "SELL",
-   "net": -0.522,
+   "net": -0.523,
    "agree": 1.0,
    "votes": 2
   },
   "VVV": {
    "action": "HOLD",
-   "net": -0.095,
+   "net": -0.094,
    "agree": 0.5,
    "votes": 2
   },

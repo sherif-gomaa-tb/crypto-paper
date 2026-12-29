@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29 00:01",
+ "updated": "2026-12-29 01:04",
  "mode": "PAPER ONLY",
  "started": "2026-12-19 19:03",
  "started_first": "2026-12-03 14:00",
@@ -11,12 +11,12 @@
   "note": "Epoch 19 Dec 2026 (owner's instruction via main): a fresh book at a 50 USD reference. The balance counts this epoch only. The full log stays for the learner.",
   "previous_started": "2026-12-03 14:00"
  },
- "equity": 49.4996,
+ "equity": 49.2437,
  "start_cash": 50.0,
  "pace_start_cash": 50.0,
- "pnl_pct": -1.0,
- "pnl_pct_since_start": -1.0,
- "deployed_pct": 0.0,
+ "pnl_pct": -1.51,
+ "pnl_pct_since_start": -1.51,
+ "deployed_pct": 41.7,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
@@ -66,38 +66,27 @@
  ],
  "halted": false,
  "entry_halt": null,
- "open_positions": {},
+ "open_positions": {
+  "ETH-USDT": {
+   "qty": 0.004392516152189979,
+   "entry": 1576.094557740745,
+   "t": 1798502400000,
+   "peak": 1579.09
+  },
+  "ONDO-USDT": {
+   "qty": 46.09471790672766,
+   "entry": 0.15015013769525787,
+   "t": 1798502400000,
+   "peak": 0.1505
+  },
+  "ENA-USDT": {
+   "qty": 55.69541998143529,
+   "entry": 0.12424427402974449,
+   "t": 1798502400000,
+   "peak": 0.12472
+  }
+ },
  "trades": [
-  {
-   "time": "2026-12-10 09:00",
-   "coin": "FIL-USDT",
-   "side": "SELL",
-   "price": 0.39961062130151737,
-   "qty": 6470.95807804642,
-   "fee": 2.5858635779842025,
-   "why": "stop",
-   "pnl": -81.77954995452592
-  },
-  {
-   "time": "2026-12-10 09:00",
-   "coin": "VVV-USDT",
-   "side": "SELL",
-   "price": 24.998087523917956,
-   "qty": 104.55316443444396,
-   "fee": 2.613629155434816,
-   "why": "stop",
-   "pnl": -58.8103349813332
-  },
-  {
-   "time": "2026-12-10 10:00",
-   "coin": "LTC-USDT",
-   "side": "SELL",
-   "price": 35.23207641400363,
-   "qty": 73.23462211873309,
-   "fee": 2.5802078026378847,
-   "why": "stop",
-   "pnl": -88.39145898146944
-  },
   {
    "time": "2026-12-10 12:00",
    "coin": "VVV-USDT",
@@ -1067,6 +1056,36 @@
    "fee": 0.004904431528867726,
    "why": "stop",
    "pnl": -0.0771800517250556
+  },
+  {
+   "time": "2026-12-29 00:00",
+   "coin": "ETH-USDT",
+   "side": "BUY",
+   "price": 1576.094557740745,
+   "qty": 0.004392516152189979,
+   "fee": 0.006923020802254944,
+   "why": "breakout",
+   "panel": "HOLD"
+  },
+  {
+   "time": "2026-12-29 00:00",
+   "coin": "ONDO-USDT",
+   "side": "BUY",
+   "price": 0.15015013769525787,
+   "qty": 46.09471790672766,
+   "fee": 0.006921128240719226,
+   "why": "breakout",
+   "panel": "HOLD"
+  },
+  {
+   "time": "2026-12-29 00:00",
+   "coin": "ENA-USDT",
+   "side": "BUY",
+   "price": 0.12424427402974449,
+   "qty": 55.69541998143529,
+   "fee": 0.006919837022375154,
+   "why": "breakout",
+   "panel": "HOLD"
   }
  ],
  "curve": [
@@ -2401,6 +2420,12 @@
    "equity": 49.4996,
    "hold": 49.5067,
    "hold_all": 49.5067
+  },
+  {
+   "time": "2026-12-29 00:00",
+   "equity": 49.2437,
+   "hold": 49.423,
+   "hold_all": 49.423
   }
  ],
  "coins": 53,
