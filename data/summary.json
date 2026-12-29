@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29 20:04",
+ "updated": "2026-12-29 21:08",
  "mode": "PAPER ONLY",
  "started": "2026-12-19 19:03",
  "started_first": "2026-12-03 13:00",
@@ -11,12 +11,12 @@
   "note": "Epoch 19 Dec 2026 (owner's instruction via main): a fresh book at a 50 USD reference. The balance counts this epoch only. The full log stays for the learner.",
   "previous_started": "2026-12-03 13:00"
  },
- "equity": 47.2328,
+ "equity": 47.1796,
  "start_cash": 50.0,
  "pace_start_cash": 50.0,
- "pnl_pct": -5.53,
- "pnl_pct_since_start": -5.53,
- "deployed_pct": 28.0,
+ "pnl_pct": -5.64,
+ "pnl_pct_since_start": -5.64,
+ "deployed_pct": 41.9,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
@@ -78,19 +78,15 @@
    "entry": 0.11499504066670949,
    "t": 1798567200000,
    "peak": 0.11529
+  },
+  "XDP-USDT": {
+   "qty": 580.415825066462,
+   "entry": 0.011381465613803902,
+   "t": 1798574400000,
+   "peak": 0.011426
   }
  },
  "trades": [
-  {
-   "time": "2026-12-12 17:00",
-   "coin": "LIT-USDT",
-   "side": "BUY",
-   "price": 1.9917861190622452,
-   "qty": 1323.5959524478178,
-   "fee": 2.6363200453325355,
-   "why": "breakout",
-   "panel": "HOLD"
-  },
   {
    "time": "2026-12-12 18:00",
    "coin": "LTC-USDT",
@@ -1080,6 +1076,16 @@
    "fee": 0.006623009761859241,
    "why": "breakout",
    "panel": "HOLD"
+  },
+  {
+   "time": "2026-12-29 20:00",
+   "coin": "XDP-USDT",
+   "side": "BUY",
+   "price": 0.011381465613803902,
+   "qty": 580.415825066462,
+   "fee": 0.006605982754701558,
+   "why": "breakout",
+   "panel": "SELL"
   }
  ],
  "curve": [
@@ -2534,6 +2540,12 @@
    "equity": 47.2328,
    "hold": 49.1838,
    "hold_all": 49.1838
+  },
+  {
+   "time": "2026-12-29 20:00",
+   "equity": 47.1796,
+   "hold": 49.1751,
+   "hold_all": 49.1751
   }
  ],
  "coins": 56,
