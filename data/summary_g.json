@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29 02:08",
+ "updated": "2026-12-29 03:02",
  "mode": "PAPER ONLY",
  "started": "2026-12-19 19:03",
  "started_first": "2026-12-03 14:00",
@@ -11,11 +11,11 @@
   "note": "Epoch 19 Dec 2026 (owner's instruction via main): a fresh book at a 50 USD reference. The balance counts this epoch only. The full log stays for the learner.",
   "previous_started": "2026-12-03 14:00"
  },
- "equity": 49.4671,
+ "equity": 49.4747,
  "start_cash": 50.0,
  "pace_start_cash": 50.0,
- "pnl_pct": -1.07,
- "pnl_pct_since_start": -1.07,
+ "pnl_pct": -1.05,
+ "pnl_pct_since_start": -1.05,
  "deployed_pct": 42.0,
  "sizing": {
   "tier": "main_14_6",
@@ -77,13 +77,13 @@
    "qty": 46.09471790672766,
    "entry": 0.15015013769525787,
    "t": 1798502400000,
-   "peak": 0.1505
+   "peak": 0.1507
   },
   "ENA-USDT": {
    "qty": 55.69541998143529,
    "entry": 0.12424427402974449,
    "t": 1798502400000,
-   "peak": 0.12624
+   "peak": 0.1265
   }
  },
  "trades": [
@@ -2432,6 +2432,12 @@
    "equity": 49.4671,
    "hold": 49.5358,
    "hold_all": 49.5358
+  },
+  {
+   "time": "2026-12-29 02:00",
+   "equity": 49.4747,
+   "hold": 49.5981,
+   "hold_all": 49.5981
   }
  ],
  "coins": 53,
