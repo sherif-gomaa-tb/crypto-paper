@@ -2327,6 +2327,19 @@
   "btc24": -0.91
  },
  {
+  "book": "state",
+  "rule": "breakout",
+  "gated": false,
+  "coin": "ALGO-USDT",
+  "entry": "2026-12-29 18:00",
+  "exit": "2026-12-29 21:00",
+  "panel": "HOLD",
+  "why_exit": "stop",
+  "pnl": -0.2017,
+  "pnl_pct": -3.046,
+  "btc24": -1.15
+ },
+ {
   "book": "dip_state",
   "rule": "dip",
   "gated": false,
@@ -4496,6 +4509,19 @@
   "pnl": -0.0284,
   "pnl_pct": -0.417,
   "btc24": -0.74
+ },
+ {
+  "book": "state_g",
+  "rule": "breakout",
+  "gated": true,
+  "coin": "ALGO-USDT",
+  "entry": "2026-12-29 18:00",
+  "exit": "2026-12-29 21:00",
+  "panel": "HOLD",
+  "why_exit": "stop",
+  "pnl": -0.207,
+  "pnl_pct": -3.046,
+  "btc24": -1.15
  },
  {
   "book": "dip_g_state",
