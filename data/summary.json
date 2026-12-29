@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29 13:09",
+ "updated": "2026-12-29 14:02",
  "mode": "PAPER ONLY",
  "started": "2026-12-19 19:03",
  "started_first": "2026-12-03 13:00",
@@ -11,19 +11,19 @@
   "note": "Epoch 19 Dec 2026 (owner's instruction via main): a fresh book at a 50 USD reference. The balance counts this epoch only. The full log stays for the learner.",
   "previous_started": "2026-12-03 13:00"
  },
- "equity": 47.9863,
+ "equity": 47.6881,
  "start_cash": 50.0,
  "pace_start_cash": 50.0,
- "pnl_pct": -4.03,
- "pnl_pct_since_start": -4.03,
- "deployed_pct": 55.9,
+ "pnl_pct": -4.62,
+ "pnl_pct_since_start": -4.62,
+ "deployed_pct": 70.2,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
   "max_pos": 6,
   "deploy_cap": 0.84,
-  "n_closed": 36,
-  "expectancy": -0.010252,
+  "n_closed": 37,
+  "expectancy": -0.010865,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": {
@@ -90,39 +90,15 @@
    "entry": 0.28714710249777187,
    "t": 1798545600000,
    "peak": 0.28714710249777187
+  },
+  "FIL-USDT": {
+   "qty": 15.276048875045358,
+   "entry": 0.43933946480755565,
+   "t": 1798549200000,
+   "peak": 0.44
   }
  },
  "trades": [
-  {
-   "time": "2026-12-12 08:00",
-   "coin": "BARD-USDT",
-   "side": "BUY",
-   "price": 0.09587366429569107,
-   "qty": 27717.51922378869,
-   "fee": 2.6573801331708804,
-   "why": "breakout",
-   "panel": "SELL"
-  },
-  {
-   "time": "2026-12-12 08:00",
-   "coin": "BARD-USDT",
-   "side": "SELL",
-   "price": 0.09284040938119051,
-   "qty": 27717.51922378869,
-   "fee": 2.57330583176756,
-   "why": "stop",
-   "pnl": -89.30498736825848
-  },
-  {
-   "time": "2026-12-12 09:00",
-   "coin": "ALLO-USDT",
-   "side": "SELL",
-   "price": 0.13374085165155633,
-   "qty": 20158.090832598686,
-   "fee": 2.6959602356211785,
-   "why": "stop",
-   "pnl": 34.51049833110392
-  },
   {
    "time": "2026-12-12 10:00",
    "coin": "TRX-USDT",
@@ -1092,6 +1068,36 @@
    "fee": 0.006704200922381093,
    "why": "breakout",
    "panel": "SELL"
+  },
+  {
+   "time": "2026-12-29 13:00",
+   "coin": "FIL-USDT",
+   "side": "BUY",
+   "price": 0.43933946480755565,
+   "qty": 15.276048875045358,
+   "fee": 0.00671137113713649,
+   "why": "breakout",
+   "panel": "SELL"
+  },
+  {
+   "time": "2026-12-29 13:00",
+   "coin": "STRN-USDT",
+   "side": "BUY",
+   "price": 0.04747766748515137,
+   "qty": 141.31893831614664,
+   "fee": 0.006709493562728627,
+   "why": "breakout",
+   "panel": "HOLD"
+  },
+  {
+   "time": "2026-12-29 13:00",
+   "coin": "STRN-USDT",
+   "side": "SELL",
+   "price": 0.046007060448788696,
+   "qty": 141.31893831614664,
+   "fee": 0.0065016689376695995,
+   "why": "stop",
+   "pnl": -0.2210357875594262
   }
  ],
  "curve": [
@@ -2504,12 +2510,18 @@
    "equity": 47.9863,
    "hold": 49.4506,
    "hold_all": 49.4506
+  },
+  {
+   "time": "2026-12-29 13:00",
+   "equity": 47.6881,
+   "hold": 49.4011,
+   "hold_all": 49.4011
   }
  ],
  "coins": 56,
- "closed_trades_total": 172,
+ "closed_trades_total": 173,
  "closed_wins_total": 63,
- "closed_trades_epoch": 36,
+ "closed_trades_epoch": 37,
  "closed_wins_epoch": 11,
  "epoch_start": "2026-12-19 19:03",
  "bars_processed": 1
