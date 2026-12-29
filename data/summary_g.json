@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29 18:07",
+ "updated": "2026-12-29 19:01",
  "mode": "PAPER ONLY",
  "started": "2026-12-19 19:03",
  "started_first": "2026-12-03 14:00",
@@ -11,12 +11,12 @@
   "note": "Epoch 19 Dec 2026 (owner's instruction via main): a fresh book at a 50 USD reference. The balance counts this epoch only. The full log stays for the learner.",
   "previous_started": "2026-12-03 14:00"
  },
- "equity": 48.5881,
+ "equity": 48.4635,
  "start_cash": 50.0,
  "pace_start_cash": 50.0,
- "pnl_pct": -2.82,
- "pnl_pct_since_start": -2.82,
- "deployed_pct": 14.1,
+ "pnl_pct": -3.07,
+ "pnl_pct_since_start": -3.07,
+ "deployed_pct": 27.9,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
@@ -72,19 +72,15 @@
    "entry": 3.7890881203267954e-06,
    "t": 1798516800000,
    "peak": 3.7999e-06
+  },
+  "ALGO-USDT": {
+   "qty": 59.09424451577858,
+   "entry": 0.11499504485222603,
+   "t": 1798567200000,
+   "peak": 0.11529
   }
  },
  "trades": [
-  {
-   "time": "2026-12-10 16:00",
-   "coin": "JTO-USDT",
-   "side": "SELL",
-   "price": 0.17021110199726827,
-   "qty": 16055.503464910258,
-   "fee": 2.7328249378833345,
-   "why": "stop",
-   "pnl": 101.16336732597028
-  },
   {
    "time": "2026-12-10 19:00",
    "coin": "XPL-USDT",
@@ -1074,6 +1070,16 @@
    "fee": 0.006802067591196769,
    "why": "stop",
    "pnl": -0.028435767859714467
+  },
+  {
+   "time": "2026-12-29 18:00",
+   "coin": "ALGO-USDT",
+   "side": "BUY",
+   "price": 0.11499504485222603,
+   "qty": 59.09424451577858,
+   "fee": 0.00679554529860037,
+   "why": "breakout",
+   "panel": "HOLD"
   }
  ],
  "curve": [
@@ -2516,6 +2522,12 @@
    "equity": 48.5881,
    "hold": 49.2858,
    "hold_all": 49.2858
+  },
+  {
+   "time": "2026-12-29 18:00",
+   "equity": 48.4635,
+   "hold": 49.2519,
+   "hold_all": 49.2519
   }
  ],
  "coins": 56,

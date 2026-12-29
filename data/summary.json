@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29 18:07",
+ "updated": "2026-12-29 19:01",
  "mode": "PAPER ONLY",
  "started": "2026-12-19 19:03",
  "started_first": "2026-12-03 13:00",
@@ -11,19 +11,19 @@
   "note": "Epoch 19 Dec 2026 (owner's instruction via main): a fresh book at a 50 USD reference. The balance counts this epoch only. The full log stays for the learner.",
   "previous_started": "2026-12-03 13:00"
  },
- "equity": 47.4811,
+ "equity": 47.2405,
  "start_cash": 50.0,
  "pace_start_cash": 50.0,
- "pnl_pct": -5.04,
- "pnl_pct_since_start": -5.04,
- "deployed_pct": 42.1,
+ "pnl_pct": -5.52,
+ "pnl_pct_since_start": -5.52,
+ "deployed_pct": 28.0,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
   "max_pos": 6,
   "deploy_cap": 0.84,
-  "n_closed": 41,
-  "expectancy": -0.010847,
+  "n_closed": 43,
+  "expectancy": -0.011364,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": {
@@ -67,56 +67,20 @@
  "halted": false,
  "entry_halt": null,
  "open_positions": {
-  "BTC-USDT": {
-   "qty": 0.00013823299575457706,
-   "entry": 49070.52200998027,
-   "t": 1798502400000,
-   "peak": 49318.7
-  },
   "TRX-USDT": {
    "qty": 23.347618220988714,
    "entry": 0.28714710249777187,
    "t": 1798545600000,
    "peak": 0.28714710249777187
   },
-  "ZEC-USDT": {
-   "qty": 0.007726135278695335,
-   "entry": 864.2134099487745,
-   "t": 1798563600000,
-   "peak": 879.43
+  "ALGO-USDT": {
+   "qty": 57.593872948440726,
+   "entry": 0.11499504066670949,
+   "t": 1798567200000,
+   "peak": 0.11529
   }
  },
  "trades": [
-  {
-   "time": "2026-12-12 15:00",
-   "coin": "BTC-USDT",
-   "side": "BUY",
-   "price": 48069.331090076295,
-   "qty": 0.054973653500173546,
-   "fee": 2.6425467513309737,
-   "why": "breakout",
-   "panel": "SELL"
-  },
-  {
-   "time": "2026-12-12 15:00",
-   "coin": "CT-USDT",
-   "side": "SELL",
-   "price": 0.14332216149147808,
-   "qty": 18403.138617944987,
-   "fee": 2.637577604951168,
-   "why": "stop",
-   "pnl": -31.663489680942348
-  },
-  {
-   "time": "2026-12-12 17:00",
-   "coin": "ZEC-USDT",
-   "side": "SELL",
-   "price": 726.2567074709781,
-   "qty": 3.582695377014752,
-   "fee": 2.6019565483822285,
-   "why": "stop",
-   "pnl": -75.20812008990606
-  },
   {
    "time": "2026-12-12 17:00",
    "coin": "LIT-USDT",
@@ -1086,6 +1050,36 @@
    "fee": 0.006468523796821811,
    "why": "stop",
    "pnl": -0.21990175485083174
+  },
+  {
+   "time": "2026-12-29 18:00",
+   "coin": "BTC-USDT",
+   "side": "SELL",
+   "price": 47791.29924206603,
+   "qty": 0.00013823299575457706,
+   "fee": 0.006606334465234236,
+   "why": "stop",
+   "pnl": -0.19022029517216055
+  },
+  {
+   "time": "2026-12-29 18:00",
+   "coin": "ZEC-USDT",
+   "side": "SELL",
+   "price": 852.1939953619516,
+   "qty": 0.007726135278695335,
+   "fee": 0.006584166091858303,
+   "why": "stop",
+   "pnl": -0.106124818875303
+  },
+  {
+   "time": "2026-12-29 18:00",
+   "coin": "ALGO-USDT",
+   "side": "BUY",
+   "price": 0.11499504066670949,
+   "qty": 57.593872948440726,
+   "fee": 0.006623009761859241,
+   "why": "breakout",
+   "panel": "HOLD"
   }
  ],
  "curve": [
@@ -2528,12 +2522,18 @@
    "equity": 47.4811,
    "hold": 49.2858,
    "hold_all": 49.2858
+  },
+  {
+   "time": "2026-12-29 18:00",
+   "equity": 47.2405,
+   "hold": 49.2519,
+   "hold_all": 49.2519
   }
  ],
  "coins": 56,
- "closed_trades_total": 177,
+ "closed_trades_total": 179,
  "closed_wins_total": 64,
- "closed_trades_epoch": 41,
+ "closed_trades_epoch": 43,
  "closed_wins_epoch": 12,
  "epoch_start": "2026-12-19 19:03",
  "bars_processed": 1
