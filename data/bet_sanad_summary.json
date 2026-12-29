@@ -1,12 +1,12 @@
 {
- "equity": 3503.0742,
+ "equity": 3525.4574,
  "reference": 3929.63,
  "target": 39296.3,
- "multiple": 0.8915,
+ "multiple": 0.8971,
  "started": "2026-12-20 08:00",
- "done_t": 1798574400000,
+ "done_t": 1798578000000,
  "days_left": 21,
- "cycles": 201,
+ "cycles": 202,
  "model_failures": 6,
  "open_positions": [
   "OKB-USDT",
