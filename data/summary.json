@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29 08:00",
+ "updated": "2026-12-29 09:04",
  "mode": "PAPER ONLY",
  "started": "2026-12-19 19:03",
  "started_first": "2026-12-03 13:00",
@@ -11,19 +11,19 @@
   "note": "Epoch 19 Dec 2026 (owner's instruction via main): a fresh book at a 50 USD reference. The balance counts this epoch only. The full log stays for the learner.",
   "previous_started": "2026-12-03 13:00"
  },
- "equity": 48.187,
+ "equity": 48.2432,
  "start_cash": 50.0,
  "pace_start_cash": 50.0,
- "pnl_pct": -3.63,
- "pnl_pct_since_start": -3.63,
- "deployed_pct": 83.9,
+ "pnl_pct": -3.51,
+ "pnl_pct_since_start": -3.51,
+ "deployed_pct": 56.3,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
   "max_pos": 6,
   "deploy_cap": 0.84,
-  "n_closed": 32,
-  "expectancy": -0.011086,
+  "n_closed": 34,
+  "expectancy": -0.010819,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": {
@@ -73,12 +73,6 @@
    "t": 1798491600000,
    "peak": 832.5
   },
-  "TRUMP-USDT": {
-   "qty": 8.898015457135273,
-   "entry": 0.7573579791866671,
-   "t": 1798495200000,
-   "peak": 0.7775
-  },
   "ICP-USDT": {
    "qty": 4.868156601679101,
    "entry": 1.3863909342835032,
@@ -96,35 +90,9 @@
    "entry": 1576.0945569675855,
    "t": 1798502400000,
    "peak": 1587.95
-  },
-  "NEAR-USDT": {
-   "qty": 3.022194030578519,
-   "entry": 2.2122106964854447,
-   "t": 1798502400000,
-   "peak": 2.274
   }
  },
  "trades": [
-  {
-   "time": "2026-12-12 07:00",
-   "coin": "ZEC-USDT",
-   "side": "BUY",
-   "price": 745.7767239281668,
-   "qty": 3.582695377014752,
-   "fee": 2.67189082110265,
-   "why": "breakout",
-   "panel": "SELL"
-  },
-  {
-   "time": "2026-12-12 07:00",
-   "coin": "WLFI-USDT",
-   "side": "SELL",
-   "price": 0.006666172407608599,
-   "qty": 394643.41714009544,
-   "fee": 2.630761058183675,
-   "why": "stop",
-   "pnl": -56.32002274150727
-  },
   {
    "time": "2026-12-12 07:00",
    "coin": "FIL-USDT",
@@ -1104,6 +1072,26 @@
    "fee": 0.0066857299613002595,
    "why": "breakout",
    "panel": "SELL"
+  },
+  {
+   "time": "2026-12-29 08:00",
+   "coin": "NEAR-USDT",
+   "side": "SELL",
+   "price": 2.20357364110504,
+   "qty": 3.022194030578519,
+   "fee": 0.006659627104087824,
+   "why": "stop",
+   "pnl": -0.0394482142778223
+  },
+  {
+   "time": "2026-12-29 08:00",
+   "coin": "TRUMP-USDT",
+   "side": "SELL",
+   "price": 0.7534198561922232,
+   "qty": 8.898015457135273,
+   "fee": 0.006703941526111036,
+   "why": "stop",
+   "pnl": -0.04848440380816044
   }
  ],
  "curve": [
@@ -2486,12 +2474,18 @@
    "equity": 48.187,
    "hold": 49.428,
    "hold_all": 49.428
+  },
+  {
+   "time": "2026-12-29 08:00",
+   "equity": 48.2432,
+   "hold": 49.5151,
+   "hold_all": 49.5151
   }
  ],
  "coins": 53,
- "closed_trades_total": 168,
+ "closed_trades_total": 170,
  "closed_wins_total": 62,
- "closed_trades_epoch": 32,
+ "closed_trades_epoch": 34,
  "closed_wins_epoch": 10,
  "epoch_start": "2026-12-19 19:03",
  "bars_processed": 1
