@@ -1,18 +1,17 @@
 {
- "equity": 3595.4168,
+ "equity": 3512.6823,
  "reference": 3929.63,
  "target": 39296.3,
- "multiple": 0.915,
+ "multiple": 0.8939,
  "started": "2026-12-20 08:00",
- "done_t": 1798520400000,
+ "done_t": 1798527600000,
  "days_left": 22,
- "cycles": 188,
+ "cycles": 189,
  "model_failures": 6,
  "open_positions": [
-  "OKB-USDT",
-  "CATI-USDT"
+  "OKB-USDT"
  ],
- "closed_trades": 11,
+ "closed_trades": 12,
  "seed": {
   "equity": 3929.63,
   "source": "https://raw.githubusercontent.com/sherif-gomaa-tb/tb-cloud-advisors/main/state/live.json",
