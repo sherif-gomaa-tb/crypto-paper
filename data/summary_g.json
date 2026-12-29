@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29 03:02",
+ "updated": "2026-12-29 04:06",
  "mode": "PAPER ONLY",
  "started": "2026-12-19 19:03",
  "started_first": "2026-12-03 14:00",
@@ -11,12 +11,12 @@
   "note": "Epoch 19 Dec 2026 (owner's instruction via main): a fresh book at a 50 USD reference. The balance counts this epoch only. The full log stays for the learner.",
   "previous_started": "2026-12-03 14:00"
  },
- "equity": 49.4747,
+ "equity": 49.6365,
  "start_cash": 50.0,
  "pace_start_cash": 50.0,
- "pnl_pct": -1.05,
- "pnl_pct_since_start": -1.05,
- "deployed_pct": 42.0,
+ "pnl_pct": -0.73,
+ "pnl_pct_since_start": -0.73,
+ "deployed_pct": 56.1,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
@@ -71,32 +71,28 @@
    "qty": 0.004392516152189979,
    "entry": 1576.094557740745,
    "t": 1798502400000,
-   "peak": 1585.46
+   "peak": 1587.95
   },
   "ONDO-USDT": {
    "qty": 46.09471790672766,
    "entry": 0.15015013769525787,
    "t": 1798502400000,
-   "peak": 0.1507
+   "peak": 0.1516
   },
   "ENA-USDT": {
    "qty": 55.69541998143529,
    "entry": 0.12424427402974449,
    "t": 1798502400000,
-   "peak": 0.1265
+   "peak": 0.12718
+  },
+  "ALGO-USDT": {
+   "qty": 62.38253083724387,
+   "entry": 0.11092104243880496,
+   "t": 1798513200000,
+   "peak": 0.11232
   }
  },
  "trades": [
-  {
-   "time": "2026-12-10 12:00",
-   "coin": "VVV-USDT",
-   "side": "BUY",
-   "price": 25.916679658467224,
-   "qty": 101.33585921955718,
-   "fee": 2.626289001308796,
-   "why": "breakout",
-   "panel": "BUY"
-  },
   {
    "time": "2026-12-10 13:00",
    "coin": "FET-USDT",
@@ -1084,6 +1080,16 @@
    "price": 0.12424427402974449,
    "qty": 55.69541998143529,
    "fee": 0.006919837022375154,
+   "why": "breakout",
+   "panel": "HOLD"
+  },
+  {
+   "time": "2026-12-29 03:00",
+   "coin": "ALGO-USDT",
+   "side": "BUY",
+   "price": 0.11092104243880496,
+   "qty": 62.38253083724387,
+   "fee": 0.006919535350437987,
    "why": "breakout",
    "panel": "HOLD"
   }
@@ -2438,6 +2444,12 @@
    "equity": 49.4747,
    "hold": 49.5981,
    "hold_all": 49.5981
+  },
+  {
+   "time": "2026-12-29 03:00",
+   "equity": 49.6365,
+   "hold": 49.727,
+   "hold_all": 49.727
   }
  ],
  "coins": 53,
