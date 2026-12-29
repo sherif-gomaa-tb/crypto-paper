@@ -1,15 +1,16 @@
 {
- "equity": 3478.6695,
+ "equity": 3474.7543,
  "reference": 3929.63,
  "target": 39296.3,
- "multiple": 0.8852,
+ "multiple": 0.8842,
  "started": "2026-12-20 08:00",
- "done_t": 1798545600000,
+ "done_t": 1798552800000,
  "days_left": 21,
- "cycles": 194,
+ "cycles": 195,
  "model_failures": 6,
  "open_positions": [
-  "OKB-USDT"
+  "OKB-USDT",
+  "ZEC-USDT"
  ],
  "closed_trades": 12,
  "seed": {
