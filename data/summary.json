@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28 23:07",
+ "updated": "2026-12-29 00:01",
  "mode": "PAPER ONLY",
  "started": "2026-12-19 19:03",
  "started_first": "2026-12-03 13:00",
@@ -11,12 +11,12 @@
   "note": "Epoch 19 Dec 2026 (owner's instruction via main): a fresh book at a 50 USD reference. The balance counts this epoch only. The full log stays for the learner.",
   "previous_started": "2026-12-03 13:00"
  },
- "equity": 48.2566,
+ "equity": 48.4996,
  "start_cash": 50.0,
  "pace_start_cash": 50.0,
- "pnl_pct": -3.49,
- "pnl_pct_since_start": -3.49,
- "deployed_pct": 27.9,
+ "pnl_pct": -3.0,
+ "pnl_pct_since_start": -3.0,
+ "deployed_pct": 42.2,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
@@ -71,26 +71,22 @@
    "qty": 0.008293377390710904,
    "entry": 812.401685923066,
    "t": 1798491600000,
-   "peak": 817.16
+   "peak": 825.37
   },
   "TRUMP-USDT": {
    "qty": 8.898015457135273,
    "entry": 0.7573579791866671,
    "t": 1798495200000,
    "peak": 0.7729
+  },
+  "ICP-USDT": {
+   "qty": 4.868156601679101,
+   "entry": 1.3863909342835032,
+   "t": 1798498800000,
+   "peak": 1.409
   }
  },
  "trades": [
-  {
-   "time": "2026-12-12 04:00",
-   "coin": "WLFI-USDT",
-   "side": "BUY",
-   "price": 0.006795421980556375,
-   "qty": 394643.41714009544,
-   "fee": 2.6817685513156833,
-   "why": "breakout",
-   "panel": "HOLD"
-  },
   {
    "time": "2026-12-12 04:00",
    "coin": "ENA-USDT",
@@ -1078,6 +1074,16 @@
    "price": 0.7573579791866671,
    "qty": 8.898015457135273,
    "fee": 0.006738983005387699,
+   "why": "breakout",
+   "panel": "SELL"
+  },
+  {
+   "time": "2026-12-28 23:00",
+   "coin": "ICP-USDT",
+   "side": "BUY",
+   "price": 1.3863909342835032,
+   "qty": 4.868156601679101,
+   "fee": 0.0067491681792402934,
    "why": "breakout",
    "panel": "SELL"
   }
@@ -2408,6 +2414,12 @@
    "equity": 48.2566,
    "hold": 49.289,
    "hold_all": 49.289
+  },
+  {
+   "time": "2026-12-28 23:00",
+   "equity": 48.4996,
+   "hold": 49.5067,
+   "hold_all": 49.5067
   }
  ],
  "coins": 53,
