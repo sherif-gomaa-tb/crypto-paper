@@ -1,7 +1,7 @@
 {
- "equity": 13.988,
+ "equity": 13.8537,
  "reference": 15.0,
- "return_pct": -6.746,
+ "return_pct": -7.642,
  "target_usd": 150.0,
  "target_multiple": 10.0,
  "days": 30,
@@ -15,8 +15,8 @@
  "max_hold_hours": 48,
  "max_gain_per_winning_trade_pct_of_book": 8.0,
  "started": "2026-12-20 09:00",
- "done_bar": "2026-12-29 05:00",
- "cycles": 202,
+ "done_bar": "2026-12-29 07:00",
+ "cycles": 203,
  "model_failures": 7,
  "open_positions": [
   "BTC-USDT",
