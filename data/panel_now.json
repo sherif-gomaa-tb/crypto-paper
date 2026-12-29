@@ -1,7 +1,13 @@
 {
  "date": "2026-12-28",
- "updated": "2026-12-29 10:07",
+ "updated": "2026-12-29 11:01",
  "panel": {
+  "AAVE": {
+   "action": "SELL",
+   "net": -0.523,
+   "agree": 1.0,
+   "votes": 2
+  },
   "ADA": {
    "action": "SELL",
    "net": -0.342,
@@ -50,12 +56,6 @@
    "agree": 1.0,
    "votes": 3
   },
-  "CARDS": {
-   "action": "SELL",
-   "net": -0.342,
-   "agree": 1.0,
-   "votes": 2
-  },
   "CATI": {
    "action": "HOLD",
    "net": -0.094,
@@ -75,6 +75,12 @@
    "votes": 2
   },
   "CORE": {
+   "action": "SELL",
+   "net": -0.523,
+   "agree": 1.0,
+   "votes": 2
+  },
+  "CTC": {
    "action": "SELL",
    "net": -0.523,
    "agree": 1.0,
@@ -146,6 +152,12 @@
    "agree": 1.0,
    "votes": 2
   },
+  "KMNO": {
+   "action": "SELL",
+   "net": -0.342,
+   "agree": 1.0,
+   "votes": 2
+  },
   "LINK": {
    "action": "SELL",
    "net": -0.342,
@@ -193,12 +205,6 @@
    "net": -0.315,
    "agree": 1.0,
    "votes": 1
-  },
-  "PENGU": {
-   "action": "SELL",
-   "net": -0.342,
-   "agree": 1.0,
-   "votes": 2
   },
   "PEPE": {
    "action": "HOLD",
@@ -297,6 +303,18 @@
    "votes": 2
   },
   "XLM": {
+   "action": "SELL",
+   "net": -0.342,
+   "agree": 1.0,
+   "votes": 2
+  },
+  "XMU": {
+   "action": "HOLD",
+   "net": 0.097,
+   "agree": 0.5,
+   "votes": 2
+  },
+  "XPL": {
    "action": "SELL",
    "net": -0.342,
    "agree": 1.0,
