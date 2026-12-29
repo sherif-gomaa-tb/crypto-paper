@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29 12:05",
+ "updated": "2026-12-29 13:09",
  "mode": "PAPER ONLY",
  "started": "2026-12-19 19:03",
  "started_first": "2026-12-03 13:00",
@@ -11,12 +11,12 @@
   "note": "Epoch 19 Dec 2026 (owner's instruction via main): a fresh book at a 50 USD reference. The balance counts this epoch only. The full log stays for the learner.",
   "previous_started": "2026-12-03 13:00"
  },
- "equity": 47.935,
+ "equity": 47.9863,
  "start_cash": 50.0,
  "pace_start_cash": 50.0,
- "pnl_pct": -4.13,
- "pnl_pct_since_start": -4.13,
- "deployed_pct": 41.9,
+ "pnl_pct": -4.03,
+ "pnl_pct_since_start": -4.03,
+ "deployed_pct": 55.9,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
@@ -84,19 +84,15 @@
    "entry": 1576.0945569675855,
    "t": 1798502400000,
    "peak": 1587.95
+  },
+  "TRX-USDT": {
+   "qty": 23.347618220988714,
+   "entry": 0.28714710249777187,
+   "t": 1798545600000,
+   "peak": 0.28714710249777187
   }
  },
  "trades": [
-  {
-   "time": "2026-12-12 08:00",
-   "coin": "ALLO-USDT",
-   "side": "BUY",
-   "price": 0.1317633550435127,
-   "qty": 20158.090832598686,
-   "fee": 2.656097679375079,
-   "why": "breakout",
-   "panel": "SELL"
-  },
   {
    "time": "2026-12-12 08:00",
    "coin": "BARD-USDT",
@@ -1086,6 +1082,16 @@
    "fee": 0.006816600702877984,
    "why": "stop",
    "pnl": 0.0538667547555729
+  },
+  {
+   "time": "2026-12-29 12:00",
+   "coin": "TRX-USDT",
+   "side": "BUY",
+   "price": 0.28714710249777187,
+   "qty": 23.347618220988714,
+   "fee": 0.006704200922381093,
+   "why": "breakout",
+   "panel": "SELL"
   }
  ],
  "curve": [
@@ -2492,6 +2498,12 @@
    "equity": 47.935,
    "hold": 49.4261,
    "hold_all": 49.4261
+  },
+  {
+   "time": "2026-12-29 12:00",
+   "equity": 47.9863,
+   "hold": 49.4506,
+   "hold_all": 49.4506
   }
  ],
  "coins": 56,
