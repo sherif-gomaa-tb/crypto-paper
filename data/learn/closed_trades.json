@@ -4277,6 +4277,19 @@
   "btc24": 8.06
  },
  {
+  "book": "state_g",
+  "rule": "breakout",
+  "gated": true,
+  "coin": "ENA-USDT",
+  "entry": "2026-12-29 00:00",
+  "exit": "2026-12-29 06:00",
+  "panel": "HOLD",
+  "why_exit": "stop",
+  "pnl": -0.0697,
+  "pnl_pct": -1.007,
+  "btc24": -0.53
+ },
+ {
   "book": "dip_g_state",
   "rule": "dip",
   "gated": true,
