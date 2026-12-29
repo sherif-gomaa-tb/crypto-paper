@@ -1,12 +1,12 @@
 {
- "equity": 96.4023,
+ "equity": 97.0022,
  "reference": 100.0,
  "target": 1000.0,
- "multiple": 0.964,
+ "multiple": 0.97,
  "started": "2026-12-20 07:00",
- "done_t": 1798578000000,
+ "done_t": 1798581600000,
  "days_left": 21,
- "cycles": 218,
+ "cycles": 219,
  "model_failures": 5,
  "open_positions": [
   "PONS-USDT"
