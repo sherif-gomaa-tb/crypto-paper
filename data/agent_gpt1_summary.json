@@ -1,11 +1,11 @@
 {
- "equity": 84.1818,
+ "equity": 84.3236,
  "reference": 100.0,
- "return_pct": -15.818,
+ "return_pct": -15.676,
  "target_usd": 1000.0,
  "target_multiple": 10.0,
  "days": 30,
- "days_left": 22,
+ "days_left": 21,
  "required_daily_pct": 7.978,
  "envelope": "bet",
  "slots": 2,
@@ -15,8 +15,8 @@
  "max_hold_hours": 48,
  "max_gain_per_winning_trade_pct_of_book": 8.0,
  "started": "2026-12-20 09:00",
- "done_bar": "2026-12-29 07:00",
- "cycles": 164,
+ "done_bar": "2026-12-29 09:00",
+ "cycles": 165,
  "model_failures": 3,
  "open_positions": [
   "BABY-USDT",
@@ -25,16 +25,16 @@
  "closed_trades": 8,
  "compared_to": {
   "state.json": {
-   "equity": 48.187,
+   "equity": 48.2048,
    "reference": 50.0,
-   "return_pct": -3.626,
-   "open_positions": 6,
-   "closed_trades": 168
+   "return_pct": -3.59,
+   "open_positions": 4,
+   "closed_trades": 170
   },
   "state_g.json": {
-   "equity": 49.033,
+   "equity": 49.051,
    "reference": 50.0,
-   "return_pct": -1.934,
+   "return_pct": -1.898,
    "open_positions": 3,
    "closed_trades": 105
   }
