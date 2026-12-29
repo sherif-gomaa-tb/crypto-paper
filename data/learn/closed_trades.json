@@ -4381,6 +4381,19 @@
   "btc24": 0.09
  },
  {
+  "book": "state_g",
+  "rule": "breakout",
+  "gated": true,
+  "coin": "ONDO-USDT",
+  "entry": "2026-12-29 00:00",
+  "exit": "2026-12-29 14:00",
+  "panel": "HOLD",
+  "why_exit": "stop",
+  "pnl": -0.1633,
+  "pnl_pct": -2.359,
+  "btc24": -0.53
+ },
+ {
   "book": "dip_g_state",
   "rule": "dip",
   "gated": true,
