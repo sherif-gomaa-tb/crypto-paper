@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30 02:06",
+ "updated": "2026-12-30 03:10",
  "mode": "PAPER ONLY",
  "started": "2026-12-19 19:03",
  "started_first": "2026-12-03 13:00",
@@ -11,19 +11,19 @@
   "note": "Epoch 19 Dec 2026 (owner's instruction via main): a fresh book at a 50 USD reference. The balance counts this epoch only. The full log stays for the learner.",
   "previous_started": "2026-12-03 13:00"
  },
- "equity": 47.2259,
+ "equity": 47.2051,
  "start_cash": 50.0,
  "pace_start_cash": 50.0,
- "pnl_pct": -5.55,
- "pnl_pct_since_start": -5.55,
- "deployed_pct": 70.5,
+ "pnl_pct": -5.59,
+ "pnl_pct_since_start": -5.59,
+ "deployed_pct": 56.7,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
   "max_pos": 6,
   "deploy_cap": 0.84,
-  "n_closed": 44,
-  "expectancy": -0.011798,
+  "n_closed": 45,
+  "expectancy": -0.012087,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": {
@@ -79,12 +79,6 @@
    "t": 1798574400000,
    "peak": 0.011993
   },
-  "NEAR-USDT": {
-   "qty": 2.8376233912886826,
-   "entry": 2.3353334490563014,
-   "t": 1798592400000,
-   "peak": 2.355
-  },
   "TAO-USDT": {
    "qty": 0.036526959252521994,
    "entry": 181.3713502429791,
@@ -95,20 +89,10 @@
    "qty": 160.01109226391821,
    "entry": 0.04139144857307632,
    "t": 1798592400000,
-   "peak": 0.041539
+   "peak": 0.042004
   }
  },
  "trades": [
-  {
-   "time": "2026-12-12 22:00",
-   "coin": "AAVE-USDT",
-   "side": "BUY",
-   "price": 91.37656336632887,
-   "qty": 28.543510923938683,
-   "fee": 2.6082079346387834,
-   "why": "breakout",
-   "panel": "SELL"
-  },
   {
    "time": "2026-12-12 23:00",
    "coin": "IRYS-USDT",
@@ -1098,6 +1082,16 @@
    "fee": 0.006623090896563741,
    "why": "breakout",
    "panel": "SELL"
+  },
+  {
+   "time": "2026-12-30 02:00",
+   "coin": "NEAR-USDT",
+   "side": "SELL",
+   "price": 2.2820652186439867,
+   "qty": 2.8376233912886826,
+   "fee": 0.006475641644870499,
+   "why": "stop",
+   "pnl": -0.1642576150969095
   }
  ],
  "curve": [
@@ -2588,12 +2582,18 @@
    "equity": 47.2259,
    "hold": 49.3356,
    "hold_all": 49.3356
+  },
+  {
+   "time": "2026-12-30 02:00",
+   "equity": 47.2051,
+   "hold": 49.3849,
+   "hold_all": 49.3849
   }
  ],
  "coins": 56,
- "closed_trades_total": 180,
+ "closed_trades_total": 181,
  "closed_wins_total": 64,
- "closed_trades_epoch": 44,
+ "closed_trades_epoch": 45,
  "closed_wins_epoch": 12,
  "epoch_start": "2026-12-19 19:03",
  "bars_processed": 1

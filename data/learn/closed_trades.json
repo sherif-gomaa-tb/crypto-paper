@@ -2340,6 +2340,19 @@
   "btc24": -1.15
  },
  {
+  "book": "state",
+  "rule": "breakout",
+  "gated": false,
+  "coin": "NEAR-USDT",
+  "entry": "2026-12-30 01:00",
+  "exit": "2026-12-30 02:00",
+  "panel": "SELL",
+  "why_exit": "stop",
+  "pnl": -0.1643,
+  "pnl_pct": -2.479,
+  "btc24": -1.54
+ },
+ {
   "book": "dip_state",
   "rule": "dip",
   "gated": false,
