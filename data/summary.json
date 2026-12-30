@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30 16:09",
+ "updated": "2026-12-30 17:02",
  "mode": "PAPER ONLY",
  "started": "2026-12-19 19:03",
  "started_first": "2026-12-03 13:00",
@@ -11,19 +11,19 @@
   "note": "Epoch 19 Dec 2026 (owner's instruction via main): a fresh book at a 50 USD reference. The balance counts this epoch only. The full log stays for the learner.",
   "previous_started": "2026-12-03 13:00"
  },
- "equity": 47.9269,
+ "equity": 47.7445,
  "start_cash": 50.0,
  "pace_start_cash": 50.0,
- "pnl_pct": -4.15,
- "pnl_pct_since_start": -4.15,
- "deployed_pct": 83.2,
+ "pnl_pct": -4.51,
+ "pnl_pct_since_start": -4.51,
+ "deployed_pct": 69.6,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
   "max_pos": 6,
   "deploy_cap": 0.84,
-  "n_closed": 49,
-  "expectancy": -0.009083,
+  "n_closed": 50,
+  "expectancy": -0.009388,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": {
@@ -95,26 +95,10 @@
    "qty": 1001.2622985846141,
    "entry": 0.006346360775374062,
    "t": 1798610400000,
-   "peak": 0.00677
-  },
-  "ENA-USDT": {
-   "qty": 52.78991210919543,
-   "entry": 0.12616617775695477,
-   "t": 1798628400000,
-   "peak": 0.12729
+   "peak": 0.006778
   }
  },
  "trades": [
-  {
-   "time": "2026-12-20 07:00",
-   "coin": "STRK-USDT",
-   "side": "SELL",
-   "price": 0.04757236572295639,
-   "qty": 108.23983136915201,
-   "fee": 0.005149224843684427,
-   "why": "stop",
-   "pnl": 0.13447175098728792
-  },
   {
    "time": "2026-12-20 08:00",
    "coin": "STRK-USDT",
@@ -1104,6 +1088,16 @@
    "fee": 0.00666030143494277,
    "why": "breakout",
    "panel": "HOLD"
+  },
+  {
+   "time": "2026-12-30 16:00",
+   "coin": "ENA-USDT",
+   "side": "SELL",
+   "price": 0.12334772227707914,
+   "qty": 52.78991210919543,
+   "fee": 0.006511515417876455,
+   "why": "stop",
+   "pnl": -0.161957833919133
   }
  ],
  "curve": [
@@ -2678,12 +2672,18 @@
    "equity": 47.9269,
    "hold": 49.9968,
    "hold_all": 49.9968
+  },
+  {
+   "time": "2026-12-30 16:00",
+   "equity": 47.7445,
+   "hold": 49.8441,
+   "hold_all": 49.8441
   }
  ],
  "coins": 62,
- "closed_trades_total": 185,
+ "closed_trades_total": 186,
  "closed_wins_total": 66,
- "closed_trades_epoch": 49,
+ "closed_trades_epoch": 50,
  "closed_wins_epoch": 14,
  "epoch_start": "2026-12-19 19:03",
  "bars_processed": 1
