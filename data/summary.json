@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30 01:02",
+ "updated": "2026-12-30 02:06",
  "mode": "PAPER ONLY",
  "started": "2026-12-19 19:03",
  "started_first": "2026-12-03 13:00",
@@ -11,12 +11,12 @@
   "note": "Epoch 19 Dec 2026 (owner's instruction via main): a fresh book at a 50 USD reference. The balance counts this epoch only. The full log stays for the learner.",
   "previous_started": "2026-12-03 13:00"
  },
- "equity": 47.3816,
+ "equity": 47.2259,
  "start_cash": 50.0,
  "pace_start_cash": 50.0,
- "pnl_pct": -5.24,
- "pnl_pct_since_start": -5.24,
- "deployed_pct": 28.6,
+ "pnl_pct": -5.55,
+ "pnl_pct_since_start": -5.55,
+ "deployed_pct": 70.5,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
@@ -78,39 +78,27 @@
    "entry": 0.011381465613803902,
    "t": 1798574400000,
    "peak": 0.011993
+  },
+  "NEAR-USDT": {
+   "qty": 2.8376233912886826,
+   "entry": 2.3353334490563014,
+   "t": 1798592400000,
+   "peak": 2.355
+  },
+  "TAO-USDT": {
+   "qty": 0.036526959252521994,
+   "entry": 181.3713502429791,
+   "t": 1798592400000,
+   "peak": 182.64
+  },
+  "NIGHT-USDT": {
+   "qty": 160.01109226391821,
+   "entry": 0.04139144857307632,
+   "t": 1798592400000,
+   "peak": 0.041539
   }
  },
  "trades": [
-  {
-   "time": "2026-12-12 18:00",
-   "coin": "LIT-USDT",
-   "side": "SELL",
-   "price": 1.9328918737453225,
-   "qty": 1323.5959524478178,
-   "fee": 2.5583678606085876,
-   "why": "stop",
-   "pnl": -83.146872629889
-  },
-  {
-   "time": "2026-12-12 20:00",
-   "coin": "MON-USDT",
-   "side": "BUY",
-   "price": 0.007482646574027616,
-   "qty": 349893.1511244704,
-   "fee": 2.6181267885372455,
-   "why": "breakout",
-   "panel": "HOLD"
-  },
-  {
-   "time": "2026-12-12 20:00",
-   "coin": "MON-USDT",
-   "side": "SELL",
-   "price": 0.007248861253875437,
-   "qty": 349893.1511244704,
-   "fee": 2.5363269061825564,
-   "why": "stop",
-   "pnl": -86.95433604940854
-  },
   {
    "time": "2026-12-12 22:00",
    "coin": "AAVE-USDT",
@@ -1080,6 +1068,36 @@
    "fee": 0.006434348103728677,
    "why": "stop",
    "pnl": -0.20171901599614994
+  },
+  {
+   "time": "2026-12-30 01:00",
+   "coin": "NEAR-USDT",
+   "side": "BUY",
+   "price": 2.3353334490563014,
+   "qty": 2.8376233912886826,
+   "fee": 0.006626796821501038,
+   "why": "breakout",
+   "panel": "SELL"
+  },
+  {
+   "time": "2026-12-30 01:00",
+   "coin": "TAO-USDT",
+   "side": "BUY",
+   "price": 181.3713502429791,
+   "qty": 0.036526959252521994,
+   "fee": 0.006624943919900194,
+   "why": "breakout",
+   "panel": "SELL"
+  },
+  {
+   "time": "2026-12-30 01:00",
+   "coin": "NIGHT-USDT",
+   "side": "BUY",
+   "price": 0.04139144857307632,
+   "qty": 160.01109226391821,
+   "fee": 0.006623090896563741,
+   "why": "breakout",
+   "panel": "SELL"
   }
  ],
  "curve": [
@@ -2564,6 +2582,12 @@
    "equity": 47.3816,
    "hold": 49.365,
    "hold_all": 49.365
+  },
+  {
+   "time": "2026-12-30 01:00",
+   "equity": 47.2259,
+   "hold": 49.3356,
+   "hold_all": 49.3356
   }
  ],
  "coins": 56,
