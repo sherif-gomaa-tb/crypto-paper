@@ -1,7 +1,7 @@
 {
- "equity": 13.7336,
+ "equity": 13.7109,
  "reference": 15.0,
- "return_pct": -8.443,
+ "return_pct": -8.594,
  "target_usd": 150.0,
  "target_multiple": 10.0,
  "days": 30,
@@ -15,9 +15,9 @@
  "max_hold_hours": 48,
  "max_gain_per_winning_trade_pct_of_book": 8.0,
  "started": "2026-12-20 09:00",
- "done_bar": "2026-12-30 10:00",
- "cycles": 229,
- "model_failures": 8,
+ "done_bar": "2026-12-30 11:00",
+ "cycles": 230,
+ "model_failures": 9,
  "open_positions": [
   "AAVE-USDT",
   "FIL-USDT"
