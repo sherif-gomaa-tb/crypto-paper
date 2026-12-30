@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30 06:01",
+ "updated": "2026-12-30 07:05",
  "mode": "PAPER ONLY",
  "started": "2026-12-19 19:03",
  "started_first": "2026-12-03 14:00",
@@ -11,12 +11,12 @@
   "note": "Epoch 19 Dec 2026 (owner's instruction via main): a fresh book at a 50 USD reference. The balance counts this epoch only. The full log stays for the learner.",
   "previous_started": "2026-12-03 14:00"
  },
- "equity": 48.4011,
+ "equity": 48.2634,
  "start_cash": 50.0,
  "pace_start_cash": 50.0,
- "pnl_pct": -3.2,
- "pnl_pct_since_start": -3.2,
- "deployed_pct": 14.5,
+ "pnl_pct": -3.47,
+ "pnl_pct_since_start": -3.47,
+ "deployed_pct": 56.4,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
@@ -72,39 +72,27 @@
    "entry": 3.7890881203267954e-06,
    "t": 1798516800000,
    "peak": 3.8499e-06
+  },
+  "SOL-USDT": {
+   "qty": 0.11237312164643272,
+   "entry": 60.240187134237665,
+   "t": 1798610400000,
+   "peak": 60.44
+  },
+  "STRK-USDT": {
+   "qty": 104.84505024213104,
+   "entry": 0.06454449525594991,
+   "t": 1798610400000,
+   "peak": 0.06466
+  },
+  "CATI-USDT": {
+   "qty": 151.0343814369275,
+   "entry": 0.04479491267861624,
+   "t": 1798610400000,
+   "peak": 0.04687
   }
  },
  "trades": [
-  {
-   "time": "2026-12-10 21:00",
-   "coin": "MORPHO-USDT",
-   "side": "SELL",
-   "price": 1.2766970265087245,
-   "qty": 2000.8970106484362,
-   "fee": 2.5545392638450544,
-   "why": "stop",
-   "pnl": -78.49939970937066
-  },
-  {
-   "time": "2026-12-10 23:00",
-   "coin": "GRASS-USDT",
-   "side": "SELL",
-   "price": 0.30657187514476064,
-   "qty": 6054.318813024623,
-   "fee": 1.8560838712331602,
-   "why": "stop",
-   "pnl": -3.036697147430232
-  },
-  {
-   "time": "2026-12-11 09:00",
-   "coin": "TRX-USDT",
-   "side": "SELL",
-   "price": 0.2695635479953761,
-   "qty": 10020.818142086147,
-   "fee": 2.7012472921971744,
-   "why": "time",
-   "pnl": -10.28435453578686
-  },
   {
    "time": "2026-12-11 11:00",
    "coin": "FIL-USDT",
@@ -1074,6 +1062,36 @@
    "fee": 0.0066417618975803516,
    "why": "stop",
    "pnl": -0.1488634122836041
+  },
+  {
+   "time": "2026-12-30 06:00",
+   "coin": "SOL-USDT",
+   "side": "BUY",
+   "price": 60.240187134237665,
+   "qty": 0.11237312164643272,
+   "fee": 0.006769377876839561,
+   "why": "breakout",
+   "panel": "HOLD"
+  },
+  {
+   "time": "2026-12-30 06:00",
+   "coin": "STRK-USDT",
+   "side": "BUY",
+   "price": 0.06454449525594991,
+   "qty": 104.84505024213104,
+   "fee": 0.006767170847963057,
+   "why": "breakout",
+   "panel": "HOLD"
+  },
+  {
+   "time": "2026-12-30 06:00",
+   "coin": "CATI-USDT",
+   "side": "BUY",
+   "price": 0.04479491267861624,
+   "qty": 151.0343814369275,
+   "fee": 0.006765571927935985,
+   "why": "breakout",
+   "panel": "HOLD"
   }
  ],
  "curve": [
@@ -2588,6 +2606,12 @@
    "equity": 48.4011,
    "hold": 49.6431,
    "hold_all": 49.6431
+  },
+  {
+   "time": "2026-12-30 06:00",
+   "equity": 48.2634,
+   "hold": 49.5858,
+   "hold_all": 49.5858
   }
  ],
  "coins": 56,
