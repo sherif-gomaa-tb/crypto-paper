@@ -4589,6 +4589,32 @@
   "btc24": -1.36
  },
  {
+  "book": "state_g",
+  "rule": "breakout",
+  "gated": true,
+  "coin": "STRK-USDT",
+  "entry": "2026-12-30 06:00",
+  "exit": "2026-12-30 07:00",
+  "panel": "HOLD",
+  "why_exit": "stop",
+  "pnl": -0.2112,
+  "pnl_pct": -3.121,
+  "btc24": -0.75
+ },
+ {
+  "book": "state_g",
+  "rule": "breakout",
+  "gated": true,
+  "coin": "CATI-USDT",
+  "entry": "2026-12-30 06:00",
+  "exit": "2026-12-30 07:00",
+  "panel": "HOLD",
+  "why_exit": "stop",
+  "pnl": 0.0603,
+  "pnl_pct": 0.892,
+  "btc24": -0.75
+ },
+ {
   "book": "dip_g_state",
   "rule": "dip",
   "gated": true,
