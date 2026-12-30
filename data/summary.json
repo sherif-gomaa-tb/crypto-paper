@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30 18:06",
+ "updated": "2026-12-30 19:10",
  "mode": "PAPER ONLY",
  "started": "2026-12-19 19:03",
  "started_first": "2026-12-03 13:00",
@@ -11,19 +11,19 @@
   "note": "Epoch 19 Dec 2026 (owner's instruction via main): a fresh book at a 50 USD reference. The balance counts this epoch only. The full log stays for the learner.",
   "previous_started": "2026-12-03 13:00"
  },
- "equity": 47.6004,
+ "equity": 47.4924,
  "start_cash": 50.0,
  "pace_start_cash": 50.0,
- "pnl_pct": -4.8,
- "pnl_pct_since_start": -4.8,
- "deployed_pct": 69.5,
+ "pnl_pct": -5.02,
+ "pnl_pct_since_start": -5.02,
+ "deployed_pct": 41.7,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
   "max_pos": 6,
   "deploy_cap": 0.84,
-  "n_closed": 50,
-  "expectancy": -0.009388,
+  "n_closed": 52,
+  "expectancy": -0.008622,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": {
@@ -84,41 +84,9 @@
    "entry": 48723.57560827181,
    "t": 1798610400000,
    "peak": 49261.3
-  },
-  "ETH-USDT": {
-   "qty": 0.004209765177882486,
-   "entry": 1576.7251921841334,
-   "t": 1798610400000,
-   "peak": 1598.36
-  },
-  "WLFI-USDT": {
-   "qty": 1001.2622985846141,
-   "entry": 0.006346360775374062,
-   "t": 1798610400000,
-   "peak": 0.006829
   }
  },
  "trades": [
-  {
-   "time": "2026-12-20 08:00",
-   "coin": "STRK-USDT",
-   "side": "BUY",
-   "price": 0.05045041325415025,
-   "qty": 99.06242632818706,
-   "fee": 0.004997740346215851,
-   "why": "breakout",
-   "panel": "BUY"
-  },
-  {
-   "time": "2026-12-20 08:00",
-   "coin": "ALGO-USDT",
-   "side": "BUY",
-   "price": 0.10786800176155556,
-   "qty": 46.32549943652559,
-   "fee": 0.004997039054824083,
-   "why": "breakout",
-   "panel": "BUY"
-  },
   {
    "time": "2026-12-20 09:00",
    "coin": "NIGHT-USDT",
@@ -1098,6 +1066,26 @@
    "fee": 0.006511515417876455,
    "why": "stop",
    "pnl": -0.161957833919133
+  },
+  {
+   "time": "2026-12-30 18:00",
+   "coin": "ETH-USDT",
+   "side": "SELL",
+   "price": 1548.8587572241856,
+   "qty": 0.004209765177882486,
+   "fee": 0.006520331661620721,
+   "why": "stop",
+   "pnl": -0.13046912199688254
+  },
+  {
+   "time": "2026-12-30 18:00",
+   "coin": "WLFI-USDT",
+   "side": "SELL",
+   "price": 0.006617490232897766,
+   "qty": 1001.2622985846141,
+   "fee": 0.006625843481452451,
+   "why": "stop",
+   "pnl": 0.2584914885951335
   }
  ],
  "curve": [
@@ -2684,13 +2672,19 @@
    "equity": 47.6004,
    "hold": 49.7306,
    "hold_all": 49.7306
+  },
+  {
+   "time": "2026-12-30 18:00",
+   "equity": 47.4924,
+   "hold": 49.6225,
+   "hold_all": 49.6225
   }
  ],
  "coins": 62,
- "closed_trades_total": 186,
- "closed_wins_total": 66,
- "closed_trades_epoch": 50,
- "closed_wins_epoch": 14,
+ "closed_trades_total": 188,
+ "closed_wins_total": 67,
+ "closed_trades_epoch": 52,
+ "closed_wins_epoch": 15,
  "epoch_start": "2026-12-19 19:03",
  "bars_processed": 1
 }

@@ -2418,6 +2418,32 @@
   "btc24": 1.05
  },
  {
+  "book": "state",
+  "rule": "breakout",
+  "gated": false,
+  "coin": "ETH-USDT",
+  "entry": "2026-12-30 06:00",
+  "exit": "2026-12-30 18:00",
+  "panel": "SELL",
+  "why_exit": "stop",
+  "pnl": -0.1305,
+  "pnl_pct": -1.966,
+  "btc24": -0.75
+ },
+ {
+  "book": "state",
+  "rule": "breakout",
+  "gated": false,
+  "coin": "WLFI-USDT",
+  "entry": "2026-12-30 06:00",
+  "exit": "2026-12-30 18:00",
+  "panel": "SELL",
+  "why_exit": "stop",
+  "pnl": 0.2585,
+  "pnl_pct": 4.068,
+  "btc24": -0.75
+ },
+ {
   "book": "dip_state",
   "rule": "dip",
   "gated": false,
