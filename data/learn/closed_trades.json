@@ -4654,6 +4654,19 @@
   "btc24": 0.25
  },
  {
+  "book": "state_g",
+  "rule": "breakout",
+  "gated": true,
+  "coin": "STRK-USDT",
+  "entry": "2026-12-30 11:00",
+  "exit": "2026-12-30 13:00",
+  "panel": "HOLD",
+  "why_exit": "stop",
+  "pnl": -0.051,
+  "pnl_pct": -0.754,
+  "btc24": 1.05
+ },
+ {
   "book": "dip_g_state",
   "rule": "dip",
   "gated": true,
