@@ -15,32 +15,32 @@
   }
  },
  "last": {
-  "BTC-USDT": 48670.5,
-  "ETH-USDT": 1579.38,
-  "BNB-USDT": 461.52,
-  "SOL-USDT": 60.38,
-  "XRP-USDT": 0.7564,
-  "ADA-USDT": 0.1248,
-  "DOGE-USDT": 0.04684,
-  "AVAX-USDT": 5.611,
-  "LINK-USDT": 7.565,
-  "DOT-USDT": 0.5406,
-  "LTC-USDT": 39.93,
-  "TRX-USDT": 0.28597,
-  "ATOM-USDT": 0.9143,
-  "UNI-USDT": 4.661,
-  "NEAR-USDT": 2.438,
-  "APT-USDT": 0.3342,
-  "ARB-USDT": 0.09732,
-  "OP-USDT": 0.06538,
-  "INJ-USDT": 5.088,
-  "SUI-USDT": 0.56,
-  "AAVE-USDT": 93.03,
-  "FIL-USDT": 0.4475,
-  "HBAR-USDT": 0.04496,
-  "ETC-USDT": 4.685,
-  "BCH-USDT": 183.82,
-  "ICP-USDT": 1.426
+  "BTC-USDT": 48683.7,
+  "ETH-USDT": 1578.27,
+  "BNB-USDT": 460.89,
+  "SOL-USDT": 60.33,
+  "XRP-USDT": 0.7555,
+  "ADA-USDT": 0.125,
+  "DOGE-USDT": 0.04682,
+  "AVAX-USDT": 5.621,
+  "LINK-USDT": 7.525,
+  "DOT-USDT": 0.5409,
+  "LTC-USDT": 39.89,
+  "TRX-USDT": 0.28645,
+  "ATOM-USDT": 0.9146,
+  "UNI-USDT": 4.664,
+  "NEAR-USDT": 2.456,
+  "APT-USDT": 0.3328,
+  "ARB-USDT": 0.09751,
+  "OP-USDT": 0.06447,
+  "INJ-USDT": 5.115,
+  "SUI-USDT": 0.562,
+  "AAVE-USDT": 93.49,
+  "FIL-USDT": 0.4461,
+  "HBAR-USDT": 0.0451,
+  "ETC-USDT": 4.69,
+  "BCH-USDT": 184.41,
+  "ICP-USDT": 1.431
  },
  "log": [
   {
@@ -197,7 +197,7 @@
  ],
  "pending": {},
  "started": "2026-12-20 09:00",
- "done_t": 1798628400000,
+ "done_t": 1798632000000,
  "peak": 15.0,
  "curve": [
   {
@@ -1119,10 +1119,14 @@
   {
    "t": 1798628400000,
    "eq": 13.7109
+  },
+  {
+   "t": 1798632000000,
+   "eq": 13.7222
   }
  ],
  "model_failures": 9,
- "cycles": 230,
+ "cycles": 231,
  "reference": 15.0,
  "target": 150.0
 }
