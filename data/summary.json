@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30 20:03",
+ "updated": "2026-12-30 21:04",
  "mode": "PAPER ONLY",
  "started": "2026-12-19 19:03",
  "started_first": "2026-12-03 13:00",
@@ -11,12 +11,12 @@
   "note": "Epoch 19 Dec 2026 (owner's instruction via main): a fresh book at a 50 USD reference. The balance counts this epoch only. The full log stays for the learner.",
   "previous_started": "2026-12-03 13:00"
  },
- "equity": 47.3372,
+ "equity": 47.2843,
  "start_cash": 50.0,
  "pace_start_cash": 50.0,
- "pnl_pct": -5.33,
- "pnl_pct_since_start": -5.33,
- "deployed_pct": 42.0,
+ "pnl_pct": -5.43,
+ "pnl_pct_since_start": -5.43,
+ "deployed_pct": 56.0,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
@@ -71,7 +71,7 @@
    "qty": 23.347618220988714,
    "entry": 0.28714710249777187,
    "t": 1798545600000,
-   "peak": 0.28714710249777187
+   "peak": 0.28762
   },
   "OKB-USDT": {
    "qty": 0.07538593314226076,
@@ -84,19 +84,15 @@
    "entry": 48723.57560827181,
    "t": 1798610400000,
    "peak": 49261.3
+  },
+  "NEAR-USDT": {
+   "qty": 2.6059773525082655,
+   "entry": 2.5405384295704887,
+   "t": 1798660800000,
+   "peak": 2.549
   }
  },
  "trades": [
-  {
-   "time": "2026-12-20 09:00",
-   "coin": "BASED-USDT",
-   "side": "BUY",
-   "price": 0.059359458210303015,
-   "qty": 84.2743169697896,
-   "fee": 0.005002477796370056,
-   "why": "breakout",
-   "panel": "HOLD"
-  },
   {
    "time": "2026-12-20 10:00",
    "coin": "STRK-USDT",
@@ -1086,6 +1082,16 @@
    "fee": 0.00643657133330878,
    "why": "stop",
    "pnl": -0.2188005821249801
+  },
+  {
+   "time": "2026-12-30 20:00",
+   "coin": "NEAR-USDT",
+   "side": "BUY",
+   "price": 2.5405384295704887,
+   "qty": 2.6059773525082655,
+   "fee": 0.006620585610637609,
+   "why": "breakout",
+   "panel": "SELL"
   }
  ],
  "curve": [
@@ -2684,6 +2690,12 @@
    "equity": 47.3372,
    "hold": 49.6565,
    "hold_all": 49.6565
+  },
+  {
+   "time": "2026-12-30 20:00",
+   "equity": 47.2843,
+   "hold": 49.6382,
+   "hold_all": 49.6382
   }
  ],
  "coins": 62,
