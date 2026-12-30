@@ -1,10 +1,10 @@
 {
- "date": "2026-12-28",
- "updated": "2026-12-29 23:05",
+ "date": "2026-12-29",
+ "updated": "2026-12-30 00:09",
  "panel": {
   "AAVE": {
    "action": "SELL",
-   "net": -0.523,
+   "net": -0.342,
    "agree": 1.0,
    "votes": 2
   },
@@ -52,20 +52,20 @@
   },
   "BTC": {
    "action": "SELL",
-   "net": -0.347,
+   "net": -0.668,
    "agree": 1.0,
    "votes": 3
   },
   "CATI": {
    "action": "HOLD",
-   "net": -0.094,
+   "net": 0.097,
    "agree": 0.5,
    "votes": 2
   },
   "CC": {
-   "action": "SELL",
-   "net": -0.523,
-   "agree": 1.0,
+   "action": "HOLD",
+   "net": -0.094,
+   "agree": 0.5,
    "votes": 2
   },
   "CHIP": {
@@ -76,13 +76,13 @@
   },
   "CORE": {
    "action": "SELL",
-   "net": -0.523,
+   "net": -0.342,
    "agree": 1.0,
    "votes": 2
   },
   "CTC": {
    "action": "SELL",
-   "net": -0.523,
+   "net": -0.342,
    "agree": 1.0,
    "votes": 2
   },
@@ -105,9 +105,9 @@
    "votes": 2
   },
   "ETH": {
-   "action": "HOLD",
-   "net": -0.127,
-   "agree": 0.67,
+   "action": "SELL",
+   "net": -0.424,
+   "agree": 1.0,
    "votes": 3
   },
   "FET": {
@@ -135,9 +135,9 @@
    "votes": 2
   },
   "HYPE": {
-   "action": "SELL",
-   "net": -0.523,
-   "agree": 1.0,
+   "action": "HOLD",
+   "net": 0.097,
+   "agree": 0.5,
    "votes": 2
   },
   "ICP": {
@@ -225,14 +225,14 @@
    "votes": 2
   },
   "PUMP": {
-   "action": "SELL",
-   "net": -0.523,
-   "agree": 1.0,
+   "action": "HOLD",
+   "net": -0.094,
+   "agree": 0.5,
    "votes": 2
   },
   "SOL": {
    "action": "HOLD",
-   "net": -0.222,
+   "net": -0.204,
    "agree": 0.67,
    "votes": 3
   },
@@ -328,7 +328,7 @@
   },
   "ZEC": {
    "action": "SELL",
-   "net": -0.342,
+   "net": -0.523,
    "agree": 1.0,
    "votes": 2
   },
