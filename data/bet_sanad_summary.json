@@ -1,18 +1,17 @@
 {
- "equity": 3666.1185,
+ "equity": 3752.9386,
  "reference": 3929.63,
  "target": 39296.3,
- "multiple": 0.9329,
+ "multiple": 0.955,
  "started": "2026-12-20 08:00",
- "done_t": 1798664400000,
+ "done_t": 1798668000000,
  "days_left": 20,
- "cycles": 223,
+ "cycles": 224,
  "model_failures": 6,
  "open_positions": [
-  "ZEC-USDT",
   "STRK-USDT"
  ],
- "closed_trades": 13,
+ "closed_trades": 14,
  "seed": {
   "equity": 3929.63,
   "source": "https://raw.githubusercontent.com/sherif-gomaa-tb/tb-cloud-advisors/main/state/live.json",
