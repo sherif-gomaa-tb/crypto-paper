@@ -1,18 +1,17 @@
 {
- "equity": 3699.4327,
+ "equity": 3691.7283,
  "reference": 3929.63,
  "target": 39296.3,
- "multiple": 0.9414,
+ "multiple": 0.9395,
  "started": "2026-12-20 08:00",
- "done_t": 1798624800000,
+ "done_t": 1798628400000,
  "days_left": 20,
- "cycles": 213,
+ "cycles": 214,
  "model_failures": 6,
  "open_positions": [
-  "OKB-USDT",
   "ZEC-USDT"
  ],
- "closed_trades": 12,
+ "closed_trades": 13,
  "seed": {
   "equity": 3929.63,
   "source": "https://raw.githubusercontent.com/sherif-gomaa-tb/tb-cloud-advisors/main/state/live.json",
