@@ -4719,6 +4719,19 @@
   "btc24": -0.01
  },
  {
+  "book": "state_g",
+  "rule": "breakout",
+  "gated": true,
+  "coin": "SOL-USDT",
+  "entry": "2026-12-30 06:00",
+  "exit": "2026-12-30 17:00",
+  "panel": "HOLD",
+  "why_exit": "stop",
+  "pnl": -0.1468,
+  "pnl_pct": -2.169,
+  "btc24": -0.75
+ },
+ {
   "book": "dip_g_state",
   "rule": "dip",
   "gated": true,
