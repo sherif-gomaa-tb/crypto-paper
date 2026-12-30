@@ -1,6 +1,6 @@
 {
  "date": "2026-12-29",
- "updated": "2026-12-30 10:05",
+ "updated": "2026-12-30 11:10",
  "panel": {
   "AAVE": {
    "action": "SELL",
@@ -26,13 +26,31 @@
    "agree": 1.0,
    "votes": 2
   },
-  "BCH": {
+  "AVAX": {
    "action": "SELL",
    "net": -0.343,
    "agree": 1.0,
    "votes": 2
   },
-  "BIGTIME": {
+  "AVNT": {
+   "action": "SELL",
+   "net": -0.343,
+   "agree": 1.0,
+   "votes": 2
+  },
+  "BANANA": {
+   "action": "SELL",
+   "net": -0.523,
+   "agree": 1.0,
+   "votes": 2
+  },
+  "BASED": {
+   "action": "HOLD",
+   "net": 0.098,
+   "agree": 0.5,
+   "votes": 2
+  },
+  "BCH": {
    "action": "SELL",
    "net": -0.343,
    "agree": 1.0,
@@ -68,6 +86,12 @@
    "agree": 0.5,
    "votes": 2
   },
+  "CETUS": {
+   "action": "SELL",
+   "net": -0.523,
+   "agree": 1.0,
+   "votes": 2
+  },
   "CHIP": {
    "action": "SELL",
    "net": -0.343,
@@ -81,6 +105,12 @@
    "votes": 2
   },
   "CTC": {
+   "action": "SELL",
+   "net": -0.343,
+   "agree": 1.0,
+   "votes": 2
+  },
+  "DASH": {
    "action": "SELL",
    "net": -0.343,
    "agree": 1.0,
@@ -152,12 +182,6 @@
    "agree": 1.0,
    "votes": 2
   },
-  "KMNO": {
-   "action": "SELL",
-   "net": -0.343,
-   "agree": 1.0,
-   "votes": 2
-  },
   "LINK": {
    "action": "SELL",
    "net": -0.343,
@@ -171,6 +195,12 @@
    "votes": 2
   },
   "LTC": {
+   "action": "SELL",
+   "net": -0.343,
+   "agree": 1.0,
+   "votes": 2
+  },
+  "MMT": {
    "action": "SELL",
    "net": -0.343,
    "agree": 1.0,
@@ -205,6 +235,12 @@
    "net": -0.315,
    "agree": 1.0,
    "votes": 1
+  },
+  "PENGU": {
+   "action": "SELL",
+   "net": -0.343,
+   "agree": 1.0,
+   "votes": 2
   },
   "PEPE": {
    "action": "HOLD",
@@ -242,12 +278,6 @@
    "agree": 0.5,
    "votes": 2
   },
-  "STRN": {
-   "action": "HOLD",
-   "net": -0.315,
-   "agree": 1.0,
-   "votes": 1
-  },
   "SUI": {
    "action": "SELL",
    "net": -0.343,
@@ -284,6 +314,12 @@
    "agree": 0.5,
    "votes": 2
   },
+  "WIF": {
+   "action": "SELL",
+   "net": -0.343,
+   "agree": 1.0,
+   "votes": 2
+  },
   "WLD": {
    "action": "SELL",
    "net": -0.343,
@@ -291,12 +327,6 @@
    "votes": 2
   },
   "WLFI": {
-   "action": "SELL",
-   "net": -0.343,
-   "agree": 1.0,
-   "votes": 2
-  },
-  "XDP": {
    "action": "SELL",
    "net": -0.343,
    "agree": 1.0,
@@ -321,6 +351,12 @@
    "votes": 2
   },
   "XRP": {
+   "action": "SELL",
+   "net": -0.343,
+   "agree": 1.0,
+   "votes": 2
+  },
+  "ZAMA": {
    "action": "SELL",
    "net": -0.343,
    "agree": 1.0,

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30 10:05",
+ "updated": "2026-12-30 11:10",
  "mode": "PAPER ONLY",
  "started": "2026-12-19 19:03",
  "started_first": "2026-12-03 14:00",
@@ -11,12 +11,12 @@
   "note": "Epoch 19 Dec 2026 (owner's instruction via main): a fresh book at a 50 USD reference. The balance counts this epoch only. The full log stays for the learner.",
   "previous_started": "2026-12-03 14:00"
  },
- "equity": 48.1839,
+ "equity": 48.392,
  "start_cash": 50.0,
  "pace_start_cash": 50.0,
- "pnl_pct": -3.63,
- "pnl_pct_since_start": -3.63,
- "deployed_pct": 42.8,
+ "pnl_pct": -3.22,
+ "pnl_pct_since_start": -3.22,
+ "deployed_pct": 56.9,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
@@ -83,20 +83,16 @@
    "qty": 56.40635640479816,
    "entry": 0.11949953101177771,
    "t": 1798617600000,
-   "peak": 0.12094
+   "peak": 0.12241
+  },
+  "ENA-USDT": {
+   "qty": 54.144067783971686,
+   "entry": 0.12446448490189917,
+   "t": 1798624800000,
+   "peak": 0.12612
   }
  },
  "trades": [
-  {
-   "time": "2026-12-11 13:00",
-   "coin": "CT-USDT",
-   "side": "SELL",
-   "price": 0.13944134442169245,
-   "qty": 12842.6242866602,
-   "fee": 1.7907927964345776,
-   "why": "stop",
-   "pnl": -62.98657057739274
-  },
   {
    "time": "2026-12-11 14:00",
    "coin": "LTC-USDT",
@@ -1086,6 +1082,16 @@
    "fee": 0.006625173979815606,
    "why": "stop",
    "pnl": -0.12929280261937048
+  },
+  {
+   "time": "2026-12-30 10:00",
+   "coin": "ENA-USDT",
+   "side": "BUY",
+   "price": 0.12446448490189917,
+   "qty": 54.144067783971686,
+   "fee": 0.006739013507225548,
+   "why": "breakout",
+   "panel": "HOLD"
   }
  ],
  "curve": [
@@ -2624,9 +2630,15 @@
    "equity": 48.1839,
    "hold": 49.7448,
    "hold_all": 49.7448
+  },
+  {
+   "time": "2026-12-30 10:00",
+   "equity": 48.392,
+   "hold": 49.9902,
+   "hold_all": 49.9902
   }
  ],
- "coins": 56,
+ "coins": 62,
  "closed_trades_total": 114,
  "closed_wins_total": 36,
  "closed_trades_epoch": 40,
