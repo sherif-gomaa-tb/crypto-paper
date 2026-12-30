@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30 15:05",
+ "updated": "2026-12-30 16:09",
  "mode": "PAPER ONLY",
  "started": "2026-12-19 19:03",
  "started_first": "2026-12-03 14:00",
@@ -11,12 +11,12 @@
   "note": "Epoch 19 Dec 2026 (owner's instruction via main): a fresh book at a 50 USD reference. The balance counts this epoch only. The full log stays for the learner.",
   "previous_started": "2026-12-03 14:00"
  },
- "equity": 47.9491,
+ "equity": 47.9082,
  "start_cash": 50.0,
  "pace_start_cash": 50.0,
- "pnl_pct": -4.1,
- "pnl_pct_since_start": -4.1,
- "deployed_pct": 43.2,
+ "pnl_pct": -4.18,
+ "pnl_pct_since_start": -4.18,
+ "deployed_pct": 57.1,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
@@ -84,19 +84,15 @@
    "entry": 0.12446448490189917,
    "t": 1798624800000,
    "peak": 0.12729
+  },
+  "STRK-USDT": {
+   "qty": 92.34280756604973,
+   "entry": 0.07262256349528809,
+   "t": 1798642800000,
+   "peak": 0.07417
   }
  },
  "trades": [
-  {
-   "time": "2026-12-11 17:00",
-   "coin": "ETC-USDT",
-   "side": "BUY",
-   "price": 4.576953148310264,
-   "qty": 404.56648636097646,
-   "fee": 1.8516818534506927,
-   "why": "breakout",
-   "panel": "HOLD"
-  },
   {
    "time": "2026-12-11 18:00",
    "coin": "JTO-USDT",
@@ -1086,6 +1082,16 @@
    "fee": 0.006526821898386127,
    "why": "stop",
    "pnl": -0.22185936340914125
+  },
+  {
+   "time": "2026-12-30 15:00",
+   "coin": "STRK-USDT",
+   "side": "BUY",
+   "price": 0.07262256349528809,
+   "qty": 92.34280756604973,
+   "fee": 0.0067061714057986156,
+   "why": "breakout",
+   "panel": "HOLD"
   }
  ],
  "curve": [
@@ -2654,6 +2660,12 @@
    "equity": 47.9491,
    "hold": 50.1142,
    "hold_all": 50.1142
+  },
+  {
+   "time": "2026-12-30 15:00",
+   "equity": 47.9082,
+   "hold": 49.9968,
+   "hold_all": 49.9968
   }
  ],
  "coins": 62,
