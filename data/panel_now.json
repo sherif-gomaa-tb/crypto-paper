@@ -1,6 +1,6 @@
 {
- "date": "2026-12-29",
- "updated": "2026-12-30 23:04",
+ "date": "2026-12-30",
+ "updated": "2026-12-31 00:07",
  "panel": {
   "AAVE": {
    "action": "SELL",
@@ -69,9 +69,9 @@
    "votes": 2
   },
   "BTC": {
-   "action": "SELL",
-   "net": -0.665,
-   "agree": 1.0,
+   "action": "HOLD",
+   "net": -0.164,
+   "agree": 0.67,
    "votes": 3
   },
   "CATI": {
@@ -88,13 +88,13 @@
   },
   "CETUS": {
    "action": "SELL",
-   "net": -0.523,
+   "net": -0.343,
    "agree": 1.0,
    "votes": 2
   },
   "CHIP": {
    "action": "SELL",
-   "net": -0.343,
+   "net": -0.523,
    "agree": 1.0,
    "votes": 2
   },
@@ -112,7 +112,7 @@
   },
   "DASH": {
    "action": "SELL",
-   "net": -0.343,
+   "net": -0.523,
    "agree": 1.0,
    "votes": 2
   },
@@ -135,9 +135,9 @@
    "votes": 2
   },
   "ETH": {
-   "action": "SELL",
-   "net": -0.425,
-   "agree": 1.0,
+   "action": "HOLD",
+   "net": -0.137,
+   "agree": 0.67,
    "votes": 3
   },
   "FET": {
@@ -220,13 +220,13 @@
   },
   "NIGHT": {
    "action": "SELL",
-   "net": -0.343,
+   "net": -0.523,
    "agree": 1.0,
    "votes": 2
   },
   "OKB": {
    "action": "SELL",
-   "net": -0.343,
+   "net": -0.523,
    "agree": 1.0,
    "votes": 2
   },
@@ -268,13 +268,13 @@
   },
   "SOL": {
    "action": "HOLD",
-   "net": -0.217,
+   "net": -0.099,
    "agree": 0.67,
    "votes": 3
   },
   "STRK": {
    "action": "HOLD",
-   "net": 0.098,
+   "net": -0.094,
    "agree": 0.5,
    "votes": 2
   },
@@ -286,7 +286,7 @@
   },
   "TAO": {
    "action": "SELL",
-   "net": -0.523,
+   "net": -0.343,
    "agree": 1.0,
    "votes": 2
   },
@@ -322,7 +322,7 @@
   },
   "WLD": {
    "action": "SELL",
-   "net": -0.343,
+   "net": -0.523,
    "agree": 1.0,
    "votes": 2
   },
@@ -339,8 +339,8 @@
    "votes": 2
   },
   "XMU": {
-   "action": "HOLD",
-   "net": 0.098,
+   "action": "BUY",
+   "net": 0.383,
    "agree": 0.5,
    "votes": 2
   },

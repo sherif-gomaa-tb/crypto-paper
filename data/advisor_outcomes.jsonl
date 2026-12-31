@@ -3593,3 +3593,148 @@
 {"date": "2026-12-29", "coin": "XRP", "advisor": "PANEL_SELL", "stance": -1, "move_pct": -2.911, "hit": true}
 {"date": "2026-12-29", "coin": "ZEC", "advisor": "PANEL_SELL", "stance": -1, "move_pct": 5.813, "hit": false, "wrong_voters": ["technical", "macro"]}
 {"date": "2026-12-29", "coin": "ZRO", "advisor": "PANEL_SELL", "stance": -1, "move_pct": -7.694, "hit": true}
+{"date": "2026-12-30", "coin": "AAVE", "advisor": "technical", "stance": -0.4, "move_pct": 6.737, "hit": false}
+{"date": "2026-12-30", "coin": "AAVE", "advisor": "macro", "stance": -0.35, "move_pct": 6.737, "hit": false}
+{"date": "2026-12-30", "coin": "ADA", "advisor": "technical", "stance": -0.4, "move_pct": 3.178, "hit": false}
+{"date": "2026-12-30", "coin": "ADA", "advisor": "macro", "stance": -0.35, "move_pct": 3.178, "hit": false}
+{"date": "2026-12-30", "coin": "ALGO", "advisor": "technical", "stance": 0.4, "move_pct": 3.384, "hit": true}
+{"date": "2026-12-30", "coin": "ALGO", "advisor": "macro", "stance": -0.35, "move_pct": 3.384, "hit": false}
+{"date": "2026-12-30", "coin": "ARB", "advisor": "technical", "stance": -0.4, "move_pct": 3.275, "hit": false}
+{"date": "2026-12-30", "coin": "ARB", "advisor": "macro", "stance": -0.35, "move_pct": 3.275, "hit": false}
+{"date": "2026-12-30", "coin": "BCH", "advisor": "technical", "stance": -0.4, "move_pct": 3.649, "hit": false}
+{"date": "2026-12-30", "coin": "BCH", "advisor": "macro", "stance": -0.35, "move_pct": 3.649, "hit": false}
+{"date": "2026-12-30", "coin": "BNB", "advisor": "technical", "stance": -0.4, "move_pct": 1.486, "hit": false}
+{"date": "2026-12-30", "coin": "BNB", "advisor": "macro", "stance": -0.35, "move_pct": 1.486, "hit": false}
+{"date": "2026-12-30", "coin": "BONK", "advisor": "technical", "stance": -0.4, "move_pct": 2.639, "hit": false}
+{"date": "2026-12-30", "coin": "BONK", "advisor": "macro", "stance": -0.35, "move_pct": 2.639, "hit": false}
+{"date": "2026-12-30", "coin": "BTC", "advisor": "crypto_majors", "stance": -0.724, "move_pct": 3.997, "hit": false}
+{"date": "2026-12-30", "coin": "BTC", "advisor": "technical", "stance": -0.4, "move_pct": 3.997, "hit": false}
+{"date": "2026-12-30", "coin": "BTC", "advisor": "macro", "stance": -0.35, "move_pct": 3.997, "hit": false}
+{"date": "2026-12-30", "coin": "CATI", "advisor": "technical", "stance": 0.4, "move_pct": -2.332, "hit": false}
+{"date": "2026-12-30", "coin": "CATI", "advisor": "macro", "stance": -0.35, "move_pct": -2.332, "hit": true}
+{"date": "2026-12-30", "coin": "CC", "advisor": "technical", "stance": 0.1, "move_pct": 8.541, "hit": true}
+{"date": "2026-12-30", "coin": "CC", "advisor": "macro", "stance": -0.35, "move_pct": 8.541, "hit": false}
+{"date": "2026-12-30", "coin": "CHIP", "advisor": "technical", "stance": -0.4, "move_pct": 6.71, "hit": false}
+{"date": "2026-12-30", "coin": "CHIP", "advisor": "macro", "stance": -0.35, "move_pct": 6.71, "hit": false}
+{"date": "2026-12-30", "coin": "CORE", "advisor": "technical", "stance": -0.4, "move_pct": -9.873, "hit": true}
+{"date": "2026-12-30", "coin": "CORE", "advisor": "macro", "stance": -0.35, "move_pct": -9.873, "hit": true}
+{"date": "2026-12-30", "coin": "CTC", "advisor": "technical", "stance": -0.4, "move_pct": 5.946, "hit": false}
+{"date": "2026-12-30", "coin": "CTC", "advisor": "macro", "stance": -0.35, "move_pct": 5.946, "hit": false}
+{"date": "2026-12-30", "coin": "DOGE", "advisor": "technical", "stance": -0.4, "move_pct": 1.708, "hit": false}
+{"date": "2026-12-30", "coin": "DOGE", "advisor": "macro", "stance": -0.35, "move_pct": 1.708, "hit": false}
+{"date": "2026-12-30", "coin": "DOT", "advisor": "technical", "stance": -0.4, "move_pct": 4.049, "hit": false}
+{"date": "2026-12-30", "coin": "DOT", "advisor": "macro", "stance": -0.35, "move_pct": 4.049, "hit": false}
+{"date": "2026-12-30", "coin": "ENA", "advisor": "technical", "stance": 0.4, "move_pct": 10.425, "hit": true}
+{"date": "2026-12-30", "coin": "ENA", "advisor": "macro", "stance": -0.35, "move_pct": 10.425, "hit": false}
+{"date": "2026-12-30", "coin": "ETH", "advisor": "crypto_majors", "stance": -0.204, "move_pct": 3.808, "hit": false}
+{"date": "2026-12-30", "coin": "ETH", "advisor": "technical", "stance": -0.4, "move_pct": 3.808, "hit": false}
+{"date": "2026-12-30", "coin": "ETH", "advisor": "macro", "stance": -0.35, "move_pct": 3.808, "hit": false}
+{"date": "2026-12-30", "coin": "FET", "advisor": "technical", "stance": -0.4, "move_pct": 0.579, "hit": false}
+{"date": "2026-12-30", "coin": "FET", "advisor": "macro", "stance": -0.35, "move_pct": 0.579, "hit": false}
+{"date": "2026-12-30", "coin": "FIL", "advisor": "technical", "stance": -0.4, "move_pct": 5.082, "hit": false}
+{"date": "2026-12-30", "coin": "FIL", "advisor": "macro", "stance": -0.35, "move_pct": 5.082, "hit": false}
+{"date": "2026-12-30", "coin": "GRAM", "advisor": "technical", "stance": -0.4, "move_pct": 1.126, "hit": false}
+{"date": "2026-12-30", "coin": "GRAM", "advisor": "macro", "stance": -0.35, "move_pct": 1.126, "hit": false}
+{"date": "2026-12-30", "coin": "HBAR", "advisor": "technical", "stance": -0.4, "move_pct": 0.289, "hit": false}
+{"date": "2026-12-30", "coin": "HBAR", "advisor": "macro", "stance": -0.35, "move_pct": 0.289, "hit": false}
+{"date": "2026-12-30", "coin": "HYPE", "advisor": "technical", "stance": 0.4, "move_pct": 2.138, "hit": true}
+{"date": "2026-12-30", "coin": "HYPE", "advisor": "macro", "stance": -0.35, "move_pct": 2.138, "hit": false}
+{"date": "2026-12-30", "coin": "ICP", "advisor": "technical", "stance": -0.4, "move_pct": 1.558, "hit": false}
+{"date": "2026-12-30", "coin": "ICP", "advisor": "macro", "stance": -0.35, "move_pct": 1.558, "hit": false}
+{"date": "2026-12-30", "coin": "INJ", "advisor": "technical", "stance": -0.4, "move_pct": 4.079, "hit": false}
+{"date": "2026-12-30", "coin": "INJ", "advisor": "macro", "stance": -0.35, "move_pct": 4.079, "hit": false}
+{"date": "2026-12-30", "coin": "LINK", "advisor": "technical", "stance": -0.4, "move_pct": 3.05, "hit": false}
+{"date": "2026-12-30", "coin": "LINK", "advisor": "macro", "stance": -0.35, "move_pct": 3.05, "hit": false}
+{"date": "2026-12-30", "coin": "LIT", "advisor": "technical", "stance": -0.4, "move_pct": 9.183, "hit": false}
+{"date": "2026-12-30", "coin": "LIT", "advisor": "macro", "stance": -0.35, "move_pct": 9.183, "hit": false}
+{"date": "2026-12-30", "coin": "LTC", "advisor": "technical", "stance": -0.4, "move_pct": 1.953, "hit": false}
+{"date": "2026-12-30", "coin": "LTC", "advisor": "macro", "stance": -0.35, "move_pct": 1.953, "hit": false}
+{"date": "2026-12-30", "coin": "MON", "advisor": "technical", "stance": -0.4, "move_pct": 1.195, "hit": false}
+{"date": "2026-12-30", "coin": "MON", "advisor": "macro", "stance": -0.35, "move_pct": 1.195, "hit": false}
+{"date": "2026-12-30", "coin": "NEAR", "advisor": "technical", "stance": -0.4, "move_pct": 11.881, "hit": false}
+{"date": "2026-12-30", "coin": "NEAR", "advisor": "macro", "stance": -0.35, "move_pct": 11.881, "hit": false}
+{"date": "2026-12-30", "coin": "NIGHT", "advisor": "technical", "stance": -0.4, "move_pct": 5.259, "hit": false}
+{"date": "2026-12-30", "coin": "NIGHT", "advisor": "macro", "stance": -0.35, "move_pct": 5.259, "hit": false}
+{"date": "2026-12-30", "coin": "OKB", "advisor": "technical", "stance": -0.4, "move_pct": 2.233, "hit": false}
+{"date": "2026-12-30", "coin": "OKB", "advisor": "macro", "stance": -0.35, "move_pct": 2.233, "hit": false}
+{"date": "2026-12-30", "coin": "ONDO", "advisor": "macro", "stance": -0.35, "move_pct": 1.022, "hit": false}
+{"date": "2026-12-30", "coin": "PEPE", "advisor": "technical", "stance": 0.4, "move_pct": 5.623, "hit": true}
+{"date": "2026-12-30", "coin": "PEPE", "advisor": "macro", "stance": -0.35, "move_pct": 5.623, "hit": false}
+{"date": "2026-12-30", "coin": "PI", "advisor": "technical", "stance": -0.4, "move_pct": 3.056, "hit": false}
+{"date": "2026-12-30", "coin": "PI", "advisor": "macro", "stance": -0.35, "move_pct": 3.056, "hit": false}
+{"date": "2026-12-30", "coin": "PONS", "advisor": "technical", "stance": 0.4, "move_pct": 1.179, "hit": true}
+{"date": "2026-12-30", "coin": "PONS", "advisor": "macro", "stance": -0.35, "move_pct": 1.179, "hit": false}
+{"date": "2026-12-30", "coin": "PUMP", "advisor": "technical", "stance": 0.1, "move_pct": 1.991, "hit": true}
+{"date": "2026-12-30", "coin": "PUMP", "advisor": "macro", "stance": -0.35, "move_pct": 1.991, "hit": false}
+{"date": "2026-12-30", "coin": "SOL", "advisor": "altcoins", "stance": 0.403, "move_pct": 1.769, "hit": true}
+{"date": "2026-12-30", "coin": "SOL", "advisor": "technical", "stance": -0.4, "move_pct": 1.769, "hit": false}
+{"date": "2026-12-30", "coin": "SOL", "advisor": "macro", "stance": -0.35, "move_pct": 1.769, "hit": false}
+{"date": "2026-12-30", "coin": "STRK", "advisor": "technical", "stance": 0.4, "move_pct": 25.661, "hit": true}
+{"date": "2026-12-30", "coin": "STRK", "advisor": "macro", "stance": -0.35, "move_pct": 25.661, "hit": false}
+{"date": "2026-12-30", "coin": "SUI", "advisor": "technical", "stance": -0.4, "move_pct": 1.239, "hit": false}
+{"date": "2026-12-30", "coin": "SUI", "advisor": "macro", "stance": -0.35, "move_pct": 1.239, "hit": false}
+{"date": "2026-12-30", "coin": "TAO", "advisor": "technical", "stance": -0.7, "move_pct": -11.624, "hit": true}
+{"date": "2026-12-30", "coin": "TAO", "advisor": "macro", "stance": -0.35, "move_pct": -11.624, "hit": true}
+{"date": "2026-12-30", "coin": "TRUMP", "advisor": "technical", "stance": -0.4, "move_pct": 1.819, "hit": false}
+{"date": "2026-12-30", "coin": "TRUMP", "advisor": "macro", "stance": -0.35, "move_pct": 1.819, "hit": false}
+{"date": "2026-12-30", "coin": "TRX", "advisor": "technical", "stance": -0.4, "move_pct": 0.157, "hit": false}
+{"date": "2026-12-30", "coin": "TRX", "advisor": "macro", "stance": -0.35, "move_pct": 0.157, "hit": false}
+{"date": "2026-12-30", "coin": "UNI", "advisor": "technical", "stance": -0.7, "move_pct": 8.831, "hit": false}
+{"date": "2026-12-30", "coin": "UNI", "advisor": "macro", "stance": -0.35, "move_pct": 8.831, "hit": false}
+{"date": "2026-12-30", "coin": "VVV", "advisor": "technical", "stance": 0.1, "move_pct": 2.296, "hit": true}
+{"date": "2026-12-30", "coin": "VVV", "advisor": "macro", "stance": -0.35, "move_pct": 2.296, "hit": false}
+{"date": "2026-12-30", "coin": "WLD", "advisor": "technical", "stance": -0.4, "move_pct": 8.08, "hit": false}
+{"date": "2026-12-30", "coin": "WLD", "advisor": "macro", "stance": -0.35, "move_pct": 8.08, "hit": false}
+{"date": "2026-12-30", "coin": "WLFI", "advisor": "technical", "stance": -0.4, "move_pct": 8.155, "hit": false}
+{"date": "2026-12-30", "coin": "WLFI", "advisor": "macro", "stance": -0.35, "move_pct": 8.155, "hit": false}
+{"date": "2026-12-30", "coin": "XLM", "advisor": "technical", "stance": -0.4, "move_pct": -1.508, "hit": true}
+{"date": "2026-12-30", "coin": "XLM", "advisor": "macro", "stance": -0.35, "move_pct": -1.508, "hit": true}
+{"date": "2026-12-30", "coin": "XMU", "advisor": "technical", "stance": 0.4, "move_pct": -2.029, "hit": false}
+{"date": "2026-12-30", "coin": "XMU", "advisor": "macro", "stance": -0.35, "move_pct": -2.029, "hit": true}
+{"date": "2026-12-30", "coin": "XPL", "advisor": "technical", "stance": -0.4, "move_pct": 6.16, "hit": false}
+{"date": "2026-12-30", "coin": "XPL", "advisor": "macro", "stance": -0.35, "move_pct": 6.16, "hit": false}
+{"date": "2026-12-30", "coin": "XRP", "advisor": "technical", "stance": -0.4, "move_pct": 0.906, "hit": false}
+{"date": "2026-12-30", "coin": "XRP", "advisor": "macro", "stance": -0.35, "move_pct": 0.906, "hit": false}
+{"date": "2026-12-30", "coin": "ZEC", "advisor": "technical", "stance": -0.7, "move_pct": 12.54, "hit": false}
+{"date": "2026-12-30", "coin": "ZEC", "advisor": "macro", "stance": -0.35, "move_pct": 12.54, "hit": false}
+{"date": "2026-12-30", "coin": "ZRO", "advisor": "technical", "stance": -0.4, "move_pct": 9.743, "hit": false}
+{"date": "2026-12-30", "coin": "ZRO", "advisor": "macro", "stance": -0.35, "move_pct": 9.743, "hit": false}
+{"date": "2026-12-30", "coin": "AAVE", "advisor": "PANEL_SELL", "stance": -1, "move_pct": 6.737, "hit": false, "wrong_voters": ["technical", "macro"]}
+{"date": "2026-12-30", "coin": "ADA", "advisor": "PANEL_SELL", "stance": -1, "move_pct": 3.178, "hit": false, "wrong_voters": ["technical", "macro"]}
+{"date": "2026-12-30", "coin": "ARB", "advisor": "PANEL_SELL", "stance": -1, "move_pct": 3.275, "hit": false, "wrong_voters": ["technical", "macro"]}
+{"date": "2026-12-30", "coin": "BCH", "advisor": "PANEL_SELL", "stance": -1, "move_pct": 3.649, "hit": false, "wrong_voters": ["technical", "macro"]}
+{"date": "2026-12-30", "coin": "BNB", "advisor": "PANEL_SELL", "stance": -1, "move_pct": 1.486, "hit": false, "wrong_voters": ["technical", "macro"]}
+{"date": "2026-12-30", "coin": "BONK", "advisor": "PANEL_SELL", "stance": -1, "move_pct": 2.639, "hit": false, "wrong_voters": ["technical", "macro"]}
+{"date": "2026-12-30", "coin": "BTC", "advisor": "PANEL_SELL", "stance": -1, "move_pct": 3.997, "hit": false, "wrong_voters": ["crypto_majors", "technical", "macro"]}
+{"date": "2026-12-30", "coin": "CHIP", "advisor": "PANEL_SELL", "stance": -1, "move_pct": 6.71, "hit": false, "wrong_voters": ["technical", "macro"]}
+{"date": "2026-12-30", "coin": "CORE", "advisor": "PANEL_SELL", "stance": -1, "move_pct": -9.873, "hit": true}
+{"date": "2026-12-30", "coin": "CTC", "advisor": "PANEL_SELL", "stance": -1, "move_pct": 5.946, "hit": false, "wrong_voters": ["technical", "macro"]}
+{"date": "2026-12-30", "coin": "DOGE", "advisor": "PANEL_SELL", "stance": -1, "move_pct": 1.708, "hit": false, "wrong_voters": ["technical", "macro"]}
+{"date": "2026-12-30", "coin": "DOT", "advisor": "PANEL_SELL", "stance": -1, "move_pct": 4.049, "hit": false, "wrong_voters": ["technical", "macro"]}
+{"date": "2026-12-30", "coin": "ETH", "advisor": "PANEL_SELL", "stance": -1, "move_pct": 3.808, "hit": false, "wrong_voters": ["crypto_majors", "technical", "macro"]}
+{"date": "2026-12-30", "coin": "FET", "advisor": "PANEL_SELL", "stance": -1, "move_pct": 0.579, "hit": false, "wrong_voters": ["technical", "macro"]}
+{"date": "2026-12-30", "coin": "FIL", "advisor": "PANEL_SELL", "stance": -1, "move_pct": 5.082, "hit": false, "wrong_voters": ["technical", "macro"]}
+{"date": "2026-12-30", "coin": "GRAM", "advisor": "PANEL_SELL", "stance": -1, "move_pct": 1.126, "hit": false, "wrong_voters": ["technical", "macro"]}
+{"date": "2026-12-30", "coin": "HBAR", "advisor": "PANEL_SELL", "stance": -1, "move_pct": 0.289, "hit": false, "wrong_voters": ["technical", "macro"]}
+{"date": "2026-12-30", "coin": "ICP", "advisor": "PANEL_SELL", "stance": -1, "move_pct": 1.558, "hit": false, "wrong_voters": ["technical", "macro"]}
+{"date": "2026-12-30", "coin": "INJ", "advisor": "PANEL_SELL", "stance": -1, "move_pct": 4.079, "hit": false, "wrong_voters": ["technical", "macro"]}
+{"date": "2026-12-30", "coin": "LINK", "advisor": "PANEL_SELL", "stance": -1, "move_pct": 3.05, "hit": false, "wrong_voters": ["technical", "macro"]}
+{"date": "2026-12-30", "coin": "LIT", "advisor": "PANEL_SELL", "stance": -1, "move_pct": 9.183, "hit": false, "wrong_voters": ["technical", "macro"]}
+{"date": "2026-12-30", "coin": "LTC", "advisor": "PANEL_SELL", "stance": -1, "move_pct": 1.953, "hit": false, "wrong_voters": ["technical", "macro"]}
+{"date": "2026-12-30", "coin": "MON", "advisor": "PANEL_SELL", "stance": -1, "move_pct": 1.195, "hit": false, "wrong_voters": ["technical", "macro"]}
+{"date": "2026-12-30", "coin": "NEAR", "advisor": "PANEL_SELL", "stance": -1, "move_pct": 11.881, "hit": false, "wrong_voters": ["technical", "macro"]}
+{"date": "2026-12-30", "coin": "NIGHT", "advisor": "PANEL_SELL", "stance": -1, "move_pct": 5.259, "hit": false, "wrong_voters": ["technical", "macro"]}
+{"date": "2026-12-30", "coin": "OKB", "advisor": "PANEL_SELL", "stance": -1, "move_pct": 2.233, "hit": false, "wrong_voters": ["technical", "macro"]}
+{"date": "2026-12-30", "coin": "PI", "advisor": "PANEL_SELL", "stance": -1, "move_pct": 3.056, "hit": false, "wrong_voters": ["technical", "macro"]}
+{"date": "2026-12-30", "coin": "SUI", "advisor": "PANEL_SELL", "stance": -1, "move_pct": 1.239, "hit": false, "wrong_voters": ["technical", "macro"]}
+{"date": "2026-12-30", "coin": "TAO", "advisor": "PANEL_SELL", "stance": -1, "move_pct": -11.624, "hit": true}
+{"date": "2026-12-30", "coin": "TRUMP", "advisor": "PANEL_SELL", "stance": -1, "move_pct": 1.819, "hit": false, "wrong_voters": ["technical", "macro"]}
+{"date": "2026-12-30", "coin": "TRX", "advisor": "PANEL_SELL", "stance": -1, "move_pct": 0.157, "hit": false, "wrong_voters": ["technical", "macro"]}
+{"date": "2026-12-30", "coin": "UNI", "advisor": "PANEL_SELL", "stance": -1, "move_pct": 8.831, "hit": false, "wrong_voters": ["technical", "macro"]}
+{"date": "2026-12-30", "coin": "WLD", "advisor": "PANEL_SELL", "stance": -1, "move_pct": 8.08, "hit": false, "wrong_voters": ["technical", "macro"]}
+{"date": "2026-12-30", "coin": "WLFI", "advisor": "PANEL_SELL", "stance": -1, "move_pct": 8.155, "hit": false, "wrong_voters": ["technical", "macro"]}
+{"date": "2026-12-30", "coin": "XLM", "advisor": "PANEL_SELL", "stance": -1, "move_pct": -1.508, "hit": true}
+{"date": "2026-12-30", "coin": "XPL", "advisor": "PANEL_SELL", "stance": -1, "move_pct": 6.16, "hit": false, "wrong_voters": ["technical", "macro"]}
+{"date": "2026-12-30", "coin": "XRP", "advisor": "PANEL_SELL", "stance": -1, "move_pct": 0.906, "hit": false, "wrong_voters": ["technical", "macro"]}
+{"date": "2026-12-30", "coin": "ZEC", "advisor": "PANEL_SELL", "stance": -1, "move_pct": 12.54, "hit": false, "wrong_voters": ["technical", "macro"]}
+{"date": "2026-12-30", "coin": "ZRO", "advisor": "PANEL_SELL", "stance": -1, "move_pct": 9.743, "hit": false, "wrong_voters": ["technical", "macro"]}
