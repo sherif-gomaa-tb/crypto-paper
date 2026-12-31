@@ -1,6 +1,6 @@
 {
  "date": "2026-12-30",
- "updated": "2026-12-31 11:07",
+ "updated": "2026-12-31 12:00",
  "panel": {
   "AAVE": {
    "action": "SELL",
@@ -21,6 +21,12 @@
    "votes": 2
   },
   "ARB": {
+   "action": "SELL",
+   "net": -0.343,
+   "agree": 1.0,
+   "votes": 2
+  },
+  "ATOM": {
    "action": "SELL",
    "net": -0.343,
    "agree": 1.0,
@@ -74,37 +80,13 @@
    "agree": 0.67,
    "votes": 3
   },
-  "CATI": {
-   "action": "HOLD",
-   "net": 0.098,
-   "agree": 0.5,
-   "votes": 2
-  },
   "CC": {
    "action": "HOLD",
    "net": -0.093,
    "agree": 0.5,
    "votes": 2
   },
-  "CETUS": {
-   "action": "SELL",
-   "net": -0.343,
-   "agree": 1.0,
-   "votes": 2
-  },
-  "CHIP": {
-   "action": "SELL",
-   "net": -0.523,
-   "agree": 1.0,
-   "votes": 2
-  },
   "CORE": {
-   "action": "SELL",
-   "net": -0.343,
-   "agree": 1.0,
-   "votes": 2
-  },
-  "CTC": {
    "action": "SELL",
    "net": -0.343,
    "agree": 1.0,
@@ -132,6 +114,12 @@
    "action": "HOLD",
    "net": 0.098,
    "agree": 0.5,
+   "votes": 2
+  },
+  "ENJ": {
+   "action": "SELL",
+   "net": -0.523,
+   "agree": 1.0,
    "votes": 2
   },
   "ETH": {
@@ -200,6 +188,12 @@
    "agree": 1.0,
    "votes": 2
   },
+  "MINA": {
+   "action": "SELL",
+   "net": -0.343,
+   "agree": 1.0,
+   "votes": 2
+  },
   "MMT": {
    "action": "SELL",
    "net": -0.343,
@@ -236,6 +230,12 @@
    "agree": 1.0,
    "votes": 1
   },
+  "OP": {
+   "action": "SELL",
+   "net": -0.343,
+   "agree": 1.0,
+   "votes": 2
+  },
   "PENGU": {
    "action": "SELL",
    "net": -0.343,
@@ -264,6 +264,18 @@
    "action": "HOLD",
    "net": -0.093,
    "agree": 0.5,
+   "votes": 2
+  },
+  "RE": {
+   "action": "SELL",
+   "net": -0.343,
+   "agree": 1.0,
+   "votes": 2
+  },
+  "SHIB": {
+   "action": "SELL",
+   "net": -0.343,
+   "agree": 1.0,
    "votes": 2
   },
   "SOL": {
@@ -302,9 +314,21 @@
    "agree": 1.0,
    "votes": 2
   },
+  "TURBO": {
+   "action": "SELL",
+   "net": -0.343,
+   "agree": 1.0,
+   "votes": 2
+  },
   "UNI": {
    "action": "SELL",
    "net": -0.523,
+   "agree": 1.0,
+   "votes": 2
+  },
+  "VIRTUAL": {
+   "action": "SELL",
+   "net": -0.343,
    "agree": 1.0,
    "votes": 2
   },
