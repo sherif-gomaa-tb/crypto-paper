@@ -1,46 +1,40 @@
 {
- "cash": 0.0,
+ "cash": 7.1413875856312865,
  "pos": {
-  "FIL-USDT": {
-   "qty": 15.593155281797682,
-   "entry": 0.43933949711820947,
-   "t": 1798545600000,
-   "peak": 0.4601
-  },
   "ATOM-USDT": {
    "qty": 7.392719188517506,
    "entry": 0.9446475692432711,
    "t": 1798682400000,
-   "peak": 0.9628
+   "peak": 0.9846
   }
  },
  "last": {
-  "BTC-USDT": 51356.7,
-  "ETH-USDT": 1648.38,
-  "BNB-USDT": 478.04,
-  "SOL-USDT": 61.39,
-  "XRP-USDT": 0.7703,
-  "ADA-USDT": 0.1297,
-  "DOGE-USDT": 0.04827,
-  "AVAX-USDT": 5.766,
-  "LINK-USDT": 7.837,
-  "DOT-USDT": 0.5519,
-  "LTC-USDT": 41.29,
-  "TRX-USDT": 0.28631,
-  "ATOM-USDT": 0.9628,
-  "UNI-USDT": 4.992,
-  "NEAR-USDT": 2.629,
-  "APT-USDT": 0.3385,
-  "ARB-USDT": 0.10159,
-  "OP-USDT": 0.06713,
-  "INJ-USDT": 5.253,
-  "SUI-USDT": 0.5753,
-  "AAVE-USDT": 98.23,
-  "FIL-USDT": 0.4601,
-  "HBAR-USDT": 0.04627,
-  "ETC-USDT": 4.839,
-  "BCH-USDT": 191.06,
-  "ICP-USDT": 1.466
+  "BTC-USDT": 51007.5,
+  "ETH-USDT": 1639.61,
+  "BNB-USDT": 474.93,
+  "SOL-USDT": 62.51,
+  "XRP-USDT": 0.7617,
+  "ADA-USDT": 0.1304,
+  "DOGE-USDT": 0.0481,
+  "AVAX-USDT": 5.699,
+  "LINK-USDT": 7.795,
+  "DOT-USDT": 0.5486,
+  "LTC-USDT": 41.65,
+  "TRX-USDT": 0.28618,
+  "ATOM-USDT": 0.9846,
+  "UNI-USDT": 5.011,
+  "NEAR-USDT": 2.69,
+  "APT-USDT": 0.3374,
+  "ARB-USDT": 0.09926,
+  "OP-USDT": 0.0658,
+  "INJ-USDT": 5.298,
+  "SUI-USDT": 0.574,
+  "AAVE-USDT": 96.9,
+  "FIL-USDT": 0.4589,
+  "HBAR-USDT": 0.04537,
+  "ETC-USDT": 4.881,
+  "BCH-USDT": 189.58,
+  "ICP-USDT": 1.475
  },
  "log": [
   {
@@ -212,11 +206,21 @@
    "qty": 7.392719188517506,
    "fee": 0.00698351421153115,
    "why": "model"
+  },
+  {
+   "time": "2026-12-31 12:00",
+   "coin": "FIL-USDT",
+   "side": "SELL",
+   "price": 0.45844064222830655,
+   "qty": 15.593155281797682,
+   "fee": 0.0071485361217530395,
+   "why": "time",
+   "pnl": 0.2838478966401512
   }
  ],
  "pending": {},
  "started": "2026-12-20 09:00",
- "done_t": 1798689600000,
+ "done_t": 1798718400000,
  "peak": 15.0,
  "curve": [
   {
@@ -1206,10 +1210,14 @@
   {
    "t": 1798689600000,
    "eq": 14.2921
+  },
+  {
+   "t": 1798718400000,
+   "eq": 14.4203
   }
  ],
  "model_failures": 9,
- "cycles": 247,
+ "cycles": 248,
  "reference": 15.0,
  "target": 150.0
 }
