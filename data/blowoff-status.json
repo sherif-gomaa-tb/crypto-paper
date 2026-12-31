@@ -1,9 +1,9 @@
 {
  "average_excess_vs_market_pct": -2.029,
  "average_net_pct": -1.965,
- "generated_at": "2026-12-31T07:27:21Z",
+ "generated_at": "2026-12-31T08:25:48Z",
  "losses": 4,
- "newest_setup_at": "2026-12-31T03:32:43Z",
+ "newest_setup_at": "2026-12-31T08:25:48Z",
  "next_deadline_utc": "2027-01-01T02:00:00Z",
  "note": "Recorder only: hypothetical short setups on real OKX prices. Holds no capital and places no orders.",
  "open_detail": [
@@ -11,19 +11,33 @@
    "closes_at_latest": "on stop, on target, or at the deadline, whichever comes first",
    "deadline_utc": "2027-01-01T02:00:00Z",
    "entry_bar_t": 1798682400000,
-   "held_bars": 5,
+   "held_bars": 6,
    "id": "PYTH-USDT@1798678800000",
-   "last": 0.04113,
+   "last": 0.04147,
    "max_hold_bars": 24,
    "stop": 0.04352282,
    "sym": "PYTH-USDT",
    "target": 0.03899076,
-   "to_stop_pct": 5.82,
-   "to_target_pct": 5.49
+   "to_stop_pct": 4.95,
+   "to_target_pct": 6.36
+  },
+  {
+   "closes_at_latest": "on stop, on target, or at the deadline, whichever comes first",
+   "deadline_utc": "2027-01-01T07:00:00Z",
+   "entry_bar_t": 1798700400000,
+   "held_bars": 1,
+   "id": "ZAMA-USDT@1798696800000",
+   "last": 0.04241,
+   "max_hold_bars": 24,
+   "stop": 0.04496374,
+   "sym": "ZAMA-USDT",
+   "target": 0.03587939,
+   "to_stop_pct": 6.02,
+   "to_target_pct": 18.2
   }
  ],
- "open_setups": 1,
- "setups_recorded": 9,
+ "open_setups": 2,
+ "setups_recorded": 10,
  "setups_resolved": 8,
  "wins": 4
 }
