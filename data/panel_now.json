@@ -1,6 +1,6 @@
 {
  "date": "2026-12-30",
- "updated": "2026-12-31 00:07",
+ "updated": "2026-12-31 01:01",
  "panel": {
   "AAVE": {
    "action": "SELL",
@@ -70,7 +70,7 @@
   },
   "BTC": {
    "action": "HOLD",
-   "net": -0.164,
+   "net": -0.165,
    "agree": 0.67,
    "votes": 3
   },
@@ -82,7 +82,7 @@
   },
   "CC": {
    "action": "HOLD",
-   "net": -0.094,
+   "net": -0.093,
    "agree": 0.5,
    "votes": 2
   },
@@ -136,7 +136,7 @@
   },
   "ETH": {
    "action": "HOLD",
-   "net": -0.137,
+   "net": -0.139,
    "agree": 0.67,
    "votes": 3
   },
@@ -262,19 +262,19 @@
   },
   "PUMP": {
    "action": "HOLD",
-   "net": -0.094,
+   "net": -0.093,
    "agree": 0.5,
    "votes": 2
   },
   "SOL": {
    "action": "HOLD",
-   "net": -0.099,
+   "net": -0.075,
    "agree": 0.67,
    "votes": 3
   },
   "STRK": {
    "action": "HOLD",
-   "net": -0.094,
+   "net": -0.093,
    "agree": 0.5,
    "votes": 2
   },
@@ -310,7 +310,7 @@
   },
   "VVV": {
    "action": "HOLD",
-   "net": -0.094,
+   "net": -0.093,
    "agree": 0.5,
    "votes": 2
   },
@@ -340,7 +340,7 @@
   },
   "XMU": {
    "action": "BUY",
-   "net": 0.383,
+   "net": 0.384,
    "agree": 0.5,
    "votes": 2
   },
