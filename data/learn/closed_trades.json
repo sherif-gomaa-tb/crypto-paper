@@ -2470,6 +2470,19 @@
   "btc24": 1.52
  },
  {
+  "book": "state",
+  "rule": "breakout",
+  "gated": false,
+  "coin": "PEPE-USDT",
+  "entry": "2026-12-31 00:00",
+  "exit": "2026-12-31 03:00",
+  "panel": "HOLD",
+  "why_exit": "stop",
+  "pnl": -0.0397,
+  "pnl_pct": -0.611,
+  "btc24": 3.99
+ },
+ {
   "book": "dip_state",
   "rule": "dip",
   "gated": false,
@@ -4795,6 +4808,19 @@
   "pnl": -0.0346,
   "pnl_pct": -0.578,
   "btc24": 5.91
+ },
+ {
+  "book": "state_g",
+  "rule": "breakout",
+  "gated": true,
+  "coin": "PEPE-USDT",
+  "entry": "2026-12-29 04:00",
+  "exit": "2026-12-31 03:00",
+  "panel": "HOLD",
+  "why_exit": "stop",
+  "pnl": 0.3201,
+  "pnl_pct": 4.611,
+  "btc24": 1.14
  },
  {
   "book": "dip_g_state",
