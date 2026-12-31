@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31 12:01",
+ "updated": "2026-12-31 13:04",
  "mode": "PAPER ONLY",
  "started": "2026-12-19 19:03",
  "started_first": "2026-12-03 13:00",
@@ -11,19 +11,19 @@
   "note": "Epoch 19 Dec 2026 (owner's instruction via main): a fresh book at a 50 USD reference. The balance counts this epoch only. The full log stays for the learner.",
   "previous_started": "2026-12-03 13:00"
  },
- "equity": 48.0991,
+ "equity": 48.1199,
  "start_cash": 50.0,
  "pace_start_cash": 50.0,
- "pnl_pct": -3.8,
- "pnl_pct_since_start": -3.8,
- "deployed_pct": 55.9,
+ "pnl_pct": -3.76,
+ "pnl_pct_since_start": -3.76,
+ "deployed_pct": 70.1,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
   "max_pos": 6,
   "deploy_cap": 0.84,
-  "n_closed": 57,
-  "expectancy": -0.008094,
+  "n_closed": 58,
+  "expectancy": -0.008064,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": {
@@ -67,12 +67,6 @@
  "halted": false,
  "entry_halt": null,
  "open_positions": {
-  "TRX-USDT": {
-   "qty": 23.347618220988714,
-   "entry": 0.28714710249777187,
-   "t": 1798545600000,
-   "peak": 0.28767
-  },
   "BTC-USDT": {
    "qty": 0.00013626879446746677,
    "entry": 48723.57560827181,
@@ -83,46 +77,28 @@
    "qty": 2.6059773525082655,
    "entry": 2.5405384295704887,
    "t": 1798660800000,
-   "peak": 2.68
+   "peak": 2.694
   },
   "BNB-USDT": {
    "qty": 0.013329582173148157,
    "entry": 477.20706070231495,
    "t": 1798689600000,
    "peak": 478.81
+  },
+  "HYPE-USDT": {
+   "qty": 0.09420014361974147,
+   "entry": 71.4133496670407,
+   "t": 1798718400000,
+   "peak": 71.858
+  },
+  "PI-USDT": {
+   "qty": 116.98353092772776,
+   "entry": 0.05745757121178509,
+   "t": 1798718400000,
+   "peak": 0.05773
   }
  },
  "trades": [
-  {
-   "time": "2026-12-20 13:00",
-   "coin": "PROS-USDT",
-   "side": "SELL",
-   "price": 0.6684263517787474,
-   "qty": 7.22151968538082,
-   "fee": 0.004827054057597509,
-   "why": "stop",
-   "pnl": -0.16408525871974344
-  },
-  {
-   "time": "2026-12-20 13:00",
-   "coin": "BASED-USDT",
-   "side": "SELL",
-   "price": 0.0606991050753866,
-   "qty": 84.2743169697896,
-   "fee": 0.005115375620905695,
-   "why": "stop",
-   "pnl": 0.10277997111836346
-  },
-  {
-   "time": "2026-12-20 14:00",
-   "coin": "BTC-USDT",
-   "side": "BUY",
-   "price": 47130.083487632226,
-   "qty": 0.00010595085212456378,
-   "fee": 0.004993472506216468,
-   "why": "breakout",
-   "panel": "SELL"
-  },
   {
    "time": "2026-12-20 14:00",
    "coin": "SOL-USDT",
@@ -1092,6 +1068,36 @@
    "fee": 0.006627685357079973,
    "why": "stop",
    "pnl": 0.03462332040746663
+  },
+  {
+   "time": "2026-12-31 12:00",
+   "coin": "HYPE-USDT",
+   "side": "BUY",
+   "price": 71.4133496670407,
+   "qty": 0.09420014361974147,
+   "fee": 0.006727147795002051,
+   "why": "breakout",
+   "panel": "HOLD"
+  },
+  {
+   "time": "2026-12-31 12:00",
+   "coin": "TRX-USDT",
+   "side": "SELL",
+   "price": 0.28589359754513854,
+   "qty": 23.347618220988714,
+   "fee": 0.006674934567308891,
+   "why": "time",
+   "pnl": -0.04264549056189093
+  },
+  {
+   "time": "2026-12-31 12:00",
+   "coin": "PI-USDT",
+   "side": "BUY",
+   "price": 0.05745757121178509,
+   "qty": 116.98353092772776,
+   "fee": 0.006721589558885981,
+   "why": "breakout",
+   "panel": "SELL"
   }
  ],
  "curve": [
@@ -2786,12 +2792,18 @@
    "equity": 48.0991,
    "hold": 50.5621,
    "hold_all": 50.5621
+  },
+  {
+   "time": "2026-12-31 12:00",
+   "equity": 48.1199,
+   "hold": 50.6405,
+   "hold_all": 50.6405
   }
  ],
  "coins": 66,
- "closed_trades_total": 193,
+ "closed_trades_total": 194,
  "closed_wins_total": 69,
- "closed_trades_epoch": 57,
+ "closed_trades_epoch": 58,
  "closed_wins_epoch": 17,
  "epoch_start": "2026-12-19 19:03",
  "bars_processed": 1
