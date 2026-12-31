@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31 22:07",
+ "updated": "2026-12-31 23:00",
  "mode": "PAPER ONLY",
  "started": "2026-12-19 19:03",
  "started_first": "2026-12-03 13:00",
@@ -11,19 +11,19 @@
   "note": "Epoch 19 Dec 2026 (owner's instruction via main): a fresh book at a 50 USD reference. The balance counts this epoch only. The full log stays for the learner.",
   "previous_started": "2026-12-03 13:00"
  },
- "equity": 47.264,
+ "equity": 47.1632,
  "start_cash": 50.0,
  "pace_start_cash": 50.0,
- "pnl_pct": -5.47,
- "pnl_pct_since_start": -5.47,
- "deployed_pct": 14.2,
+ "pnl_pct": -5.67,
+ "pnl_pct_since_start": -5.67,
+ "deployed_pct": 14.5,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
   "max_pos": 6,
   "deploy_cap": 0.84,
-  "n_closed": 63,
-  "expectancy": -0.007986,
+  "n_closed": 64,
+  "expectancy": -0.008376,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": {
@@ -71,30 +71,10 @@
    "qty": 116.98353092772776,
    "entry": 0.05745757121178509,
    "t": 1798718400000,
-   "peak": 0.05773
+   "peak": 0.05887
   }
  },
  "trades": [
-  {
-   "time": "2026-12-20 14:00",
-   "coin": "AAVE-USDT",
-   "side": "SELL",
-   "price": 93.96381299058179,
-   "qty": 0.05124863020017799,
-   "fee": 0.0048155167041530065,
-   "why": "stop",
-   "pnl": -0.1637006168959072
-  },
-  {
-   "time": "2026-12-20 14:00",
-   "coin": "ETC-USDT",
-   "side": "BUY",
-   "price": 5.116132747760409,
-   "qty": 0.9681294266962469,
-   "fee": 0.004953078663991179,
-   "why": "breakout",
-   "panel": "SELL"
-  },
   {
    "time": "2026-12-20 15:00",
    "coin": "CT-USDT",
@@ -1074,6 +1054,26 @@
    "fee": 0.006184671840547149,
    "why": "stop",
    "pnl": -0.18884453126064304
+  },
+  {
+   "time": "2026-12-31 22:00",
+   "coin": "BANANA-USDT",
+   "side": "BUY",
+   "price": 4.4644626917441705,
+   "qty": 1.4806589796573284,
+   "fee": 0.006610346773876134,
+   "why": "breakout",
+   "panel": "SELL"
+  },
+  {
+   "time": "2026-12-31 22:00",
+   "coin": "BANANA-USDT",
+   "side": "SELL",
+   "price": 4.326195746984572,
+   "qty": 1.4806589796573284,
+   "fee": 0.006405620580528051,
+   "why": "stop",
+   "pnl": -0.2177421607024872
   }
  ],
  "curve": [
@@ -2828,12 +2828,18 @@
    "equity": 47.264,
    "hold": 49.7432,
    "hold_all": 49.7432
+  },
+  {
+   "time": "2026-12-31 22:00",
+   "equity": 47.1632,
+   "hold": 49.7859,
+   "hold_all": 49.7859
   }
  ],
  "coins": 66,
- "closed_trades_total": 199,
+ "closed_trades_total": 200,
  "closed_wins_total": 71,
- "closed_trades_epoch": 63,
+ "closed_trades_epoch": 64,
  "closed_wins_epoch": 19,
  "epoch_start": "2026-12-19 19:03",
  "bars_processed": 1
