@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31 09:11",
+ "updated": "2026-12-31 10:04",
  "mode": "PAPER ONLY",
  "started": "2026-12-19 19:03",
  "started_first": "2026-12-03 13:00",
@@ -11,19 +11,19 @@
   "note": "Epoch 19 Dec 2026 (owner's instruction via main): a fresh book at a 50 USD reference. The balance counts this epoch only. The full log stays for the learner.",
   "previous_started": "2026-12-03 13:00"
  },
- "equity": 48.1335,
+ "equity": 48.0087,
  "start_cash": 50.0,
  "pace_start_cash": 50.0,
- "pnl_pct": -3.73,
- "pnl_pct_since_start": -3.73,
- "deployed_pct": 84.0,
+ "pnl_pct": -3.98,
+ "pnl_pct_since_start": -3.98,
+ "deployed_pct": 55.9,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
   "max_pos": 6,
   "deploy_cap": 0.84,
-  "n_closed": 55,
-  "expectancy": -0.009188,
+  "n_closed": 57,
+  "expectancy": -0.008094,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": {
@@ -73,12 +73,6 @@
    "t": 1798545600000,
    "peak": 0.28767
   },
-  "OKB-USDT": {
-   "qty": 0.07538593314226076,
-   "entry": 87.57751682034197,
-   "t": 1798599600000,
-   "peak": 94.06
-  },
   "BTC-USDT": {
    "qty": 0.00013626879446746677,
    "entry": 48723.57560827181,
@@ -91,12 +85,6 @@
    "t": 1798660800000,
    "peak": 2.68
   },
-  "UNI-USDT": {
-   "qty": 1.3514141510838564,
-   "entry": 4.868866062665879,
-   "t": 1798668000000,
-   "peak": 5.061
-  },
   "BNB-USDT": {
    "qty": 0.013329582173148157,
    "entry": 477.20706070231495,
@@ -105,26 +93,6 @@
   }
  },
  "trades": [
-  {
-   "time": "2026-12-20 13:00",
-   "coin": "MORPHO-USDT",
-   "side": "SELL",
-   "price": 1.7317514549984367,
-   "qty": 2.827722777497581,
-   "fee": 0.004896913034263656,
-   "why": "stop",
-   "pnl": -0.11825740231648751
-  },
-  {
-   "time": "2026-12-20 13:00",
-   "coin": "PROS-USDT",
-   "side": "BUY",
-   "price": 0.6897898431839062,
-   "qty": 7.22151968538082,
-   "fee": 0.004981330931328328,
-   "why": "breakout",
-   "panel": "HOLD"
-  },
   {
    "time": "2026-12-20 13:00",
    "coin": "PROS-USDT",
@@ -1104,6 +1072,26 @@
    "fee": 0.006360970729238008,
    "why": "breakout",
    "panel": "SELL"
+  },
+  {
+   "time": "2026-12-31 09:00",
+   "coin": "OKB-USDT",
+   "side": "SELL",
+   "price": 91.14693270449733,
+   "qty": 0.07538593314226076,
+   "fee": 0.006871196574983377,
+   "why": "stop",
+   "pnl": 0.2556104377970936
+  },
+  {
+   "time": "2026-12-31 09:00",
+   "coin": "UNI-USDT",
+   "side": "SELL",
+   "price": 4.904259254473885,
+   "qty": 1.3514141510838564,
+   "fee": 0.006627685357079973,
+   "why": "stop",
+   "pnl": 0.03462332040746663
   }
  ],
  "curve": [
@@ -2780,13 +2768,19 @@
    "equity": 48.1335,
    "hold": 50.5295,
    "hold_all": 50.5295
+  },
+  {
+   "time": "2026-12-31 09:00",
+   "equity": 48.0087,
+   "hold": 50.4934,
+   "hold_all": 50.4934
   }
  ],
  "coins": 62,
- "closed_trades_total": 191,
- "closed_wins_total": 67,
- "closed_trades_epoch": 55,
- "closed_wins_epoch": 15,
+ "closed_trades_total": 193,
+ "closed_wins_total": 69,
+ "closed_trades_epoch": 57,
+ "closed_wins_epoch": 17,
  "epoch_start": "2026-12-19 19:03",
  "bars_processed": 1
 }
