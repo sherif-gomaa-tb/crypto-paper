@@ -2613,6 +2613,19 @@
   "btc24": -1.23
  },
  {
+  "book": "state",
+  "rule": "breakout",
+  "gated": false,
+  "coin": "CORE-USDT",
+  "entry": "2026-12-31 23:00",
+  "exit": "2027-01-01 01:00",
+  "panel": "SELL",
+  "why_exit": "stop",
+  "pnl": -0.0489,
+  "pnl_pct": -0.741,
+  "btc24": -0.07
+ },
+ {
   "book": "dip_state",
   "rule": "dip",
   "gated": false,

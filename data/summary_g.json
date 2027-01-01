@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01 01:08",
+ "updated": "2027-01-01 02:01",
  "mode": "PAPER ONLY",
  "started": "2026-12-19 19:03",
  "started_first": "2026-12-03 14:00",
@@ -11,12 +11,12 @@
   "note": "Epoch 19 Dec 2026 (owner's instruction via main): a fresh book at a 50 USD reference. The balance counts this epoch only. The full log stays for the learner.",
   "previous_started": "2026-12-03 14:00"
  },
- "equity": 46.8778,
+ "equity": 46.8133,
  "start_cash": 50.0,
  "pace_start_cash": 50.0,
- "pnl_pct": -6.24,
- "pnl_pct_since_start": -6.24,
- "deployed_pct": 13.9,
+ "pnl_pct": -6.37,
+ "pnl_pct_since_start": -6.37,
+ "deployed_pct": 13.7,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
@@ -2846,6 +2846,12 @@
    "equity": 46.8778,
    "hold": 49.6975,
    "hold_all": 49.6975
+  },
+  {
+   "time": "2027-01-01 01:00",
+   "equity": 46.8133,
+   "hold": 49.611,
+   "hold_all": 49.611
   }
  ],
  "coins": 66,
