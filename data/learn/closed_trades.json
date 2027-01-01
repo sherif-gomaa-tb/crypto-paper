@@ -2639,6 +2639,19 @@
   "btc24": -4.31
  },
  {
+  "book": "state",
+  "rule": "breakout",
+  "gated": false,
+  "coin": "MON-USDT",
+  "entry": "2027-01-01 05:00",
+  "exit": "2027-01-01 08:00",
+  "panel": "SELL",
+  "why_exit": "stop",
+  "pnl": -0.0211,
+  "pnl_pct": -0.323,
+  "btc24": -4.31
+ },
+ {
   "book": "dip_state",
   "rule": "dip",
   "gated": false,
