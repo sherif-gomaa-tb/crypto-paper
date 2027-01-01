@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01 09:07",
+ "updated": "2027-01-01 10:10",
  "mode": "PAPER ONLY",
  "started": "2026-12-19 19:03",
  "started_first": "2026-12-03 13:00",
@@ -11,12 +11,12 @@
   "note": "Epoch 19 Dec 2026 (owner's instruction via main): a fresh book at a 50 USD reference. The balance counts this epoch only. The full log stays for the learner.",
   "previous_started": "2026-12-03 13:00"
  },
- "equity": 46.7058,
+ "equity": 46.9979,
  "start_cash": 50.0,
  "pace_start_cash": 50.0,
- "pnl_pct": -6.59,
- "pnl_pct_since_start": -6.59,
- "deployed_pct": 70.0,
+ "pnl_pct": -6.0,
+ "pnl_pct_since_start": -6.0,
+ "deployed_pct": 70.2,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
@@ -71,25 +71,25 @@
    "qty": 116.98353092772776,
    "entry": 0.05745757121178509,
    "t": 1798718400000,
-   "peak": 0.05927
+   "peak": 0.0599
   },
   "NIGHT-USDT": {
    "qty": 154.41217147219749,
    "entry": 0.04224231153279373,
    "t": 1798783200000,
-   "peak": 0.043327
+   "peak": 0.043803
   },
   "NEAR-USDT": {
    "qty": 2.5184480071332294,
    "entry": 2.603601449801173,
    "t": 1798786800000,
-   "peak": 2.614
+   "peak": 2.633
   },
   "ADA-USDT": {
    "qty": 52.138907499566706,
    "entry": 0.1257257165375047,
    "t": 1798786800000,
-   "peak": 0.126
+   "peak": 0.1264
   },
   "OP-USDT": {
    "qty": 95.79442941148933,
@@ -2918,6 +2918,12 @@
    "equity": 46.7058,
    "hold": 49.8781,
    "hold_all": 49.8781
+  },
+  {
+   "time": "2027-01-01 09:00",
+   "equity": 46.9979,
+   "hold": 49.9655,
+   "hold_all": 49.9655
   }
  ],
  "coins": 66,
