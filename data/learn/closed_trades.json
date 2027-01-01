@@ -2626,6 +2626,19 @@
   "btc24": -0.07
  },
  {
+  "book": "state",
+  "rule": "breakout",
+  "gated": false,
+  "coin": "STRK-USDT",
+  "entry": "2027-01-01 05:00",
+  "exit": "2027-01-01 05:00",
+  "panel": "HOLD",
+  "why_exit": "stop",
+  "pnl": -0.216,
+  "pnl_pct": -3.294,
+  "btc24": -4.31
+ },
+ {
   "book": "dip_state",
   "rule": "dip",
   "gated": false,
@@ -5055,6 +5068,19 @@
   "pnl": -0.2173,
   "pnl_pct": -3.294,
   "btc24": -1.23
+ },
+ {
+  "book": "state_g",
+  "rule": "breakout",
+  "gated": true,
+  "coin": "STRK-USDT",
+  "entry": "2027-01-01 05:00",
+  "exit": "2027-01-01 05:00",
+  "panel": "HOLD",
+  "why_exit": "stop",
+  "pnl": -0.216,
+  "pnl_pct": -3.294,
+  "btc24": -4.31
  },
  {
   "book": "dip_g_state",
