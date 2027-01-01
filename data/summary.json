@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01 14:04",
+ "updated": "2027-01-01 15:08",
  "mode": "PAPER ONLY",
  "started": "2026-12-19 19:03",
  "started_first": "2026-12-03 13:00",
@@ -11,19 +11,19 @@
   "note": "Epoch 19 Dec 2026 (owner's instruction via main): a fresh book at a 50 USD reference. The balance counts this epoch only. The full log stays for the learner.",
   "previous_started": "2026-12-03 13:00"
  },
- "equity": 47.6285,
+ "equity": 47.3856,
  "start_cash": 50.0,
  "pace_start_cash": 50.0,
- "pnl_pct": -4.74,
- "pnl_pct_since_start": -4.74,
- "deployed_pct": 84.2,
+ "pnl_pct": -5.23,
+ "pnl_pct_since_start": -5.23,
+ "deployed_pct": 70.1,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
   "max_pos": 6,
   "deploy_cap": 0.84,
-  "n_closed": 68,
-  "expectancy": -0.009009,
+  "n_closed": 69,
+  "expectancy": -0.008674,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": {
@@ -71,7 +71,7 @@
    "qty": 116.98353092772776,
    "entry": 0.05745757121178509,
    "t": 1798718400000,
-   "peak": 0.061
+   "peak": 0.0615
   },
   "NIGHT-USDT": {
    "qty": 154.41217147219749,
@@ -79,17 +79,11 @@
    "t": 1798783200000,
    "peak": 0.043803
   },
-  "NEAR-USDT": {
-   "qty": 2.5184480071332294,
-   "entry": 2.603601449801173,
-   "t": 1798786800000,
-   "peak": 2.73
-  },
   "ADA-USDT": {
    "qty": 52.138907499566706,
    "entry": 0.1257257165375047,
    "t": 1798786800000,
-   "peak": 0.1305
+   "peak": 0.1312
   },
   "OP-USDT": {
    "qty": 95.79442941148933,
@@ -105,16 +99,6 @@
   }
  },
  "trades": [
-  {
-   "time": "2026-12-21 07:00",
-   "coin": "MMT-USDT",
-   "side": "BUY",
-   "price": 0.13843851897337345,
-   "qty": 34.9999868791886,
-   "fee": 0.004845346347642373,
-   "why": "breakout",
-   "panel": "SELL"
-  },
   {
    "time": "2026-12-21 08:00",
    "coin": "PROS-USDT",
@@ -1104,6 +1088,16 @@
    "fee": 0.006485799230787835,
    "why": "breakout",
    "panel": "HOLD"
+  },
+  {
+   "time": "2027-01-01 14:00",
+   "coin": "NEAR-USDT",
+   "side": "SELL",
+   "price": 2.6454514391034407,
+   "qty": 2.5184480071332294,
+   "fee": 0.006662431904777794,
+   "why": "stop",
+   "pnl": 0.09217755536944416
   }
  ],
  "curve": [
@@ -2954,13 +2948,19 @@
    "equity": 47.6285,
    "hold": 50.2458,
    "hold_all": 50.2458
+  },
+  {
+   "time": "2027-01-01 14:00",
+   "equity": 47.3856,
+   "hold": 50.0107,
+   "hold_all": 50.0107
   }
  ],
  "coins": 64,
- "closed_trades_total": 204,
- "closed_wins_total": 71,
- "closed_trades_epoch": 68,
- "closed_wins_epoch": 19,
+ "closed_trades_total": 205,
+ "closed_wins_total": 72,
+ "closed_trades_epoch": 69,
+ "closed_wins_epoch": 20,
  "epoch_start": "2026-12-19 19:03",
  "bars_processed": 1
 }
