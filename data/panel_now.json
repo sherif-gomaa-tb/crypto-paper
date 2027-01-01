@@ -1,6 +1,6 @@
 {
  "date": "2026-12-31",
- "updated": "2027-01-01 11:03",
+ "updated": "2027-01-01 12:07",
  "panel": {
   "AAVE": {
    "action": "SELL",
@@ -21,6 +21,12 @@
    "votes": 2
   },
   "ARB": {
+   "action": "SELL",
+   "net": -0.343,
+   "agree": 1.0,
+   "votes": 2
+  },
+  "ATH": {
    "action": "SELL",
    "net": -0.343,
    "agree": 1.0,
@@ -50,13 +56,13 @@
    "agree": 0.5,
    "votes": 2
   },
-  "BASED": {
-   "action": "HOLD",
-   "net": 0.098,
-   "agree": 0.5,
+  "BCH": {
+   "action": "SELL",
+   "net": -0.343,
+   "agree": 1.0,
    "votes": 2
   },
-  "BCH": {
+  "BICO": {
    "action": "SELL",
    "net": -0.343,
    "agree": 1.0,
@@ -84,12 +90,6 @@
    "action": "HOLD",
    "net": -0.094,
    "agree": 0.5,
-   "votes": 2
-  },
-  "CORE": {
-   "action": "SELL",
-   "net": -0.343,
-   "agree": 1.0,
    "votes": 2
   },
   "DASH": {
@@ -194,12 +194,6 @@
    "agree": 1.0,
    "votes": 2
   },
-  "MMT": {
-   "action": "SELL",
-   "net": -0.343,
-   "agree": 1.0,
-   "votes": 2
-  },
   "MON": {
    "action": "SELL",
    "net": -0.343,
@@ -266,11 +260,11 @@
    "agree": 0.5,
    "votes": 2
   },
-  "RE": {
-   "action": "HOLD",
-   "net": -0.315,
+  "RENDER": {
+   "action": "SELL",
+   "net": -0.343,
    "agree": 1.0,
-   "votes": 1
+   "votes": 2
   },
   "SHIB": {
    "action": "SELL",
@@ -366,12 +360,6 @@
    "action": "BUY",
    "net": 0.383,
    "agree": 0.5,
-   "votes": 2
-  },
-  "XPL": {
-   "action": "SELL",
-   "net": -0.343,
-   "agree": 1.0,
    "votes": 2
   },
   "XRP": {
