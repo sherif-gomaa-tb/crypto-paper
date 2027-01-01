@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01 06:06",
+ "updated": "2027-01-01 07:10",
  "mode": "PAPER ONLY",
  "started": "2026-12-19 19:03",
  "started_first": "2026-12-03 13:00",
@@ -11,12 +11,12 @@
   "note": "Epoch 19 Dec 2026 (owner's instruction via main): a fresh book at a 50 USD reference. The balance counts this epoch only. The full log stays for the learner.",
   "previous_started": "2026-12-03 13:00"
  },
- "equity": 46.6375,
+ "equity": 46.8828,
  "start_cash": 50.0,
  "pace_start_cash": 50.0,
- "pnl_pct": -6.73,
- "pnl_pct_since_start": -6.73,
- "deployed_pct": 28.6,
+ "pnl_pct": -6.23,
+ "pnl_pct_since_start": -6.23,
+ "deployed_pct": 42.9,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
@@ -77,20 +77,16 @@
    "qty": 715.849918563433,
    "entry": 0.009120126222331945,
    "t": 1798779600000,
-   "peak": 0.009167
+   "peak": 0.009257
+  },
+  "NIGHT-USDT": {
+   "qty": 154.41217147219749,
+   "entry": 0.04224231153279373,
+   "t": 1798783200000,
+   "peak": 0.04318
   }
  },
  "trades": [
-  {
-   "time": "2026-12-20 22:00",
-   "coin": "BTC-USDT",
-   "side": "SELL",
-   "price": 45670.464335291916,
-   "qty": 0.00010595085212456378,
-   "fee": 0.004838824613248679,
-   "why": "stop",
-   "pnl": -0.16448019008725367
-  },
   {
    "time": "2026-12-20 22:00",
    "coin": "XRP-USDT",
@@ -1078,6 +1074,16 @@
    "price": 0.009120126222331945,
    "qty": 715.849918563433,
    "fee": 0.006528641613544554,
+   "why": "breakout",
+   "panel": "SELL"
+  },
+  {
+   "time": "2027-01-01 06:00",
+   "coin": "NIGHT-USDT",
+   "side": "BUY",
+   "price": 0.04224231153279373,
+   "qty": 154.41217147219749,
+   "fee": 0.006522727051783731,
    "why": "breakout",
    "panel": "SELL"
   }
@@ -2882,6 +2888,12 @@
    "equity": 46.6375,
    "hold": 49.7355,
    "hold_all": 49.7355
+  },
+  {
+   "time": "2027-01-01 06:00",
+   "equity": 46.8828,
+   "hold": 49.9617,
+   "hold_all": 49.9617
   }
  ],
  "coins": 66,
