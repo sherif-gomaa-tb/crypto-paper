@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01 00:04",
+ "updated": "2027-01-01 01:08",
  "mode": "PAPER ONLY",
  "started": "2026-12-19 19:03",
  "started_first": "2026-12-03 13:00",
@@ -11,19 +11,19 @@
   "note": "Epoch 19 Dec 2026 (owner's instruction via main): a fresh book at a 50 USD reference. The balance counts this epoch only. The full log stays for the learner.",
   "previous_started": "2026-12-03 13:00"
  },
- "equity": 47.1712,
+ "equity": 46.9727,
  "start_cash": 50.0,
  "pace_start_cash": 50.0,
- "pnl_pct": -5.66,
- "pnl_pct_since_start": -5.66,
- "deployed_pct": 28.5,
+ "pnl_pct": -6.05,
+ "pnl_pct_since_start": -6.05,
+ "deployed_pct": 28.7,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
   "max_pos": 6,
   "deploy_cap": 0.84,
-  "n_closed": 64,
-  "expectancy": -0.008376,
+  "n_closed": 65,
+  "expectancy": -0.008754,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": {
@@ -71,36 +71,16 @@
    "qty": 116.98353092772776,
    "entry": 0.05745757121178509,
    "t": 1798718400000,
-   "peak": 0.05911
+   "peak": 0.05927
   },
   "CORE-USDT": {
    "qty": 864.0992723736716,
    "entry": 0.0076336769034695265,
    "t": 1798758000000,
-   "peak": 0.007665
+   "peak": 0.007835
   }
  },
  "trades": [
-  {
-   "time": "2026-12-20 16:00",
-   "coin": "VVV-USDT",
-   "side": "BUY",
-   "price": 32.19217941621064,
-   "qty": 0.15232532815025726,
-   "fee": 0.004903684293446243,
-   "why": "breakout",
-   "panel": "HOLD"
-  },
-  {
-   "time": "2026-12-20 17:00",
-   "coin": "VVV-USDT",
-   "side": "SELL",
-   "price": 31.5031486844764,
-   "qty": 0.15232532815025726,
-   "fee": 0.004798727461129214,
-   "why": "stop",
-   "pnl": -0.11465924407160522
-  },
   {
    "time": "2026-12-20 18:00",
    "coin": "STRK-USDT",
@@ -1080,6 +1060,26 @@
    "fee": 0.006596254657823721,
    "why": "breakout",
    "panel": "SELL"
+  },
+  {
+   "time": "2027-01-01 00:00",
+   "coin": "CC-USDT",
+   "side": "BUY",
+   "price": 0.10785780955860312,
+   "qty": 61.16727071749478,
+   "fee": 0.006597367836267074,
+   "why": "breakout",
+   "panel": "HOLD"
+  },
+  {
+   "time": "2027-01-01 00:00",
+   "coin": "CC-USDT",
+   "side": "SELL",
+   "price": 0.10451739710181385,
+   "qty": 61.16727071749478,
+   "fee": 0.006393043923214552,
+   "why": "stop",
+   "pnl": -0.21731432481200308
   }
  ],
  "curve": [
@@ -2846,12 +2846,18 @@
    "equity": 47.1712,
    "hold": 49.722,
    "hold_all": 49.722
+  },
+  {
+   "time": "2027-01-01 00:00",
+   "equity": 46.9727,
+   "hold": 49.6975,
+   "hold_all": 49.6975
   }
  ],
  "coins": 66,
- "closed_trades_total": 200,
+ "closed_trades_total": 201,
  "closed_wins_total": 71,
- "closed_trades_epoch": 64,
+ "closed_trades_epoch": 65,
  "closed_wins_epoch": 19,
  "epoch_start": "2026-12-19 19:03",
  "bars_processed": 1
