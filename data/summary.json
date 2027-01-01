@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31 23:00",
+ "updated": "2027-01-01 00:04",
  "mode": "PAPER ONLY",
  "started": "2026-12-19 19:03",
  "started_first": "2026-12-03 13:00",
@@ -11,12 +11,12 @@
   "note": "Epoch 19 Dec 2026 (owner's instruction via main): a fresh book at a 50 USD reference. The balance counts this epoch only. The full log stays for the learner.",
   "previous_started": "2026-12-03 13:00"
  },
- "equity": 47.1632,
+ "equity": 47.1712,
  "start_cash": 50.0,
  "pace_start_cash": 50.0,
- "pnl_pct": -5.67,
- "pnl_pct_since_start": -5.67,
- "deployed_pct": 14.5,
+ "pnl_pct": -5.66,
+ "pnl_pct_since_start": -5.66,
+ "deployed_pct": 28.5,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
@@ -71,20 +71,16 @@
    "qty": 116.98353092772776,
    "entry": 0.05745757121178509,
    "t": 1798718400000,
-   "peak": 0.05887
+   "peak": 0.05911
+  },
+  "CORE-USDT": {
+   "qty": 864.0992723736716,
+   "entry": 0.0076336769034695265,
+   "t": 1798758000000,
+   "peak": 0.007665
   }
  },
  "trades": [
-  {
-   "time": "2026-12-20 15:00",
-   "coin": "CT-USDT",
-   "side": "BUY",
-   "price": 0.1532735911331561,
-   "qty": 32.025891808652844,
-   "fee": 0.0049087234467541496,
-   "why": "breakout",
-   "panel": "HOLD"
-  },
   {
    "time": "2026-12-20 16:00",
    "coin": "VVV-USDT",
@@ -1074,6 +1070,16 @@
    "fee": 0.006405620580528051,
    "why": "stop",
    "pnl": -0.2177421607024872
+  },
+  {
+   "time": "2026-12-31 23:00",
+   "coin": "CORE-USDT",
+   "side": "BUY",
+   "price": 0.0076336769034695265,
+   "qty": 864.0992723736716,
+   "fee": 0.006596254657823721,
+   "why": "breakout",
+   "panel": "SELL"
   }
  ],
  "curve": [
@@ -2834,6 +2840,12 @@
    "equity": 47.1632,
    "hold": 49.7859,
    "hold_all": 49.7859
+  },
+  {
+   "time": "2026-12-31 23:00",
+   "equity": 47.1712,
+   "hold": 49.722,
+   "hold_all": 49.722
   }
  ],
  "coins": 66,
