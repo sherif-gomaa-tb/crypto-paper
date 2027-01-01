@@ -2691,6 +2691,32 @@
   "btc24": -4.38
  },
  {
+  "book": "state",
+  "rule": "breakout",
+  "gated": false,
+  "coin": "ADA-USDT",
+  "entry": "2027-01-01 07:00",
+  "exit": "2027-01-01 20:00",
+  "panel": "SELL",
+  "why_exit": "stop",
+  "pnl": 0.0604,
+  "pnl_pct": 0.921,
+  "btc24": -3.11
+ },
+ {
+  "book": "state",
+  "rule": "breakout",
+  "gated": false,
+  "coin": "AAVE-USDT",
+  "entry": "2027-01-01 17:00",
+  "exit": "2027-01-01 20:00",
+  "panel": "SELL",
+  "why_exit": "stop",
+  "pnl": -0.1747,
+  "pnl_pct": -2.639,
+  "btc24": -0.0
+ },
+ {
   "book": "dip_state",
   "rule": "dip",
   "gated": false,

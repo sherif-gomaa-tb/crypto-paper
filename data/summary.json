@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01 20:06",
+ "updated": "2027-01-01 21:10",
  "mode": "PAPER ONLY",
  "started": "2026-12-19 19:03",
  "started_first": "2026-12-03 13:00",
@@ -11,19 +11,19 @@
   "note": "Epoch 19 Dec 2026 (owner's instruction via main): a fresh book at a 50 USD reference. The balance counts this epoch only. The full log stays for the learner.",
   "previous_started": "2026-12-03 13:00"
  },
- "equity": 46.9939,
+ "equity": 46.851,
  "start_cash": 50.0,
  "pace_start_cash": 50.0,
- "pnl_pct": -6.01,
- "pnl_pct_since_start": -6.01,
- "deployed_pct": 68.9,
+ "pnl_pct": -6.3,
+ "pnl_pct_since_start": -6.3,
+ "deployed_pct": 40.9,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
   "max_pos": 6,
   "deploy_cap": 0.84,
-  "n_closed": 71,
-  "expectancy": -0.007544,
+  "n_closed": 73,
+  "expectancy": -0.007572,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": {
@@ -67,12 +67,6 @@
  "halted": false,
  "entry_halt": null,
  "open_positions": {
-  "ADA-USDT": {
-   "qty": 52.138907499566706,
-   "entry": 0.1257257165375047,
-   "t": 1798786800000,
-   "peak": 0.1312
-  },
   "OP-USDT": {
    "qty": 95.79442941148933,
    "entry": 0.06419438738191184,
@@ -90,35 +84,9 @@
    "entry": 0.2884583717299073,
    "t": 1798815600000,
    "peak": 0.28875
-  },
-  "AAVE-USDT": {
-   "qty": 0.06772433477388397,
-   "entry": 97.75790975064264,
-   "t": 1798822800000,
-   "peak": 98.42
   }
  },
  "trades": [
-  {
-   "time": "2026-12-21 10:00",
-   "coin": "MMT-USDT",
-   "side": "SELL",
-   "price": 0.14923041435683904,
-   "qty": 34.9999868791886,
-   "fee": 0.005223062544465244,
-   "why": "stop",
-   "pnl": 0.3676477879307649
-  },
-  {
-   "time": "2026-12-21 22:00",
-   "coin": "CT-USDT",
-   "side": "BUY",
-   "price": 0.1511616094716475,
-   "qty": 32.085249550368125,
-   "fee": 0.0048500579623331,
-   "why": "breakout",
-   "panel": "HOLD"
-  },
   {
    "time": "2026-12-22 01:00",
    "coin": "BCH-USDT",
@@ -1098,6 +1066,26 @@
    "fee": 0.006554215065252436,
    "why": "stop",
    "pnl": 0.01841107135166986
+  },
+  {
+   "time": "2027-01-01 20:00",
+   "coin": "ADA-USDT",
+   "side": "SELL",
+   "price": 0.1271365945565788,
+   "qty": 52.138907499566706,
+   "fee": 0.006628763143395378,
+   "why": "stop",
+   "pnl": 0.06037767388141635
+  },
+  {
+   "time": "2027-01-01 20:00",
+   "coin": "AAVE-USDT",
+   "side": "SELL",
+   "price": 95.37167870969026,
+   "qty": 0.06772433477388397,
+   "fee": 0.006458983496882366,
+   "why": "stop",
+   "pnl": -0.17468548276892193
   }
  ],
  "curve": [
@@ -2984,13 +2972,19 @@
    "equity": 46.9939,
    "hold": 50.1175,
    "hold_all": 50.1175
+  },
+  {
+   "time": "2027-01-01 20:00",
+   "equity": 46.851,
+   "hold": 49.9638,
+   "hold_all": 49.9638
   }
  ],
  "coins": 64,
- "closed_trades_total": 207,
- "closed_wins_total": 74,
- "closed_trades_epoch": 71,
- "closed_wins_epoch": 22,
+ "closed_trades_total": 209,
+ "closed_wins_total": 75,
+ "closed_trades_epoch": 73,
+ "closed_wins_epoch": 23,
  "epoch_start": "2026-12-19 19:03",
  "bars_processed": 1
 }
