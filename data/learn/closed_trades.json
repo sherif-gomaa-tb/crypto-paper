@@ -88,7 +88,7 @@
   "why_exit": "stop",
   "pnl": -72.1081,
   "pnl_pct": -7.232,
-  "btc24": -11.34
+  "btc24": null
  },
  {
   "book": "state",
@@ -2678,6 +2678,19 @@
   "btc24": 4.93
  },
  {
+  "book": "state",
+  "rule": "breakout",
+  "gated": false,
+  "coin": "NIGHT-USDT",
+  "entry": "2027-01-01 06:00",
+  "exit": "2027-01-01 18:00",
+  "panel": "SELL",
+  "why_exit": "stop",
+  "pnl": 0.0184,
+  "pnl_pct": 0.282,
+  "btc24": -4.38
+ },
+ {
   "book": "dip_state",
   "rule": "dip",
   "gated": false,
@@ -3455,7 +3468,7 @@
   "why_exit": "stop",
   "pnl": -72.0455,
   "pnl_pct": -7.232,
-  "btc24": -11.34
+  "btc24": null
  },
  {
   "book": "state_g",
