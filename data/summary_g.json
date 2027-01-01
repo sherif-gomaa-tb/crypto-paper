@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01 17:05",
+ "updated": "2027-01-01 18:09",
  "mode": "PAPER ONLY",
  "started": "2026-12-19 19:03",
  "started_first": "2026-12-03 14:00",
@@ -11,12 +11,12 @@
   "note": "Epoch 19 Dec 2026 (owner's instruction via main): a fresh book at a 50 USD reference. The balance counts this epoch only. The full log stays for the learner.",
   "previous_started": "2026-12-03 14:00"
  },
- "equity": 47.0659,
+ "equity": 47.1929,
  "start_cash": 50.0,
  "pace_start_cash": 50.0,
- "pnl_pct": -5.87,
- "pnl_pct_since_start": -5.87,
- "deployed_pct": 55.7,
+ "pnl_pct": -5.61,
+ "pnl_pct_since_start": -5.61,
+ "deployed_pct": 69.8,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
@@ -77,32 +77,28 @@
    "qty": 0.004056786208823768,
    "entry": 1613.592023031175,
    "t": 1798797600000,
-   "peak": 1627.0
+   "peak": 1630.0
   },
   "SOL-USDT": {
    "qty": 0.10791906554575251,
    "entry": 61.020962950564325,
    "t": 1798801200000,
-   "peak": 61.19
+   "peak": 61.32
   },
   "HYPE-USDT": {
    "qty": 0.08916856069543416,
    "entry": 71.80774552037308,
    "t": 1798801200000,
-   "peak": 73.045
+   "peak": 73.899
+  },
+  "LTC-USDT": {
+   "qty": 0.16277378161614914,
+   "entry": 40.440472009013114,
+   "t": 1798822800000,
+   "peak": 40.83
   }
  },
  "trades": [
-  {
-   "time": "2026-12-20 18:00",
-   "coin": "STRK-USDT",
-   "side": "BUY",
-   "price": 0.05333328988343135,
-   "qty": 92.99262557522655,
-   "fee": 0.00495960265682495,
-   "why": "breakout",
-   "panel": "BUY"
-  },
   {
    "time": "2026-12-20 18:00",
    "coin": "ALGO-USDT",
@@ -1092,6 +1088,16 @@
    "fee": 0.006782151825301197,
    "why": "stop",
    "pnl": 0.2011499686085818
+  },
+  {
+   "time": "2027-01-01 17:00",
+   "coin": "LTC-USDT",
+   "side": "BUY",
+   "price": 40.440472009013114,
+   "qty": 0.16277378161614914,
+   "fee": 0.006582648559249092,
+   "why": "breakout",
+   "panel": "HOLD"
   }
  ],
  "curve": [
@@ -2960,6 +2966,12 @@
    "equity": 47.0659,
    "hold": 50.1849,
    "hold_all": 50.1849
+  },
+  {
+   "time": "2027-01-01 17:00",
+   "equity": 47.1929,
+   "hold": 50.2295,
+   "hold_all": 50.2295
   }
  ],
  "coins": 64,
