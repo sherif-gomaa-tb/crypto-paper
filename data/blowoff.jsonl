@@ -649,3 +649,4 @@
 {"excess": 0.037629, "exit": 0.16878435, "exit_bar_t": 1798790400000, "hold": 25, "id": "MET-USDT@1798700400000", "kind": "resolve", "mkt": -0.029452, "net": 0.067081, "pnl_usd": 28.5092, "reason": "time", "resolved_at": "2027-01-01T09:50:34Z", "sym": "MET-USDT"}
 {"errors": [], "kind": "run", "n_resolved": 11, "n_setups": 11, "new_setups": 0, "open_setups": [], "resolved": 1, "symbols_err": 0, "symbols_ok": 100, "ts": "2027-01-01T09:50:34Z"}
 {"errors": [], "kind": "run", "n_resolved": 11, "n_setups": 11, "new_setups": 0, "open_setups": [], "resolved": 0, "symbols_err": 0, "symbols_ok": 100, "ts": "2027-01-01T10:49:07Z"}
+{"errors": [], "kind": "run", "n_resolved": 11, "n_setups": 11, "new_setups": 0, "open_setups": [], "resolved": 0, "symbols_err": 0, "symbols_ok": 100, "ts": "2027-01-01T10:49:57Z"}
