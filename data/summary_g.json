@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01 10:10",
+ "updated": "2027-01-01 11:04",
  "mode": "PAPER ONLY",
  "started": "2026-12-19 19:03",
  "started_first": "2026-12-03 14:00",
@@ -11,12 +11,12 @@
   "note": "Epoch 19 Dec 2026 (owner's instruction via main): a fresh book at a 50 USD reference. The balance counts this epoch only. The full log stays for the learner.",
   "previous_started": "2026-12-03 14:00"
  },
- "equity": 46.8039,
+ "equity": 47.0851,
  "start_cash": 50.0,
  "pace_start_cash": 50.0,
- "pnl_pct": -6.39,
- "pnl_pct_since_start": -6.39,
- "deployed_pct": 28.1,
+ "pnl_pct": -5.83,
+ "pnl_pct_since_start": -5.83,
+ "deployed_pct": 56.4,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
@@ -71,36 +71,28 @@
    "qty": 111.12929386968722,
    "entry": 0.05909919719741836,
    "t": 1798761600000,
-   "peak": 0.0599
+   "peak": 0.06037
   },
   "DOT-USDT": {
    "qty": 12.268414558022581,
    "entry": 0.531932794919015,
    "t": 1798786800000,
-   "peak": 0.5351
+   "peak": 0.5414
+  },
+  "ETH-USDT": {
+   "qty": 0.004056786208823768,
+   "entry": 1613.592023031175,
+   "t": 1798797600000,
+   "peak": 1619.69
+  },
+  "ENA-USDT": {
+   "qty": 52.20462409382357,
+   "entry": 0.1253553321065265,
+   "t": 1798797600000,
+   "peak": 0.12885
   }
  },
  "trades": [
-  {
-   "time": "2026-12-20 14:00",
-   "coin": "SOL-USDT",
-   "side": "BUY",
-   "price": 61.381323270777926,
-   "qty": 0.08115326232883494,
-   "fee": 0.004981294629484461,
-   "why": "breakout",
-   "panel": "HOLD"
-  },
-  {
-   "time": "2026-12-20 14:00",
-   "coin": "ZEC-USDT",
-   "side": "BUY",
-   "price": 702.7120985050012,
-   "qty": 0.007087139633530755,
-   "fee": 0.0049802187642763625,
-   "why": "breakout",
-   "panel": "HOLD"
-  },
   {
    "time": "2026-12-20 14:00",
    "coin": "ZEC-USDT",
@@ -1078,6 +1070,26 @@
    "price": 0.531932794919015,
    "qty": 12.268414558022581,
    "fee": 0.006525972045074084,
+   "why": "breakout",
+   "panel": "HOLD"
+  },
+  {
+   "time": "2027-01-01 10:00",
+   "coin": "ETH-USDT",
+   "side": "BUY",
+   "price": 1613.592023031175,
+   "qty": 0.004056786208823768,
+   "fee": 0.006545997865700914,
+   "why": "breakout",
+   "panel": "HOLD"
+  },
+  {
+   "time": "2027-01-01 10:00",
+   "coin": "ENA-USDT",
+   "side": "BUY",
+   "price": 0.1253553321065265,
+   "qty": 52.20462409382357,
+   "fee": 0.006544127990777629,
    "why": "breakout",
    "panel": "HOLD"
   }
@@ -2906,6 +2918,12 @@
    "equity": 46.8039,
    "hold": 49.9655,
    "hold_all": 49.9655
+  },
+  {
+   "time": "2027-01-01 10:00",
+   "equity": 47.0851,
+   "hold": 50.1181,
+   "hold_all": 50.1181
   }
  ],
  "coins": 66,
