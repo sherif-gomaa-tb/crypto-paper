@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01 21:10",
+ "updated": "2027-01-01 22:03",
  "mode": "PAPER ONLY",
  "started": "2026-12-19 19:03",
  "started_first": "2026-12-03 14:00",
@@ -11,19 +11,19 @@
   "note": "Epoch 19 Dec 2026 (owner's instruction via main): a fresh book at a 50 USD reference. The balance counts this epoch only. The full log stays for the learner.",
   "previous_started": "2026-12-03 14:00"
  },
- "equity": 46.8596,
+ "equity": 46.1844,
  "start_cash": 50.0,
  "pace_start_cash": 50.0,
- "pnl_pct": -6.28,
- "pnl_pct_since_start": -6.28,
- "deployed_pct": 83.6,
+ "pnl_pct": -7.63,
+ "pnl_pct_since_start": -7.63,
+ "deployed_pct": 0.0,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
   "max_pos": 6,
   "deploy_cap": 0.84,
-  "n_closed": 58,
-  "expectancy": -0.008206,
+  "n_closed": 64,
+  "expectancy": -0.009248,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": {
@@ -66,105 +66,8 @@
  ],
  "halted": false,
  "entry_halt": null,
- "open_positions": {
-  "DOT-USDT": {
-   "qty": 12.268414558022581,
-   "entry": 0.531932794919015,
-   "t": 1798786800000,
-   "peak": 0.5461
-  },
-  "ETH-USDT": {
-   "qty": 0.004056786208823768,
-   "entry": 1613.592023031175,
-   "t": 1798797600000,
-   "peak": 1630.0
-  },
-  "SOL-USDT": {
-   "qty": 0.10791906554575251,
-   "entry": 61.020962950564325,
-   "t": 1798801200000,
-   "peak": 61.32
-  },
-  "HYPE-USDT": {
-   "qty": 0.08916856069543416,
-   "entry": 71.80774552037308,
-   "t": 1798801200000,
-   "peak": 73.899
-  },
-  "LTC-USDT": {
-   "qty": 0.16277378161614914,
-   "entry": 40.440472009013114,
-   "t": 1798822800000,
-   "peak": 40.83
-  },
-  "ONDO-USDT": {
-   "qty": 46.86429389743405,
-   "entry": 0.1408409338012535,
-   "t": 1798826400000,
-   "peak": 0.1414
-  }
- },
+ "open_positions": {},
  "trades": [
-  {
-   "time": "2026-12-20 19:00",
-   "coin": "ALGO-USDT",
-   "side": "SELL",
-   "price": 0.11270774057460366,
-   "qty": 43.835759306972605,
-   "fee": 0.004940629387861036,
-   "why": "stop",
-   "pnl": -0.027231035746202892
-  },
-  {
-   "time": "2026-12-20 20:00",
-   "coin": "STRK-USDT",
-   "side": "SELL",
-   "price": 0.05355827897403101,
-   "qty": 92.99262557522655,
-   "fee": 0.004980524983085596,
-   "why": "stop",
-   "pnl": 0.010982198620736128
-  },
-  {
-   "time": "2026-12-20 21:00",
-   "coin": "SOL-USDT",
-   "side": "SELL",
-   "price": 59.480340440546435,
-   "qty": 0.08115326232883494,
-   "fee": 0.004827023671180074,
-   "why": "stop",
-   "pnl": -0.16407927660505184
-  },
-  {
-   "time": "2026-12-21 02:00",
-   "coin": "CT-USDT",
-   "side": "SELL",
-   "price": 0.1518465358330797,
-   "qty": 32.317355148929174,
-   "fee": 0.004907278426652236,
-   "why": "stop",
-   "pnl": -0.05597946716274116
-  },
-  {
-   "time": "2026-12-21 05:00",
-   "coin": "STRK-USDT",
-   "side": "BUY",
-   "price": 0.05563558776288668,
-   "qty": 88.84475316636653,
-   "fee": 0.00494293006205939,
-   "why": "breakout",
-   "panel": "HOLD"
-  },
-  {
-   "time": "2026-12-21 05:00",
-   "coin": "STRK-USDT",
-   "side": "SELL",
-   "price": 0.053912546298464877,
-   "qty": 88.84475316636653,
-   "fee": 0.00478984686845742,
-   "why": "stop",
-   "pnl": -0.16281597053248653
-  },
   {
    "time": "2026-12-21 08:00",
    "coin": "PROS-USDT",
@@ -1104,6 +1007,66 @@
    "fee": 0.006600410914450998,
    "why": "breakout",
    "panel": "HOLD"
+  },
+  {
+   "time": "2027-01-01 21:00",
+   "coin": "ETH-USDT",
+   "side": "SELL",
+   "price": 1579.5188432720176,
+   "qty": 0.004056786208823768,
+   "fee": 0.006407770259963192,
+   "why": "stop",
+   "pnl": -0.1511813738633867
+  },
+  {
+   "time": "2027-01-01 21:00",
+   "coin": "SOL-USDT",
+   "side": "SELL",
+   "price": 59.420913566694914,
+   "qty": 0.10791906554575251,
+   "fee": 0.006412649465992643,
+   "why": "stop",
+   "pnl": -0.18567380910056386
+  },
+  {
+   "time": "2027-01-01 21:00",
+   "coin": "HYPE-USDT",
+   "side": "SELL",
+   "price": 71.61033229769123,
+   "qty": 0.08916856069543416,
+   "fee": 0.006385390261906891,
+   "why": "stop",
+   "pnl": -0.030391436505529335
+  },
+  {
+   "time": "2027-01-01 21:00",
+   "coin": "ONDO-USDT",
+   "side": "SELL",
+   "price": 0.13702061142815125,
+   "qty": 46.86429389743405,
+   "fee": 0.006421374203974991,
+   "why": "stop",
+   "pnl": -0.19205849559443333
+  },
+  {
+   "time": "2027-01-01 21:00",
+   "coin": "LTC-USDT",
+   "side": "SELL",
+   "price": 39.56543152699052,
+   "qty": 0.16277378161614914,
+   "fee": 0.006440214910923057,
+   "why": "stop",
+   "pnl": -0.15545651179620634
+  },
+  {
+   "time": "2027-01-01 21:00",
+   "coin": "DOT-USDT",
+   "side": "SELL",
+   "price": 0.5291856011031688,
+   "qty": 12.268414558022581,
+   "fee": 0.006492268332470046,
+   "why": "stop",
+   "pnl": -0.04672195298158055
   }
  ],
  "curve": [
@@ -2996,12 +2959,18 @@
    "equity": 46.8596,
    "hold": 49.9638,
    "hold_all": 49.9638
+  },
+  {
+   "time": "2027-01-01 21:00",
+   "equity": 46.1844,
+   "hold": 49.5473,
+   "hold_all": 49.5473
   }
  ],
  "coins": 64,
- "closed_trades_total": 132,
+ "closed_trades_total": 138,
  "closed_wins_total": 40,
- "closed_trades_epoch": 58,
+ "closed_trades_epoch": 64,
  "closed_wins_epoch": 14,
  "epoch_start": "2026-12-19 19:03",
  "bars_processed": 1

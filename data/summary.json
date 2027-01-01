@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01 21:10",
+ "updated": "2027-01-01 22:03",
  "mode": "PAPER ONLY",
  "started": "2026-12-19 19:03",
  "started_first": "2026-12-03 13:00",
@@ -11,19 +11,19 @@
   "note": "Epoch 19 Dec 2026 (owner's instruction via main): a fresh book at a 50 USD reference. The balance counts this epoch only. The full log stays for the learner.",
   "previous_started": "2026-12-03 13:00"
  },
- "equity": 46.851,
+ "equity": 46.4624,
  "start_cash": 50.0,
  "pace_start_cash": 50.0,
- "pnl_pct": -6.3,
- "pnl_pct_since_start": -6.3,
- "deployed_pct": 40.9,
+ "pnl_pct": -7.08,
+ "pnl_pct_since_start": -7.08,
+ "deployed_pct": 14.1,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
   "max_pos": 6,
   "deploy_cap": 0.84,
-  "n_closed": 73,
-  "expectancy": -0.007572,
+  "n_closed": 76,
+  "expectancy": -0.008151,
   "formula": "mean(realized pnl / entry notional); pnl already net of fees and slippage; no extra 0.2% subtracted"
  },
  "edge_halt": {
@@ -67,18 +67,6 @@
  "halted": false,
  "entry_halt": null,
  "open_positions": {
-  "OP-USDT": {
-   "qty": 95.79442941148933,
-   "entry": 0.06419438738191184,
-   "t": 1798786800000,
-   "peak": 0.06567
-  },
-  "ETH-USDT": {
-   "qty": 0.0040194789883719806,
-   "entry": 1613.5920226354494,
-   "t": 1798797600000,
-   "peak": 1630.0
-  },
   "TRX-USDT": {
    "qty": 22.835685558948004,
    "entry": 0.2884583717299073,
@@ -87,46 +75,6 @@
   }
  },
  "trades": [
-  {
-   "time": "2026-12-22 01:00",
-   "coin": "BCH-USDT",
-   "side": "BUY",
-   "price": 178.4985521319464,
-   "qty": 0.02714604416435064,
-   "fee": 0.0048455295794464625,
-   "why": "breakout",
-   "panel": "SELL"
-  },
-  {
-   "time": "2026-12-22 02:00",
-   "coin": "ASTER-USDT",
-   "side": "BUY",
-   "price": 0.3906931366719818,
-   "qty": 12.424580943787127,
-   "fee": 0.004854198500763124,
-   "why": "breakout",
-   "panel": "SELL"
-  },
-  {
-   "time": "2026-12-22 03:00",
-   "coin": "ETH-USDT",
-   "side": "BUY",
-   "price": 1505.4539729799822,
-   "qty": 0.003228499096380608,
-   "fee": 0.004860356791408469,
-   "why": "breakout",
-   "panel": "SELL"
-  },
-  {
-   "time": "2026-12-22 03:00",
-   "coin": "FET-USDT",
-   "side": "BUY",
-   "price": 0.08170172583390028,
-   "qty": 59.47739133850555,
-   "fee": 0.004859405520454175,
-   "why": "breakout",
-   "panel": "HOLD"
-  },
   {
    "time": "2026-12-22 03:00",
    "coin": "BNB-USDT",
@@ -1086,6 +1034,46 @@
    "fee": 0.006458983496882366,
    "why": "stop",
    "pnl": -0.17468548276892193
+  },
+  {
+   "time": "2027-01-01 21:00",
+   "coin": "ETH-USDT",
+   "side": "SELL",
+   "price": 1579.5188437937024,
+   "qty": 0.0040194789883719806,
+   "fee": 0.006348842804366392,
+   "why": "stop",
+   "pnl": -0.1497910684565964
+  },
+  {
+   "time": "2027-01-01 21:00",
+   "coin": "BANANA-USDT",
+   "side": "BUY",
+   "price": 5.636633667268207,
+   "qty": 1.1597544335309031,
+   "fee": 0.006537110885803856,
+   "why": "breakout",
+   "panel": "HOLD"
+  },
+  {
+   "time": "2027-01-01 21:00",
+   "coin": "BANANA-USDT",
+   "side": "SELL",
+   "price": 5.462064610449434,
+   "qty": 1.1597544335309031,
+   "fee": 0.006334653648200976,
+   "why": "stop",
+   "pnl": -0.215329002136885
+  },
+  {
+   "time": "2027-01-01 21:00",
+   "coin": "OP-USDT",
+   "side": "SELL",
+   "price": 0.06363595891924348,
+   "qty": 95.79442941148933,
+   "fee": 0.006095970374721905,
+   "why": "stop",
+   "pnl": -0.06573977103384276
   }
  ],
  "curve": [
@@ -2978,12 +2966,18 @@
    "equity": 46.851,
    "hold": 49.9638,
    "hold_all": 49.9638
+  },
+  {
+   "time": "2027-01-01 21:00",
+   "equity": 46.4624,
+   "hold": 49.5473,
+   "hold_all": 49.5473
   }
  ],
  "coins": 64,
- "closed_trades_total": 209,
+ "closed_trades_total": 212,
  "closed_wins_total": 75,
- "closed_trades_epoch": 73,
+ "closed_trades_epoch": 76,
  "closed_wins_epoch": 23,
  "epoch_start": "2026-12-19 19:03",
  "bars_processed": 1
