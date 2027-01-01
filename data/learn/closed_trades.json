@@ -75,7 +75,7 @@
   "why_exit": "stop",
   "pnl": -30.4633,
   "pnl_pct": -3.014,
-  "btc24": -8.41
+  "btc24": null
  },
  {
   "book": "state",
@@ -2665,6 +2665,19 @@
   "btc24": -3.11
  },
  {
+  "book": "state",
+  "rule": "breakout",
+  "gated": false,
+  "coin": "PI-USDT",
+  "entry": "2026-12-31 12:00",
+  "exit": "2027-01-01 16:00",
+  "panel": "SELL",
+  "why_exit": "stop",
+  "pnl": 0.404,
+  "pnl_pct": 6.01,
+  "btc24": 4.93
+ },
+ {
   "book": "dip_state",
   "rule": "dip",
   "gated": false,
@@ -3429,7 +3442,7 @@
   "why_exit": "stop",
   "pnl": -33.0221,
   "pnl_pct": -3.306,
-  "btc24": -8.41
+  "btc24": null
  },
  {
   "book": "state_g",
@@ -5122,6 +5135,19 @@
   "btc24": -2.73
  },
  {
+  "book": "state_g",
+  "rule": "breakout",
+  "gated": true,
+  "coin": "PI-USDT",
+  "entry": "2027-01-01 00:00",
+  "exit": "2027-01-01 16:00",
+  "panel": "HOLD",
+  "why_exit": "stop",
+  "pnl": 0.2011,
+  "pnl_pct": 3.063,
+  "btc24": -1.23
+ },
+ {
   "book": "dip_g_state",
   "rule": "dip",
   "gated": true,
@@ -5132,7 +5158,7 @@
   "why_exit": "stop",
   "pnl": -42.9678,
   "pnl_pct": -4.302,
-  "btc24": -8.41
+  "btc24": null
  },
  {
   "book": "dip_g_state",
@@ -5145,7 +5171,7 @@
   "why_exit": "stop",
   "pnl": -42.9701,
   "pnl_pct": -4.302,
-  "btc24": -8.41
+  "btc24": null
  },
  {
   "book": "dip_g_state",
@@ -5158,7 +5184,7 @@
   "why_exit": "stop",
   "pnl": -42.9885,
   "pnl_pct": -4.305,
-  "btc24": -8.41
+  "btc24": null
  },
  {
   "book": "dip_g_state",
@@ -5171,7 +5197,7 @@
   "why_exit": "stop",
   "pnl": -42.9689,
   "pnl_pct": -4.302,
-  "btc24": -8.41
+  "btc24": null
  },
  {
   "book": "dip_g_state",
@@ -5184,7 +5210,7 @@
   "why_exit": "stop",
   "pnl": -42.9924,
   "pnl_pct": -4.304,
-  "btc24": -8.41
+  "btc24": null
  },
  {
   "book": "dip_g_state",
@@ -5197,7 +5223,7 @@
   "why_exit": "stop",
   "pnl": -42.9495,
   "pnl_pct": -4.3,
-  "btc24": -8.41
+  "btc24": null
  },
  {
   "book": "dip_g_state",
