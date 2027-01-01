@@ -569,5 +569,44 @@
   "caution": "small samples can be luck; the pattern is only a suggestion until approved",
   "qualifies_now": false,
   "stale_since": "2026-12-31 16:06"
+ },
+ {
+  "id": "dip|btc_down_5pct|True",
+  "rule": "dip",
+  "dimension": "btc_down_5pct",
+  "value": true,
+  "group": {
+   "n": 43,
+   "avg": -1.999,
+   "win": 0.326
+  },
+  "rest": {
+   "n": 15,
+   "avg": 0.044,
+   "win": 0.6
+  },
+  "status": "pending",
+  "first_seen": "2027-01-01 16:02",
+  "proposed_action": "skip entries matching this pattern (needs the user's yes, then add to data/learn/avoid.json)",
+  "evidence_notes": [
+   {
+    "id": "small-samples",
+    "title": "فخ العينات الصغيرة"
+   },
+   {
+    "id": "variance-streaks",
+    "title": "التباين والسلاسل: لماذا يخدع الحظ القصير"
+   },
+   {
+    "id": "backtest-pitfalls",
+    "title": "فخاخ اختبار الاستراتيجيات على الماضي"
+   },
+   {
+    "id": "risk-management",
+    "title": "إدارة المخاطر ووقف الخسارة"
+   }
+  ],
+  "caution": "small samples can be luck; the pattern is only a suggestion until approved",
+  "qualifies_now": true
  }
 ]
