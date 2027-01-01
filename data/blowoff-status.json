@@ -1,29 +1,14 @@
 {
- "average_excess_vs_market_pct": -1.145,
- "average_net_pct": -0.321,
- "generated_at": "2027-01-01T08:52:01Z",
+ "average_excess_vs_market_pct": -0.699,
+ "average_net_pct": 0.318,
+ "generated_at": "2027-01-01T09:50:34Z",
  "losses": 4,
  "newest_setup_at": "2026-12-31T09:24:15Z",
- "next_deadline_utc": "2027-01-01T08:00:00Z",
+ "next_deadline_utc": null,
  "note": "Recorder only: hypothetical short setups on real OKX prices. Holds no capital and places no orders.",
- "open_detail": [
-  {
-   "closes_at_latest": "on stop, on target, or at the deadline, whichever comes first",
-   "deadline_utc": "2027-01-01T08:00:00Z",
-   "entry_bar_t": 1798704000000,
-   "held_bars": 24,
-   "id": "MET-USDT@1798700400000",
-   "last": 0.1695,
-   "max_hold_bars": 24,
-   "stop": 0.1909554,
-   "sym": "MET-USDT",
-   "target": 0.16631689,
-   "to_stop_pct": 12.66,
-   "to_target_pct": 1.91
-  }
- ],
- "open_setups": 1,
+ "open_detail": [],
+ "open_setups": 0,
  "setups_recorded": 11,
- "setups_resolved": 10,
- "wins": 6
+ "setups_resolved": 11,
+ "wins": 7
 }
