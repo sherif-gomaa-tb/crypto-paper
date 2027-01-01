@@ -1,7 +1,7 @@
 {
  "average_excess_vs_market_pct": -1.626,
  "average_net_pct": -1.055,
- "generated_at": "2027-01-01T00:04:15Z",
+ "generated_at": "2027-01-01T01:02:48Z",
  "losses": 4,
  "newest_setup_at": "2026-12-31T09:24:15Z",
  "next_deadline_utc": "2027-01-01T07:00:00Z",
@@ -11,29 +11,29 @@
    "closes_at_latest": "on stop, on target, or at the deadline, whichever comes first",
    "deadline_utc": "2027-01-01T07:00:00Z",
    "entry_bar_t": 1798700400000,
-   "held_bars": 17,
+   "held_bars": 18,
    "id": "ZAMA-USDT@1798696800000",
-   "last": 0.03883,
+   "last": 0.03878,
    "max_hold_bars": 24,
    "stop": 0.04496374,
    "sym": "ZAMA-USDT",
    "target": 0.03587939,
-   "to_stop_pct": 15.8,
-   "to_target_pct": 8.22
+   "to_stop_pct": 15.95,
+   "to_target_pct": 8.08
   },
   {
    "closes_at_latest": "on stop, on target, or at the deadline, whichever comes first",
    "deadline_utc": "2027-01-01T08:00:00Z",
    "entry_bar_t": 1798704000000,
-   "held_bars": 16,
+   "held_bars": 17,
    "id": "MET-USDT@1798700400000",
-   "last": 0.169,
+   "last": 0.1681,
    "max_hold_bars": 24,
    "stop": 0.1909554,
    "sym": "MET-USDT",
    "target": 0.16631689,
-   "to_stop_pct": 12.99,
-   "to_target_pct": 1.61
+   "to_stop_pct": 13.6,
+   "to_target_pct": 1.07
   }
  ],
  "open_setups": 2,
