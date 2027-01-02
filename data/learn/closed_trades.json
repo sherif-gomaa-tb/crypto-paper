@@ -3091,7 +3091,7 @@
   "why_exit": "stop",
   "pnl": -42.7852,
   "pnl_pct": -4.295,
-  "btc24": -3.14
+  "btc24": null
  },
  {
   "book": "dip_state",
@@ -3130,7 +3130,7 @@
   "why_exit": "stop",
   "pnl": -42.8287,
   "pnl_pct": -4.301,
-  "btc24": -3.14
+  "btc24": null
  },
  {
   "book": "dip_state",
@@ -3143,7 +3143,7 @@
   "why_exit": "stop",
   "pnl": -42.8793,
   "pnl_pct": -4.305,
-  "btc24": -3.14
+  "btc24": null
  },
  {
   "book": "dip_state",
@@ -5561,7 +5561,7 @@
   "why_exit": "stop",
   "pnl": -41.2479,
   "pnl_pct": -4.3,
-  "btc24": -3.14
+  "btc24": null
  },
  {
   "book": "dip_g_state",
@@ -5574,7 +5574,7 @@
   "why_exit": "stop",
   "pnl": -41.2952,
   "pnl_pct": -4.304,
-  "btc24": -3.14
+  "btc24": null
  },
  {
   "book": "dip_g_state",
