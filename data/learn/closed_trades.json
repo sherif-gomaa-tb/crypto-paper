@@ -127,7 +127,7 @@
   "why_exit": "stop",
   "pnl": -32.5331,
   "pnl_pct": -3.298,
-  "btc24": -1.12
+  "btc24": null
  },
  {
   "book": "state",
@@ -3637,7 +3637,7 @@
   "why_exit": "stop",
   "pnl": -32.4947,
   "pnl_pct": -3.298,
-  "btc24": -1.12
+  "btc24": null
  },
  {
   "book": "state_g",
