@@ -1,11 +1,11 @@
 {
- "equity": 81.9119,
+ "equity": 79.5654,
  "reference": 100.0,
- "return_pct": -18.088,
+ "return_pct": -20.435,
  "target_usd": 1000.0,
  "target_multiple": 10.0,
  "days": 30,
- "days_left": 18,
+ "days_left": 17,
  "required_daily_pct": 7.978,
  "envelope": "bet",
  "slots": 2,
@@ -15,9 +15,9 @@
  "max_hold_hours": 48,
  "max_gain_per_winning_trade_pct_of_book": 8.0,
  "started": "2026-12-20 09:00",
- "done_bar": "2027-01-02 08:00",
- "cycles": 207,
- "model_failures": 4,
+ "done_bar": "2027-01-02 13:00",
+ "cycles": 208,
+ "model_failures": 5,
  "open_positions": [
   "BABY-USDT",
   "BANANA-USDT"
@@ -25,18 +25,18 @@
  "closed_trades": 10,
  "compared_to": {
   "state.json": {
-   "equity": 46.4637,
+   "equity": 46.1139,
    "reference": 50.0,
-   "return_pct": -7.073,
-   "open_positions": 1,
-   "closed_trades": 216
+   "return_pct": -7.772,
+   "open_positions": 2,
+   "closed_trades": 218
   },
   "state_g.json": {
-   "equity": 46.3173,
+   "equity": 46.1487,
    "reference": 50.0,
-   "return_pct": -7.365,
-   "open_positions": 0,
-   "closed_trades": 141
+   "return_pct": -7.703,
+   "open_positions": 1,
+   "closed_trades": 142
   }
  },
  "comparison_note": "the two rule books are read only, never written, and their returns are the baseline",
