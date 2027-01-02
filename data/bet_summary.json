@@ -1,12 +1,12 @@
 {
- "equity": 86.801,
+ "equity": 86.8293,
  "reference": 100.0,
  "target": 1000.0,
- "multiple": 0.868,
+ "multiple": 0.8683,
  "started": "2026-12-20 07:00",
- "done_t": 1798855200000,
- "days_left": 18,
- "cycles": 252,
+ "done_t": 1798884000000,
+ "days_left": 17,
+ "cycles": 253,
  "model_failures": 7,
  "open_positions": [
   "WLFI-USDT"
