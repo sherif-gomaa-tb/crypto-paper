@@ -2847,6 +2847,19 @@
   "btc24": -4.64
  },
  {
+  "book": "state",
+  "rule": "breakout",
+  "gated": false,
+  "coin": "DASH-USDT",
+  "entry": "2027-01-02 16:00",
+  "exit": "2027-01-02 16:00",
+  "panel": "SELL",
+  "why_exit": "stop",
+  "pnl": -0.2046,
+  "pnl_pct": -3.294,
+  "btc24": -4.41
+ },
+ {
   "book": "dip_state",
   "rule": "dip",
   "gated": false,

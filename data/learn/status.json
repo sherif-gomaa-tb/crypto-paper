@@ -1,11 +1,11 @@
 {
- "updated": "2027-01-02 16:09",
+ "updated": "2027-01-02 17:03",
  "closed_by_rule": {
-  "breakout": 362,
+  "breakout": 363,
   "dip": 100
  },
  "closed_by_rule_ungated": {
-  "breakout": 219,
+  "breakout": 220,
   "dip": 58
  },
  "closed_by_rule_gated": {
@@ -18,7 +18,7 @@
   "basis": "original books only",
   "by_rule": {
    "breakout": {
-    "n": 219,
+    "n": 220,
     "passed": true,
     "remaining": 0
    },
@@ -33,9 +33,9 @@
  "min_trades_for_threshold_change": 50,
  "threshold_proposals": "enough trades to start proposing (needs review and the user's approval)",
  "pattern_min_repeats": 5,
- "closed_trades_total": 462,
- "by_book_trades_total": 462,
- "mistakes_logged": 227,
+ "closed_trades_total": 463,
+ "by_book_trades_total": 463,
+ "mistakes_logged": 228,
  "pending_proposals": 2,
  "avoid_rules_active": 2,
  "by_book": {
@@ -50,9 +50,9 @@
    "win": 0.397
   },
   "state": {
-   "n": 219,
-   "avg": -0.34,
-   "win": 0.352
+   "n": 220,
+   "avg": -0.354,
+   "win": 0.35
   },
   "state_g": {
    "n": 143,
