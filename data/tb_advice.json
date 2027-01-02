@@ -4,7 +4,7 @@
  "state": "price_only",
  "version": "0.8.5",
  "source": "tb-advisors 0.8.5 (rule-based, deterministic)",
- "generated_at": "2027-01-02T00:00:09Z",
+ "generated_at": "2027-01-02T00:32:14Z",
  "observed_at": "2027-01-02T00:00:00Z",
  "note": "آراء على بيانات سعرية يومية فقط: بلا مراكز ولا محفظة ولا أوامر، تحليل فقط. Price-data opinions only: no position state, no book, no orders, analysis only.",
  "advisors": [
@@ -300,12 +300,12 @@
   },
   "TURBOUSDT": {
    "symbol": "TURBOUSDT",
-   "observed_at": "2027-01-01T00:00:00Z",
+   "observed_at": "2027-01-02T00:00:00Z",
    "action": "SELL",
-   "net": -0.342,
+   "net": -0.517,
    "agreement": 1.0,
    "votes": 2,
-   "rationale": "technical: المتوسط العشرين أقل من الخمسين.؛ macro: ميل المخاطرة من اتساع السوق: 17 من 64 رموز أعلى من متوسطها الخمسين (27%)."
+   "rationale": "technical: المتوسط العشرين أقل من الخمسين، مؤشر القوة 72 في منطقة تشبع شرائي.؛ macro: ميل المخاطرة من اتساع السوق: 17 من 64 رموز أعلى من متوسطها الخمسين (27%)."
   },
   "MONUSDT": {
    "symbol": "MONUSDT",
