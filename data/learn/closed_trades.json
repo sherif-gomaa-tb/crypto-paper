@@ -3156,7 +3156,7 @@
   "why_exit": "stop",
   "pnl": -42.1984,
   "pnl_pct": -4.302,
-  "btc24": -6.21
+  "btc24": null
  },
  {
   "book": "dip_state",
@@ -3325,7 +3325,7 @@
   "why_exit": "stop",
   "pnl": -42.1635,
   "pnl_pct": -4.299,
-  "btc24": -6.21
+  "btc24": null
  },
  {
   "book": "dip_state",
@@ -3338,7 +3338,7 @@
   "why_exit": "stop",
   "pnl": -42.223,
   "pnl_pct": -4.306,
-  "btc24": -6.21
+  "btc24": null
  },
  {
   "book": "dip_state",
