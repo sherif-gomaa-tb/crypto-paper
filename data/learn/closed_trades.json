@@ -2821,6 +2821,19 @@
   "btc24": -5.19
  },
  {
+  "book": "state",
+  "rule": "breakout",
+  "gated": false,
+  "coin": "ALGO-USDT",
+  "entry": "2027-01-02 12:00",
+  "exit": "2027-01-02 13:00",
+  "panel": "HOLD",
+  "why_exit": "stop",
+  "pnl": -0.1998,
+  "pnl_pct": -3.089,
+  "btc24": -4.63
+ },
+ {
   "book": "dip_state",
   "rule": "dip",
   "gated": false,
@@ -3078,7 +3091,7 @@
   "why_exit": "stop",
   "pnl": -43.0361,
   "pnl_pct": -4.298,
-  "btc24": 1.09
+  "btc24": null
  },
  {
   "book": "dip_state",
@@ -5408,6 +5421,19 @@
   "btc24": -5.02
  },
  {
+  "book": "state_g",
+  "rule": "breakout",
+  "gated": true,
+  "coin": "ALGO-USDT",
+  "entry": "2027-01-02 12:00",
+  "exit": "2027-01-02 13:00",
+  "panel": "HOLD",
+  "why_exit": "stop",
+  "pnl": -0.2,
+  "pnl_pct": -3.089,
+  "btc24": -4.63
+ },
+ {
   "book": "dip_g_state",
   "rule": "dip",
   "gated": true,
@@ -5951,6 +5977,6 @@
   "why_exit": "stop",
   "pnl": -254.9874,
   "pnl_pct": -26.461,
-  "btc24": 1.09
+  "btc24": null
  }
 ]
