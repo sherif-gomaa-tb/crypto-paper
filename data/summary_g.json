@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02 02:08",
+ "updated": "2027-01-02 03:01",
  "mode": "PAPER ONLY",
  "started": "2026-12-19 19:03",
  "started_first": "2026-12-03 14:00",
@@ -11,12 +11,12 @@
   "note": "Epoch 19 Dec 2026 (owner's instruction via main): a fresh book at a 50 USD reference. The balance counts this epoch only. The full log stays for the learner.",
   "previous_started": "2026-12-03 14:00"
  },
- "equity": 46.1844,
+ "equity": 46.3504,
  "start_cash": 50.0,
  "pace_start_cash": 50.0,
- "pnl_pct": -7.63,
- "pnl_pct_since_start": -7.63,
- "deployed_pct": 0.0,
+ "pnl_pct": -7.3,
+ "pnl_pct_since_start": -7.3,
+ "deployed_pct": 14.3,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
@@ -66,18 +66,15 @@
  ],
  "halted": false,
  "entry_halt": null,
- "open_positions": {},
+ "open_positions": {
+  "AVNT-USDT": {
+   "qty": 147.9000538642262,
+   "entry": 0.043673791883915764,
+   "t": 1798855200000,
+   "peak": 0.04693
+  }
+ },
  "trades": [
-  {
-   "time": "2026-12-21 08:00",
-   "coin": "PROS-USDT",
-   "side": "BUY",
-   "price": 0.6737736723185518,
-   "qty": 7.312046956932144,
-   "fee": 0.004926664730337862,
-   "why": "breakout",
-   "panel": "HOLD"
-  },
   {
    "time": "2026-12-21 08:00",
    "coin": "PROS-USDT",
@@ -1067,6 +1064,16 @@
    "fee": 0.006492268332470046,
    "why": "stop",
    "pnl": -0.04672195298158055
+  },
+  {
+   "time": "2027-01-02 02:00",
+   "coin": "AVNT-USDT",
+   "side": "BUY",
+   "price": 0.043673791883915764,
+   "qty": 147.9000538642262,
+   "fee": 0.006459356172086147,
+   "why": "breakout",
+   "panel": "HOLD"
   }
  ],
  "curve": [
@@ -2989,6 +2996,12 @@
    "equity": 46.1844,
    "hold": 48.9625,
    "hold_all": 48.9625
+  },
+  {
+   "time": "2027-01-02 02:00",
+   "equity": 46.3504,
+   "hold": 48.862,
+   "hold_all": 48.862
   }
  ],
  "coins": 64,
