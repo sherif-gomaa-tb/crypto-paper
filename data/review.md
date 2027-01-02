@@ -1,9 +1,9 @@
-Review 2027-01-01 18:09 UTC
-اختراق (breakout): أكتر شرط بيمنع الدخول هو price_above_24h_high (96% من الساعات). ساعات كان ناقصها شرط واحد بس: 10795، وإشارات كاملة: 1261.
-شراء النزول (dip): أكتر شرط بيمنع الدخول هو rsi_oversold (85% من الساعات). ساعات كان ناقصها شرط واحد بس: 9713، وإشارات كاملة: 2529.
-المقارنة: اختراق (breakout) رصيد 47.26$، ولو اشتريت العملات واحتفظت بيها: 0.25$. شراء النزول (dip) رصيده صفر لأن رأس ماله الخامل اتحول للحسابين الشغالين بتاريخ 2026-12-06 01:48 UTC، فمش داخل المقارنة.
+Review 2027-01-02 00:11 UTC
+اختراق (breakout): أكتر شرط بيمنع الدخول هو price_above_24h_high (96% من الساعات). ساعات كان ناقصها شرط واحد بس: 10947، وإشارات كاملة: 1262.
+شراء النزول (dip): أكتر شرط بيمنع الدخول هو rsi_oversold (85% من الساعات). ساعات كان ناقصها شرط واحد بس: 9799، وإشارات كاملة: 2537.
+المقارنة: اختراق (breakout) رصيد 46.44$، ولو اشتريت العملات واحتفظت بيها: 0.25$. شراء النزول (dip) رصيده صفر لأن رأس ماله الخامل اتحول للحسابين الشغالين بتاريخ 2026-12-06 01:48 UTC، فمش داخل المقارنة.
 حالة السوق في الفترة المسجلة: 14% من الساعات كانت العملة نازلة 5% أو أكتر خلال 24 ساعة.
 المستشارين (قواعد ثابتة): في تجربة على آخر 238 يوم من بيانات قديمة، نسبة توقعهم الصح لاتجاه اليوم التالي كانت technical 53%، macro 53%، crypto_majors 53%، altcoins 52%، والسوق نفسه كان طالع 47% من الأيام. الفرق صغير ومش دليل على مهارة.
-سجل المستشارين: 30 يوم مسجل. لسه بدري على المقارنة. كل صفقة بتتسجل مع رأي المستشارين وقت الدخول، وفيه حسابين بيدخلوا بس لما المستشارين مش بيقولوا بيع.
-{"strategy": "breakout", "param": "TRAIL", "current": 0.03, "proposed": 0.06, "test_equity": 12744.893, "base_equity": 9186.219, "test_trades": 278, "both_halves_better": true, "reliable": true, "status": "PROPOSED_NEEDS_OWNER_APPROVAL", "notes": ["backtest-pitfalls", "small-samples", "volume"]}
-{"strategy": "breakout", "param": "LOOKBACK", "current": 12, "proposed": 24, "test_equity": 11869.384, "base_equity": 9186.219, "test_trades": 353, "both_halves_better": true, "reliable": true, "status": "PROPOSED_NEEDS_OWNER_APPROVAL", "notes": ["backtest-pitfalls", "small-samples", "volume"]}
+سجل المستشارين: 31 يوم مسجل. لسه بدري على المقارنة. كل صفقة بتتسجل مع رأي المستشارين وقت الدخول، وفيه حسابين بيدخلوا بس لما المستشارين مش بيقولوا بيع.
+{"strategy": "breakout", "param": "TRAIL", "current": 0.03, "proposed": 0.06, "test_equity": 12369.923, "base_equity": 9036.94, "test_trades": 281, "both_halves_better": true, "reliable": true, "status": "PROPOSED_NEEDS_OWNER_APPROVAL", "notes": ["backtest-pitfalls", "small-samples", "volume"]}
+{"strategy": "breakout", "param": "LOOKBACK", "current": 12, "proposed": 24, "test_equity": 11079.701, "base_equity": 9036.94, "test_trades": 357, "both_halves_better": false, "reliable": false, "status": "PROPOSED_NEEDS_OWNER_APPROVAL", "notes": ["backtest-pitfalls", "small-samples", "volume"]}
