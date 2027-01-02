@@ -1,6 +1,6 @@
 {
  "date": "2027-01-01",
- "updated": "2027-01-02 12:03",
+ "updated": "2027-01-02 13:07",
  "panel": {
   "AAVE": {
    "action": "SELL",
@@ -98,6 +98,12 @@
    "agree": 1.0,
    "votes": 2
   },
+  "DATA": {
+   "action": "SELL",
+   "net": -0.342,
+   "agree": 1.0,
+   "votes": 2
+  },
   "DOGE": {
    "action": "SELL",
    "net": -0.342,
@@ -135,6 +141,12 @@
    "votes": 1
   },
   "FIL": {
+   "action": "SELL",
+   "net": -0.342,
+   "agree": 1.0,
+   "votes": 2
+  },
+  "FLUID": {
    "action": "SELL",
    "net": -0.342,
    "agree": 1.0,
@@ -355,12 +367,6 @@
    "net": -0.315,
    "agree": 1.0,
    "votes": 1
-  },
-  "XMU": {
-   "action": "BUY",
-   "net": 0.38,
-   "agree": 0.5,
-   "votes": 2
   },
   "XRP": {
    "action": "SELL",

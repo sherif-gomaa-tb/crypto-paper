@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02 12:04",
+ "updated": "2027-01-02 13:07",
  "mode": "PAPER ONLY",
  "started": "2026-12-19 19:03",
  "started_first": "2026-12-03 13:00",
@@ -11,12 +11,12 @@
   "note": "Epoch 19 Dec 2026 (owner's instruction via main): a fresh book at a 50 USD reference. The balance counts this epoch only. The full log stays for the learner.",
   "previous_started": "2026-12-03 13:00"
  },
- "equity": 46.2684,
+ "equity": 46.1876,
  "start_cash": 50.0,
  "pace_start_cash": 50.0,
- "pnl_pct": -7.46,
- "pnl_pct_since_start": -7.46,
- "deployed_pct": 14.0,
+ "pnl_pct": -7.62,
+ "pnl_pct_since_start": -7.62,
+ "deployed_pct": 41.9,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
@@ -72,29 +72,21 @@
    "entry": 0.2884583717299073,
    "t": 1798815600000,
    "peak": 0.28875
+  },
+  "WLD-USDT": {
+   "qty": 29.559369638072166,
+   "entry": 0.21891881770971786,
+   "t": 1798891200000,
+   "peak": 0.2216
+  },
+  "ALGO-USDT": {
+   "qty": 59.371433578021396,
+   "entry": 0.10894912498386188,
+   "t": 1798891200000,
+   "peak": 0.10918
   }
  },
  "trades": [
-  {
-   "time": "2026-12-28 21:00",
-   "coin": "PUMP-USDT",
-   "side": "BUY",
-   "price": 0.003381379655542401,
-   "qty": 1992.1190245156781,
-   "fee": 0.0067361107409162875,
-   "why": "breakout",
-   "panel": "SELL"
-  },
-  {
-   "time": "2026-12-28 22:00",
-   "coin": "PUMP-USDT",
-   "side": "SELL",
-   "price": 0.003437557375701257,
-   "qty": 1992.1190245156781,
-   "fee": 0.0068480234459986624,
-   "why": "stop",
-   "pnl": 0.0983285708954611
-  },
   {
    "time": "2026-12-28 22:00",
    "coin": "TRUMP-USDT",
@@ -1074,6 +1066,26 @@
    "fee": 0.006297061144000397,
    "why": "stop",
    "pnl": -0.21406026305440573
+  },
+  {
+   "time": "2027-01-02 12:00",
+   "coin": "WLD-USDT",
+   "side": "BUY",
+   "price": 0.21891881770971786,
+   "qty": 29.559369638072166,
+   "fee": 0.00647110225341129,
+   "why": "breakout",
+   "panel": "HOLD"
+  },
+  {
+   "time": "2027-01-02 12:00",
+   "coin": "ALGO-USDT",
+   "side": "BUY",
+   "price": 0.10894912498386188,
+   "qty": 59.371433578021396,
+   "fee": 0.006468465737362907,
+   "why": "breakout",
+   "panel": "HOLD"
   }
  ],
  "curve": [
@@ -3056,9 +3068,15 @@
    "equity": 46.2684,
    "hold": 48.8145,
    "hold_all": 48.8145
+  },
+  {
+   "time": "2027-01-02 12:00",
+   "equity": 46.1876,
+   "hold": 48.7324,
+   "hold_all": 48.7324
   }
  ],
- "coins": 64,
+ "coins": 65,
  "closed_trades_total": 217,
  "closed_wins_total": 77,
  "closed_trades_epoch": 81,
