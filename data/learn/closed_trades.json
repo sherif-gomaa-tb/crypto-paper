@@ -2769,6 +2769,19 @@
   "btc24": -4.04
  },
  {
+  "book": "state",
+  "rule": "breakout",
+  "gated": false,
+  "coin": "AVNT-USDT",
+  "entry": "2027-01-02 04:00",
+  "exit": "2027-01-02 05:00",
+  "panel": "HOLD",
+  "why_exit": "stop",
+  "pnl": 0.1955,
+  "pnl_pct": 3.001,
+  "btc24": -3.92
+ },
+ {
   "book": "dip_state",
   "rule": "dip",
   "gated": false,
@@ -5328,6 +5341,19 @@
   "pnl": 0.1527,
   "pnl_pct": 2.365,
   "btc24": -4.04
+ },
+ {
+  "book": "state_g",
+  "rule": "breakout",
+  "gated": true,
+  "coin": "AVNT-USDT",
+  "entry": "2027-01-02 04:00",
+  "exit": "2027-01-02 05:00",
+  "panel": "HOLD",
+  "why_exit": "stop",
+  "pnl": 0.1945,
+  "pnl_pct": 3.001,
+  "btc24": -3.92
  },
  {
   "book": "dip_g_state",
