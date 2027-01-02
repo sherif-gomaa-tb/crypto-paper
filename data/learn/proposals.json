@@ -576,14 +576,14 @@
   "dimension": "btc_down_5pct",
   "value": true,
   "group": {
-   "n": 32,
-   "avg": -1.891,
-   "win": 0.344
+   "n": 31,
+   "avg": -1.813,
+   "win": 0.355
   },
   "rest": {
-   "n": 26,
-   "avg": -0.953,
-   "win": 0.462
+   "n": 27,
+   "avg": -1.077,
+   "win": 0.444
   },
   "status": "pending",
   "first_seen": "2027-01-01 16:02",
