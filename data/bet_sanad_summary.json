@@ -1,14 +1,16 @@
 {
- "equity": 3480.4985,
+ "equity": 3476.2732,
  "reference": 3929.63,
  "target": 39296.3,
- "multiple": 0.8857,
+ "multiple": 0.8846,
  "started": "2026-12-20 08:00",
- "done_t": 1798844400000,
+ "done_t": 1798869600000,
  "days_left": 18,
- "cycles": 235,
+ "cycles": 236,
  "model_failures": 6,
- "open_positions": [],
+ "open_positions": [
+  "AVNT-USDT"
+ ],
  "closed_trades": 17,
  "seed": {
   "equity": 3929.63,
