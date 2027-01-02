@@ -1,17 +1,15 @@
 {
- "equity": 3476.2732,
+ "equity": 3217.1198,
  "reference": 3929.63,
  "target": 39296.3,
- "multiple": 0.8846,
+ "multiple": 0.8187,
  "started": "2026-12-20 08:00",
- "done_t": 1798869600000,
- "days_left": 18,
- "cycles": 236,
+ "done_t": 1798894800000,
+ "days_left": 17,
+ "cycles": 237,
  "model_failures": 6,
- "open_positions": [
-  "AVNT-USDT"
- ],
- "closed_trades": 17,
+ "open_positions": [],
+ "closed_trades": 18,
  "seed": {
   "equity": 3929.63,
   "source": "https://raw.githubusercontent.com/sherif-gomaa-tb/tb-cloud-advisors/main/state/live.json",
