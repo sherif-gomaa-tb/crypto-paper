@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02 04:05",
+ "updated": "2027-01-02 05:09",
  "mode": "PAPER ONLY",
  "started": "2026-12-19 19:03",
  "started_first": "2026-12-03 13:00",
@@ -11,12 +11,12 @@
   "note": "Epoch 19 Dec 2026 (owner's instruction via main): a fresh book at a 50 USD reference. The balance counts this epoch only. The full log stays for the learner.",
   "previous_started": "2026-12-03 13:00"
  },
- "equity": 46.5639,
+ "equity": 46.8653,
  "start_cash": 50.0,
  "pace_start_cash": 50.0,
- "pnl_pct": -6.87,
- "pnl_pct_since_start": -6.87,
- "deployed_pct": 13.9,
+ "pnl_pct": -6.27,
+ "pnl_pct_since_start": -6.27,
+ "deployed_pct": 28.4,
  "sizing": {
   "tier": "main_14_6",
   "alloc": 0.14,
@@ -72,19 +72,15 @@
    "entry": 0.2884583717299073,
    "t": 1798815600000,
    "peak": 0.28875
+  },
+  "AVNT-USDT": {
+   "qty": 138.7186843780595,
+   "entry": 0.046947017306181456,
+   "t": 1798862400000,
+   "peak": 0.05
   }
  },
  "trades": [
-  {
-   "time": "2026-12-22 03:00",
-   "coin": "MMT-USDT",
-   "side": "SELL",
-   "price": 0.13812786665373233,
-   "qty": 34.075645332701654,
-   "fee": 0.004706796194655291,
-   "why": "stop",
-   "pnl": -0.15999809219337902
-  },
   {
    "time": "2026-12-22 05:00",
    "coin": "ETH-USDT",
@@ -1074,6 +1070,16 @@
    "fee": 0.006659104558036812,
    "why": "stop",
    "pnl": 0.1535278263547788
+  },
+  {
+   "time": "2027-01-02 04:00",
+   "coin": "AVNT-USDT",
+   "side": "BUY",
+   "price": 0.046947017306181456,
+   "qty": 138.7186843780595,
+   "fee": 0.0065124284761874825,
+   "why": "breakout",
+   "panel": "HOLD"
   }
  ],
  "curve": [
@@ -3008,6 +3014,12 @@
    "equity": 46.5639,
    "hold": 48.9356,
    "hold_all": 48.9356
+  },
+  {
+   "time": "2027-01-02 04:00",
+   "equity": 46.8653,
+   "hold": 48.818,
+   "hold_all": 48.818
   }
  ],
  "coins": 64,
