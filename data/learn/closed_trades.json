@@ -114,7 +114,7 @@
   "why_exit": "stop",
   "pnl": 26.4588,
   "pnl_pct": 2.689,
-  "btc24": -4.78
+  "btc24": null
  },
  {
   "book": "state",
@@ -2806,6 +2806,19 @@
   "pnl": -0.0443,
   "pnl_pct": -0.678,
   "btc24": -5.02
+ },
+ {
+  "book": "state",
+  "rule": "breakout",
+  "gated": false,
+  "coin": "ENJ-USDT",
+  "entry": "2027-01-02 10:00",
+  "exit": "2027-01-02 10:00",
+  "panel": "SELL",
+  "why_exit": "stop",
+  "pnl": -0.2141,
+  "pnl_pct": -3.294,
+  "btc24": -5.19
  },
  {
   "book": "dip_state",
